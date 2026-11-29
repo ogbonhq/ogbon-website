@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
-CSS_V = "20261129-1"
+CSS_V = "20261130-1"
 JS_V = "20261128-5"
 OG_V = "11"
 SITE = "https://ogbon.com"
@@ -64,6 +64,7 @@ NAV = [
     ("/ogbon-1", "Security LLM"),
     ("/pricing", "Pricing"),
     ("/about", "About"),
+    ("/blog", "Blog"),
 ]
 PRODUCTS = [
     ("/pentesting", "Penetration testing", "AI pentests, every finding proven"),
@@ -74,7 +75,7 @@ PRODUCTS = [
 ]
 FOOTER = [
     ("Product", [("/pentesting", "Penetration testing"), ("/cctv", "CCTV for cyberattacks"), ("/ogbon-1", "Security LLM"), ("/cover", "Cover"), ("/how-it-works", "How it works"), ("/pricing", "Pricing")]),
-    ("Company", [("/about", "About"), ("/report", "Free security report"), ("/incident", "Under attack?")]),
+    ("Company", [("/about", "About"), ("/blog", "Blog"), ("/newsroom", "Newsroom"), ("/report", "Free security report"), ("/incident", "Under attack?")]),
     ("Legal", [("/cover-terms", "Cover terms"), ("/privacy", "Privacy"), ("/terms", "Terms")]),
 ]
 LEGAL_AFRICA = (
@@ -1556,6 +1557,141 @@ def keep_last_words(doc):
     head, sep, body = doc.partition("<body>")
     return head + sep + LAST_GAP.sub(lambda m: f">{m.group(1)}&nbsp;{m.group(2)}", body)
 
+
+# ---------------------------------------------------------------- Blog and newsroom (content in tools/posts.py)
+import datetime
+import posts as P
+
+def long_date(d):
+    return datetime.date.fromisoformat(d).strftime("%-d %B %Y")
+
+def post_cards(items, base):
+    return "\n".join(f"""          <a class="card card-illus post-card" href="/{base}/{x['slug']}">{art(x['art'], 'sm')}<p class="post-date">{long_date(x['date'])}</p><h3>{x['title']}</h3><p>{x['description']}</p><span class="link">Read {icon("arrow")}</span></a>""" for x in items)
+
+def article_ld(x, base, kind):
+    return "\n  <script type=\"application/ld+json\">" + json.dumps({
+        "@context": "https://schema.org", "@type": kind, "headline": x["title"], "description": x["description"],
+        "datePublished": x["date"], "dateModified": x["date"], "mainEntityOfPage": f"{SITE}/{base}/{x['slug']}",
+        "image": f"{SITE}/assets/og/{base}/{x['slug']}.png?v={OG_V}",
+        "author": {"@type": "Organization", "name": "Ogbon", "url": SITE},
+        "publisher": {"@type": "Organization", "name": "Ogbon Security Limited", "url": SITE, "logo": {"@type": "ImageObject", "url": f"{SITE}/apple-touch-icon.png"}},
+    }, ensure_ascii=False) + "</script>"
+
+def article(x, base, back, more):
+    others = [o for o in more if o["slug"] != x["slug"]][:2]
+    related = f"""
+    <section class="section section-tight" aria-labelledby="more-title">
+      <div class="wrap">
+        <div class="head head-left"><h2 class="h2" id="more-title">More from the <span>{back.lower()}</span></h2></div>
+        <div class="cards">
+{post_cards(others, base)}
+        </div>
+      </div>
+    </section>""" if others else ""
+    who = "" if base == "newsroom" else f" · {P.AUTHOR}"
+    return f"""    <article class="section post" aria-labelledby="page-title">
+      <div class="wrap">
+        <a class="link post-back" href="/{base}">{icon("arrow")} {back}</a>
+        <p class="post-date">{long_date(x['date'])}{who}</p>
+        <h1 class="post-title" id="page-title">{x['title']}</h1>
+        <p class="lead post-lead">{x['description']}</p>
+        <div class="post-art">{art(x['art'])}</div>
+        <div class="post-body">
+{tbd(x['body'].strip())}
+        </div>
+      </div>
+    </article>
+{related}
+{cta()}
+"""
+
+blog = f"""    <div class="frame">
+      <section class="page-hero" aria-labelledby="page-title">
+        <div class="wrap">
+          <h1 id="page-title">The Ogbon <span>blog</span></h1>
+          <p>How attacks happen, how to find the gaps attackers use, and how to fix them. Practical guides from the Ogbon&nbsp;team.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="cards cards-3 post-grid">
+{post_cards(P.BLOG, "blog")}
+        </div>
+      </div>
+    </section>
+{cta()}
+"""
+
+press_facts = [
+    ("Company", "Ogbon Security Limited"),
+    ("Founders", "Prakhar Singh and Abdulhamid Hassan"),
+    ("Started in", "Lagos, Nigeria"),
+    ("Works in", "The US, the UK and across Africa"),
+    ("What we do", "Cyber cover with security built in"),
+    ("Website", '<a href="/">ogbon.com</a>'),
+]
+press_files = [
+    ("Logo for light backgrounds", "SVG", "/assets/logo.svg"),
+    ("Logo for dark backgrounds", "SVG", "/assets/logo-light.svg"),
+    ("Founders photo", "WEBP", "/assets/team/founders.webp"),
+    ("Share image", "PNG", "/assets/og.png"),
+]
+newsroom = f"""    <div class="frame">
+      <section class="page-hero theme-ink" aria-labelledby="page-title">
+        <div class="wrap">
+          <h1 id="page-title">Ogbon <span>newsroom</span></h1>
+          <p>Announcements from Ogbon, and everything you need to write about us: our story in a paragraph, key facts, logos and photos.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="section" aria-labelledby="news-title">
+      <div class="wrap">
+        <div class="head head-left"><h2 class="h2" id="news-title">Announcements</h2></div>
+        <div class="cards post-grid">
+{post_cards(P.NEWS, "newsroom")}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight" id="press-kit" aria-labelledby="kit-title">
+      <div class="wrap">
+        <div class="head head-left"><h2 class="h2" id="kit-title">Press <span>kit</span></h2></div>
+        <div class="cards">
+          <article class="card">
+            <h3 style="margin-top:0">About Ogbon</h3>
+            <p>{P.BOILERPLATE}</p>
+            <dl class="press-facts">
+{chr(10).join(f"              <div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in press_facts)}
+            </dl>
+          </article>
+          <article class="card">
+            <h3 style="margin-top:0">Logos and photos</h3>
+            <ul class="press-files">
+{chr(10).join(f'              <li><a href="{u}" download>{n}<span>{t}</span></a></li>' for n, t, u in press_files)}
+            </ul>
+            <h3>Press contact</h3>
+            <p>For interviews, comments and anything else, email {tbd(f'<a href="mailto:{P.PRESS_EMAIL.strip("[]")}">{P.PRESS_EMAIL}</a>')}. We reply within one working&nbsp;day.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+"""
+
+PAGES += [
+    ("blog.html", "Blog · Ogbon",
+     "How cyberattacks happen, how to find the gaps attackers use, and how to fix them. Practical guides from the Ogbon team.",
+     blog, "index, follow", ""),
+    ("newsroom.html", "Newsroom · Ogbon",
+     "Announcements from Ogbon, plus our press kit: company description, key facts, logos, photos and press contact.",
+     newsroom, "index, follow", ""),
+]
+PAGES += [(f"blog/{x['slug']}.html", f"{x['title']} · Ogbon", x["description"], article(x, "blog", "Blog", P.BLOG), "index, follow", article_ld(x, "blog", "BlogPosting")) for x in P.BLOG]
+PAGES += [(f"newsroom/{x['slug']}.html", f"{x['title']} · Ogbon", x["description"], article(x, "newsroom", "Newsroom", P.NEWS), "index, follow", article_ld(x, "newsroom", "NewsArticle")) for x in P.NEWS]
+(ROOT / "blog").mkdir(exist_ok=True)
+(ROOT / "newsroom").mkdir(exist_ok=True)
 
 for slug, title, desc, body, robots, ld in PAGES:
     out = keep_last_words(page(slug, title, desc, body, robots, ld))

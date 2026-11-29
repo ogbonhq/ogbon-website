@@ -7,11 +7,13 @@ COPY nginx.conf /etc/nginx/nginx.conf
 
 WORKDIR /usr/share/nginx/html
 RUN rm -f index.html 50x.html
-COPY index.html report.html how-it-works.html ogbon-1.html cover.html cover-terms.html pentesting.html cctv.html pricing.html incident.html about.html \
+COPY index.html report.html how-it-works.html ogbon-1.html cover.html cover-terms.html pentesting.html cctv.html blog.html newsroom.html pricing.html incident.html about.html \
      privacy.html terms.html 404.html \
      styles.css script.js \
      favicon.ico favicon.svg apple-touch-icon.png site.webmanifest robots.txt sitemap.xml ./
 COPY assets/ assets/
+COPY blog/ blog/
+COPY newsroom/ newsroom/
 
 # Not served: the updater copies these out of the image onto the VM.
 COPY deploy/ /opt/ogbon-web/deploy/

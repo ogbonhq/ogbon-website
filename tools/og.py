@@ -9,14 +9,21 @@ SKIP = {"report-results.html"}  # personal, not indexed; it uses the home image
 out = ROOT / "assets" / "og"
 out.mkdir(parents=True, exist_ok=True)
 
-for page in sorted(ROOT.glob("*.html")):
+for page in sorted([*ROOT.glob("*.html"), *ROOT.glob("blog/*.html"), *ROOT.glob("newsroom/*.html")]):
     if page.name in SKIP:
         continue
     m = re.search(r"<h1[^>]*>(.*?)</h1>", page.read_text(), re.S)
     h1 = re.sub(r"\s+", " ", m.group(1)).strip() if m else "Cyber cover with <span>security built in</span>"
     url = (ROOT / "tools/social/social.html").as_uri() + "?a=page-og&h=" + urllib.parse.quote(h1)
-    target = out / (page.stem + ".png")
-    subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
-                    "--window-size=1200,630", "--virtual-time-budget=8000", f"--screenshot={target}", url],
-                   check=True, stderr=subprocess.DEVNULL, stdout=subprocess.DEVNULL)
+    rel = page.relative_to(ROOT).with_suffix(".png")
+    target = out / rel
+    target.parent.mkdir(parents=True, exist_ok=True)
+    for attempt in range(3):  # headless Chrome is occasionally killed; try again
+        r = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
+                            "--window-size=1200,630", "--virtual-time-budget=8000", f"--screenshot={target}", url],
+                           stderr=subprocess.DEVNULL, stdout=subprocess.DEVNULL)
+        if r.returncode == 0:
+            break
+    else:
+        raise SystemExit(f"could not render {target}")
     print(target.relative_to(ROOT))
