@@ -9,7 +9,7 @@ Copy rules: plain words, no em dashes, write for any digital business in the US,
 - `assets/` · logo, icons, glyphs, share image (`og.png`) and partner logos (`partners/`)
 - `favicon.ico` / `favicon.svg` / `apple-touch-icon.png`, `site.webmanifest`, `robots.txt`, `sitemap.xml`
 - `tools/pixels.mjs` · regenerates the logo, icons and glyphs from pixel bitmaps: `node tools/pixels.mjs`
-- `tools/og.html` + `tools/og.sh` · source and renderer for `assets/og.png`: `./tools/og.sh`
+- `tools/og.sh` · renders `assets/og.png` (the link preview) from the `site-og` design in `tools/social/social.html`: `./tools/og.sh`, then bump `OG_V` in `tools/pages.py`
 - `tools/serve.mjs` · local preview: `node tools/serve.mjs 4196`
 - `tools/social/` · source and renderer for the `social/` images (profile pictures, banners, posts)
 

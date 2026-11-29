@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
 CSS_V = "20261129-1"
 JS_V = "20261128-5"
-OG_V = "9"
+OG_V = "10"
 SITE = "https://ogbon.com"
 TAGLINE = "Cyber cover with security built in."
 
@@ -198,7 +198,7 @@ def page(slug, title, desc, body, robots="index, follow", ld=""):
   <meta property="og:image" content="{SITE}/assets/og.png?v={OG_V}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The Ogbon logo">
+  <meta property="og:image:alt" content="Ogbon: cyber cover with security built in">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@ogbonhq">
   <meta name="twitter:title" content="{t}">
