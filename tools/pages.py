@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
 CSS_V = "20261129-1"
 JS_V = "20261128-5"
-OG_V = "10"
+OG_V = "11"
 SITE = "https://ogbon.com"
 TAGLINE = "Cyber cover with security built in."
 
@@ -160,6 +160,8 @@ def footer():
 
 def page(slug, title, desc, body, robots="index, follow", ld=""):
     url = SITE + ("/" if slug == "index.html" else "/" + slug.removesuffix(".html"))
+    # One preview image per page, from its own headline (tools/og.py). Report results are personal: home image.
+    og = f"{SITE}/assets/og/{'index' if slug == 'report-results.html' else slug.removesuffix('.html')}.png?v={OG_V}"
     t = html.escape(title, quote=True)
     d = html.escape(desc, quote=True)
     current = slug
@@ -195,15 +197,15 @@ def page(slug, title, desc, body, robots="index, follow", ld=""):
   <meta property="og:url" content="{url}">
   <meta property="og:title" content="{t}">
   <meta property="og:description" content="{d}">
-  <meta property="og:image" content="{SITE}/assets/og.png?v={OG_V}">
+  <meta property="og:image" content="{og}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Ogbon: cyber cover with security built in">
+  <meta property="og:image:alt" content="{t}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@ogbonhq">
   <meta name="twitter:title" content="{t}">
   <meta name="twitter:description" content="{d}">
-  <meta name="twitter:image" content="{SITE}/assets/og.png?v={OG_V}">
+  <meta name="twitter:image" content="{og}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Manrope:wght@500;600&display=swap">

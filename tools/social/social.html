@@ -41,7 +41,7 @@ const SUB = "We find what attackers can reach, help you fix it, and pay if an at
 const card = (style, art) => `<div class="card" style="${style}">${art}</div>`;
 
 const A = new URLSearchParams(location.search).get("a") || "square";
-const SIZES = { "avatar-mark": [1080, 1080], "avatar-wordmark": [1080, 1080], "x-header": [1500, 500], "linkedin-banner": [1584, 396], "linkedin-cover": [1128, 191], "square": [1080, 1080], "story": [1080, 1920], "dashboard-og": [1200, 630], "site-og": [1200, 630] };
+const SIZES = { "avatar-mark": [1080, 1080], "avatar-wordmark": [1080, 1080], "x-header": [1500, 500], "linkedin-banner": [1584, 396], "linkedin-cover": [1128, 191], "square": [1080, 1080], "story": [1080, 1920], "dashboard-og": [1200, 630], "site-og": [1200, 630], "page-og": [1200, 630] };
 const [W, H] = SIZES[A];
 document.documentElement.style.width = document.body.style.width = W + "px";
 document.documentElement.style.height = document.body.style.height = H + "px";
@@ -68,6 +68,15 @@ const layer = (style, html) => { const d = document.createElement("div"); d.clas
   "square": () => layer("flex-direction:column;padding:84px 84px 80px;gap:0",
     `${wordmark(150, "#fff")}<div style="margin-top:84px;display:flex;flex-direction:column;gap:30px">${headline(84)}<p class="sub" style="max-width:24em">${SUB}</p></div>` +
     `<div style="margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between"><p class="url">ogbon.com</p>${card("width:420px;height:250px;padding:16px", COVER)}</div>`),
+
+  // Per-page link preview (tools/og.py renders one per page into assets/og/). Everything is stacked down the
+  // middle, inside the centre 560px, so apps that crop a square from the middle (Slack, iMessage, WhatsApp's
+  // small card) still show the logo, the page's headline and the shield. `h` is the page's own <h1> HTML.
+  "page-og": () => {
+    const h = new URLSearchParams(location.search).get("h") || "Cyber cover with <span>security built in</span>";
+    layer("flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:30px;padding:0 320px",
+      `${wordmark(104, "#fff")}<h1 style="font-size:54px;line-height:1.1;text-wrap:balance;max-width:560px">${h}</h1>` + card("width:300px;height:170px;padding:10px", COVER));
+  },
 
   // Link preview for ogbon.com (Open Graph / Twitter card): tools/og.sh renders this to assets/og.png.
   "site-og": () => layer("align-items:center;justify-content:space-between;gap:48px;padding:0 72px",

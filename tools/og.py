@@ -1,0 +1,22 @@
+"""Renders one link-preview image per page into assets/og/<page>.png (1200x630), using each page's own <h1>.
+The design (tools/social/social.html?a=page-og) keeps everything in the centre, so a square crop still reads.
+Run after tools/pages.py:  python3 tools/og.py   (then bump OG_V in tools/pages.py so caches refresh)."""
+import pathlib, re, subprocess, urllib.parse
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+SKIP = {"report-results.html"}  # personal, not indexed; it uses the home image
+out = ROOT / "assets" / "og"
+out.mkdir(parents=True, exist_ok=True)
+
+for page in sorted(ROOT.glob("*.html")):
+    if page.name in SKIP:
+        continue
+    m = re.search(r"<h1[^>]*>(.*?)</h1>", page.read_text(), re.S)
+    h1 = re.sub(r"\s+", " ", m.group(1)).strip() if m else "Cyber cover with <span>security built in</span>"
+    url = (ROOT / "tools/social/social.html").as_uri() + "?a=page-og&h=" + urllib.parse.quote(h1)
+    target = out / (page.stem + ".png")
+    subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
+                    "--window-size=1200,630", "--virtual-time-budget=8000", f"--screenshot={target}", url],
+                   check=True, stderr=subprocess.DEVNULL, stdout=subprocess.DEVNULL)
+    print(target.relative_to(ROOT))
