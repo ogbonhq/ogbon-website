@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
-CSS_V = "20261128-6"
+CSS_V = "20261129-1"
 JS_V = "20261128-5"
 OG_V = "9"
 SITE = "https://ogbon.com"
@@ -69,10 +69,11 @@ PRODUCTS = [
     ("/pentesting", "Penetration testing", "AI pentests, every finding proven"),
     ("/pentesting#attack-surface", "Attack surface management", "Find every system you expose"),
     ("/pentesting#active-offense", "Active offense", "Testing that never stops"),
+    ("/cctv", "CCTV for cyberattacks", "Replay every attack and pentest"),
     ("/cover", "Cover", "We pay if an attack gets through"),
 ]
 FOOTER = [
-    ("Product", [("/pentesting", "Penetration testing"), ("/ogbon-1", "Security LLM"), ("/cover", "Cover"), ("/how-it-works", "How it works"), ("/pricing", "Pricing")]),
+    ("Product", [("/pentesting", "Penetration testing"), ("/cctv", "CCTV for cyberattacks"), ("/ogbon-1", "Security LLM"), ("/cover", "Cover"), ("/how-it-works", "How it works"), ("/pricing", "Pricing")]),
     ("Company", [("/about", "About"), ("/report", "Free security report"), ("/incident", "Under attack?")]),
     ("Legal", [("/cover-terms", "Cover terms"), ("/privacy", "Privacy"), ("/terms", "Terms")]),
 ]
@@ -254,6 +255,8 @@ FAQ = [
      "Only if you turn on endpoint protection for laptops and servers. Everything else connects read-only to your websites, apps, APIs, cloud and internal systems."),
     ("What data can Ogbon see?",
      "Configuration and access settings from the cloud accounts and systems you connect, and the code repositories you choose. We don't read emails, chats or documents. Access is read-only and you can disconnect at any time."),
+    ("What is CCTV for cyberattacks?",
+     "Ogbon records what happens across your systems and every pentest we run, and keeps the recording where an attacker can't change it. If something goes wrong, you and our responders can replay exactly what happened, step by step."),
     ("How long does setup take?",
      "About an hour of your IT team's time. Most companies are covered within a week."),
     ("What is ogbon-1?",
@@ -354,6 +357,17 @@ home = f"""    <div class="frame">
           <article class="card card-illus">{art("cover")}<h3>Cover</h3><p>If an attack gets through while you're protected, we pay for the money lost, the investigation and the cost of getting back to&nbsp;work.</p></article>
           <article class="card card-illus">{art("model")}<h3>ogbon-1 security model</h3><p>Your engineering and IT teams get ogbon-1, our 30B security model. It finds and fixes gaps across your laptops, code, cloud and&nbsp;systems.</p><a class="link" href="/ogbon-1">About ogbon-1 {icon("arrow")}</a></article>
         </div>
+      </div>
+    </section>
+
+    <section class="section section-tight" id="cctv" aria-labelledby="cctv-title">
+      <div class="wrap split">
+        <div>
+          <h2 class="h2" id="cctv-title">CCTV for <span>cyberattacks</span></h2>
+          <p class="lead">Ogbon records what happens across your systems and every pentest we run, and keeps the recording where attackers can't reach it. If something goes wrong, you can replay exactly what happened, step by&nbsp;step.</p>
+          <a class="link" href="/cctv">How CCTV works {icon("arrow")}</a>
+        </div>
+        <div class="card card-illus" style="width:100%">{art("cctv")}<p style="margin-top:18px;color:var(--muted)">Evidence for responders, claims and auditors, recorded before you need&nbsp;it.</p></div>
       </div>
     </section>
 
@@ -1130,6 +1144,7 @@ pentesting = f"""    <div class="frame">
               <li><span class="tick">{icon("check")}</span>Proof and steps to reproduce each one</li>
               <li><span class="tick">{icon("check")}</span>Ranked by the money each one puts at risk</li>
               <li><span class="tick">{icon("check")}</span>A fix ready to approve, and a retest when it ships</li>
+              <li><span class="tick">{icon("check")}</span><span>A recording of every test, to replay in <a class="link-inline" href="/cctv">CCTV</a></span></li>
             </ul>
           </article>
         </div>
@@ -1197,6 +1212,115 @@ pentesting = f"""    <div class="frame">
         <h2 class="h2" id="cta-title">See an AI pentest on your own&nbsp;systems</h2>
         <p>Book a 30-minute demo. We'll show you what ogbon-1 finds on your website and APIs, and how our team proves&nbsp;it.</p>
         <div class="hero-actions" style="margin-top:32px"><a class="btn btn-light" data-email="Book a demo: penetration testing" href="#contact">Get a demo</a><a class="btn btn-ghost-light" href="/report">Get free security report</a></div>
+      </section>
+    </div>
+"""
+
+# ---------------------------------------------------------------- CCTV for cyberattacks
+cctv_events = [
+    ("02:14", "Login to the admin dashboard from a new country", ""),
+    ("02:16", "New API key created by the same account", "warn"),
+    ("02:19", "4,000 customer records read through the new key", "bad"),
+    ("02:20", "Ogbon alert sent to your team and our responders", ""),
+    ("02:31", "API key revoked and the account locked", "ok"),
+    ("02:40", "Recording shared with the responder and the claims team", ""),
+]
+cctv_events_html = "\n".join(
+    f'            <li class="{c}"><span class="rp-time">{t}</span><i aria-hidden="true"></i><span>{e}</span></li>' for t, e, c in cctv_events
+)
+cctv_uses = [
+    ("Investigations", "Responders start from the recording, so they know how the attacker got in, what they touched and when, without&nbsp;guessing."),
+    ("Claims", "The recording shows what happened and what it cost, so your claim needs less back and forth. <a class=\"link-inline\" href=\"/cover#claims\">How claims&nbsp;work</a>"),
+    ("Audits", "A record of who did what in your systems, ready for SOC 2, ISO 27001" + region(", GDPR and NDPA&nbsp;reviews", " and GDPR&nbsp;reviews") + "."),
+    ("Pentest proof", "Watch exactly what each Ogbon pentest did, step by step, and see that nothing was changed or&nbsp;harmed."),
+]
+cctv_uses_html = "\n".join(f'          <article class="card"><h3 style="margin-top:0">{h}</h3><p>{p}</p></article>' for h, p in cctv_uses)
+
+cctv = f"""    <div class="frame">
+      <section class="page-hero theme-ink" aria-labelledby="page-title">
+        <div class="wrap">
+          <h1 id="page-title">CCTV for <span>cyberattacks</span></h1>
+          <p>Ogbon records what happens across your systems and every pentest we run. If something goes wrong, you can replay exactly what happened, step by&nbsp;step.</p>
+          <div class="hero-actions">
+            <a class="btn btn-light" data-email="Book a demo: CCTV" href="#contact">Get a demo</a>
+            <a class="btn btn-ghost-light" href="/report">Get free security report</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="section" aria-labelledby="why-title">
+      <div class="wrap split">
+        <div>
+          <h2 class="h2" id="why-title">After an attack, everyone asks <span>what happened</span></h2>
+          <p class="lead">How did they get in? What did they touch? What did they take? Without a record, nobody can answer for sure, and every answer you find later costs more time and money. Ogbon keeps the record before you need&nbsp;it.</p>
+        </div>
+        <div class="card card-illus" style="width:100%">{art("cctv")}<p style="margin-top:18px;color:var(--muted)">Always recording, kept where an attacker can't reach&nbsp;it.</p></div>
+      </div>
+    </section>
+
+    <section class="section section-tight" aria-labelledby="record-title">
+      <div class="wrap">
+        <div class="head"><h2 class="h2" id="record-title">Two things we <span>record</span></h2></div>
+        <div class="cards">
+          <article class="card">
+            <h3 style="margin-top:0">Your systems</h3>
+            <p>Logins, admin actions, API calls, and changes to your cloud and settings, from the tools you connect with read-only&nbsp;access.</p>
+          </article>
+          <article class="card">
+            <h3 style="margin-top:0">Every pentest we run</h3>
+            <p>A step-by-step replay of everything ogbon-1 did: each page it opened, each request it sent and the answer it got, what it found and what it left&nbsp;alone.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight" aria-labelledby="replay-title">
+      <div class="wrap">
+        <div class="head"><h2 class="h2" id="replay-title">Replay it, <span>minute by minute</span></h2></div>
+        <figure class="replay">
+          <div class="rp-bar">
+            <span class="rp-dot" aria-hidden="true"></span><span class="rp-label">Recording · api.yourcompany.com</span>
+            <span class="rp-tag">Example</span>
+          </div>
+          <div class="rp-track" aria-hidden="true"><i style="left:8%"></i><i class="warn" style="left:22%"></i><i class="bad" style="left:41%"></i><i style="left:47%"></i><i class="ok" style="left:78%"></i><span class="rp-head" style="left:41%"></span></div>
+          <ol class="rp-events">
+{cctv_events_html}
+          </ol>
+          <figcaption>An example recording of an account takeover. Times are in your time&nbsp;zone.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-tight" aria-labelledby="uses-title">
+      <div class="wrap">
+        <div class="head"><h2 class="h2" id="uses-title">What the recording is <span>for</span></h2></div>
+        <div class="cards cards-4">
+{cctv_uses_html}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight" aria-labelledby="safe-title">
+      <div class="wrap split">
+        <div>
+          <h2 class="h2" id="safe-title">Kept where attackers <span>can't reach it</span></h2>
+          <p class="lead">A recording is only useful if you can trust it. An attacker who gets into your systems can delete your logs. They can't delete&nbsp;ours.</p>
+        </div>
+        <ul class="checks">
+          <li><span class="tick">{icon("check")}</span>Stored outside your systems, so nobody inside them can change or delete it</li>
+          <li><span class="tick">{icon("check")}</span>Read-only access to the tools you connect</li>
+          <li><span class="tick">{icon("check")}</span><span>{tbd("Kept for [12 months], and you can export it at any time")}</span></li>
+          <li><span class="tick">{icon("check")}</span>We record activity, not the content of your emails, chats or documents</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="frame">
+      <section class="cta" aria-labelledby="cta-title">
+        <h2 class="h2" id="cta-title">See a recording of a pentest on your own&nbsp;systems</h2>
+        <p>Book a 30-minute demo. We'll run ogbon-1 on your website and replay every step it took, with what it&nbsp;found.</p>
+        <div class="hero-actions" style="margin-top:32px"><a class="btn btn-light" data-email="Book a demo: CCTV" href="#contact">Get a demo</a><a class="btn btn-ghost-light" href="/report">Get free security report</a></div>
       </section>
     </div>
 """
@@ -1410,6 +1534,9 @@ PAGES = [
     ("pentesting.html", "AI penetration testing, proven by people · Ogbon",
      "Ogbon's AI pentesting tests your websites, apps, APIs and cloud every day. Our security team proves each finding, ranked by the money it puts at risk.",
      pentesting, "index, follow", ""),
+    ("cctv.html", "CCTV for cyberattacks · Ogbon",
+     "Ogbon records what happens across your systems and every pentest we run, so you can replay exactly what happened, step by step. The record is kept where attackers can't reach it.",
+     cctv, "index, follow", ""),
     ("about.html", "About Ogbon · Cybersecurity with cyber cover built in",
      "Ogbon protects digital businesses. We help you fix the weaknesses attackers use, and cover the loss if an attack still gets through.",
      about, "index, follow", ""),

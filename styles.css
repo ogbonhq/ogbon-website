@@ -486,3 +486,24 @@ html:not([data-region="africa"]) .facts .card { display: flex; flex-direction: c
 .nav-dd-menu span { font-size: 13px; color: var(--muted); }
 .nav-panel a span { display: none; }
 .nav-panel a b { font-weight: inherit; }
+
+/* CCTV page: inline links and the example replay */
+.link-inline { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.link-inline:hover { color: var(--blue-dark); }
+.replay { margin: 0; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; overflow: hidden; }
+.rp-bar { display: flex; align-items: center; gap: 10px; padding: 14px 20px; border-bottom: 1px solid var(--line); font-size: 14px; }
+.rp-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--bad); box-shadow: 0 0 0 4px var(--pink-pale); flex: none; }
+.rp-label { font-weight: 500; min-width: 0; overflow-wrap: anywhere; }
+.rp-tag { margin-left: auto; font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; }
+.rp-track { position: relative; height: 6px; margin: 22px 20px 6px; background: var(--grey); border-radius: 3px; }
+.rp-track i { position: absolute; top: -3px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--lilac); border: 2px solid #fff; }
+.rp-track i.warn { background: var(--warn); } .rp-track i.bad { background: var(--bad); } .rp-track i.ok { background: var(--ok); }
+.rp-track .rp-head { position: absolute; top: -10px; bottom: -10px; width: 2px; margin-left: -1px; background: var(--purple); }
+.rp-events { display: grid; gap: 0; padding: 8px 0; }
+.rp-events li { display: grid; grid-template-columns: 64px 12px minmax(0, 1fr); gap: 14px; align-items: start; padding: 12px 20px; font-size: 15px; }
+.rp-events li + li { border-top: 1px solid var(--line); }
+.rp-time { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 14px; }
+.rp-events i { width: 10px; height: 10px; border-radius: 50%; margin-top: 7px; background: var(--lilac); }
+.rp-events li.warn i { background: var(--warn); } .rp-events li.bad i { background: var(--bad); } .rp-events li.ok i { background: var(--ok); }
+.rp-events li.bad { background: var(--pink-pale); }
+.replay figcaption { padding: 14px 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }

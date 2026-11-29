@@ -2,7 +2,7 @@
 Each section is (heading, blocks); a block is a paragraph string or a list of bullet strings.
 Text in [brackets] is a placeholder and shows highlighted on the page."""
 
-UPDATED = "28 November 2026"
+UPDATED = "29 November 2026"
 
 CONTACT = (
     "Ogbon Security Limited, 14B Grace Anjous Street, Lekki Phase 1, Lekki, Lagos State. "
@@ -37,6 +37,8 @@ PRIVACY = [
             "Billing details.",
             "Configuration, access settings and login rules from the systems you connect, and the code repositories "
             "you choose to connect.",
+            "Activity records from the systems you connect, such as logins, admin actions and API calls, and "
+            "recordings of the pentests we run on your systems (CCTV for cyberattacks).",
             "What you tell us about an incident or a claim.",
         ],
         "When you contact us by email, phone or WhatsApp, we keep what you send us.",

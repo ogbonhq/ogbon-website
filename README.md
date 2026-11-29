@@ -4,7 +4,7 @@ The website for Ogbon Security: cyber cover with security built in, for digital 
 
 Copy rules: plain words, no em dashes, write for any digital business in the US, UK or Africa (not only fintechs), and call cover a warranty, not an insurance policy. Amounts are set in US dollars with `money()` in `tools/pages.py`; `script.js` shows them in the visitor's currency: GBP in the UK, NGN in Nigeria, USD elsewhere (GBP converted with `RATES`; naira amounts are set separately with `money(..., ngn=...)`, since Nigerian plans keep their own limits).
 
-- `tools/pages.py` · writes every HTML page (home, report, how it works, ogbon-1, cover, cover terms, pricing, incident, about, privacy, terms, 404) from one place, so the head, nav and footer stay the same: `python3 tools/pages.py`. Legal text is in `tools/legal.py`. Edit these, not the HTML.
+- `tools/pages.py` · writes every HTML page (home, report, how it works, ogbon-1, pentesting, CCTV, cover, cover terms, pricing, incident, about, privacy, terms, 404) from one place, so the head, nav and footer stay the same: `python3 tools/pages.py`. Legal text is in `tools/legal.py`. Edit these, not the HTML.
 - `styles.css` · all styling; `script.js` · small interactions
 - `assets/` · logo, icons, glyphs, share image (`og.png`) and partner logos (`partners/`)
 - `favicon.ico` / `favicon.svg` / `apple-touch-icon.png`, `site.webmanifest`, `robots.txt`, `sitemap.xml`
