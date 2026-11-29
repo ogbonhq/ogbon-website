@@ -308,6 +308,8 @@ main:has(> .frame:last-child) + .footer { margin-top: 8px; border-top: 0; }
 .footer-mark { display: block; margin-top: clamp(56px, 8vw, 104px); color: var(--purple); }
 .footer-mark svg { display: block; width: 100%; height: auto; }
 .footer-legal { margin-top: clamp(32px, 4vw, 48px); padding-top: 24px; border-top: 1px solid var(--line); display: grid; gap: 10px; font-size: 13px; line-height: 1.6; color: var(--faint); }
+.footer-legal p { margin: 0; max-width: 92ch; text-wrap: pretty; }
+.footer-legal a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .footer-social { display: flex; gap: 8px; margin-top: 20px; }
 .footer-social a { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; color: var(--muted); background: var(--grey); }
 .footer-social a:hover { color: var(--purple); background: var(--lav); }

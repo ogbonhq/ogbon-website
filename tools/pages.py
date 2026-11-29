@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
-CSS_V = "20261130-1"
+CSS_V = "20261130-2"
 JS_V = "20261128-5"
 OG_V = "11"
 SITE = "https://ogbon.com"
@@ -88,6 +88,22 @@ LEGAL_GLOBAL = (
     "Ogbon Technology Solutions Limited. In the US and UK, it will be backed by insurers licensed in those countries. "
     "Terms, limits and exclusions apply."
 )
+# Disclaimers under the warranty one, the way insurance and fintech companies close their footers.
+LEGAL_SERVICES = (
+    "Ogbon's scans, pentests, monitoring and ogbon-1 help you find and fix weaknesses, but no security service can "
+    "find every weakness or stop every attack. Findings, scores and estimates of money at risk reflect what we could "
+    "see at the time of each check, and are not a guarantee. We only run active tests on systems whose owner has "
+    "verified them with us."
+)
+LEGAL_ADVICE = (
+    "Nothing on this site is legal, financial, insurance or tax advice. What cover includes, and its limits, excess "
+    'and exclusions, are set out in the <a href="/cover-terms">cover terms</a> and your Ogbon agreement, which take '
+    "priority over anything on this site."
+)
+LEGAL_COMPANY = (
+    "© 2026 Ogbon Technology Solutions Limited, a company registered in Nigeria. 14B Grace Anjous Street, "
+    "Lekki Phase 1, Lekki, Lagos State. Other company names and logos on this site belong to their&nbsp;owners."
+)
 BACKED = ('<p class="backed{cls} r-africa">Cover in Africa backed by <a href="https://casava.com/" target="_blank" rel="noopener" '
           'aria-label="Casava (opens in a new tab)"><img src="/assets/partners/casava.png" alt="Casava" width="112" height="27"></a></p>')
 
@@ -153,7 +169,9 @@ def footer():
       <div class="footer-legal">
         <p class="r-africa">{LEGAL_AFRICA}</p>
         <p class="r-global">{LEGAL_GLOBAL}</p>
-        <p>© 2026 Ogbon Technology Solutions Limited.</p>
+        <p>{LEGAL_SERVICES}</p>
+        <p>{LEGAL_ADVICE}</p>
+        <p>{LEGAL_COMPANY}</p>
       </div>
     </div>
   </footer>"""
