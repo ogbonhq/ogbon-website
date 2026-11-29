@@ -80,12 +80,12 @@ FOOTER = [
 ]
 LEGAL_AFRICA = (
     "Ogbon is not an insurer, and the cover in Ogbon plans is not an insurance policy. It is a warranty from "
-    "Ogbon Security Limited. For customers in Africa, the warranty is backed by Casava, an insurer licensed by the "
+    "Ogbon Technology Solutions Limited. For customers in Africa, the warranty is backed by Casava, an insurer licensed by the "
     "National Insurance Commission (NAICOM) in Nigeria. Terms, limits and exclusions apply."
 )
 LEGAL_GLOBAL = (
     "Ogbon is not an insurer, and the cover in Ogbon plans is not an insurance policy. It is a warranty from "
-    "Ogbon Security Limited. In the US and UK, it will be backed by insurers licensed in those countries. "
+    "Ogbon Technology Solutions Limited. In the US and UK, it will be backed by insurers licensed in those countries. "
     "Terms, limits and exclusions apply."
 )
 BACKED = ('<p class="backed{cls} r-africa">Cover in Africa backed by <a href="https://casava.com/" target="_blank" rel="noopener" '
@@ -153,7 +153,7 @@ def footer():
       <div class="footer-legal">
         <p class="r-africa">{LEGAL_AFRICA}</p>
         <p class="r-global">{LEGAL_GLOBAL}</p>
-        <p>© 2026 Ogbon Security Limited.</p>
+        <p>© 2026 Ogbon Technology Solutions Limited.</p>
       </div>
     </div>
   </footer>"""
@@ -486,7 +486,7 @@ home_ld = f"""
         "@type": "Organization",
         "@id": "{SITE}/#organization",
         "name": "Ogbon",
-        "legalName": "Ogbon Security Limited",
+        "legalName": "Ogbon Technology Solutions Limited",
         "url": "{SITE}/",
         "areaServed": ["US", "GB", "Africa"],
         "sameAs": ["https://x.com/ogbonhq", "https://www.linkedin.com/company/ogbonhq", "https://github.com/ogbonhq", "https://www.instagram.com/ogbonhq"],
@@ -830,7 +830,7 @@ COVER_TERMS_INTRO = (
 )
 COVER_TERMS = [
     ("What the cover is", [
-        "Cover is a warranty from Ogbon Security Limited, included in every Ogbon plan. It is not an insurance policy, "
+        "Cover is a warranty from Ogbon Technology Solutions Limited, included in every Ogbon plan. It is not an insurance policy, "
         "and Ogbon is not an insurer.",
         "For customers in Africa, our promise is backed by Casava, an insurer licensed by the National Insurance "
         "Commission (NAICOM) in Nigeria. For customers in the US and UK, it will be backed by insurers licensed in those "
@@ -1529,10 +1529,10 @@ PAGES = [
      "What Ogbon's cyber cover pays for, what it doesn't, how to stay covered and how claims work, in plain words.",
      cover_terms, "index, follow", ""),
     ("privacy.html", "Privacy policy · Ogbon",
-     "How Ogbon Security Limited collects, uses and protects personal data, and your rights under data protection law, including the NDPA, UK GDPR and GDPR.",
+     "How Ogbon Technology Solutions Limited collects, uses and protects personal data, and your rights under data protection law, including the NDPA, UK GDPR and GDPR.",
      privacy, "index, follow", ""),
     ("terms.html", "Terms of service · Ogbon",
-     "The terms for using ogbon.com, the free security report and Ogbon's services, from Ogbon Security Limited.",
+     "The terms for using ogbon.com, the free security report and Ogbon's services, from Ogbon Technology Solutions Limited.",
      terms, "index, follow", ""),
     ("pentesting.html", "AI penetration testing, proven by people · Ogbon",
      "Ogbon's AI pentesting tests your websites, apps, APIs and cloud every day. Our security team proves each finding, ranked by the money it puts at risk.",
@@ -1574,7 +1574,7 @@ def article_ld(x, base, kind):
         "datePublished": x["date"], "dateModified": x["date"], "mainEntityOfPage": f"{SITE}/{base}/{x['slug']}",
         "image": f"{SITE}/assets/og/{base}/{x['slug']}.png?v={OG_V}",
         "author": {"@type": "Organization", "name": "Ogbon", "url": SITE},
-        "publisher": {"@type": "Organization", "name": "Ogbon Security Limited", "url": SITE, "logo": {"@type": "ImageObject", "url": f"{SITE}/apple-touch-icon.png"}},
+        "publisher": {"@type": "Organization", "name": "Ogbon Technology Solutions Limited", "url": SITE, "logo": {"@type": "ImageObject", "url": f"{SITE}/apple-touch-icon.png"}},
     }, ensure_ascii=False) + "</script>"
 
 def article(x, base, back, more):
@@ -1625,7 +1625,7 @@ blog = f"""    <div class="frame">
 """
 
 press_facts = [
-    ("Company", "Ogbon Security Limited"),
+    ("Company", "Ogbon Technology Solutions Limited"),
     ("Founders", "Prakhar Singh and Abdulhamid Hassan"),
     ("Started in", "Lagos, Nigeria"),
     ("Works in", "The US, the UK and across Africa"),

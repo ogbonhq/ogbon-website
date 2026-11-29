@@ -1,6 +1,6 @@
 # ogbon.com
 
-The website for Ogbon Security: cyber cover with security built in, for digital businesses in the US, UK and Africa. Ogbon checks websites, apps, APIs, cloud and internal systems every day, engineers build with ogbon-1, and a cover warranty pays for the loss if an attacker still gets through (backed by Casava in Africa; US and UK insurers to follow).
+The website for Ogbon (Ogbon Technology Solutions Limited): cyber cover with security built in, for digital businesses in the US, UK and Africa. Ogbon checks websites, apps, APIs, cloud and internal systems every day, engineers build with ogbon-1, and a cover warranty pays for the loss if an attacker still gets through (backed by Casava in Africa; US and UK insurers to follow).
 
 Copy rules: plain words, no em dashes, write for any digital business in the US, UK or Africa (not only fintechs), and call cover a warranty, not an insurance policy. Amounts are set in US dollars with `money()` in `tools/pages.py`; `script.js` shows them in the visitor's currency: GBP in the UK, NGN in Nigeria, USD elsewhere (GBP converted with `RATES`; naira amounts are set separately with `money(..., ngn=...)`, since Nigerian plans keep their own limits).
 
