@@ -14,11 +14,12 @@ size() {
     linkedin-banner) echo 1584,396 ;;
     linkedin-cover) echo 1128,191 ;;
     story) echo 1080,1920 ;;
+    dashboard-og) echo 1200,630 ;;
     *) echo "unknown asset: $1" >&2; exit 1 ;;
   esac
 }
 
-ASSETS="${*:-avatar-mark avatar-wordmark x-header linkedin-banner linkedin-cover square story}"
+ASSETS="${*:-avatar-mark avatar-wordmark x-header linkedin-banner linkedin-cover square story dashboard-og}"
 for a in $ASSETS; do
   "$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=2 \
     --window-size="$(size "$a")" --virtual-time-budget=8000 \
