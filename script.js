@@ -111,9 +111,10 @@ const pickCurrency = () => {
 showCurrency(pickCurrency());
 
 // Region: visitors in Africa see Casava, naira and African regulators; everyone else sees the US/UK version.
-// The country comes from Cloudflare (/cdn-cgi/trace on ogbon.com), checked once per visit and remembered, so the
-// inline script in <head> can set it before the next page paints; before that, and wherever the lookup fails, the
-// device's time zone decides. ?region=africa or ?region=global forces one.
+// The country comes from Cloudflare (/cdn-cgi/trace on ogbon.com), checked on every page load so a visitor whose
+// IP moves (travel, VPN) gets the right version straight away, and remembered so the inline script in <head> can set
+// it before the next page paints. Before the first answer, and wherever the lookup fails, the device's time zone
+// decides. ?region=africa or ?region=global forces one.
 const AFRICA = new Set("DZ AO BJ BW BF BI CV CM CF TD KM CG CD CI DJ EG GQ ER SZ ET GA GM GH GN GW KE LS LR LY MG MW ML MR MU YT MA MZ NA NE NG RE RW SH ST SN SC SL SO ZA SS SD TZ TG TN UG EH ZM ZW".split(" "));
 // Select options can't be hidden with CSS in every browser, so Africa-only options are switched here.
 const showRegionOptions = () => {
@@ -131,18 +132,13 @@ const forced = new URLSearchParams(location.search).get("region");
 if (forced === "africa" || forced === "global") {
   setRegion(forced);
 } else {
-  let checked = false;
-  try { checked = sessionStorage.getItem("ogbon-geo") === "1"; } catch {}
-  if (!checked) {
-    fetch("/cdn-cgi/trace", { cache: "no-store" })
-      .then((res) => (res.ok ? res.text() : ""))
-      .then((text) => {
-        const cc = (text.match(/^loc=([A-Z]{2})$/m) || [])[1];
-        if (!cc) return;
-        try { sessionStorage.setItem("ogbon-geo", "1"); } catch {}
-        store.set("ogbon-country", cc);
-        setRegion(AFRICA.has(cc) ? "africa" : "global");
-      })
-      .catch(() => {});
-  }
+  fetch("/cdn-cgi/trace", { cache: "no-store" })
+    .then((res) => (res.ok ? res.text() : ""))
+    .then((text) => {
+      const cc = (text.match(/^loc=([A-Z]{2})$/m) || [])[1];
+      if (!cc) return;
+      store.set("ogbon-country", cc);
+      setRegion(AFRICA.has(cc) ? "africa" : "global");
+    })
+    .catch(() => {});
 }
