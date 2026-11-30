@@ -219,7 +219,9 @@ TERMS = [
         "contact on your account at least 30 days before they take effect.",
     ]),
     ("Law and disputes", [
-        "These terms are governed by the laws of the Federal Republic of Nigeria. If there's a dispute, we'll first "
-        "try to settle it by talking. If that doesn't work, the courts of Lagos State will decide it.",
+        R("These terms are governed by the laws of the Federal Republic of Nigeria.",
+          "These terms are governed by the laws of the State of Delaware.")
+        + " If there's a dispute, we'll first try to settle it by talking. If that doesn't work, "
+        + R("the courts of Lagos State", "the courts of the State of Delaware") + " will decide it.",
     ]),
 ]

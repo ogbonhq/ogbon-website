@@ -10,9 +10,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
-CSS_V = "20261130-2"
+import pixel  # noqa: E402
+CSS_V = "20261130-4"
 JS_V = "20261130-2"
-OG_V = "11"
+OG_V = "12"
 SITE = "https://ogbon.com"
 TAGLINE = "Cyber cover with security built in."
 
@@ -123,7 +124,7 @@ def nav(current):
         )
         active = " is-current" if here in {h for h, _, _ in PRODUCTS} else ""
         return f"""          <div class="nav-dd{active}">
-            <button class="nav-dd-btn" type="button" aria-expanded="false" aria-controls="nav-products">Products<svg aria-hidden="true" viewBox="0 0 12 12" width="12" height="12"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="nav-dd-btn" type="button" aria-expanded="false" aria-controls="nav-products">Products{pixel.NAV_ICONS["chevron"]}</button>
             <div class="nav-dd-menu" id="nav-products">
 {items}
             </div>
@@ -136,7 +137,7 @@ def nav(current):
       <a class="nav-logo" href="/" aria-label="Ogbon home">{LOGO}</a>
       <nav class="nav-links" aria-label="Primary">
 {links}
-          <a class="nav-incident" href="/incident"{inc}><svg class="nav-incident-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2.5 20.5 7.25v9.5L12 21.5 3.5 16.75v-9.5Z"/><path d="M12 7.5v5.5"/><circle cx="12" cy="16.5" r="1" fill="currentColor" stroke="none"/></svg>Under attack?</a>
+          <a class="nav-incident" href="/incident"{inc}>{pixel.NAV_ICONS["alert"]}Under attack?</a>
       </nav>
       <div class="nav-actions">
         <a class="btn btn-primary btn-sm" data-email="Book a demo" href="#contact">Get a demo</a>
@@ -355,7 +356,7 @@ home = f"""    <div class="frame">
       <div class="wrap">
         <div class="head">
           <h2 class="h2" id="attacks-title">Most attacks start with <span>something&nbsp;small</span></h2>
-          <p class="lead lead-split"><strong>Attackers start with your website and app.</strong> They look for one place that trusts them too much, then use it to reach customer data, money or the systems your business runs&nbsp;on.</p>
+          <p class="lead lead-split"><strong>Attackers start with your platform and app.</strong> They look for one API, login or feature that trusts them too much, then use it to reach your data and&nbsp;money.</p>
         </div>
         <ul class="cards cards-4" aria-label="Common ways in">
           <li class="card card-illus">{art("apis", "sm")}<h3>APIs and integrations</h3><p>Public APIs and partner connections that expose more data or actions than they should.</p></li>
@@ -1056,7 +1057,7 @@ about = f"""    <div class="frame">
             <div class="prose">
               <p class="eyebrow">Where we started</p>
               <h2 class="h2">We built Mono by getting inside Africa's top financial&nbsp;<span>institutions</span></h2>
-              <p>Before Ogbon, we built Mono, the open banking API that lets apps connect to people's accounts. The financial institutions had no APIs for this, so we reverse-engineered how Africa's largest ones really work: their internet banking, mobile apps, logins, one-time passwords, statements and&nbsp;payments.</p>
+              <p>Before Ogbon, we built Mono, the Y Combinator-backed open banking API that lets apps connect to people's accounts. The financial institutions had no APIs for this, so we reverse-engineered how Africa's largest ones really work: their internet banking, mobile apps, logins, one-time passwords, statements and&nbsp;payments.</p>
               <p>Over five years we connected more than 100 financial institutions and linked over 10 million accounts. Moniepoint, OPay, PalmPay, Flutterwave, PiggyVest and Credit Direct built on Mono, and Mono was later acquired by&nbsp;Flutterwave.</p>
               <figure class="story-photo">
                 <img src="/assets/team/founders.webp" alt="Prakhar Singh and Abdulhamid Hassan at a table, painted portrait" width="1100" height="922" loading="lazy">

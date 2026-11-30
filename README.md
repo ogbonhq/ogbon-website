@@ -9,6 +9,7 @@ Copy rules: plain words, no em dashes, write for any digital business in the US,
 - `assets/` · logo, icons, glyphs, share image (`og.png`) and partner logos (`partners/`)
 - `favicon.ico` / `favicon.svg` / `apple-touch-icon.png`, `site.webmanifest`, `robots.txt`, `sitemap.xml`
 - `tools/pixels.mjs` · regenerates the logo, icons and glyphs from pixel bitmaps: `node tools/pixels.mjs`
+- `tools/pixel.py` · draws every icon (`assets/icons.svg`) and illustration (`tools/partials/art/`) on a pixel grid, in the same style as the wordmark, plus the two header icons and the art in `tools/social/social.html`: `python3 tools/pixel.py && python3 tools/pages.py`. Edit the drawings there, not the generated SVGs.
 - `tools/og.py` · renders one link-preview image per page into `assets/og/` from each page's `<h1>`, with everything centred so square crops (Slack, iMessage) still read: `python3 tools/pages.py && python3 tools/og.py`, then bump `OG_V`. `tools/og.sh` renders the wider `assets/og.png` kept for old links.
 - `tools/serve.mjs` · local preview: `node tools/serve.mjs 4196`
 - `tools/social/` · source and renderer for the `social/` images (profile pictures, banners, posts)
