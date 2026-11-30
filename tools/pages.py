@@ -294,9 +294,9 @@ FAQ = [
      ("US dollars, pounds sterling and naira. Your plan, cover limits and reports are set in the currency you choose.",
       "US dollars and pounds sterling. Your plan, cover limits and reports are set in the currency you choose.")),
     ("How quickly are claims paid?",
-     "Small, clear claims are paid the same day: incident response costs, and confirmed losses up to [$10,000]. For larger claims we decide within 15 working days of getting all documents, and pay within 5 working days of approval. People decide every claim, and a person explains any refusal in writing."),
+     f"Small, clear claims are paid the same day: incident response costs, and confirmed losses up to {money(5_000, True, 500_000)}. For larger claims we decide within 15 working days of getting all documents, and pay within 5 working days of approval. People decide every claim, and a person explains any refusal in writing."),
     ("What is the security giveback?",
-     "If the part of your price that pays for cover isn't used for claims during the year, we give [20%] of it back as extra pentests, fixes or a discount at renewal. We earn more when you stay safe, so we have no reason to refuse a fair claim."),
+     "If the part of your price that pays for cover isn't used for claims during the year, we give 10% of it back as extra pentests, fixes or a discount at renewal. We earn more when you stay safe, so we have no reason to refuse a fair claim."),
     ("Does Ogbon help with compliance?",
      ("Yes. Growth and Scale plans include audit evidence mapped to SOC 2, ISO 27001, PCI DSS, GDPR and UK GDPR, the Nigeria Data Protection Act and the CBN risk-based cybersecurity framework.",
       "Yes. Growth and Scale plans include audit evidence mapped to SOC 2, ISO 27001, PCI DSS, GDPR and UK GDPR.")),
@@ -312,7 +312,7 @@ faq_html = "\n".join(
 )
 # Search engines get the version for everyone outside Africa.
 faq_ld = ",\n".join(
-    "          " + json.dumps({"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}, ensure_ascii=False)
+    "          " + json.dumps({"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}}, ensure_ascii=False)
     for q, a in ((q, a[1] if isinstance(a, tuple) else a) for q, a in FAQ) if "[" not in a
 )
 
@@ -803,7 +803,7 @@ cover = f"""    <div class="frame">
           <p class="lead">We've been checking your systems every day, so we already hold most of the evidence a claim&nbsp;needs.</p>
         </div>
         <div class="cards cards-3">
-          <article class="card"><span class="badge">{icon("clock")}</span><h3>Same day for small claims</h3><p>{tbd("Incident response costs, and confirmed losses up to [$10,000], are paid the day you claim.")}</p></article>
+          <article class="card"><span class="badge">{icon("clock")}</span><h3>Same day for small claims</h3><p>{tbd("Incident response costs, and confirmed losses up to " + money(5_000, True, 500_000) + ", are paid the day you claim.")}</p></article>
           <article class="card"><span class="badge badge-pink">{icon("file")}</span><h3>Larger claims in weeks</h3><p>A decision within 15 working days of getting all documents, and payment within 5 working days of&nbsp;approval.</p></article>
           <article class="card"><span class="badge badge-lilac">{icon("chat")}</span><h3>Decided by people</h3><p>AI helps us gather the evidence. People decide every claim, and a person explains any refusal in&nbsp;writing.</p></article>
         </div>
@@ -814,7 +814,7 @@ cover = f"""    <div class="frame">
       <div class="wrap split">
         <div>
           <h2 class="h2" id="giveback-title">The security <span>giveback</span></h2>
-          <p class="lead">{tbd("If the part of your price that pays for cover isn't used for claims during the year, we give [20%] of it back to you. We earn more when you stay safe, so we have no reason to refuse a fair claim.")}</p>
+          <p class="lead">{tbd("If the part of your price that pays for cover isn't used for claims during the year, we give 10% of it back to you. We earn more when you stay safe, so we have no reason to refuse a fair claim.")}</p>
         </div>
         <div class="panel panel-pink">
           <ul class="flow" aria-label="How the giveback can be used">
@@ -872,14 +872,14 @@ COVER_TERMS = [
         [
             "Tell us within 72 hours of finding an attack, " + region("on WhatsApp, by phone", "by email") + " or from your dashboard.",
             "We've been checking your systems every day, so we already hold most of the evidence. We only ask for what we don't have.",
-            "Small, clear claims are paid the same day: incident response costs, and confirmed losses up to [$10,000].",
+            "Small, clear claims are paid the same day: incident response costs, and confirmed losses up to " + money(5_000, True, 500_000) + ".",
             "For larger claims we decide within 15 working days of getting all documents, and pay within 5 working days of approval.",
             "People decide every claim. If we refuse all or part of a claim, a person explains why in writing.",
             "If you disagree, someone who wasn't involved in the first decision reviews it. [Independent dispute route].",
         ],
     ]),
     ("The security giveback", [
-        "If the part of your price that pays for cover isn't used for claims during the year, we give [20%] of it back "
+        "If the part of your price that pays for cover isn't used for claims during the year, we give 10% of it back "
         "to you. You choose how to use it: extra pentests, fixes done by our security team, or money off your renewal.",
     ]),
     ("Your price", [
