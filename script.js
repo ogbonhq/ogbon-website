@@ -106,7 +106,9 @@ try { timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch
 const TZ_COUNTRY = { "Africa/Lagos": "NG", "Europe/London": "GB" };
 const pickCurrency = () => {
   const country = store.get("ogbon-country") || TZ_COUNTRY[timeZone] || "";
-  return { NG: "NGN", GB: "GBP" }[country] || "USD";
+  const cur = { NG: "NGN", GB: "GBP" }[country] || "USD";
+  // Naira only on the Africa version, so the US/UK version never shows ₦ (a forced ?region=global included).
+  return cur === "NGN" && document.documentElement.dataset.region === "global" ? "USD" : cur;
 };
 showCurrency(pickCurrency());
 
