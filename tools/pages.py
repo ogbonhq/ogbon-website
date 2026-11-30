@@ -85,7 +85,7 @@ LEGAL_AFRICA = (
 )
 LEGAL_GLOBAL = (
     "Ogbon is not an insurer, and the cover in Ogbon plans is not an insurance policy. It is a warranty from "
-    "Ogbon Technology Solutions. In the US and UK, it will be backed by insurers licensed in those countries. "
+    "Ogbon Inc. In the US and UK, it will be backed by insurers licensed in those countries. "
     "Terms, limits and exclusions apply."
 )
 # Disclaimers under the warranty one, the way insurance and fintech companies close their footers.
@@ -100,10 +100,11 @@ LEGAL_ADVICE = (
     'and exclusions, are set out in the <a href="/cover-terms">cover terms</a> and your Ogbon agreement, which take '
     "priority over anything on this site."
 )
-LEGAL_COMPANY = (
+LEGAL_COMPANY = region(
     "© 2026 Ogbon Technology Solutions, a business name registered with the Corporate Affairs Commission in Nigeria "
-    "(BN 10040150). 14B Grace Anjous Street, Lekki Phase 1, Lekki, Lagos State. Other company names and logos on this site belong to their&nbsp;owners."
-)
+    "(BN 10040150). 14B Grace Anjous Street, Lekki Phase 1, Lekki, Lagos State.",
+    "© 2026 Ogbon Inc.",
+) + " Other company names and logos on this site belong to their&nbsp;owners."
 BACKED = ('<p class="backed{cls} r-africa">Cover in Africa backed by <a href="https://casava.com/" target="_blank" rel="noopener" '
           'aria-label="Casava (opens in a new tab)"><img src="/assets/partners/casava.png" alt="Casava" width="112" height="27"></a></p>')
 
@@ -504,7 +505,7 @@ home_ld = f"""
         "@type": "Organization",
         "@id": "{SITE}/#organization",
         "name": "Ogbon",
-        "legalName": "Ogbon Technology Solutions",
+        "legalName": "Ogbon Inc",
         "url": "{SITE}/",
         "areaServed": ["US", "GB", "Africa"],
         "sameAs": ["https://x.com/ogbonhq", "https://www.linkedin.com/company/ogbonhq", "https://github.com/ogbonhq", "https://www.instagram.com/ogbonhq"],
@@ -848,7 +849,7 @@ COVER_TERMS_INTRO = (
 )
 COVER_TERMS = [
     ("What the cover is", [
-        "Cover is a warranty from Ogbon Technology Solutions, included in every Ogbon plan. It is not an insurance policy, "
+        "Cover is a warranty from " + legal.ENTITY + ", included in every Ogbon plan. It is not an insurance policy, "
         "and Ogbon is not an insurer.",
         "For customers in Africa, our promise is backed by Casava, an insurer licensed by the National Insurance "
         "Commission (NAICOM) in Nigeria. For customers in the US and UK, it will be backed by insurers licensed in those "
@@ -1547,10 +1548,10 @@ PAGES = [
      "What Ogbon's cyber cover pays for, what it doesn't, how to stay covered and how claims work, in plain words.",
      cover_terms, "index, follow", ""),
     ("privacy.html", "Privacy policy · Ogbon",
-     "How Ogbon Technology Solutions collects, uses and protects personal data, and your rights under data protection law, including the NDPA, UK GDPR and GDPR.",
+     "How Ogbon collects, uses and protects personal data, and your rights under data protection law, including the NDPA, UK GDPR and GDPR.",
      privacy, "index, follow", ""),
     ("terms.html", "Terms of service · Ogbon",
-     "The terms for using ogbon.com, the free security report and Ogbon's services, from Ogbon Technology Solutions.",
+     "The terms for using ogbon.com, the free security report and Ogbon's services.",
      terms, "index, follow", ""),
     ("pentesting.html", "AI penetration testing, proven by people · Ogbon",
      "Ogbon's AI pentesting tests your websites, apps, APIs and cloud every day. Our security team proves each finding, ranked by the money it puts at risk.",
@@ -1592,7 +1593,7 @@ def article_ld(x, base, kind):
         "datePublished": x["date"], "dateModified": x["date"], "mainEntityOfPage": f"{SITE}/{base}/{x['slug']}",
         "image": f"{SITE}/assets/og/{base}/{x['slug']}.png?v={OG_V}",
         "author": {"@type": "Organization", "name": "Ogbon", "url": SITE},
-        "publisher": {"@type": "Organization", "name": "Ogbon Technology Solutions", "url": SITE, "logo": {"@type": "ImageObject", "url": f"{SITE}/apple-touch-icon.png"}},
+        "publisher": {"@type": "Organization", "name": "Ogbon", "url": SITE, "logo": {"@type": "ImageObject", "url": f"{SITE}/apple-touch-icon.png"}},
     }, ensure_ascii=False) + "</script>"
 
 def article(x, base, back, more):
@@ -1643,8 +1644,8 @@ blog = f"""    <div class="frame">
 """
 
 press_facts = [
-    ("Company", "Ogbon Technology Solutions"),
-    ("Registration", "BN 10040150, Corporate Affairs Commission, Nigeria"),
+    ("Company", region("Ogbon Technology Solutions", "Ogbon Inc")),
+    ("Registration", "BN 10040150, Corporate Affairs Commission, Nigeria", "r-africa"),
     ("Founders", "Prakhar Singh and Abdulhamid Hassan"),
     ("Started in", "Lagos, Nigeria"),
     ("Works in", "The US, the UK and across Africa"),
@@ -1683,7 +1684,7 @@ newsroom = f"""    <div class="frame">
             <h3 style="margin-top:0">About Ogbon</h3>
             <p>{P.BOILERPLATE}</p>
             <dl class="press-facts">
-{chr(10).join(f"              <div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in press_facts)}
+{chr(10).join(f"              <div{f' class=\"{f[2]}\"' if len(f) > 2 else ''}><dt>{f[0]}</dt><dd>{f[1]}</dd></div>" for f in press_facts)}
             </dl>
           </article>
           <article class="card">

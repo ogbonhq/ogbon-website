@@ -4,20 +4,30 @@ Text in [brackets] is a placeholder and shows highlighted on the page."""
 
 UPDATED = "29 November 2026"
 
-CONTACT = (
+# The legal entity depends on the visitor's region: Ogbon Technology Solutions (Nigeria) on the Africa version,
+# Ogbon Inc everywhere else. Same markup as region() in pages.py; CSS shows one of the two.
+def R(africa, other):
+    return f'<span class="r-africa">{africa}</span><span class="r-global">{other}</span>'
+
+
+ENTITY = R("Ogbon Technology Solutions", "Ogbon Inc")
+
+CONTACT = R(
     "Ogbon Technology Solutions, 14B Grace Anjous Street, Lekki Phase 1, Lekki, Lagos State. "
-    "Email secure@ogbon.com or call 0710 714 4122."
+    "Email secure@ogbon.com or call 0710 714 4122.",
+    "Email secure@ogbon.com.",
 )
 
 PRIVACY_INTRO = (
-    "This policy explains how Ogbon Technology Solutions (\"Ogbon\", \"we\") collects and uses personal data when you "
+    "This policy explains how " + ENTITY + " (\"Ogbon\", \"we\") collects and uses personal data when you "
     "visit ogbon.com, ask for a free security report, or use Ogbon, and the rights you have under data protection law, "
     "including the Nigeria Data Protection Act 2023 (NDPA), the UK GDPR and, in the European Union, the GDPR."
 )
 
 PRIVACY = [
     ("Who we are", [
-        "Ogbon Technology Solutions is a cybersecurity business registered with the Corporate Affairs Commission in Nigeria (BN 10040150). We decide how personal data is used "
+        R("Ogbon Technology Solutions is a cybersecurity business registered with the Corporate Affairs Commission in "
+          "Nigeria (BN 10040150).", "Ogbon Inc is a cybersecurity company.") + " We decide how personal data is used "
         "on this website, for free security reports, and when we sell to and bill our customers.",
         "When we work inside a customer's cloud accounts, code or other systems, the customer decides what we process and "
         "why. In that case the customer is the data controller and we process the data on its behalf, under our "
@@ -126,7 +136,8 @@ TERMS_INTRO = (
 
 TERMS = [
     ("Who we are", [
-        "Ogbon is run by Ogbon Technology Solutions, a business name registered with the Corporate Affairs Commission in Nigeria (BN 10040150). " + CONTACT,
+        "Ogbon is run by " + R("Ogbon Technology Solutions, a business name registered with the Corporate Affairs "
+                                "Commission in Nigeria (BN 10040150).", "Ogbon Inc.") + " " + CONTACT,
     ]),
     ("The free security report", [
         "Only ask for a report on a domain your company owns or that you have permission to check. We check only "
@@ -149,8 +160,8 @@ TERMS = [
         "paid.",
     ]),
     ("Cover", [
-        "Ogbon is not an insurer, and the cover in your plan is not an insurance policy. It is a warranty from Ogbon "
-        "Technology Solutions: if a covered attack gets through while you're protected, we pay for the loss up to your "
+        "Ogbon is not an insurer, and the cover in your plan is not an insurance policy. It is a warranty from " + ENTITY + ": "
+        "if a covered attack gets through while you're protected, we pay for the loss up to your "
         "plan's limit. For customers in Africa, our obligations under the warranty are backed by Casava, an insurer "
         "licensed by the National Insurance Commission (NAICOM) in Nigeria. For customers in the US and UK, they will "
         "be backed by insurers licensed in those countries. Your Ogbon agreement sets out what is covered, the limits, "
