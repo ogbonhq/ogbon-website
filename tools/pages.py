@@ -11,8 +11,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
 import pixel  # noqa: E402
-CSS_V = "20261201-6"
-JS_V = "20261201-1"
+CSS_V = "20261202-3"
+JS_V = "20261202-2"
 OG_V = "13"
 SITE = "https://ogbon.com"
 TAGLINE = "Cybersecurity with insurance built in."
@@ -266,11 +266,13 @@ def cta(head="Start with a free security report",
 
 
 # ---------------------------------------------------------------- Home
+# Product rows with dashboard mock-ups, in tools/partials/showcase.html.
+SHOWCASE = (ROOT / "tools/partials/showcase.html").read_text().rstrip().replace("%ARROW%", icon("arrow"))
 FAQ = [
     ("Is Ogbon an insurance company?",
      "No. Ogbon is a cybersecurity company with insurance built in. If an attacker gets through, we refund the platform fees you paid in the 12 months before. If you add insurance, we also pay for the loss, up to your limit, and manage your claim with you from start to finish."),
     ("What is the refund guarantee?",
-     "It comes with every plan. If an attacker gets through while you're on Ogbon, we refund the platform fees you paid in the 12 months before the attack. It starts once Ogbon is installed across all your systems, you've fixed what our checks found and your security score reaches 80 out of 100. It stays on while your score stays there."),
+     "It comes with every product. If an attacker gets through while you're on Ogbon, we refund the platform fees you paid in the 12 months before the attack. It starts once Ogbon is installed across all your systems, you've fixed what our checks found and your security score reaches 80 out of 100. It stays on while your score stays there."),
     ("Do I need insurance as well?",
      "It depends on what an attack could cost you. The refund gives back what you paid us. Insurance pays for stolen money, data breach costs and fines where the law allows, and getting back to work. Your free security report shows what an attack could cost, so you can decide."),
     ("Is Ogbon's insurance an insurance policy?",
@@ -296,15 +298,15 @@ FAQ = [
     ("What if we can't fix something in time?",
      "Tell us before the due date and we'll agree a new date or another fix. Your refund guarantee and insurance are only affected if a critical issue is left open past its due date without telling us."),
     ("Which currencies do you work in?",
-     ("US dollars, pounds sterling and naira. Your plan, insurance limits and reports are set in the currency you choose.",
-      "US dollars and pounds sterling. Your plan, insurance limits and reports are set in the currency you choose.")),
+     ("US dollars, pounds sterling and naira. Your prices, insurance limits and reports are set in the currency you choose.",
+      "US dollars and pounds sterling. Your prices, insurance limits and reports are set in the currency you choose.")),
     ("How quickly are claims paid?",
      f"With insurance, small, clear claims are paid the same day: incident response costs, and confirmed losses up to {money(5_000, True, 500_000)}. For larger claims we decide within 15 working days of getting all documents, and pay within 5 working days of approval. People decide every claim, and a person explains any refusal in writing."),
     ("What is the security giveback?",
      "If you have insurance and the part of your price that pays for it isn't used for claims during the year, we give 10% of it back as extra pentests, fixes or a discount at renewal. We earn more when you stay safe, so we have no reason to refuse a fair claim."),
     ("Does Ogbon help with compliance?",
-     ("Yes. Growth and Scale plans include audit evidence mapped to SOC 2, ISO 27001, PCI DSS, GDPR and UK GDPR, the Nigeria Data Protection Act and the CBN risk-based cybersecurity framework.",
-      "Yes. Growth and Scale plans include audit evidence mapped to SOC 2, ISO 27001, PCI DSS, GDPR and UK GDPR.")),
+     ("Yes. Ogbon includes audit evidence mapped to SOC 2, ISO 27001, PCI DSS, GDPR and UK GDPR, the Nigeria Data Protection Act and the CBN risk-based cybersecurity framework.",
+      "Yes. Ogbon includes audit evidence mapped to SOC 2, ISO 27001, PCI DSS, GDPR and UK GDPR.")),
     ("Can we cancel?",
      "Yes, at the end of any billing period. We don't refund cover you haven't used."),
 ]
@@ -377,14 +379,7 @@ home = f"""    <div class="frame">
         <div class="head">
           <h2 class="h2" id="product-title">Everything you need to protect your organisation, <span class="nowrap">from app to code</span></h2>
         </div>
-        <div class="cards">
-          <article class="card card-illus">{art("checks")}<h3>Daily checks</h3><p>Ogbon checks your web and mobile apps, APIs, cloud accounts and internal systems every day, from the outside like an attacker and from the inside with read-only&nbsp;access.</p></article>
-          <article class="card card-illus">{art("score")}<h3>Security score</h3><p>One score for your whole organisation, updated every day. It goes up as your team fixes issues, and organisations that fix more pay less at&nbsp;renewal.</p></article>
-          <article class="card card-illus">{art("fixlist")}<h3>Fix list</h3><p>We rank what needs fixing by how much money it puts at risk, and give your team clear steps for each&nbsp;item.</p></article>
-          <article class="card card-illus">{art("response")}<h3>Incident response</h3><p>Report a problem {region("on WhatsApp", "by email")} or from your dashboard at any time. A responder calls you back within an&nbsp;hour.</p></article>
-          <article class="card card-illus">{art("cover")}<h3>Refund or insurance</h3><p>If an attacker gets through, we refund 12 months of platform fees. Add insurance and we pay for stolen money, data breach costs and fines where the law allows, and getting back to&nbsp;work.</p></article>
-          <article class="card card-illus">{art("model")}<h3>ogbon-1 security model</h3><p>Your engineering and IT teams get ogbon-1, our 30B security model. It finds and fixes gaps across your laptops, code, cloud and&nbsp;systems.</p><a class="link" href="/ogbon-1">About ogbon-1 {icon("arrow")}</a></article>
-        </div>
+{SHOWCASE}
       </div>
     </section>
 
@@ -652,7 +647,7 @@ results = f"""    <div class="frame">
 
 # ---------------------------------------------------------------- How it works
 steps = [
-    ("Get your free security report", "Tell us your company domain. We check what attackers can see from outside and show you your biggest risks and what they could cost&nbsp;you. Your report comes with a price. On Starter and Growth you can sign up online straight away, or talk it through with our&nbsp;team."),
+    ("Get your free security report", "Tell us your company domain. We check what attackers can see from outside and show you your biggest risks and what they could cost&nbsp;you. Then pick the products you need and sign up online, or talk it through with our&nbsp;team."),
     ("Connect your systems", "Connect your cloud accounts on AWS, Google Cloud or Azure, your code and all your internal systems, with read-only access. Install the Ogbon app on staff laptops, on Mac or Windows. Setup takes about an&nbsp;hour."),
     ("Fix what matters", "Ogbon lists first the fixes that stop attackers stealing money or leaking data you could be fined for. ogbon-1 prepares each fix, from a cloud setting to a code change, and your team approves it. Your score updates as you&nbsp;go."),
     ("Get protected", "Your refund guarantee, and your insurance if you added it, start once Ogbon is installed across all your systems, you've fixed what our checks found and your security score reaches 80 out of 100. They stay on while your score stays&nbsp;there."),
@@ -707,9 +702,9 @@ def limits_table():
             <thead>
               <tr>
                 <th scope="col"><span class="sr-only">Cover</span></th>
-                <th scope="col"><b>Starter</b><span>Up to 50 staff</span></th>
-                <th scope="col" class="is-featured"><b>Growth</b><span>51 to 200 staff</span></th>
-                <th scope="col"><b>Scale</b><span>201 to 500 staff</span></th>
+                <th scope="col"><b>$250,000</b><span>Limit a year</span></th>
+                <th scope="col" class="is-featured"><b>$1,000,000</b><span>Limit a year</span></th>
+                <th scope="col"><b>$3,000,000</b><span>Limit a year</span></th>
               </tr>
             </thead>
             <tbody>
@@ -721,7 +716,7 @@ def limits_table():
 
 # ---------------------------------------------------------------- Cover
 rows = [
-    ("Attackers took over an account, a system or an API key and stole money", "The money lost, up to your plan's limit"),
+    ("Attackers took over an account, a system or an API key and stole money", "The money lost, up to your limit"),
     ("Ransomware locked your systems", "Investigation, recovery and restoring your data"),
     ("Customer or staff data was leaked", "Investigation, legal advice, notifying customers and data protection regulators, and regulatory costs where the law allows"),
     ("Your systems went down after an attack", "Income lost after the first 12 hours"),
@@ -751,7 +746,7 @@ cover = f"""    <div class="frame">
       <section class="page-hero" aria-labelledby="page-title">
         <div class="wrap">
           <h1 id="page-title">If an attacker gets through, <span>we&nbsp;pay</span></h1>
-          <p>Every plan comes with our refund guarantee. Add insurance and we also pay for stolen money, data breach costs and fines where the law allows, and getting back to&nbsp;work.</p>
+          <p>Every product comes with our refund guarantee. Add insurance and we also pay for stolen money, data breach costs and fines where the law allows, and getting back to&nbsp;work.</p>
           {BACKED.format(cls=" backed-hero")}
         </div>
       </section>
@@ -764,7 +759,7 @@ cover = f"""    <div class="frame">
           <article class="card choice">
             <span class="badge">{icon("shield")}</span>
             <h3>Refund guarantee</h3>
-            <p class="choice-price">On every plan</p>
+            <p class="choice-price">With every product</p>
             <p>If an attacker gets through while you're on Ogbon, we refund the platform fees you paid in the 12 months before the&nbsp;attack.</p>
             <p class="fine">It starts once Ogbon is on all your systems, you've fixed what our checks found and your security score reaches 80 out of&nbsp;100.</p>
           </article>
@@ -795,7 +790,7 @@ cover = f"""    <div class="frame">
 
     <section class="section section-tight" id="limits" aria-labelledby="limits-title">
       <div class="wrap">
-        <div class="head head-left"><h2 class="h2" id="limits-title">Insurance limits by plan</h2></div>
+        <div class="head head-left"><h2 class="h2" id="limits-title">Insurance limits</h2></div>
 {limits_table()}
       </div>
     </section>
@@ -866,7 +861,7 @@ COVER_TERMS_INTRO = (
 )
 COVER_TERMS = [
     ("What they are", [
-        "The refund guarantee comes with every Ogbon plan. Insurance is an option you add to a plan. Both are warranties "
+        "The refund guarantee comes with every Ogbon product. Insurance is an option you add. Both are warranties "
         "from " + legal.ENTITY + ". Neither is an insurance policy, and Ogbon is not an insurer.",
         "For customers in Africa, Ogbon insurance is backed by Casava, an insurer licensed by the National Insurance "
         "Commission (NAICOM) in Nigeria. For customers in the US and UK, it will be backed by insurers licensed in those "
@@ -881,8 +876,8 @@ COVER_TERMS = [
     ]),
     ("What we pay for", [[f"{a}: {b[0].lower() + b[1:]}." for a, b in rows]]),
     ("How much we pay", [
-        "Each plan has a total limit for the year, and lower limits for stolen money and lost income. The limits for "
-        'each plan are on the <a class="link" href="/cover#limits">cover page</a>, in the currency your plan is billed in.',
+        "Each insurance limit has a total for the year, and lower limits for stolen money and lost income. The standard "
+        'limits are on the <a class="link" href="/cover#limits">cover page</a>, in the currency you are billed in.',
         "You pay the first part of each loss (the excess). There is no excess for incident response in the first 72 hours.",
     ]),
     ("What we don't pay for", [[e + "." for e in excl]]),
@@ -920,7 +915,7 @@ COVER_TERMS = [
     ("Changing or ending your cover", [
         [
             "You can move to a bigger plan at any time. Your new limits start the same day, and your score and history carry over.",
-            "You can cancel at the end of any billing period. Your cover ends when your plan ends.",
+            "You can cancel at the end of any billing period. Your cover ends when your subscription ends.",
             "Attacks that started before your protection started aren't covered.",
         ],
     ]),
@@ -930,114 +925,183 @@ COVER_TERMS = [
 # ---------------------------------------------------------------- Pricing
 YES = f'<span class="yes" aria-label="Included">{icon("check")}</span>'
 NO = '<span class="no" aria-label="Not included">·</span>'
-# The platform, by size, billed monthly. Every plan has the refund guarantee; insurance is added on top, by quote.
-TIER_HEAD = [("Starter", "Up to 50 staff"), ("Growth", "51 to 200 staff"), ("Scale", "201 to 500 staff"), ("Enterprise", "More than 500 staff")]
-plan_rows = [
-    ("Daily checks of web and mobile apps, APIs and cloud", YES, YES, YES, YES),
-    ("AI pentests, 10 a year", YES, YES, YES, YES),
-    ("Fix list ranked by money and data at risk", YES, YES, YES, YES),
-    ("ogbon-1 and Ogbon Harness", "5 engineers", "25 engineers", "Your whole team", "Your whole team"),
-    ("Incident response, 24/7", YES, YES, YES, YES),
-    ("Refund guarantee: 12 months of fees back if an attacker gets through", YES, YES, YES, YES),
-    ("Audit evidence for SOC 2, ISO 27001, GDPR" + region(" and NDPA", ""), NO, YES, YES, YES),
-    ("Named security adviser", NO, NO, YES, YES),
+# ---- Pricing: each product priced on its own, grouped the way the dashboard is (Find, Understand, Fix, Train), plus
+# insurance. Prices in US dollars for every country. None = not set yet: shows a highlighted [$__].
+PRICES = {
+    "pentest": 1_000,     # per root domain or asset, one time
+    "surface": 500,       # per asset a month
+    "cctv": 500,          # a month
+    "ogbon1": 50,         # per device a month
+    "drills": 50,         # per person a month
+}
+PICKER = [
+    {"key": "pentest", "group": "Find", "name": "AI Pentesting", "price": "pentest", "once": True,
+     "unit": "per root domain or asset, one time",
+     "desc": "AI agents attack your web and mobile apps and APIs the way a real attacker would. Our security team proves every finding.",
+     "qty": {"one": "root domain or asset", "many": "root domains or assets", "options": [1, 2, 3, 5, 10]},
+     "chips": ("Tests", ["Web apps", "Mobile apps", "APIs"]),
+     "includes": ["Every finding proven by our security team", "Proof, steps to reproduce and the fix", "Retests after you fix",
+                  "A report for your auditors", "Findings ranked by the money and data at risk"]},
+    {"key": "surface", "group": "Find", "name": "Attack surface", "price": "surface", "unit": "per asset a month",
+     "desc": "Everything you expose to the internet, found and checked every day.",
+     "qty": {"one": "asset", "many": "assets", "options": [1, 3, 5, 10, 25]},
+     "chips": ("Alerts in", ["Email", "Slack", "Teams", "WhatsApp"]),
+     "includes": ["Every domain, subdomain, app and API found", "Checked every day", "Alerts the day something new is exposed",
+                  "Leaked keys and passwords found", "Issues ranked by the money and data at risk"]},
+    {"key": "cctv", "group": "Understand", "name": "CCTV for cyberattacks", "price": "cctv", "unit": "a month",
+     "desc": "A recording of what happens across your systems and every pentest, kept where attackers can't change it.",
+     "chips": ("Records", ["Apps", "Cloud", "Laptops", "Pentests"]),
+     "includes": ["Replay any incident step by step", "Every pentest recorded", "Evidence for responders, claims and auditors",
+                  "Kept where attackers can't change it"]},
+    {"key": "ogbon1", "group": "Fix", "name": "ogbon-1", "price": "ogbon1", "unit": "per device a month",
+     "desc": "Our security model writes each fix, from a code change to a cloud setting, and your team approves it.",
+     "qty": {"one": "device", "many": "devices", "options": [5, 10, 25, 50, 100]},
+     "chips": ("Works in", ["Ogbon Harness", "GitHub", "GitLab", "Mac and Windows"]),
+     "includes": ["Fixes for code, cloud and laptops", "Pull requests your team reviews", "Retest after every fix",
+                  "Runs on one GPU, even on your own servers"]},
+    {"key": "drills", "group": "Train", "name": "Security drills", "price": "drills", "unit": "per person a month",
+     "desc": "Fake phishing emails, texts, WhatsApp messages, calls and deepfakes for your staff, with a short lesson for anyone who falls for one.",
+     "qty": {"one": "person", "many": "people", "options": [10, 25, 50, 100, 250]},
+     "chips": ("Drills by", ["Email", "SMS", "WhatsApp", "Phone calls", "Deepfakes"]),
+     "includes": ["A new drill every month", "A short lesson the moment someone falls for one", "Results by team",
+                  "Evidence for your auditors"]},
+    {"key": "insurance", "group": "Protect", "name": "Insurance", "quote": True, "unit": "by quote",
+     "desc": "Pays for stolen money, data breach costs and fines where the law allows, up to your limit. Priced from your size, industry and security score.",
+     "limits": ["Up to $250,000 a year", "Up to $1,000,000 a year", "Up to $3,000,000 a year", "Higher limits"],
+     "includes": ["Stolen funds after an account takeover or a leaked key", "Ransomware investigation and recovery",
+                  "Data breach costs, notifications and fines where the law allows", "Income lost while your systems are down",
+                  "Small, clear claims paid the same day"]},
 ]
-ADDONS = [
-    ("Security drills", "Fake phishing emails, texts, WhatsApp messages, calls and deepfakes for your staff, with a short lesson for anyone who falls for one.", 'data-addon="Security drills"'),
-    ("CCTV for cyberattacks", "A recording of what happens across your systems, kept where attackers can't change it, to replay any incident step by step.", 'data-addon="CCTV for cyberattacks"'),
-    ("Insurance", "Pays for stolen money, lost income, ransomware, data breach costs and fines where the law allows, and incident response, up to your limit.", "data-insurance"),
+WITH_EVERY_PRODUCT = "Every product comes with the refund guarantee and 24/7 incident response."
+
+
+def price_text(k):
+    v = PRICES.get(k)
+    return money(v, True) if v is not None else tbd("[$__]")
+
+
+def picker_html():
+    import json
+    rail, panels, groups = [], [], []
+    for p in PICKER:
+        if p["group"] not in groups:
+            groups.append(p["group"])
+    for g in groups:
+        rail.append(f'<p class="pk-group">{g}</p>')
+        for p in (x for x in PICKER if x["group"] == g):
+            first = p["key"] == PICKER[0]["key"]
+            rail.append(f'<button type="button" class="pk-item{" is-active" if first else ""}" data-pk-show="{p["key"]}" aria-controls="pk-{p["key"]}">'
+                        f'<span>{p["name"]}</span><span class="pk-switch" data-pk-switch="{p["key"]}" role="switch" aria-checked="false" aria-label="Add {p["name"]}"></span></button>')
+    for i, p in enumerate(PICKER):
+        if p.get("quote"):
+            price = '<span class="pk-amt">By quote</span>'
+            ctl = ('<label class="pk-ctl"><span class="sr-only">Insurance limit</span><select data-pk-opt="insurance">'
+                   + "".join(f"<option>{x}</option>" for x in p["limits"]) + "</select></label>")
+        else:
+            price = f'<span class="pk-amt">{price_text(p["price"])}</span><span class="pk-unit">{tbd(p["unit"])}</span>'
+            ctl = ""
+            if p.get("qty"):
+                q = p["qty"]
+                ctl = (f'<label class="pk-ctl"><span class="sr-only">How many</span><select data-pk-qty="{p["key"]}">'
+                       + "".join(f'<option value="{n}">{n} {q["one"] if n == 1 else q["many"]}</option>' for n in q["options"]) + "</select></label>")
+        chips = ""
+        if p.get("chips"):
+            label, items = p["chips"]
+            chips = f'<div class="pk-chips"><p>{label}</p><ul>' + "".join(f"<li>{x}</li>" for x in items) + "</ul></div>"
+        inc = "".join(f'<li><span class="tick">{icon("check")}</span><span>{x}</span></li>' for x in p["includes"])
+        panels.append(f'''<div class="pk-panel" id="pk-{p["key"]}" data-pk-panel="{p["key"]}"{"" if i == 0 else " hidden"}>
+            <div class="pk-main">
+              <h3>{p["name"]}</h3>
+              <p class="pk-desc">{p["desc"]}</p>
+              <p class="pk-price">{price}</p>
+              {ctl}
+              <button type="button" class="btn btn-outline pk-add" data-pk-add="{p["key"]}">{icon("check")}<span>Add to selection</span></button>
+              {chips}
+            </div>
+            <div class="pk-inc"><p class="pk-inc-head">Includes</p><ul class="checks">{inc}</ul></div>
+          </div>''')
+    js = {"prices": PRICES, "products": [{k: p.get(k) for k in ("key", "name", "price", "unit", "quote", "once", "qty")} for p in PICKER]}
+    return f'''<div class="pk" data-picker>
+          <nav class="pk-rail" aria-label="Products">{"".join(rail)}</nav>
+          {"".join(panels)}
+          <aside class="pk-est" aria-live="polite">
+            <p class="pk-est-head">Your estimate</p>
+            <p class="pk-empty" data-pk-empty>Switch on a product to see your&nbsp;estimate.</p>
+            <div class="pk-total" data-pk-totalbox hidden><span class="pk-total-amt" data-pk-total></span><span class="pk-total-unit">a month</span><p class="pk-total-note" data-pk-note></p></div>
+            <ul class="pk-lines" data-pk-lines></ul>
+            <p class="pk-small">{WITH_EVERY_PRODUCT}</p>
+            <button type="button" class="btn btn-primary pk-cta" data-pricing="" data-pk-cta>Get started</button>
+            <p class="pk-small">Or <a href="/report">start with a free security report</a>.</p>
+          </aside>
+          <script type="application/json" id="pk-data">{json.dumps(js)}</script>
+        </div>'''
+
+
+ENTERPRISE_POINTS = [
+    "Many companies, countries or business units",
+    "Insurance limits above $3,000,000",
+    "A named security adviser",
+    "Security questionnaires and vendor onboarding",
+    "ogbon-1 on your own servers",
+    "Audit evidence for SOC 2, ISO 27001, GDPR" + region(" and NDPA", ""),
 ]
-plan_html = "\n".join(
-    f'              <tr><th scope="row">{r}</th>' + "".join(f'<td{" class=\"is-featured\"" if k == 1 else ""}>{tbd(v)}</td>' for k, v in enumerate(vals)) + "</tr>"
-    for r, *vals in plan_rows
-)
-tier_head = "".join(f'<th scope="col"{" class=\"is-featured\"" if k == 1 else ""}><b>{n}</b><span>{w}</span></th>' for k, (n, w) in enumerate(TIER_HEAD))
-addon_html = "\n".join(
-    f'              <tr><th scope="row">{n}<small>{d}</small></th><td><button class="btn btn-outline btn-sm" type="button" data-pricing="Not sure yet" {attr}>Get pricing</button></td></tr>'
-    for n, d, attr in ADDONS
-)
+
+
+def price_list_html():
+    groups = []
+    for p in PICKER:
+        if p["group"] not in [g for g, _ in groups]:
+            groups.append((p["group"], []))
+        dict(groups)[p["group"]].append(p)
+    notes = {"Find": "Find what attackers can reach.", "Understand": "See what happened, step by step.",
+             "Fix": "Fix what we find.", "Train": "Train your staff to spot attacks.", "Protect": "Get paid if an attack gets through."}
+    body = ""
+    for g, items in groups:
+        body += f'<tr class="pl-group"><th scope="rowgroup" colspan="3"><b>{g}</b><span>{notes.get(g, "")}</span></th></tr>'
+        for p in items:
+            body += (f'<tr><th scope="row">{p["name"]}</th><td>{tbd("a year, limits from $250,000" if p.get("quote") else p["unit"])}</td>'
+                     f'<td>{"By quote" if p.get("quote") else price_text(p["price"])}</td></tr>')
+    return f'''<div class="table-wrap"><table class="table table-pricelist">
+            <thead><tr><th scope="col">Product</th><th scope="col">Unit</th><th scope="col">Price</th></tr></thead>
+            <tbody>{body}</tbody></table></div>'''
+
+
 pricing = f"""    <div class="frame">
       <section class="page-hero theme-purple" aria-labelledby="page-title">
         <div class="wrap">
           <h1 id="page-title">Plans and <span>pricing</span></h1>
-          <p>Choose the platform on its own or with insurance. <br class="br-wide">Every plan comes with our refund&nbsp;guarantee.</p>
+          <p>Pay only for the products you need. <br class="br-wide">Every one comes with our refund&nbsp;guarantee.</p>
         </div>
       </section>
     </div>
 
-    <section class="section" aria-labelledby="choose-title">
+    <section class="section pk-sec" aria-labelledby="pk-title">
       <div class="wrap">
-        <div class="head head-left"><h2 class="h2" id="choose-title">Two ways to <span>buy&nbsp;Ogbon</span></h2></div>
-        <div class="cards">
-          <article class="card choice">
-            <span class="badge">{icon("shield")}</span>
-            <h3>Platform</h3>
-            <p class="choice-price">From {money(500)} <small>a month</small></p>
-            <p>We find what attackers can reach, help your team fix it, and respond if something happens.</p>
-            <ul class="checks">
-              <li><span class="tick">{icon("check")}</span>Daily checks, AI pentests and the fix list</li>
-              <li><span class="tick">{icon("check")}</span>ogbon-1 and Ogbon Harness for your engineers</li>
-              <li><span class="tick">{icon("check")}</span>Incident response, 24/7</li>
-              <li><span class="tick">{icon("check")}</span><span><b>Refund guarantee:</b> if an attacker gets through, we refund the platform fees you paid in the 12 months&nbsp;before</span></li>
-            </ul>
-            <a class="btn btn-outline btn-sm" href="/report">Start with a free security report</a>
-          </article>
-          <article class="card choice is-featured">
-            <span class="badge badge-pink">{icon("money")}</span>
-            <h3>Platform + insurance</h3>
-            <p class="choice-price">Platform price, plus insurance <small>by quote</small></p>
-            <p>Everything in the platform, and if an attack gets through, we pay for the loss.</p>
-            <ul class="checks">
-              <li><span class="tick">{icon("check")}</span>Everything in the platform</li>
-              <li><span class="tick">{icon("check")}</span>Insurance that pays for the loss, up to your limit</li>
-              <li><span class="tick">{icon("check")}</span>Small, clear claims paid the same day</li>
-              <li><span class="tick">{icon("check")}</span>10% of the insurance part back in a year without a claim</li>
-            </ul>
-            <button class="btn btn-primary btn-sm" type="button" data-pricing="Not sure yet" data-insurance>Get an insurance quote</button>
-          </article>
+        <div class="head head-left"><h2 class="h2" id="pk-title">Pick what you <span>need</span></h2><p class="lead">Each product has its own price. Switch on what you&nbsp;need.</p></div>
+        {picker_html()}
+      </div>
+    </section>
+
+    <section class="section section-tight" aria-labelledby="ent-title">
+      <div class="wrap">
+        <div class="ent">
+          <div class="ent-main">
+            <p class="eyebrow">Enterprise</p>
+            <h2 class="h2" id="ent-title">Everything else, <span>scoped to&nbsp;you</span></h2>
+            <p class="lead">Pricing built around your organisation, with insurance limits to&nbsp;match.</p>
+            <button class="btn btn-primary" type="button" data-pricing="Enterprise">Talk to sales</button>
+            <p class="fine">Custom monthly or annual contract.</p>
+          </div>
+          <ol class="ent-list">{"".join(f'<li><span class="mono">{i:02d}</span><b>{x}</b></li>' for i, x in enumerate(ENTERPRISE_POINTS, 1))}</ol>
         </div>
       </div>
     </section>
 
-    <section class="section section-tight" aria-labelledby="tiers-title">
+    <section class="section section-tight" id="price-list" aria-labelledby="pl-title">
       <div class="wrap">
-        <div class="head head-left"><h2 class="h2" id="tiers-title">Platform plans</h2></div>
-        <div class="table-wrap">
-          <table class="table table-plans">
-            <thead>
-              <tr>
-                <th scope="col"><span class="sr-only">Feature</span></th>
-                {tier_head}
-              </tr>
-            </thead>
-            <tbody>
-{plan_html}
-            </tbody>
-            <tfoot>
-              <tr>
-                <td></td>
-                <td><button class="btn btn-outline btn-sm" type="button" data-pricing="Starter">Get pricing</button></td>
-                <td class="is-featured"><button class="btn btn-primary btn-sm" type="button" data-pricing="Growth">Get pricing</button></td>
-                <td><button class="btn btn-outline btn-sm" type="button" data-pricing="Scale">Get pricing</button></td>
-                <td><button class="btn btn-outline btn-sm" type="button" data-pricing="Enterprise">Get pricing</button></td>
-              </tr>
-            </tfoot>
-          </table>
-        </div>
-        <p class="fine">Plans start at {money(500)} a month. Your price depends on your size and how many systems we check. Move up a plan as you grow: your score and history carry&nbsp;over.</p>
-      </div>
-    </section>
-
-    <section class="section section-tight" aria-labelledby="addons-title">
-      <div class="wrap">
-        <div class="head head-left"><h2 class="h2" id="addons-title">Add to any plan</h2></div>
-        <div class="table-wrap">
-          <table class="table table-addons">
-            <tbody>
-{addon_html}
-            </tbody>
-          </table>
-        </div>
+        <div class="head head-left"><p class="eyebrow">Price list</p><h2 class="h2" id="pl-title">Every product, <span>one&nbsp;price</span></h2></div>
+        {price_list_html()}
+        <p class="fine">Prices in US dollars for every country, before tax. Monthly products are billed monthly. AI pentests are paid before the test starts. Insurance is quoted from your size, industry and security&nbsp;score.</p>
       </div>
     </section>
 
@@ -1098,18 +1162,16 @@ pricing = f"""    <div class="frame">
 
         <fieldset class="modal-pane" data-pane="3" hidden>
           <legend>What you need</legend>
-          <p class="modal-sub">Pick a plan and anything you'd like to&nbsp;add.</p>
+          <p class="modal-sub">Pick what you'd like pricing&nbsp;for.</p>
+          <input type="hidden" name="interest" value="">
           <div class="field">
-            <label for="pm-plan">Plan</label>
-            <select id="pm-plan" name="plan">
-              <option>Starter</option><option>Growth</option><option>Scale</option><option>Enterprise</option><option>Not sure yet</option>
-            </select>
-          </div>
-          <div class="field">
-            <span class="field-label">Add to your plan</span>
-            <label class="check"><input type="checkbox" name="insurance" value="Yes"> Insurance</label>
-            <label class="check"><input type="checkbox" name="addons" value="Security drills"> Security drills</label>
-            <label class="check"><input type="checkbox" name="addons" value="CCTV for cyberattacks"> CCTV for cyberattacks</label>
+            <span class="field-label">Products</span>
+            <label class="check"><input type="checkbox" name="products" value="AI Pentesting"> AI Pentesting</label>
+            <label class="check"><input type="checkbox" name="products" value="Attack surface"> Attack surface</label>
+            <label class="check"><input type="checkbox" name="products" value="CCTV for cyberattacks"> CCTV for cyberattacks</label>
+            <label class="check"><input type="checkbox" name="products" value="ogbon-1"> ogbon-1</label>
+            <label class="check"><input type="checkbox" name="products" value="Security drills"> Security drills</label>
+            <label class="check"><input type="checkbox" name="products" value="Insurance"> Insurance</label>
           </div>
           <div class="field">
             <label for="pm-phone">Phone number <span class="optional">(optional)</span></label>
@@ -1698,8 +1760,8 @@ PAGES = [
     ("cover.html", "Refund guarantee and cyber insurance · Ogbon",
      "If an attacker gets through, Ogbon refunds 12 months of platform fees. Add insurance and we pay for stolen money, data breach costs and fines where the law allows, and getting back to work.",
      cover, "index, follow", ""),
-    ("pricing.html", "Pricing: platform from $500 a month, insurance by quote · Ogbon",
-     "Choose the Ogbon platform on its own, from $500 a month with a refund guarantee, or add insurance that pays for the loss if an attack gets through.",
+    ("pricing.html", "Pricing: AI Pentesting from $1,000, attack surface from $500 a month · Ogbon",
+     "Pay only for the Ogbon products you need: AI Pentesting, attack surface, CCTV for cyberattacks, ogbon-1 and security drills, each with a refund guarantee. Insurance by quote.",
      pricing, "index, follow", ""),
     ("incident.html", "Under attack? 24/7 emergency help · Ogbon",
      "Under attack? Contact Ogbon now, even if you're not sure it's an attack. A responder calls you back within an hour, 24 hours a day, 7 days a week.",

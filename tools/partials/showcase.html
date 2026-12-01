@@ -1,0 +1,113 @@
+        <div class="show">
+          <article class="show-row">
+            <div class="show-text">
+              <p class="show-eyebrow">AI pentests</p>
+              <h3>Prove what an attacker can&nbsp;reach</h3>
+              <p>AI agents test your web and mobile apps and APIs every day, the way an attacker would. Our security team proves each finding before it reaches&nbsp;you.</p>
+              <ul class="show-chips"><li>Web apps</li><li>Mobile apps</li><li>APIs</li><li>Attack surface</li><li>Retests</li></ul>
+              <a class="link" href="/pentesting">Explore AI pentests %ARROW%</a>
+            </div>
+            <div class="show-art" aria-hidden="true">
+              <div class="show-win">
+                <p class="sw-crumbs">acme <i>/</i> AI pentests <i>/</i> <b>app.acme.com</b></p>
+                <div class="sw-head"><h4>Attack path</h4><span class="sw-pill ok">Proven by our team</span></div>
+                <ol class="sw-path">
+                  <li><span class="mono">01</span><span><b>staging-api.acme.com is public</b><small>Found on the attack surface</small></span><span class="sw-tag info">Entry</span></li>
+                  <li><span class="mono">02</span><span><b>Orders API skips the login check</b><small>GET /v2/orders/:id returns any order</small></span><span class="sw-tag crit">Critical</span></li>
+                  <li><span class="mono">03</span><span><b>48,210 customer orders readable</b><small>Names, phone numbers and addresses</small></span><span class="sw-tag data">Data</span></li>
+                  <li><span class="mono">04</span><span><b>$61,000 at risk</b><small>Fines, refunds and fraud</small></span><span class="sw-tag money">Money</span></li>
+                </ol>
+                <pre class="sw-code"><span class="c">// proof, captured by Ogbon</span>
+GET /v2/orders/88213        <span class="g">200 OK</span>
+{ "customer": "A. Okafor", "phone": "+234 803 ••• ••12" }</pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="show-row is-flip">
+            <div class="show-text">
+              <p class="show-eyebrow">Fix with ogbon-1</p>
+              <h3>Fix it where it&nbsp;starts</h3>
+              <p>ogbon-1 writes each fix, from a code change to a cloud setting, and opens a pull request. Your team reviews it, and we retest once it&nbsp;ships.</p>
+              <ul class="show-chips"><li>Code fixes</li><li>Cloud settings</li><li>Pull requests</li><li>Ogbon Harness</li><li>Mac and Windows</li></ul>
+              <a class="link" href="/ogbon-1">Meet ogbon-1 %ARROW%</a>
+            </div>
+            <div class="show-art" aria-hidden="true">
+              <div class="show-win">
+                <p class="sw-crumbs">acme <i>/</i> orders-api <i>/</i> <b>Pull request #482</b></p>
+                <div class="sw-head"><h4>Suggested fix</h4><span class="sw-pill ok">Retest passed</span></div>
+                <p class="sw-sub">The orders endpoint returned any order by its ID. The fix checks that the order belongs to the signed-in customer.</p>
+                <div class="sw-file mono">src/routes/orders.js</div>
+                <div class="sw-diff mono">
+                  <div class="hunk"><span></span><span></span><span></span><span>@@ -41,6 +41,9 @@</span></div>
+                  <div><span>41</span><span>41</span><span></span><span>router.get("/v2/orders/:id", async (req, res) =&gt; {</span></div>
+                  <div><span>42</span><span>42</span><span></span><span>  const order = await db.orders.find(req.params.id);</span></div>
+                  <div class="add"><span></span><span>43</span><span>+</span><span>  if (!order || order.customerId !== req.user.id) {</span></div>
+                  <div class="add"><span></span><span>44</span><span>+</span><span>    return res.status(404).end();</span></div>
+                  <div class="add"><span></span><span>45</span><span>+</span><span>  }</span></div>
+                  <div><span>43</span><span>46</span><span></span><span>  res.json(order);</span></div>
+                  <div><span>44</span><span>47</span><span></span><span>});</span></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="show-row">
+            <div class="show-text">
+              <p class="show-eyebrow">Cloud and staff accounts</p>
+              <h3>Check the systems behind your&nbsp;apps</h3>
+              <p>Read-only access to your cloud and staff accounts. We find the settings that let attackers in, and rank them by the money and data at&nbsp;risk.</p>
+              <ul class="show-chips"><li>AWS</li><li>Google Cloud</li><li>Azure</li><li>Google Workspace</li><li>Microsoft 365</li></ul>
+              <a class="link" href="/how-it-works">See how it works %ARROW%</a>
+            </div>
+            <div class="show-art" aria-hidden="true">
+              <div class="show-win">
+                <p class="sw-crumbs">acme <i>/</i> Cloud <i>/</i> <b>aws-prod</b></p>
+                <div class="sw-head"><h4>Settings to fix</h4><span class="sw-pill">Ranked by money at risk</span></div>
+                <div class="sw-stats">
+                  <div><b>1,284</b><small>Resources checked</small></div>
+                  <div><b>37</b><small>Settings to fix</small></div>
+                  <div><b class="blue">$214k</b><small>At risk</small></div>
+                </div>
+                <table class="sw-table">
+                  <thead><tr><th>Severity</th><th>Resource</th><th>Finding</th><th>At risk</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="sw-tag crit">High</span></td><td><b>Storage bucket</b><small>customer-exports</small></td><td>Anyone can read it</td><td class="mono">$61k</td></tr>
+                    <tr><td><span class="sw-tag crit">High</span></td><td><b>Security group</b><small>sg-0a1b2c</small></td><td>Database port open to the internet</td><td class="mono">$52k</td></tr>
+                    <tr><td><span class="sw-tag med">Medium</span></td><td><b>Access key</b><small>ci-deploy</small></td><td>Not rotated in 400 days</td><td class="mono">$14k</td></tr>
+                    <tr><td><span class="sw-tag med">Medium</span></td><td><b>Workspace admins</b><small>2 accounts</small></td><td>No two-step login</td><td class="mono">$9k</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+
+          <article class="show-row is-flip">
+            <div class="show-text">
+              <p class="show-eyebrow">Refund and insurance</p>
+              <h3>See your protection, every&nbsp;day</h3>
+              <p>Your security score, refund guarantee and insurance in one place. If something happens, report it and a responder calls you back within an&nbsp;hour.</p>
+              <ul class="show-chips"><li>Security score</li><li>Refund guarantee</li><li>Insurance</li><li>Claims</li><li>Incident response</li></ul>
+              <a class="link" href="/cover">How the refund and insurance work %ARROW%</a>
+            </div>
+            <div class="show-art" aria-hidden="true">
+              <div class="show-win">
+                <p class="sw-crumbs">acme <i>/</i> <b>Home</b></p>
+                <div class="sw-head"><h4>Protection</h4><span class="sw-pill ok">Active</span></div>
+                <div class="sw-score">
+                  <div class="sw-score-top"><span><b>84</b> / 100</span><small>Security score</small></div>
+                  <div class="sw-bar"><i style="width:84%"></i><em style="left:80%"><span>80 needed</span></em></div>
+                </div>
+                <div class="sw-stats two">
+                  <div><small>Refund guarantee</small><b>Active</b><small>12 months of fees back</small></div>
+                  <div><small>Insurance</small><b class="blue">$1,000,000</b><small>Limit this year</small></div>
+                </div>
+                <ul class="sw-feed">
+                  <li><span class="sw-dot ok"></span><span><b>Claim paid the same day</b><small>Stolen funds after an account takeover</small></span><span class="mono">$3,200</span></li>
+                  <li><span class="sw-dot"></span><span><b>Responder called back</b><small>Incident reported from the dashboard</small></span><span class="mono">22 min</span></li>
+                  <li><span class="sw-dot ok"></span><span><b>Fix retested and passed</b><small>Orders API, pull request #482</small></span><span class="mono">Today</span></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>

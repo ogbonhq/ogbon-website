@@ -129,7 +129,7 @@ PRIVACY = [
 
 TERMS_INTRO = (
     "These terms apply to ogbon.com, the free security report, and Ogbon's services: the dashboard, monitoring, the "
-    "fix list, incident response, ogbon-1, Ogbon Harness and the Ogbon API. When your company signs up for a plan, "
+    "fix list, incident response, ogbon-1, Ogbon Harness and the Ogbon API. When your company signs up, "
     "your order form and your cover agreement also apply. If they say something different from these terms, the "
     "order form and the cover agreement win."
 )
@@ -160,7 +160,7 @@ TERMS = [
         "paid.",
     ]),
     ("Cover", [
-        "Ogbon is not an insurer. The refund guarantee in every plan, and Ogbon insurance if you add it, are warranties "
+        "Ogbon is not an insurer. The refund guarantee that comes with every product, and Ogbon insurance if you add it, are warranties "
         "from " + ENTITY + ", not insurance policies. Under the refund guarantee, if an attacker gets through we refund "
         "the platform fees you paid in the 12 months before. Under Ogbon insurance, we pay for the loss up to your "
         "plan's limit. For customers in Africa, our obligations under the warranty are backed by Casava, an insurer "
@@ -184,7 +184,7 @@ TERMS = [
             "Review every change before it goes into your code. ogbon-1 can make mistakes, and your engineers decide "
             "what gets merged.",
             "Keep your API keys secret. You are responsible for use of your keys.",
-            "If you run ogbon-1 on your own servers, you may use it only for your company's own work while your plan "
+            "If you run ogbon-1 on your own servers, you may use it only for your company's own work while your subscription "
             "is active, and you may not copy, share or resell the model.",
             "We may set fair limits on how much you use the API, and we'll tell you before they affect you.",
         ],

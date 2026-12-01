@@ -142,8 +142,8 @@ if (forced === "africa" || forced === "global") {
     .catch(() => {});
 }
 
-// Pricing request: buttons with [data-pricing="Plan"] open a three-step form in a dialog, with that plan picked
-// (and insurance or an add-on ticked when the button says so). It sends to Formspree like the report form.
+// Pricing request: buttons with [data-pricing] open a three-step form in a dialog, with the products in
+// [data-products] ticked. It sends to Formspree like the report form.
 const pm = document.getElementById("pricing-modal");
 if (pm && typeof pm.showModal === "function") {
   const form = pm.querySelector("#pricing-form");
@@ -202,9 +202,9 @@ if (pm && typeof pm.showModal === "function") {
   document.querySelectorAll("[data-pricing]").forEach((btn) => {
     btn.addEventListener("click", () => {
       if (!done.hidden) { done.hidden = true; form.hidden = false; form.reset(); }
-      form.plan.value = btn.dataset.pricing;
-      form.insurance.checked = btn.hasAttribute("data-insurance");
-      form.querySelectorAll("[name=addons]").forEach((c) => { c.checked = c.value === btn.dataset.addon; });
+      form.interest.value = btn.dataset.pricing || "";
+      const picked = (btn.dataset.products || "").split(",").filter(Boolean);
+      form.querySelectorAll("[name=products]").forEach((c) => { c.checked = picked.includes(c.value); });
       error.hidden = true;
       pm.showModal();
       document.body.classList.add("modal-open");
@@ -231,4 +231,83 @@ if (pm && typeof pm.showModal === "function") {
       submit.textContent = "Get pricing";
     }
   });
+}
+
+// Pricing picker: switch products on in the left rail, see each one's price and what it includes, and keep a running
+// estimate on the right. Prices come from the page (PRICES in tools/pages.py); a price not set yet shows as [$__].
+const pk = document.querySelector("[data-picker]");
+if (pk) {
+  const data = JSON.parse(pk.querySelector("#pk-data").textContent);
+  const P = data.prices;
+  const TBD = '<mark class="tbd">[$__]</mark>';
+  const on = {};
+  const $ = (sel) => pk.querySelector(sel);
+  const usd = (v) => "$" + Math.round(v).toLocaleString("en-US");
+  const qty = (k) => Number($(`[data-pk-qty="${k}"]`)?.value) || 1;
+  const show = (key) => {
+    pk.querySelectorAll("[data-pk-show]").forEach((b) => b.classList.toggle("is-active", b.dataset.pkShow === key));
+    pk.querySelectorAll("[data-pk-panel]").forEach((el) => { el.hidden = el.dataset.pkPanel !== key; });
+  };
+  const render = () => {
+    let month = 0, once = 0, monthTbd = false, onceTbd = false, quote = false, any = false;
+    const rows = [], picked = [];
+    for (const p of data.products) {
+      const sw = pk.querySelector(`[data-pk-switch="${p.key}"]`);
+      sw.classList.toggle("on", !!on[p.key]);
+      sw.setAttribute("aria-checked", on[p.key] ? "true" : "false");
+      const btn = pk.querySelector(`[data-pk-add="${p.key}"]`);
+      btn.classList.toggle("is-added", !!on[p.key]);
+      btn.querySelector("span").textContent = on[p.key] ? "Added" : "Add to selection";
+      if (!on[p.key]) continue;
+      any = true;
+      picked.push(p.name);
+      let sub, shown;
+      if (p.quote) {
+        quote = true;
+        sub = $('[data-pk-opt="insurance"]').value;
+        shown = "By quote";
+      } else {
+        const n = p.qty ? qty(p.key) : 1;
+        const sel = $(`[data-pk-qty="${p.key}"]`);
+        sub = sel ? sel.selectedOptions[0].textContent : p.unit;
+        const each = P[p.price];
+        if (each == null) { shown = TBD; if (p.once) onceTbd = true; else monthTbd = true; }
+        else { const amt = each * n; shown = usd(amt) + (p.once ? "" : "<small>/mo</small>"); if (p.once) once += amt; else month += amt; }
+        if (p.once) sub += ", one time";
+      }
+      rows.push(`<li><span><b>${p.name}</b><small>${sub}</small></span><span class="mono">${shown}</span></li>`);
+    }
+    $("[data-pk-empty]").hidden = any;
+    $("[data-pk-totalbox]").hidden = !any;
+    $("[data-pk-lines]").innerHTML = rows.join("");
+    const hasMonthly = data.products.some((p) => on[p.key] && !p.once && !p.quote);
+    const total = $("[data-pk-total]"), unit = $(".pk-total-unit");
+    if (hasMonthly) { total.innerHTML = monthTbd ? TBD : usd(month); unit.textContent = "a month"; }
+    else if (once || onceTbd) { total.innerHTML = onceTbd ? TBD : usd(once); unit.textContent = "one time"; }
+    else { total.textContent = "By quote"; unit.textContent = ""; }
+    const notes = [];
+    if (hasMonthly) notes.push("Billed monthly");
+    if (hasMonthly && (once || onceTbd)) notes.push(`plus ${onceTbd ? TBD : usd(once)} one time for AI Pentesting`);
+    if (quote && (hasMonthly || once || onceTbd)) notes.push("plus insurance, by quote");
+    $("[data-pk-note]").innerHTML = notes.join(", ");
+    const cta = $("[data-pk-cta]");
+    cta.dataset.products = picked.join(",");
+    cta.textContent = picked.length === 1 && picked[0] === "AI Pentesting" ? "Book the pentest" : "Get started";
+  };
+  pk.addEventListener("click", (e) => {
+    const sw = e.target.closest("[data-pk-switch]");
+    const item = e.target.closest("[data-pk-show]");
+    const add = e.target.closest("[data-pk-add]");
+    if (sw) on[sw.dataset.pkSwitch] = !on[sw.dataset.pkSwitch];
+    if (item) show(item.dataset.pkShow);
+    if (add) on[add.dataset.pkAdd] = !on[add.dataset.pkAdd];
+    if (sw || add) render();
+  });
+  pk.addEventListener("change", (e) => {
+    // Changing how many, or the insurance limit, adds that product.
+    const k = e.target.dataset.pkQty || (e.target.dataset.pkOpt && "insurance");
+    if (k) on[k] = true;
+    render();
+  });
+  render();
 }
