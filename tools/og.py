@@ -13,7 +13,7 @@ for page in sorted([*ROOT.glob("*.html"), *ROOT.glob("blog/*.html"), *ROOT.glob(
     if page.name in SKIP:
         continue
     m = re.search(r"<h1[^>]*>(.*?)</h1>", page.read_text(), re.S)
-    h1 = re.sub(r"\s+", " ", m.group(1)).strip() if m else "Cyber cover with <span>security built in</span>"
+    h1 = re.sub(r"\s+", " ", m.group(1)).strip() if m else "Cybersecurity with <span>insurance built in</span>"
     url = (ROOT / "tools/social/social.html").as_uri() + "?a=page-og&h=" + urllib.parse.quote(h1)
     rel = page.relative_to(ROOT).with_suffix(".png")
     target = out / rel

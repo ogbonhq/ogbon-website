@@ -38,7 +38,7 @@ PRIVACY = [
         "When you ask for a free security report:",
         [
             "Your company domain, work email, number of staff, industry and country.",
-            "Information about your domain that is already public, such as DNS and email settings, websites and "
+            "Information about your domain that is already public, such as DNS and email settings, web apps and "
             "services open to the internet, public code, and staff email addresses that appear in public data leaks.",
         ],
         "When your company uses Ogbon:",
@@ -160,15 +160,18 @@ TERMS = [
         "paid.",
     ]),
     ("Cover", [
-        "Ogbon is not an insurer, and the cover in your plan is not an insurance policy. It is a warranty from " + ENTITY + ": "
-        "if a covered attack gets through while you're protected, we pay for the loss up to your "
+        "Ogbon is not an insurer. The refund guarantee in every plan, and Ogbon insurance if you add it, are warranties "
+        "from " + ENTITY + ", not insurance policies. Under the refund guarantee, if an attacker gets through we refund "
+        "the platform fees you paid in the 12 months before. Under Ogbon insurance, we pay for the loss up to your "
         "plan's limit. For customers in Africa, our obligations under the warranty are backed by Casava, an insurer "
         "licensed by the National Insurance Commission (NAICOM) in Nigeria. For customers in the US and UK, they will "
         "be backed by insurers licensed in those countries. Your Ogbon agreement sets out what is covered, the limits, "
         "the currency, the excess and the "
         "exclusions. You'll get the full warranty terms before you sign.",
-        "To stay covered, keep the six basics in place, fix critical issues by their due date or agree a new date with "
-        "us before it passes, and report incidents to us within 72 hours.",
+        "The refund guarantee and Ogbon insurance start only once Ogbon is installed across all your systems, you've "
+        "fixed what our checks found and your security score reaches 80 out of 100. To stay protected, "
+        "keep your score at 80 or above, keep the six basics in place, fix new issues by their due date or agree a new "
+        "date with us before it passes, and report incidents to us within 72 hours.",
     ]),
     ("Connecting your tools", [
         "When you connect your cloud accounts, code or other systems, you give us read-only access to them. Only connect "
@@ -192,19 +195,19 @@ TERMS = [
     ]),
     ("What we promise, and what we can't", [
         "We provide Ogbon with reasonable skill and care. No security service can stop every attack. Monitoring, the "
-        "fix list and ogbon-1 lower your risk, and your cover pays for covered losses, but we can't promise that you "
+        "fix list and ogbon-1 lower your risk, and the refund guarantee and insurance pay out as their terms say, but we can't promise that you "
         "won't be attacked.",
     ]),
     ("Confidentiality", [
         "We keep your company's information confidential and use it only to provide Ogbon. You keep confidential "
-        "anything we share with you that isn't public, including the terms of your cover.",
+        "anything we share with you that isn't public, including the terms of your refund guarantee and insurance.",
     ]),
     ("Ownership", [
         "We own Ogbon, including our software, models and reports. You own your data and your code, and you let us "
         "use them only to provide Ogbon to you. How we handle personal data is set out in our privacy policy.",
     ]),
     ("Limits on our liability", [
-        "Payments for covered losses are made under your cover agreement, not these terms. Apart from those, our total "
+        "Refunds under the refund guarantee and payments for covered losses under Ogbon insurance are made under those terms, not these. Apart from those, our total "
         "liability to you in any 12 months is limited to the fees you paid us in those 12 months, and we are not "
         "liable for indirect losses such as lost profit or reputation. Nothing in these terms limits liability that "
         "the law doesn't allow us to limit.",

@@ -78,8 +78,8 @@ if (dd) {
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && dd.classList.contains("is-open")) { setDd(false); btn.focus(); } });
 }
 
-// Amounts are set in US dollars ([data-usd]) and shown in the visitor's own currency: pounds in the UK,
-// naira in Nigeria, US dollars everywhere else.
+// Amounts are set in US dollars ([data-usd]). showCurrency can show them in pounds or naira, but pickCurrency
+// below keeps every visitor on US dollars.
 const RATES = { USD: { sign: "$", rate: 1 }, GBP: { sign: "£", rate: 0.8 }, NGN: { sign: "₦", rate: 1500 } };
 const short = (v) => {
   for (const [div, suf] of [[1e9, "bn"], [1e6, "m"], [1e3, "k"]]) {
@@ -104,12 +104,9 @@ const store = {
 let timeZone = "";
 try { timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch {}
 const TZ_COUNTRY = { "Africa/Lagos": "NG", "Europe/London": "GB" };
-const pickCurrency = () => {
-  const country = store.get("ogbon-country") || TZ_COUNTRY[timeZone] || "";
-  const cur = { NG: "NGN", GB: "GBP" }[country] || "USD";
-  // Naira only on the Africa version, so the US/UK version never shows ₦ (a forced ?region=global included).
-  return cur === "NGN" && document.documentElement.dataset.region === "global" ? "USD" : cur;
-};
+// Ogbon prices in US dollars for every country, so every visitor sees dollars. Switch this back to the
+// visitor's country (TZ_COUNTRY and the stored country) to show pounds or naira again.
+const pickCurrency = () => "USD";
 showCurrency(pickCurrency());
 
 // Region: visitors in Africa see Casava, naira and African regulators; everyone else sees the US/UK version.
@@ -143,4 +140,95 @@ if (forced === "africa" || forced === "global") {
       setRegion(AFRICA.has(cc) ? "africa" : "global");
     })
     .catch(() => {});
+}
+
+// Pricing request: buttons with [data-pricing="Plan"] open a three-step form in a dialog, with that plan picked
+// (and insurance or an add-on ticked when the button says so). It sends to Formspree like the report form.
+const pm = document.getElementById("pricing-modal");
+if (pm && typeof pm.showModal === "function") {
+  const form = pm.querySelector("#pricing-form");
+  const done = pm.querySelector(".modal-done");
+  const panes = [...form.querySelectorAll(".modal-pane")];
+  const bars = [...pm.querySelectorAll(".modal-bar span")];
+  const stepNum = pm.querySelector("[data-step-num]");
+  const error = form.querySelector(".form-error");
+  const submit = form.querySelector("button[type=submit]");
+  let step = 1;
+  const show = (n) => {
+    step = n;
+    panes.forEach((p, i) => { p.hidden = i !== n - 1; });
+    bars.forEach((b, i) => b.classList.toggle("is-done", i < n));
+    stepNum.textContent = String(n);
+    const first = panes[n - 1].querySelector("input:not([type=checkbox]), select");
+    if (first) first.focus();
+  };
+  const clearError = (field) => {
+    const box = field.closest(".field");
+    box.classList.remove("is-invalid");
+    const msg = box.querySelector(".field-error");
+    if (msg) msg.remove();
+  };
+  const valid = (pane) => {
+    let firstBad = null;
+    pane.querySelectorAll("input[required], select[required]").forEach((f) => {
+      clearError(f);
+      if (f.checkValidity()) return;
+      const box = f.closest(".field");
+      box.classList.add("is-invalid");
+      const msg = document.createElement("p");
+      msg.className = "field-error";
+      msg.textContent = f.type === "email" && f.value ? "Enter a valid email address." : "Please fill this in.";
+      box.appendChild(msg);
+      firstBad = firstBad || f;
+    });
+    if (firstBad) firstBad.focus();
+    return !firstBad;
+  };
+  form.addEventListener("input", (e) => { if (e.target.closest(".field")) clearError(e.target); });
+  form.addEventListener("change", (e) => { if (e.target.closest(".field")) clearError(e.target); });
+  form.querySelectorAll("[data-next]").forEach((b) => b.addEventListener("click", () => { if (valid(panes[step - 1])) show(step + 1); }));
+  form.querySelectorAll("[data-back]").forEach((b) => b.addEventListener("click", () => show(step - 1)));
+  // Enter in a field moves to the next step instead of sending the form early.
+  form.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && step < 3 && e.target.matches("input")) {
+      e.preventDefault();
+      if (valid(panes[step - 1])) show(step + 1);
+    }
+  });
+  const close = () => pm.close();
+  pm.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", close));
+  pm.addEventListener("click", (e) => { if (e.target === pm) close(); });
+  pm.addEventListener("close", () => document.body.classList.remove("modal-open"));
+  document.querySelectorAll("[data-pricing]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (!done.hidden) { done.hidden = true; form.hidden = false; form.reset(); }
+      form.plan.value = btn.dataset.pricing;
+      form.insurance.checked = btn.hasAttribute("data-insurance");
+      form.querySelectorAll("[name=addons]").forEach((c) => { c.checked = c.value === btn.dataset.addon; });
+      error.hidden = true;
+      pm.showModal();
+      document.body.classList.add("modal-open");
+      show(1);
+    });
+  });
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!valid(panes[2])) return;
+    error.hidden = true;
+    submit.disabled = true;
+    submit.textContent = "Sending...";
+    try {
+      const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+      if (!res.ok) throw new Error(String(res.status));
+      done.querySelector("[data-done-text]").textContent = `Our team will email your pricing to ${form.email.value}. If you have questions, write to ${CONTACT_EMAIL}.`;
+      form.hidden = true;
+      done.hidden = false;
+      done.querySelector(".btn").focus();
+    } catch {
+      error.hidden = false;
+    } finally {
+      submit.disabled = false;
+      submit.textContent = "Get pricing";
+    }
+  });
 }

@@ -11,11 +11,11 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
 import pixel  # noqa: E402
-CSS_V = "20261130-4"
-JS_V = "20261130-2"
-OG_V = "12"
+CSS_V = "20261201-4"
+JS_V = "20261201-1"
+OG_V = "13"
 SITE = "https://ogbon.com"
-TAGLINE = "Cyber cover with security built in."
+TAGLINE = "Cybersecurity with insurance built in."
 
 LOGO = (ROOT / "tools/partials/logo.svg").read_text().strip()
 SOCIAL = (ROOT / "tools/partials/social.html").read_text().strip()
@@ -50,8 +50,8 @@ def short_usd(v):
 
 
 def money(usd, full=False, ngn=None):
-    """An amount set in US dollars. script.js shows it in the visitor's own currency (GBP in the UK, NGN in
-    Nigeria). Naira amounts are set separately (ngn), not converted: Nigerian plans keep their own limits."""
+    """An amount set in US dollars, shown in US dollars to every visitor. script.js can still show pounds or
+    naira (ngn is the separate naira amount) if pickCurrency is switched back."""
     text = f"${usd:,.0f}" if full else short_usd(usd)
     fmt = ' data-fmt="full"' if full else ""
     naira = f' data-ngn="{ngn:g}"' if ngn else ""
@@ -72,27 +72,27 @@ PRODUCTS = [
     ("/pentesting#attack-surface", "Attack surface management", "Find every system you expose"),
     ("/pentesting#active-offense", "Active offense", "Testing that never stops"),
     ("/cctv", "CCTV for cyberattacks", "Replay every attack and pentest"),
-    ("/cover", "Cover", "We pay if an attack gets through"),
+    ("/cover", "Insurance", "A refund, or cover, if an attack gets through"),
 ]
 FOOTER = [
-    ("Product", [("/pentesting", "Penetration testing"), ("/cctv", "CCTV for cyberattacks"), ("/ogbon-1", "Security LLM"), ("/cover", "Cover"), ("/how-it-works", "How it works"), ("/pricing", "Pricing")]),
+    ("Product", [("/pentesting", "Penetration testing"), ("/cctv", "CCTV for cyberattacks"), ("/ogbon-1", "Security LLM"), ("/cover", "Insurance"), ("/how-it-works", "How it works"), ("/pricing", "Pricing")]),
     ("Company", [("/about", "About"), ("/blog", "Blog"), ("/newsroom", "Newsroom"), ("/report", "Free security report"), ("/incident", "Under attack?")]),
     ("Legal", [("/cover-terms", "Cover terms"), ("/privacy", "Privacy"), ("/terms", "Terms")]),
 ]
 LEGAL_AFRICA = (
-    "Ogbon is not an insurer, and the cover in Ogbon plans is not an insurance policy. It is a warranty from "
-    "Ogbon Technology Solutions. For customers in Africa, the warranty is backed by Casava, an insurer licensed by the "
+    "Ogbon is not an insurer. Ogbon insurance and the refund guarantee are warranties from "
+    "Ogbon Technology Solutions, not insurance policies. For customers in Africa, Ogbon insurance is backed by Casava, an insurer licensed by the "
     "National Insurance Commission (NAICOM) in Nigeria. Terms, limits and exclusions apply."
 )
 LEGAL_GLOBAL = (
-    "Ogbon is not an insurer, and the cover in Ogbon plans is not an insurance policy. It is a warranty from "
-    "Ogbon Inc. In the US and UK, it will be backed by insurers licensed in those countries. "
+    "Ogbon is not an insurer. Ogbon insurance and the refund guarantee are warranties from "
+    "Ogbon Inc, not insurance policies. In the US and UK, Ogbon insurance will be backed by insurers licensed in those countries. "
     "Terms, limits and exclusions apply."
 )
 # Disclaimers under the warranty one, the way insurance and fintech companies close their footers.
 LEGAL_SERVICES = (
     "Ogbon's scans, pentests, monitoring and ogbon-1 help you find and fix weaknesses, but no security service can "
-    "find every weakness or stop every attack. Findings, scores and estimates of money at risk reflect what we could "
+    "find every weakness or stop every attack. Findings, scores and estimates of money and data at risk reflect what we could "
     "see at the time of each check, and are not a guarantee. We only run active tests on systems whose owner has "
     "verified them with us."
 )
@@ -267,36 +267,40 @@ def cta(head="Start with a free security report",
 # ---------------------------------------------------------------- Home
 FAQ = [
     ("Is Ogbon an insurance company?",
-     "No. Ogbon is a cybersecurity company. The cover in every plan is a warranty from Ogbon: if an attack gets through while you're protected, we pay for the loss, up to your plan's limit. We manage your claim with you from start to finish."),
-    ("Is the cover an insurance policy?",
+     "No. Ogbon is a cybersecurity company with insurance built in. If an attacker gets through, we refund the platform fees you paid in the 12 months before. If you add insurance, we also pay for the loss, up to your limit, and manage your claim with you from start to finish."),
+    ("What is the refund guarantee?",
+     "It comes with every plan. If an attacker gets through while you're on Ogbon, we refund the platform fees you paid in the 12 months before the attack. It starts once Ogbon is installed across all your systems, you've fixed what our checks found and your security score reaches 80 out of 100. It stays on while your score stays there."),
+    ("Do I need insurance as well?",
+     "It depends on what an attack could cost you. The refund gives back what you paid us. Insurance pays for stolen money, data breach costs and fines where the law allows, and getting back to work. Your free security report shows what an attack could cost, so you can decide."),
+    ("Is Ogbon's insurance an insurance policy?",
      ("No. It's a warranty from Ogbon, backed by Casava, an insurer licensed by NAICOM in Nigeria. You'll get the full warranty terms before you sign.",
       "No. It's a warranty from Ogbon. In the US and UK it will be backed by insurers licensed in each country. You'll get the full warranty terms before you sign.")),
     ("Which countries does Ogbon work in?",
-     ("The US, the UK and across Africa. Security work, ogbon-1 and incident response are the same everywhere. Cover for customers in Africa is backed by Casava.",
-      "The US and the UK. Security work, ogbon-1 and incident response start straight away. Cover will be backed by insurers licensed in each country. Contact sales for start dates.")),
+     ("The US, the UK and across Africa. Security work, ogbon-1 and incident response are the same everywhere. Insurance for customers in Africa is backed by Casava.",
+      "The US and the UK. Security work, ogbon-1, incident response and the refund guarantee start straight away. Insurance will be backed by insurers licensed in each country. Contact sales for start dates.")),
     ("Do you install anything on our laptops?",
-     "Only if you turn on endpoint protection for laptops and servers. Everything else connects read-only to your websites, apps, APIs, cloud and internal systems."),
+     "Only if you turn on endpoint protection for laptops and servers. Everything else connects read-only to your web and mobile apps, APIs, cloud and internal systems."),
     ("What data can Ogbon see?",
      "Configuration and access settings from the cloud accounts and systems you connect, and the code repositories you choose. We don't read emails, chats or documents. Access is read-only and you can disconnect at any time."),
     ("What is CCTV for cyberattacks?",
      "Ogbon records what happens across your systems and every pentest we run, and keeps the recording where an attacker can't change it. If something goes wrong, you and our responders can replay exactly what happened, step by step."),
     ("How long does setup take?",
-     "About an hour of your IT team's time. Most companies are covered within a week."),
+     "Connecting your systems takes about an hour of your IT team's time. Your refund guarantee and insurance start once you've fixed what our checks found and your security score reaches 80 out of 100. How long that takes depends on how much there is to fix."),
     ("What is ogbon-1?",
      "ogbon-1 is Ogbon's own 30B security model. It finds and fixes security problems across your code, cloud and systems. Your engineering and IT teams use it through Ogbon Harness or the Ogbon API, and it's included in every plan."),
     ("Can we keep our code on our own servers?",
      "Yes. ogbon-1 runs on a single GPU, so you can host it yourself and your code never leaves your network. We never use customer code to train our models."),
     ("Do you cover money stolen through hacked accounts or leaked API keys?",
-     "Yes, up to your plan's limit, on every plan."),
+     "Yes, if you add insurance, up to your limit."),
     ("What if we can't fix something in time?",
-     "Tell us before the due date and we'll agree a new date or another fix. Your cover is only affected if a critical issue is left open past its due date without telling us."),
+     "Tell us before the due date and we'll agree a new date or another fix. Your refund guarantee and insurance are only affected if a critical issue is left open past its due date without telling us."),
     ("Which currencies do you work in?",
-     ("US dollars, pounds sterling and naira. Your plan, cover limits and reports are set in the currency you choose.",
-      "US dollars and pounds sterling. Your plan, cover limits and reports are set in the currency you choose.")),
+     ("US dollars, pounds sterling and naira. Your plan, insurance limits and reports are set in the currency you choose.",
+      "US dollars and pounds sterling. Your plan, insurance limits and reports are set in the currency you choose.")),
     ("How quickly are claims paid?",
-     f"Small, clear claims are paid the same day: incident response costs, and confirmed losses up to {money(5_000, True, 500_000)}. For larger claims we decide within 15 working days of getting all documents, and pay within 5 working days of approval. People decide every claim, and a person explains any refusal in writing."),
+     f"With insurance, small, clear claims are paid the same day: incident response costs, and confirmed losses up to {money(5_000, True, 500_000)}. For larger claims we decide within 15 working days of getting all documents, and pay within 5 working days of approval. People decide every claim, and a person explains any refusal in writing."),
     ("What is the security giveback?",
-     "If the part of your price that pays for cover isn't used for claims during the year, we give 10% of it back as extra pentests, fixes or a discount at renewal. We earn more when you stay safe, so we have no reason to refuse a fair claim."),
+     "If you have insurance and the part of your price that pays for it isn't used for claims during the year, we give 10% of it back as extra pentests, fixes or a discount at renewal. We earn more when you stay safe, so we have no reason to refuse a fair claim."),
     ("Does Ogbon help with compliance?",
      ("Yes. Growth and Scale plans include audit evidence mapped to SOC 2, ISO 27001, PCI DSS, GDPR and UK GDPR, the Nigeria Data Protection Act and the CBN risk-based cybersecurity framework.",
       "Yes. Growth and Scale plans include audit evidence mapped to SOC 2, ISO 27001, PCI DSS, GDPR and UK GDPR.")),
@@ -319,8 +323,8 @@ faq_ld = ",\n".join(
 home = f"""    <div class="frame">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-main">
-          <h1 id="hero-title">Cyber cover with <span>security&nbsp;built&nbsp;in</span></h1>
-          <p class="hero-sub">If an attacker gets through, we pay for the loss. To stop that happening, we check your websites, apps, APIs and cloud <br class="br-wide">every day and show your team what&nbsp;to&nbsp;fix.</p>
+          <h1 id="hero-title">Cybersecurity with <span>insurance&nbsp;built&nbsp;in</span></h1>
+          <p class="hero-sub">We check your web and mobile apps, APIs and cloud every day and help your team fix what we find. If an attacker still gets through, we refund your platform fees, or pay for the loss if you add&nbsp;insurance.</p>
           <div class="hero-actions">
             <a class="btn btn-light" href="/report">Get free security report</a>
             <a class="btn btn-ghost-light" data-email="Sales" href="#contact">Contact sales</a>
@@ -329,16 +333,16 @@ home = f"""    <div class="frame">
         </div>
         <div class="hero-side">
           <figure class="dash" aria-label="Example Ogbon dashboard">
-            <div class="dash-top"><span class="dash-domain">yourcompany.com</span><span class="status status-ok">Cover active</span></div>
+            <div class="dash-top"><span class="dash-domain">yourcompany.com</span><span class="status status-ok">Protected</span></div>
             <div class="dash-stats">
-              <div class="dash-stat"><p>Security score</p><b>72 / 100</b></div>
-              <div class="dash-stat"><p>Covered up to</p><b>{money(1_000_000, ngn=75_000_000)}</b></div>
+              <div class="dash-stat"><p>Security score</p><b>84 / 100</b></div>
+              <div class="dash-stat"><p>Insured up to</p><b>{money(1_000_000, ngn=75_000_000)}</b></div>
             </div>
             <div class="dash-list">
               <p>Today's checks</p>
               <ul>
-                <li><span>Website<small>Admin page open to the internet</small></span><span class="status status-warn">Fix</span></li>
-                <li><span>App<small>Access check missing on 1 endpoint</small></span><span class="status status-bad">Critical</span></li>
+                <li><span>Web app<small>Admin page open to the internet</small></span><span class="status status-warn">Fix</span></li>
+                <li><span>Mobile app<small>Access check missing on 1 endpoint</small></span><span class="status status-bad">Critical</span></li>
                 <li><span>API<small>Partner API returns full account records</small></span><span class="status status-warn">Fix</span></li>
                 <li><span>Cloud<small>3 accounts checked</small></span><span class="status status-ok">OK</span></li>
                 <li><span>Code<small>12 repositories checked</small></span><span class="status status-ok">OK</span></li>
@@ -370,14 +374,14 @@ home = f"""    <div class="frame">
     <section class="section section-tight" id="product" aria-labelledby="product-title">
       <div class="wrap">
         <div class="head">
-          <h2 class="h2" id="product-title">Everything you need to protect your organisation, <span class="nowrap">from website to code</span></h2>
+          <h2 class="h2" id="product-title">Everything you need to protect your organisation, <span class="nowrap">from app to code</span></h2>
         </div>
         <div class="cards">
-          <article class="card card-illus">{art("checks")}<h3>Daily checks</h3><p>Ogbon checks your websites, apps, APIs, cloud accounts and internal systems every day, from the outside like an attacker and from the inside with read-only&nbsp;access.</p></article>
+          <article class="card card-illus">{art("checks")}<h3>Daily checks</h3><p>Ogbon checks your web and mobile apps, APIs, cloud accounts and internal systems every day, from the outside like an attacker and from the inside with read-only&nbsp;access.</p></article>
           <article class="card card-illus">{art("score")}<h3>Security score</h3><p>One score for your whole organisation, updated every day. It goes up as your team fixes issues, and organisations that fix more pay less at&nbsp;renewal.</p></article>
           <article class="card card-illus">{art("fixlist")}<h3>Fix list</h3><p>We rank what needs fixing by how much money it puts at risk, and give your team clear steps for each&nbsp;item.</p></article>
           <article class="card card-illus">{art("response")}<h3>Incident response</h3><p>Report a problem {region("on WhatsApp", "by email")} or from your dashboard at any time. A responder calls you back within an&nbsp;hour.</p></article>
-          <article class="card card-illus">{art("cover")}<h3>Cover</h3><p>If an attack gets through while you're protected, we pay for the money lost, the investigation and the cost of getting back to&nbsp;work.</p></article>
+          <article class="card card-illus">{art("cover")}<h3>Refund or insurance</h3><p>If an attacker gets through, we refund 12 months of platform fees. Add insurance and we pay for stolen money, data breach costs and fines where the law allows, and getting back to&nbsp;work.</p></article>
           <article class="card card-illus">{art("model")}<h3>ogbon-1 security model</h3><p>Your engineering and IT teams get ogbon-1, our 30B security model. It finds and fixes gaps across your laptops, code, cloud and&nbsp;systems.</p><a class="link" href="/ogbon-1">About ogbon-1 {icon("arrow")}</a></article>
         </div>
       </div>
@@ -421,14 +425,14 @@ home = f"""    <div class="frame">
       <div class="wrap split">
         <div class="panel panel-pink">
           <ul class="flow" aria-label="How cover works">
-            <li><span class="badge">{icon("monitor")}</span><span>Daily checks<small>Websites, apps, APIs, cloud and internal systems</small></span></li>
+            <li><span class="badge">{icon("monitor")}</span><span>Daily checks<small>Web and mobile apps, APIs, cloud and internal systems</small></span></li>
             <li><span class="badge badge-blue">{icon("code")}</span><span>Every change reviewed<small>ogbon-1 on each pull request</small></span></li>
             <li><span class="badge badge-pink">{icon("phone")}</span><span>Responder on the line<small>Within an hour of your report</small></span></li>
             <li><span class="badge badge-lilac">{icon("money")}</span><span>Loss paid<small>Small, clear claims the same day</small></span></li>
           </ul>
         </div>
         <div>
-          <h2 class="h2" id="covered-title">What the cover <span>pays&nbsp;for</span></h2>
+          <h2 class="h2" id="covered-title">What insurance <span>pays&nbsp;for</span></h2>
           <ul class="checks">
             <li><span class="tick">{icon("check")}</span>Money stolen after attackers take over your accounts, systems or API keys</li>
             <li><span class="tick">{icon("check")}</span>Ransomware investigation and recovery</li>
@@ -447,16 +451,16 @@ home = f"""    <div class="frame">
         <div class="cards">
           <article class="card">
             <span class="badge badge-lilac">{icon("money")}</span>
-            <h2 class="h2" id="who-title" style="margin-top:18px">Built for businesses that run online</h2>
-            <p class="lead">Ogbon is for any business that would lose money if its website, app or systems were attacked: software companies, online shops, marketplaces, fintechs, and healthcare and logistics companies, in {region("the US, the UK and across&nbsp;Africa", "the US and the&nbsp;UK")}.</p>
+            <h2 class="h2" id="who-title" style="margin-top:18px">Built for anyone who holds money or&nbsp;data</h2>
+            <p class="lead">Ogbon is for organisations where an attack means stolen money, or fines for leaked data: banks, fintechs, payment companies and lenders, insurers, government agencies, hospitals, and telecoms and energy companies, in {region("the US, the UK and across&nbsp;Africa", "the US and the&nbsp;UK")}.</p>
             <ul class="tags" aria-label="Who uses Ogbon">
-              <li>Software and SaaS</li><li>E-commerce</li><li>Marketplaces</li><li>Fintech</li><li>Healthcare</li><li>Logistics</li>
+              <li>Banks and fintech</li><li>Payments and lending</li><li>Insurance</li><li>Government</li><li>Healthcare</li><li>Telecoms and energy</li>
             </ul>
           </article>
           <article class="card">
             <span class="badge badge-pink">{icon("shield")}</span>
-            <h2 class="h2" style="margin-top:18px">Priced on how secure you are</h2>
-            <p class="lead">Insurers usually price cyber cover from a yearly questionnaire. We check your systems every day, so your price reflects how you're really set up. Fix more, and you pay less at renewal. If you don't claim, part of your cover money comes back as security&nbsp;work.</p>
+            <h2 class="h2" style="margin-top:18px">Insurance priced on how secure you are</h2>
+            <p class="lead">Insurers usually price cyber insurance from a yearly questionnaire. We check your systems every day, so your price reflects how you're really set up. Fix more, and you pay less at renewal. If you don't claim, part of your insurance money comes back as security&nbsp;work.</p>
           </article>
         </div>
       </div>
@@ -527,6 +531,16 @@ home_ld = f"""
   }}
   </script>"""
 
+# Choices shared by the report form and the pricing request.
+STAFF_OPTS = "".join(f"<option>{o}</option>" for o in ["Under 20", "20 to 50", "51 to 200", "201 to 500", "More than 500"])
+INDUSTRY_OPTS = "".join(f"<option>{o}</option>" for o in ["Bank or fintech", "Payments or lending", "Insurance", "Government", "Healthcare", "Telecoms", "Energy or utilities", "Other"])
+COUNTRY_OPTS = "".join(
+    f'<option class="r-africa">{o}</option>' if africa else f"<option>{o}</option>"
+    for o, africa in [("United States", 0), ("United Kingdom", 0), ("Nigeria", 1), ("Kenya", 1), ("South Africa", 1), ("Ghana", 1), ("Another country in Africa", 1), ("Somewhere else", 0)]
+)
+CHOOSE = '<option value="" disabled selected>Choose</option>'
+STAFF_OPTS, INDUSTRY_OPTS, COUNTRY_OPTS = (CHOOSE + o for o in (STAFF_OPTS, INDUSTRY_OPTS, COUNTRY_OPTS))
+
 # ---------------------------------------------------------------- Free security report
 report = f"""    <div class="frame">
       <section class="page-hero" aria-labelledby="page-title">
@@ -554,41 +568,20 @@ report = f"""    <div class="frame">
             <div class="field">
               <label for="f-staff">Number of staff</label>
               <select id="f-staff" name="staff" required>
-                <option value="" disabled selected>Choose</option>
-                <option>Under 20</option>
-                <option>20 to 50</option>
-                <option>51 to 200</option>
-                <option>201 to 500</option>
-                <option>More than 500</option>
+{STAFF_OPTS}
               </select>
             </div>
             <div class="field">
               <label for="f-industry">Industry</label>
               <select id="f-industry" name="industry" required>
-                <option value="" disabled selected>Choose</option>
-                <option>Software or SaaS</option>
-                <option>E-commerce</option>
-                <option>Marketplace</option>
-                <option>Fintech</option>
-                <option>Healthcare</option>
-                <option>Logistics</option>
-                <option>Media</option>
-                <option>Other</option>
+{INDUSTRY_OPTS}
               </select>
             </div>
           </div>
           <div class="field">
             <label for="f-country">Country</label>
             <select id="f-country" name="country" required>
-              <option value="" disabled selected>Choose</option>
-              <option>United States</option>
-              <option>United Kingdom</option>
-              <option class="r-africa">Nigeria</option>
-              <option class="r-africa">Kenya</option>
-              <option class="r-africa">South Africa</option>
-              <option class="r-africa">Ghana</option>
-              <option class="r-africa">Another country in Africa</option>
-              <option>Somewhere else</option>
+{COUNTRY_OPTS}
             </select>
           </div>
           <button class="btn btn-primary" type="submit">Get my report</button>
@@ -659,13 +652,13 @@ results = f"""    <div class="frame">
 # ---------------------------------------------------------------- How it works
 steps = [
     ("Get your free security report", "Tell us your company domain. We check what attackers can see from outside and show you your biggest risks and what they could cost&nbsp;you. Your report comes with a price. On Starter and Growth you can sign up online straight away, or talk it through with our&nbsp;team."),
-    ("Connect your systems", "Connect your cloud accounts on AWS, Google Cloud or Azure, your code, and the internal systems you want covered, with read-only access. Install the Ogbon app on staff laptops, on Mac or Windows. Setup takes about an&nbsp;hour."),
-    ("Fix what matters", "Ogbon lists the fixes that protect the most money. ogbon-1 prepares each fix, from a cloud setting to a code change, and your team approves it. Your score updates as you&nbsp;go."),
-    ("Get covered", "Once the basics are in place, including two-step login on admin accounts, payment approvals and backups, your cover starts the next&nbsp;day."),
+    ("Connect your systems", "Connect your cloud accounts on AWS, Google Cloud or Azure, your code and all your internal systems, with read-only access. Install the Ogbon app on staff laptops, on Mac or Windows. Setup takes about an&nbsp;hour."),
+    ("Fix what matters", "Ogbon lists first the fixes that stop attackers stealing money or leaking data you could be fined for. ogbon-1 prepares each fix, from a cloud setting to a code change, and your team approves it. Your score updates as you&nbsp;go."),
+    ("Get protected", "Your refund guarantee, and your insurance if you added it, start once Ogbon is installed across all your systems, you've fixed what our checks found and your security score reaches 80 out of 100. They stay on while your score stays&nbsp;there."),
     ("We keep watch", "Ogbon checks your systems every day and spots attacks as they happen. Report a problem " + region("on WhatsApp", "by email") + " or from your dashboard at any time. A responder calls back within an hour, and we handle your&nbsp;claim."),
 ]
 steps_html = "\n".join(
-    f"""          <li class="step"><span class="step-num">{i}</span><div><h2>{h}</h2><p>{p}</p></div></li>"""
+    f"""          <li class="step"><span class="step-num">{i}</span><div><h2>{h}</h2><p>{tbd(p)}</p></div></li>"""
     for i, (h, p) in enumerate(steps, 1)
 )
 how = f"""    <div class="frame">
@@ -737,7 +730,7 @@ rows_html = "\n".join(f"              <tr><th scope=\"row\">{a}</th><td>{b}</td>
 excl = [
     "Losses caused by a critical issue we flagged that wasn't fixed by its due date",
     "Fraud carried out or approved by an owner or director",
-    "Attacks that started before your cover began",
+    "Attacks that started before your protection started",
     "War, and outages of national power, telecoms or internet networks",
     "Fines the law doesn't allow to be insured",
     "Lost, stolen or damaged devices",
@@ -745,7 +738,7 @@ excl = [
 ]
 excl_html = "\n".join(f'            <li><span class="tick tick-x">{icon("x")}</span>{e}</li>' for e in excl)
 basics = [
-    "Ogbon is connected to your websites, apps, APIs, cloud and code",
+    "Ogbon is connected to your web and mobile apps, APIs, cloud and code",
     "Two-step login is on for all admin and cloud accounts",
     "No critical issue is left open past its due date",
     "Payments above your set limit need two approvals",
@@ -756,16 +749,38 @@ basics_html = "\n".join(f"          <li>{b}</li>" for b in basics)
 cover = f"""    <div class="frame">
       <section class="page-hero" aria-labelledby="page-title">
         <div class="wrap">
-          <h1 id="page-title">Cyber cover, included in <span>every&nbsp;plan</span></h1>
-          <p>If an attack gets through while you're protected by Ogbon, we pay for the loss. Cover is a warranty from Ogbon, backed by a licensed insurer in each&nbsp;country.</p>
+          <h1 id="page-title">If an attacker gets through, <span>we&nbsp;pay</span></h1>
+          <p>Every plan comes with our refund guarantee. Add insurance and we also pay for stolen money, data breach costs and fines where the law allows, and getting back to&nbsp;work.</p>
           {BACKED.format(cls=" backed-pill")}
         </div>
       </section>
     </div>
 
+    <section class="section" aria-labelledby="folds-title">
+      <div class="wrap">
+        <div class="head head-left"><h2 class="h2" id="folds-title">Two kinds of <span>protection</span></h2></div>
+        <div class="cards">
+          <article class="card choice">
+            <span class="badge">{icon("shield")}</span>
+            <h3>Refund guarantee</h3>
+            <p class="choice-price">On every plan</p>
+            <p>If an attacker gets through while you're on Ogbon, we refund the platform fees you paid in the 12 months before the&nbsp;attack.</p>
+            <p class="fine">It starts once Ogbon is on all your systems, you've fixed what our checks found and your security score reaches 80 out of&nbsp;100.</p>
+          </article>
+          <article class="card choice is-featured">
+            <span class="badge badge-pink">{icon("money")}</span>
+            <h3>Insurance</h3>
+            <p class="choice-price">Add to any plan</p>
+            <p>We pay for the money lost, lost income, ransomware recovery, data breach costs and incident response, up to your limit. Priced by quote from your size, industry and security&nbsp;score.</p>
+            <a class="btn btn-primary btn-sm" data-email="Sales: insurance quote" href="#contact">Get an insurance quote</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="section" aria-labelledby="covered-title">
       <div class="wrap">
-        <div class="head head-left"><h2 class="h2" id="covered-title">What's covered</h2></div>
+        <div class="head head-left"><h2 class="h2" id="covered-title">What insurance covers</h2></div>
         <div class="table-wrap">
           <table class="table">
             <thead><tr><th scope="col">What happened</th><th scope="col">What we pay for</th></tr></thead>
@@ -779,7 +794,7 @@ cover = f"""    <div class="frame">
 
     <section class="section section-tight" id="limits" aria-labelledby="limits-title">
       <div class="wrap">
-        <div class="head head-left"><h2 class="h2" id="limits-title">Cover limits by plan</h2></div>
+        <div class="head head-left"><h2 class="h2" id="limits-title">Insurance limits by plan</h2></div>
 {limits_table()}
       </div>
     </section>
@@ -787,7 +802,7 @@ cover = f"""    <div class="frame">
     <section class="section section-tight" aria-labelledby="excl-title">
       <div class="wrap split" style="align-items:start">
         <div>
-          <h2 class="h2" id="excl-title">What's not covered</h2>
+          <h2 class="h2" id="excl-title">What insurance doesn't cover</h2>
           <p class="lead">These are the main exclusions. The full list is in your&nbsp;agreement.</p>
         </div>
         <ul class="checks" style="margin-top:0">
@@ -829,15 +844,15 @@ cover = f"""    <div class="frame">
     <section class="section section-tight" aria-labelledby="basics-title">
       <div class="wrap">
         <div class="head head-left">
-          <h2 class="h2" id="basics-title">Staying covered</h2>
-          <p class="lead">Your cover depends on six basics. Each one shows as green or red on your&nbsp;dashboard.</p>
+          <h2 class="h2" id="basics-title">Staying protected</h2>
+          <p class="lead">Your refund guarantee and insurance start once Ogbon is installed across all your systems, you've fixed what our checks found and your security score reaches 80 out of&nbsp;100. To keep them on, keep your score there and these six basics in place. Each one shows as green or red on your&nbsp;dashboard.</p>
         </div>
         <ol class="basics">
 {basics_html}
         </ol>
-        <div class="note"><span class="badge badge-blue">{icon("clock")}</span><p>If something falls behind, we'll tell you and give you time to fix it before it affects your&nbsp;cover.</p></div>
-        <p class="fine">Cover is a warranty under your Ogbon agreement, not an insurance policy. {region("For customers in Africa it is backed by Casava, an insurer licensed by NAICOM in Nigeria.", "In the US and UK it will be backed by insurers licensed in each country; contact sales for start dates.")} You'll get the full warranty terms before you&nbsp;sign.</p>
-        <p class="fine"><a class="link" href="/cover-terms">Read the cover terms in plain words {icon("arrow")}</a></p>
+        <div class="note"><span class="badge badge-blue">{icon("clock")}</span><p>If something falls behind, we'll tell you and give you time to fix it before it affects your&nbsp;protection.</p></div>
+        <p class="fine">The refund guarantee and Ogbon insurance are warranties under your Ogbon agreement, not insurance policies. {region("For customers in Africa, insurance is backed by Casava, an insurer licensed by NAICOM in Nigeria.", "In the US and UK, insurance will be backed by insurers licensed in each country; contact sales for start dates.")} You'll get the full warranty terms before you&nbsp;sign.</p>
+        <p class="fine"><a class="link" href="/cover-terms">Read the terms in plain words {icon("arrow")}</a></p>
       </div>
     </section>
 {cta()}
@@ -845,16 +860,23 @@ cover = f"""    <div class="frame">
 
 # ---------------------------------------------------------------- Cover terms, in plain words
 COVER_TERMS_INTRO = (
-    "This is what your Ogbon cover promises, in plain words. Your Ogbon agreement has the full legal wording, and it "
+    "This is what Ogbon's refund guarantee and insurance promise, in plain words. Your Ogbon agreement has the full legal wording, and it "
     "wins if the two ever differ. You'll get it before you sign."
 )
 COVER_TERMS = [
-    ("What the cover is", [
-        "Cover is a warranty from " + legal.ENTITY + ", included in every Ogbon plan. It is not an insurance policy, "
-        "and Ogbon is not an insurer.",
-        "For customers in Africa, our promise is backed by Casava, an insurer licensed by the National Insurance "
+    ("What they are", [
+        "The refund guarantee comes with every Ogbon plan. Insurance is an option you add to a plan. Both are warranties "
+        "from " + legal.ENTITY + ". Neither is an insurance policy, and Ogbon is not an insurer.",
+        "For customers in Africa, Ogbon insurance is backed by Casava, an insurer licensed by the National Insurance "
         "Commission (NAICOM) in Nigeria. For customers in the US and UK, it will be backed by insurers licensed in those "
         "countries. Contact sales for start dates.",
+    ]),
+    ("The refund guarantee", [
+        "If an attacker gets through while you're on an Ogbon plan, we refund the platform fees you paid in the 12 months "
+        "before the attack.",
+        "It applies only if, when the attack happened, Ogbon was installed across all your systems, you had fixed what "
+        "our checks found by the due dates, your security score was at or above 80 out of 100, "
+        "the six basics were in place, and you report the attack within 72 hours.",
     ]),
     ("What we pay for", [[f"{a}: {b[0].lower() + b[1:]}." for a, b in rows]]),
     ("How much we pay", [
@@ -863,10 +885,18 @@ COVER_TERMS = [
         "You pay the first part of each loss (the excess). There is no excess for incident response in the first 72 hours.",
     ]),
     ("What we don't pay for", [[e + "." for e in excl]]),
-    ("Staying covered", [
-        "Your cover depends on six basics. Each one shows as green or red on your dashboard:",
+    ("When protection starts", [
+        "Your refund guarantee, and your insurance if you added it, start once all three of these are true:",
+        ["Ogbon is installed across all your systems: cloud accounts, code, apps and staff laptops.",
+         "You've fixed what our checks found.",
+         "Your security score reaches 80 out of 100."],
+        "Your dashboard shows when you get there. Attacks that start before then aren't covered.",
+    ]),
+    ("Staying protected", [
+        "To stay protected, keep your security score at or above 80 out of 100 and these six basics in place. Each one shows as "
+        "green or red on your dashboard:",
         [b + "." for b in basics],
-        "If something falls behind, we'll tell you and give you time to fix it before it affects your cover.",
+        "If something falls behind, we'll tell you and give you time to fix it before it affects your protection.",
     ]),
     ("Making a claim", [
         [
@@ -890,7 +920,7 @@ COVER_TERMS = [
         [
             "You can move to a bigger plan at any time. Your new limits start the same day, and your score and history carry over.",
             "You can cancel at the end of any billing period. Your cover ends when your plan ends.",
-            "Attacks that started before your cover began aren't covered.",
+            "Attacks that started before your protection started aren't covered.",
         ],
     ]),
 ]
@@ -899,41 +929,84 @@ COVER_TERMS = [
 # ---------------------------------------------------------------- Pricing
 YES = f'<span class="yes" aria-label="Included">{icon("check")}</span>'
 NO = '<span class="no" aria-label="Not included">·</span>'
+# The platform, by size, billed monthly. Every plan has the refund guarantee; insurance is added on top, by quote.
+TIER_HEAD = [("Starter", "Up to 50 staff"), ("Growth", "51 to 200 staff"), ("Scale", "201 to 500 staff"), ("Enterprise", "More than 500 staff")]
 plan_rows = [
-    ("Total cover per year", money(250_000, ngn=25e6), money(1_000_000, ngn=75e6), money(3_000_000, ngn=200e6)),
-    ("Daily monitoring and fix list", YES, YES, YES),
-    ("Website, app, API and cloud checks", YES, YES, YES),
-    ("ogbon-1 and Ogbon Harness for engineering and IT teams", YES, YES, YES),
-    ("Incident response, 24/7", YES, YES, YES),
-    ("Small claims paid the same day", YES, YES, YES),
-    ("Security giveback in years without a claim", YES, YES, YES),
-    ("Sign up online, no sales call", YES, YES, NO),
-    ("Audit evidence for SOC 2, ISO 27001, GDPR" + region(" and NDPA", ""), NO, YES, YES),
-    ("Named security adviser", NO, NO, YES),
+    ("Daily checks of web and mobile apps, APIs and cloud", YES, YES, YES, YES),
+    ("AI pentests, 10 a year", YES, YES, YES, YES),
+    ("Fix list ranked by money and data at risk", YES, YES, YES, YES),
+    ("ogbon-1 and Ogbon Harness", "5 engineers", "25 engineers", "Your whole team", "Your whole team"),
+    ("Incident response, 24/7", YES, YES, YES, YES),
+    ("Refund guarantee: 12 months of fees back if an attacker gets through", YES, YES, YES, YES),
+    ("Audit evidence for SOC 2, ISO 27001, GDPR" + region(" and NDPA", ""), NO, YES, YES, YES),
+    ("Named security adviser", NO, NO, YES, YES),
+]
+ADDONS = [
+    ("Security drills", "Fake phishing emails, texts, WhatsApp messages, calls and deepfakes for your staff, with a short lesson for anyone who falls for one.", 'data-addon="Security drills"'),
+    ("CCTV for cyberattacks", "A recording of what happens across your systems, kept where attackers can't change it, to replay any incident step by step.", 'data-addon="CCTV for cyberattacks"'),
+    ("Insurance", "Pays for stolen money, lost income, ransomware, data breach costs and fines where the law allows, and incident response, up to your limit.", "data-insurance"),
 ]
 plan_html = "\n".join(
-    f'              <tr><th scope="row">{r}</th><td>{tbd(a)}</td><td class="is-featured">{tbd(b)}</td><td>{tbd(c)}</td></tr>'
-    for r, a, b, c in plan_rows
+    f'              <tr><th scope="row">{r}</th>' + "".join(f'<td{" class=\"is-featured\"" if k == 1 else ""}>{tbd(v)}</td>' for k, v in enumerate(vals)) + "</tr>"
+    for r, *vals in plan_rows
+)
+tier_head = "".join(f'<th scope="col"{" class=\"is-featured\"" if k == 1 else ""}><b>{n}</b><span>{w}</span></th>' for k, (n, w) in enumerate(TIER_HEAD))
+addon_html = "\n".join(
+    f'              <tr><th scope="row">{n}<small>{d}</small></th><td><button class="btn btn-outline btn-sm" type="button" data-pricing="Not sure yet" {attr}>Get pricing</button></td></tr>'
+    for n, d, attr in ADDONS
 )
 pricing = f"""    <div class="frame">
       <section class="page-hero theme-purple" aria-labelledby="page-title">
         <div class="wrap">
           <h1 id="page-title">Plans and <span>pricing</span></h1>
-          <p>Every plan includes cover, monitoring and incident response. <br class="br-wide">Choose a plan based on your team&nbsp;size.</p>
+          <p>Choose the platform on its own or with insurance. <br class="br-wide">Every plan comes with our refund&nbsp;guarantee.</p>
         </div>
       </section>
     </div>
 
-    <section class="section">
+    <section class="section" aria-labelledby="choose-title">
       <div class="wrap">
+        <div class="head head-left"><h2 class="h2" id="choose-title">Two ways to <span>buy&nbsp;Ogbon</span></h2></div>
+        <div class="cards">
+          <article class="card choice">
+            <span class="badge">{icon("shield")}</span>
+            <h3>Platform</h3>
+            <p class="choice-price">From {money(500)} <small>a month</small></p>
+            <p>We find what attackers can reach, help your team fix it, and respond if something happens.</p>
+            <ul class="checks">
+              <li><span class="tick">{icon("check")}</span>Daily checks, AI pentests and the fix list</li>
+              <li><span class="tick">{icon("check")}</span>ogbon-1 and Ogbon Harness for your engineers</li>
+              <li><span class="tick">{icon("check")}</span>Incident response, 24/7</li>
+              <li><span class="tick">{icon("check")}</span><span><b>Refund guarantee:</b> if an attacker gets through, we refund the platform fees you paid in the 12 months&nbsp;before</span></li>
+            </ul>
+            <a class="btn btn-outline btn-sm" href="/report">Start with a free security report</a>
+          </article>
+          <article class="card choice is-featured">
+            <span class="badge badge-pink">{icon("money")}</span>
+            <h3>Platform + insurance</h3>
+            <p class="choice-price">Platform price, plus insurance <small>by quote</small></p>
+            <p>Everything in the platform, and if an attack gets through, we pay for the loss.</p>
+            <ul class="checks">
+              <li><span class="tick">{icon("check")}</span>Everything in the platform</li>
+              <li><span class="tick">{icon("check")}</span>Insurance that pays for the loss, up to your limit</li>
+              <li><span class="tick">{icon("check")}</span>Small, clear claims paid the same day</li>
+              <li><span class="tick">{icon("check")}</span>10% of the insurance part back in a year without a claim</li>
+            </ul>
+            <button class="btn btn-primary btn-sm" type="button" data-pricing="Not sure yet" data-insurance>Get an insurance quote</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight" aria-labelledby="tiers-title">
+      <div class="wrap">
+        <div class="head head-left"><h2 class="h2" id="tiers-title">Platform plans</h2></div>
         <div class="table-wrap">
           <table class="table table-plans">
             <thead>
               <tr>
                 <th scope="col"><span class="sr-only">Feature</span></th>
-                <th scope="col"><b>Starter</b><span>Up to 50 staff</span></th>
-                <th scope="col" class="is-featured"><b>Growth</b><span>51 to 200 staff</span></th>
-                <th scope="col"><b>Scale</b><span>201 to 500 staff</span></th>
+                {tier_head}
               </tr>
             </thead>
             <tbody>
@@ -942,29 +1015,117 @@ pricing = f"""    <div class="frame">
             <tfoot>
               <tr>
                 <td></td>
-                <td><a class="btn btn-outline btn-sm" href="/report">Get started</a></td>
-                <td class="is-featured"><a class="btn btn-primary btn-sm" href="/report">Get started</a></td>
-                <td><a class="btn btn-outline btn-sm" data-email="Sales: Scale plan" href="#contact">Contact sales</a></td>
+                <td><button class="btn btn-outline btn-sm" type="button" data-pricing="Starter">Get pricing</button></td>
+                <td class="is-featured"><button class="btn btn-primary btn-sm" type="button" data-pricing="Growth">Get pricing</button></td>
+                <td><button class="btn btn-outline btn-sm" type="button" data-pricing="Scale">Get pricing</button></td>
+                <td><button class="btn btn-outline btn-sm" type="button" data-pricing="Enterprise">Get pricing</button></td>
               </tr>
             </tfoot>
           </table>
         </div>
-        <p class="fine">{tbd("Your price depends on your team size, industry and security score. Move up a plan as you grow: your score and history carry over, and your new limits start the same day.")}</p>
-        <div class="note" style="margin-top:32px;align-items:center;justify-content:space-between;flex-wrap:wrap">
-          <p>Have more than 500 staff or need a higher cover limit? Contact sales for a custom&nbsp;plan.</p>
-          <a class="btn btn-primary btn-sm" data-email="Sales: custom plan" href="#contact">Contact sales</a>
+        <p class="fine">Plans start at {money(500)} a month. Your price depends on your size and how many systems we check. Move up a plan as you grow: your score and history carry&nbsp;over.</p>
+      </div>
+    </section>
+
+    <section class="section section-tight" aria-labelledby="addons-title">
+      <div class="wrap">
+        <div class="head head-left"><h2 class="h2" id="addons-title">Add to any plan</h2></div>
+        <div class="table-wrap">
+          <table class="table table-addons">
+            <tbody>
+{addon_html}
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
 
     <section class="section section-tight" id="cover-limits" aria-labelledby="limits-title">
       <div class="wrap">
-        <div class="head head-left"><h2 class="h2" id="limits-title">Cover in each plan</h2></div>
+        <div class="head head-left">
+          <h2 class="h2" id="limits-title">Insurance limits</h2>
+          <p class="lead">Insurance is priced by quote, from your size, industry and security score. These are the standard limits; higher ones are&nbsp;available.</p>
+        </div>
 {limits_table()}
-        <p class="fine"><a class="link" href="/cover">See what's covered and what isn't {icon("arrow")}</a></p>
+        <p class="fine"><a class="link" href="/cover">See what insurance covers and what it doesn't {icon("arrow")}</a></p>
       </div>
     </section>
 {cta()}
+    <dialog class="modal" id="pricing-modal" aria-labelledby="pm-title">
+      <form class="form" id="pricing-form" action="https://formspree.io/f/mqpqjwzn" method="post" novalidate>
+        <input type="hidden" name="_subject" value="Pricing request">
+        <div class="hp" aria-hidden="true"><label for="pm-gotcha">Leave this empty</label><input id="pm-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+        <button class="modal-close" type="button" data-close aria-label="Close">{icon("x")}</button>
+        <p class="eyebrow">Pricing request</p>
+        <h2 class="modal-title" id="pm-title">Get Ogbon pricing</h2>
+        <p class="modal-step" aria-live="polite">Step <span data-step-num>1</span> of 3</p>
+        <div class="modal-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+
+        <fieldset class="modal-pane" data-pane="1">
+          <legend>Your details</legend>
+          <p class="modal-sub">Enter your work email and we'll send your pricing&nbsp;there.</p>
+          <div class="field">
+            <label for="pm-email">Work email</label>
+            <input id="pm-email" name="email" type="email" autocomplete="email" placeholder="you@yourcompany.com" required>
+          </div>
+          <div class="modal-actions"><button class="btn btn-primary" type="button" data-next>Next</button></div>
+        </fieldset>
+
+        <fieldset class="modal-pane" data-pane="2" hidden>
+          <legend>Your company</legend>
+          <p class="modal-sub">This tells us which plan fits and what to&nbsp;check.</p>
+          <div class="field">
+            <label for="pm-company">Company name</label>
+            <input id="pm-company" name="company" type="text" autocomplete="organization" required>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="pm-staff">Number of staff</label>
+              <select id="pm-staff" name="staff" required>{STAFF_OPTS}</select>
+            </div>
+            <div class="field">
+              <label for="pm-industry">Industry</label>
+              <select id="pm-industry" name="industry" required>{INDUSTRY_OPTS}</select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="pm-country">Country</label>
+            <select id="pm-country" name="country" required>{COUNTRY_OPTS}</select>
+          </div>
+          <div class="modal-actions"><button class="btn btn-outline" type="button" data-back>Back</button><button class="btn btn-primary" type="button" data-next>Next</button></div>
+        </fieldset>
+
+        <fieldset class="modal-pane" data-pane="3" hidden>
+          <legend>What you need</legend>
+          <p class="modal-sub">Pick a plan and anything you'd like to&nbsp;add.</p>
+          <div class="field">
+            <label for="pm-plan">Plan</label>
+            <select id="pm-plan" name="plan">
+              <option>Starter</option><option>Growth</option><option>Scale</option><option>Enterprise</option><option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="field">
+            <span class="field-label">Add to your plan</span>
+            <label class="check"><input type="checkbox" name="insurance" value="Yes"> Insurance</label>
+            <label class="check"><input type="checkbox" name="addons" value="Security drills"> Security drills</label>
+            <label class="check"><input type="checkbox" name="addons" value="CCTV for cyberattacks"> CCTV for cyberattacks</label>
+          </div>
+          <div class="field">
+            <label for="pm-phone">Phone number <span class="optional">(optional)</span></label>
+            <input id="pm-phone" name="phone" type="tel" autocomplete="tel">
+          </div>
+          <div class="modal-actions"><button class="btn btn-outline" type="button" data-back>Back</button><button class="btn btn-primary" type="submit">Get pricing</button></div>
+          <p class="form-error" role="alert" hidden>Something went wrong. Please try again, or email us at secure@ogbon.com.</p>
+        </fieldset>
+      </form>
+      <div class="modal-done" role="status" hidden>
+        <button class="modal-close" type="button" data-close aria-label="Close">{icon("x")}</button>
+        <p class="eyebrow">Pricing request</p>
+        <h2 class="modal-title">Thanks, we've got your request</h2>
+        <p class="modal-sub" data-done-text></p>
+        <div class="modal-actions"><button class="btn btn-primary" type="button" data-close>Done</button></div>
+      </div>
+    </dialog>
 """
 
 # ---------------------------------------------------------------- Report an incident
@@ -1096,13 +1257,13 @@ about = f"""    <div class="frame">
 
 # ---------------------------------------------------------------- Penetration testing
 pt_steps = [
-    ("Map everything you expose", "Ogbon finds your websites, apps, APIs, cloud services and forgotten subdomains, including the ones your team no longer tracks. Each one goes on a live inventory."),
+    ("Map everything you expose", "Ogbon finds your web and mobile apps, APIs, cloud services and forgotten subdomains, including the ones your team no longer tracks. Each one goes on a live inventory."),
     ("Attack it like a real attacker", "ogbon-1 runs the test: it explores each system, tries the ways in that attackers use today, and chains small flaws into real attack paths. It runs in hours, not weeks."),
     ("Prove every finding", "Our security team checks each finding by hand before it reaches you. You get only real, exploitable issues, each with proof, the steps to reproduce it and the money it puts at&nbsp;risk."),
     ("Fix, then retest", "ogbon-1 prepares the fix and your team approves it. We retest straight away and close the finding when the fix holds. Your report and score update on their&nbsp;own."),
 ]
 pt_steps_html = "\n".join(
-    f"""          <li class="step"><span class="step-num">{i}</span><div><h2>{h}</h2><p>{p}</p></div></li>"""
+    f"""          <li class="step"><span class="step-num">{i}</span><div><h2>{h}</h2><p>{tbd(p)}</p></div></li>"""
     for i, (h, p) in enumerate(pt_steps, 1)
 )
 pt_scope = [
@@ -1119,7 +1280,7 @@ pentesting = f"""    <div class="frame">
       <section class="page-hero theme-ink" aria-labelledby="page-title">
         <div class="wrap">
           <h1 id="page-title">AI pentesting, <span>proven by&nbsp;people</span></h1>
-          <p>ogbon-1 attacks your websites, apps, APIs and cloud the way a real attacker would, every day. Our security team proves each finding is real before it reaches you, with the money it puts at&nbsp;risk.</p>
+          <p>ogbon-1 attacks your web and mobile apps, APIs and cloud the way a real attacker would, every day. Our security team proves each finding is real before it reaches you, with the money it puts at&nbsp;risk.</p>
           <div class="hero-actions">
             <a class="btn btn-light" data-email="Book a demo: penetration testing" href="#contact">Get a demo</a>
             <a class="btn btn-ghost-light" href="/report">Get free security report</a>
@@ -1165,7 +1326,7 @@ pentesting = f"""    <div class="frame">
             <ul class="checks" style="margin-top:18px">
               <li><span class="tick">{icon("check")}</span>Only real, exploitable findings</li>
               <li><span class="tick">{icon("check")}</span>Proof and steps to reproduce each one</li>
-              <li><span class="tick">{icon("check")}</span>Ranked by the money each one puts at risk</li>
+              <li><span class="tick">{icon("check")}</span>Ranked by the money or data each one puts at risk</li>
               <li><span class="tick">{icon("check")}</span>A fix ready to approve, and a retest when it ships</li>
               <li><span class="tick">{icon("check")}</span><span>A recording of every test, to replay in <a class="link-inline" href="/cctv">CCTV</a></span></li>
             </ul>
@@ -1222,18 +1383,18 @@ pentesting = f"""    <div class="frame">
     <section class="section section-tight" aria-labelledby="pt-cover-title">
       <div class="wrap split">
         <div>
-          <h2 class="h2" id="pt-cover-title">The only pentest that comes with <span>cover</span></h2>
-          <p class="lead">Every Ogbon plan includes cover. If an attack still gets through while you're protected, we pay for the money lost, the investigation and the cost of getting back to work. Fix more, and you pay less at&nbsp;renewal.</p>
-          <a class="link" href="/cover">How cover works {icon("arrow")}</a>
+          <h2 class="h2" id="pt-cover-title">The only pentest that comes with <span>insurance</span></h2>
+          <p class="lead">Every Ogbon plan comes with our refund guarantee: if an attacker gets through, we refund 12 months of platform fees. Add insurance and we also pay for stolen money, data breach costs and fines where the law allows, and getting back to&nbsp;work.</p>
+          <a class="link" href="/cover">How the refund and insurance work {icon("arrow")}</a>
         </div>
-        <div class="card card-illus" style="width:100%">{art("cover")}<p style="margin-top:18px;color:var(--muted)">Cover up to {money(3_000_000, ngn=200e6)} a year, depending on your&nbsp;plan.</p></div>
+        <div class="card card-illus" style="width:100%">{art("cover")}<p style="margin-top:18px;color:var(--muted)">Insurance up to {money(3_000_000, ngn=200e6)} a year, depending on your&nbsp;limit.</p></div>
       </div>
     </section>
 
     <div class="frame">
       <section class="cta" aria-labelledby="cta-title">
         <h2 class="h2" id="cta-title">See an AI pentest on your own&nbsp;systems</h2>
-        <p>Book a 30-minute demo. We'll show you what ogbon-1 finds on your website and APIs, and how our team proves&nbsp;it.</p>
+        <p>Book a 30-minute demo. We'll show you what ogbon-1 finds in your web apps, mobile apps and APIs, and how our team proves&nbsp;it.</p>
         <div class="hero-actions" style="margin-top:32px"><a class="btn btn-light" data-email="Book a demo: penetration testing" href="#contact">Get a demo</a><a class="btn btn-ghost-light" href="/report">Get free security report</a></div>
       </section>
     </div>
@@ -1342,7 +1503,7 @@ cctv = f"""    <div class="frame">
     <div class="frame">
       <section class="cta" aria-labelledby="cta-title">
         <h2 class="h2" id="cta-title">See a recording of a pentest on your own&nbsp;systems</h2>
-        <p>Book a 30-minute demo. We'll run ogbon-1 on your website and replay every step it took, with what it&nbsp;found.</p>
+        <p>Book a 30-minute demo. We'll run ogbon-1 on your web or mobile app and replay every step it took, with what it&nbsp;found.</p>
         <div class="hero-actions" style="margin-top:32px"><a class="btn btn-light" data-email="Book a demo: CCTV" href="#contact">Get a demo</a><a class="btn btn-ghost-light" href="/report">Get free security report</a></div>
       </section>
     </div>
@@ -1398,7 +1559,7 @@ ogbon1 = f"""    <div class="frame">
               <div><dt>SCA</dt><dd>Open-source libraries with known vulnerabilities</dd></div>
               <div><dt>Secrets</dt><dd>Passwords and API keys left in code</dd></div>
               <div><dt>SBOM</dt><dd>A full list of the software inside your apps</dd></div>
-              <div><dt>DAST</dt><dd>Your website, app and APIs, tested from the outside</dd></div>
+              <div><dt>DAST</dt><dd>Your web apps, mobile apps and APIs, tested from the outside</dd></div>
               <div><dt>Image scan</dt><dd>Container images, before they ship</dd></div>
             </dl>
           </article>
@@ -1524,20 +1685,20 @@ notfound = """    <div class="frame">
 """
 
 PAGES = [
-    ("index.html", "Ogbon · Cyber cover with cybersecurity built in",
-     "Cyber cover with security built in, for digital businesses. Ogbon pays for the loss if an attack gets through, and checks your systems every day so you know what to fix.",
+    ("index.html", "Ogbon · Cybersecurity with insurance built in",
+     "Cybersecurity with insurance built in, for digital businesses. Ogbon checks your systems every day and helps you fix them, and refunds your fees or pays for the loss if an attack gets through.",
      home, "index, follow", home_ld),
     ("report.html", "Free cybersecurity report for your company · Ogbon",
      "Find out what attackers can see about your company from the outside, and what it could cost you. It takes under 10 minutes and nothing gets installed.",
      report, "index, follow", ""),
-    ("how-it-works.html", "How Ogbon works · Cover and cybersecurity in one plan",
-     "It starts with a free security report. Then connect your systems, fix what matters, get covered, and Ogbon keeps watch every day.",
+    ("how-it-works.html", "How Ogbon works · Cybersecurity with insurance built in",
+     "It starts with a free security report. Then connect your systems, fix what matters, add insurance if you want it, and Ogbon keeps watch every day.",
      how, "index, follow", ""),
-    ("cover.html", "Cyber cover in every plan · Ogbon",
-     "Cyber cover is included in every Ogbon plan. If an attack gets through while you're protected, we pay for the loss.",
+    ("cover.html", "Refund guarantee and cyber insurance · Ogbon",
+     "If an attacker gets through, Ogbon refunds 12 months of platform fees. Add insurance and we pay for stolen money, data breach costs and fines where the law allows, and getting back to work.",
      cover, "index, follow", ""),
-    ("pricing.html", "Cyber cover and security plans, pricing · Ogbon",
-     "Every Ogbon plan includes cover, monitoring and incident response. Choose a plan based on your team size.",
+    ("pricing.html", "Pricing: platform from $500 a month, insurance by quote · Ogbon",
+     "Choose the Ogbon platform on its own, from $500 a month with a refund guarantee, or add insurance that pays for the loss if an attack gets through.",
      pricing, "index, follow", ""),
     ("incident.html", "Under attack? 24/7 emergency help · Ogbon",
      "Under attack? Contact Ogbon now, even if you're not sure it's an attack. A responder calls you back within an hour, 24 hours a day, 7 days a week.",
@@ -1545,8 +1706,8 @@ PAGES = [
     ("ogbon-1.html", "ogbon-1: AI security for engineering and IT teams · Ogbon",
      "ogbon-1 is Ogbon's 30B security model. It finds and fixes security gaps across your apps, cloud, servers and laptops, on Mac and Windows or through the Ogbon API.",
      ogbon1, "index, follow", ""),
-    ("cover-terms.html", "Cover terms in plain words · Ogbon",
-     "What Ogbon's cyber cover pays for, what it doesn't, how to stay covered and how claims work, in plain words.",
+    ("cover-terms.html", "Refund guarantee and insurance terms · Ogbon",
+     "What Ogbon's refund guarantee and insurance pay for, what they don't, how to stay protected and how claims work, in plain words.",
      cover_terms, "index, follow", ""),
     ("privacy.html", "Privacy policy · Ogbon",
      "How Ogbon collects, uses and protects personal data, and your rights under data protection law, including the NDPA, UK GDPR and GDPR.",
@@ -1555,12 +1716,12 @@ PAGES = [
      "The terms for using ogbon.com, the free security report and Ogbon's services.",
      terms, "index, follow", ""),
     ("pentesting.html", "AI penetration testing, proven by people · Ogbon",
-     "Ogbon's AI pentesting tests your websites, apps, APIs and cloud every day. Our security team proves each finding, ranked by the money it puts at risk.",
+     "Ogbon's AI pentesting tests your web and mobile apps, APIs and cloud every day. Our security team proves each finding, ranked by the money or data it puts at risk.",
      pentesting, "index, follow", ""),
     ("cctv.html", "CCTV for cyberattacks · Ogbon",
      "Ogbon records what happens across your systems and every pentest we run, so you can replay exactly what happened, step by step. The record is kept where attackers can't reach it.",
      cctv, "index, follow", ""),
-    ("about.html", "About Ogbon · Cybersecurity with cyber cover built in",
+    ("about.html", "About Ogbon · Cybersecurity with insurance built in",
      "Ogbon protects digital businesses. We help you fix the weaknesses attackers use, and cover the loss if an attack still gets through.",
      about, "index, follow", ""),
     ("report-results.html", "Your security report · Ogbon",
@@ -1650,7 +1811,7 @@ press_facts = [
     ("Founders", "Prakhar Singh and Abdulhamid Hassan"),
     ("Started in", "Lagos, Nigeria"),
     ("Works in", "The US, the UK and across Africa"),
-    ("What we do", "Cyber cover with security built in"),
+    ("What we do", "Cybersecurity with insurance built in"),
     ("Website", '<a href="/">ogbon.com</a>'),
 ]
 press_files = [

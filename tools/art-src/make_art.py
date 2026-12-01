@@ -47,7 +47,7 @@ write("checks", 320, 180, "\n".join([
     '<path class="soft" d="M70 132H250" stroke-dasharray="2 4"/>',
     '<circle cx="70" cy="132" r="2.5" fill="#fff"/><circle cx="160" cy="132" r="2.5" fill="#fff"/><circle cx="250" cy="132" r="2.5" fill="#fff"/>',
     '<g class="travel-x">' + box(70, 117, 11, 11, 8, accent=True) + "</g>",
-    '<text x="70" y="158" class="t" text-anchor="middle">website</text>',
+    '<text x="70" y="158" class="t" text-anchor="middle">web app</text>',
     '<text x="160" y="158" class="t" text-anchor="middle">api</text>',
     '<text x="250" y="158" class="t" text-anchor="middle">cloud</text>',
 ]))

@@ -82,7 +82,7 @@ BLOG = [
 <p>Ogbon pays for the loss if an attack gets through. Before cover starts, we ask every business to put six basics in place. They're not paperwork: each one stops a common way attacks succeed.</p>
 
 <h2>1. Ogbon is connected to your systems</h2>
-<p>We can only warn you about what we can see. Connecting your websites, apps, APIs, cloud and code lets us check them every day, from the outside and the inside.</p>
+<p>We can only warn you about what we can see. Connecting your web and mobile apps, APIs, cloud and code lets us check them every day, from the outside and the inside.</p>
 
 <h2>2. Two-step login on admin and cloud accounts</h2>
 <p>Stolen passwords are one of the most common ways in. A second step, such as an authenticator app, stops a stolen password from being enough on the accounts that can do the most damage.</p>
@@ -121,8 +121,8 @@ NEWS = [
 PRESS_EMAIL = "press@ogbon.com"
 
 BOILERPLATE = (
-    "Ogbon protects digital businesses from cyberattacks, and pays for the loss if one still gets through. It finds "
-    "what attackers can reach, helps engineering teams fix it with ogbon-1, its security model, and covers businesses "
-    "with a cyber cover warranty. Ogbon was started in Lagos by the team behind Mono and works with businesses in "
+    "Ogbon is cybersecurity with insurance built in. It finds what attackers can reach and helps engineering teams fix "
+    "it with ogbon-1, its security model. If an attacker still gets through, Ogbon refunds the customer's platform "
+    "fees, or pays for the loss if they added insurance. Ogbon was started in Lagos by the team behind Mono and works with businesses in "
     "the US, the UK and across Africa."
 )
