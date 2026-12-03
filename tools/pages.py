@@ -11,8 +11,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
 import pixel  # noqa: E402
-CSS_V = "20261202-3"
-JS_V = "20261202-2"
+CSS_V = "20261203-7"
+JS_V = "20261203-2"
 OG_V = "13"
 SITE = "https://ogbon.com"
 TAGLINE = "Cybersecurity with insurance built in."
@@ -267,6 +267,10 @@ def cta(head="Start with a free security report",
 
 # ---------------------------------------------------------------- Home
 # Product rows with dashboard mock-ups, in tools/partials/showcase.html.
+# ogbon-1, introduced right under the hero, in tools/partials/model.html.
+MODEL = (ROOT / "tools/partials/model.html").read_text().rstrip().replace("%APPLE%", icon("apple")).replace("%LOGO%", LOGO)
+# How Ogbon works, as a loop from the way in to a verified fix, in tools/partials/loop.html.
+LOOP = (ROOT / "tools/partials/loop.html").read_text().rstrip()
 SHOWCASE = (ROOT / "tools/partials/showcase.html").read_text().rstrip().replace("%ARROW%", icon("arrow"))
 FAQ = [
     ("Is Ogbon an insurance company?",
@@ -334,22 +338,37 @@ home = f"""    <div class="frame">
           </div>
           {BACKED.format(cls=" backed-hero")}
         </div>
-        <div class="hero-side">
-          <figure class="dash" aria-label="Example Ogbon dashboard">
-            <div class="dash-top"><span class="dash-domain">yourcompany.com</span><span class="status status-ok">Protected</span></div>
-            <div class="dash-stats">
-              <div class="dash-stat"><p>Security score</p><b>84 / 100</b></div>
-              <div class="dash-stat"><p>Insured up to</p><b>{money(1_000_000, ngn=75_000_000)}</b></div>
+        <div class="hero-side hero-side-dark">
+          <figure class="hd" aria-label="Example Ogbon dashboard" data-hd>
+            <div class="hd-top">
+              <span class="hd-domain"><i class="hd-live" aria-hidden="true"></i>yourcompany.com</span>
+              <span class="hd-pill ok">Protected</span>
             </div>
-            <div class="dash-list">
-              <p>Today's checks</p>
+            <div class="hd-stats">
+              <div class="hd-score">
+                <svg viewBox="0 0 64 64" class="hd-ring" aria-hidden="true"><circle cx="32" cy="32" r="27" class="hd-ring-bg"/><circle cx="32" cy="32" r="27" class="hd-ring-fg" pathLength="100" stroke-dasharray="84 100"/><line x1="32" y1="2" x2="32" y2="10" class="hd-ring-mark" transform="rotate(18 32 32)"/></svg>
+                <span><b><span data-hd-score>84</span><small> / 100</small></b><em>Security score</em><em class="hd-need">80 needed for cover</em></span>
+              </div>
+              <div class="hd-ins">
+                <em>Insured up to</em>
+                <b>{money(1_000_000, ngn=75_000_000)}</b>
+                <em class="hd-ok">Refund guarantee on</em>
+              </div>
+            </div>
+            <div class="hd-list">
+              <p class="hd-list-head"><span>Today's checks</span><span class="hd-count"><span data-hd-count>1,284</span> resources</span></p>
               <ul>
-                <li><span>Web app<small>Admin page open to the internet</small></span><span class="status status-warn">Fix</span></li>
-                <li><span>Mobile app<small>Access check missing on 1 endpoint</small></span><span class="status status-bad">Critical</span></li>
-                <li><span>API<small>Partner API returns full account records</small></span><span class="status status-warn">Fix</span></li>
-                <li><span>Cloud<small>3 accounts checked</small></span><span class="status status-ok">OK</span></li>
-                <li><span>Code<small>12 repositories checked</small></span><span class="status status-ok">OK</span></li>
+                <li data-hd-row><span>Web app<small>Admin page open to the internet</small></span><span class="hd-pill warn" data-hd-pill>Fix</span></li>
+                <li data-hd-row><span>Mobile app<small>Access check missing on 1 endpoint</small></span><span class="hd-pill bad" data-hd-pill>Critical</span></li>
+                <li data-hd-row><span>API<small>Partner API returns full account records</small></span><span class="hd-pill warn" data-hd-pill>Fix</span></li>
+                <li data-hd-row><span>Cloud<small>3 accounts checked</small></span><span class="hd-pill ok" data-hd-pill>OK</span></li>
+                <li data-hd-row><span>Code<small>12 repositories checked</small></span><span class="hd-pill ok" data-hd-pill>OK</span></li>
               </ul>
+            </div>
+            <div class="hd-toast" data-hd-toast aria-hidden="true">
+              <span class="hd-toast-mark">{LOGO}</span>
+              <span><b>ogbon-1 wrote a fix</b><small>Mobile app · Pull request #482</small></span>
+              <span class="hd-toast-btn">Review</span>
             </div>
           </figure>
         </div>
@@ -359,21 +378,7 @@ home = f"""    <div class="frame">
     <!-- Customer logos: add once there are customers who agree to be named.
          Line above the logos: "Used by digital businesses" -->
 
-    <section class="section" aria-labelledby="attacks-title">
-      <div class="wrap">
-        <div class="head">
-          <h2 class="h2" id="attacks-title">Most attacks start with <span>something&nbsp;small</span></h2>
-          <p class="lead lead-split"><strong>Attackers start with your platform and app.</strong> They look for one API, login or feature that trusts them too much, then use it to reach your data and&nbsp;money.</p>
-        </div>
-        <ul class="cards cards-4" aria-label="Common ways in">
-          <li class="card card-illus">{art("apis", "sm")}<h3>APIs and integrations</h3><p>Public APIs and partner connections that expose more data or actions than they should.</p></li>
-          <li class="card card-illus">{art("logic", "sm")}<h3>Business logic</h3><p>Flaws in how your product handles money, limits and approvals. Scanners don't find these.</p></li>
-          <li class="card card-illus">{art("identity", "sm")}<h3>Identity and access</h3><p>Staff, service accounts and cloud roles with more access than they need.</p></li>
-          <li class="card card-illus">{art("forgotten", "sm")}<h3>Forgotten systems</h3><p>Old apps, test servers and subdomains your team no longer tracks.</p></li>
-        </ul>
-      </div>
-    </section>
-
+{MODEL}
     <section class="section section-tight" id="product" aria-labelledby="product-title">
       <div class="wrap">
         <div class="head">
@@ -383,6 +388,7 @@ home = f"""    <div class="frame">
       </div>
     </section>
 
+{LOOP}
     <section class="section section-tight" id="cctv" aria-labelledby="cctv-title">
       <div class="wrap split">
         <div>
@@ -1577,7 +1583,7 @@ ogbon1 = f"""    <div class="frame">
       <section class="page-hero theme-ink" aria-labelledby="page-title">
         <div class="wrap">
           <h1 id="page-title">Find and fix security gaps <span>across your organisation</span></h1>
-          <p>ogbon-1 is our 30B AI model built for security. It finds weak spots, spots attacks as they happen and prepares the fixes. It's included in every Ogbon plan: use it on your team's Mac and Windows laptops, across your code, cloud and&nbsp;servers.</p>
+          <p>ogbon-1 is our 30B AI model built for security. It finds weak spots, spots attacks as they happen and prepares the fixes. Use it on your team's Mac and Windows laptops, across your code, cloud and servers, for {money(50, True)} per device a&nbsp;month.</p>
           <div class="hero-actions">
             <a class="btn btn-light" href="https://my.ogbon.com">{icon("apple")}Download for Mac</a>
             <a class="btn btn-light" href="https://my.ogbon.com">{icon("windows")}Download for Windows</a>

@@ -311,3 +311,89 @@ if (pk) {
   });
   render();
 }
+
+// How Ogbon works: four steps around a loop. They advance on their own until someone picks one; the line around
+// the loop and the example card follow the active step.
+const loop = document.querySelector("[data-loop]");
+if (loop) {
+  const CARDS = [
+    { src: "Attack surface", where: "staging-api.acme.com", tag: "Public", tone: "info", text: "No login on /v2/orders" },
+    { src: "AI pentest", where: "Orders API", tag: "Critical", tone: "crit", text: "48,210 customer orders readable" },
+    { src: "ogbon-1", where: "Pull request #482", tag: "Fix ready", tone: "info", text: "Checks the order belongs to the customer" },
+    { src: "Retest", where: "Orders API", tag: "Passed", tone: "ok", text: "Security score up from 76 to 84" },
+  ];
+  // Distance along the loop to each node, from the path in tools/partials/loop.html.
+  const AT = [0, 242, 556, 798];
+  const TOTAL = 1149;
+  const MS = 6000;
+  const items = [...loop.querySelectorAll(".loop-steps li")];
+  const card = loop.querySelector("[data-card]");
+  const progress = loop.querySelector(".lp-progress");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let current = 0, timer = null;
+  const set = (i) => {
+    current = i;
+    items.forEach((li, k) => {
+      const on = k === i;
+      li.classList.toggle("is-active", on);
+      li.querySelector("button").toggleAttribute("aria-current", on);
+      if (on) li.querySelector("button").setAttribute("aria-current", "step");
+    });
+    loop.querySelectorAll("[data-node]").forEach((n) => n.classList.toggle("on", Number(n.dataset.node) <= i));
+    loop.querySelectorAll("[data-name]").forEach((n) => n.classList.toggle("on", Number(n.dataset.name) === i));
+    progress.style.strokeDasharray = `${AT[i]} ${TOTAL * 2}`;
+    const c = CARDS[i];
+    card.classList.add("is-swapping");
+    setTimeout(() => {
+      card.querySelector("[data-card-src]").textContent = c.src;
+      card.querySelector("[data-card-where]").textContent = c.where;
+      const tag = card.querySelector("[data-card-tag]");
+      tag.textContent = c.tag;
+      tag.dataset.tone = c.tone;
+      card.querySelector("[data-card-text]").textContent = c.text;
+      card.classList.remove("is-swapping");
+    }, reduce ? 0 : 180);
+    // Restart the bar animation on the active step.
+    const li = items[i];
+    li.style.animation = "none"; void li.offsetWidth; li.style.animation = "";
+  };
+  const stop = () => { clearInterval(timer); timer = null; loop.classList.remove("is-auto"); };
+  items.forEach((li, k) => li.querySelector("button").addEventListener("click", () => { stop(); set(k); }));
+  loop.style.setProperty("--loop-ms", `${MS}ms`);
+  if (!reduce) {
+    loop.classList.add("is-auto");
+    timer = setInterval(() => set((current + 1) % items.length), MS);
+  }
+  set(0);
+}
+
+// Hero dashboard: checks re-run one at a time, the resource count ticks up, and an ogbon-1 fix toast comes and goes.
+// Everything is shown in its finished state first, and nothing moves for visitors who prefer less motion.
+const hd = document.querySelector("[data-hd]");
+if (hd && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const rows = [...hd.querySelectorAll("[data-hd-row]")];
+  const count = hd.querySelector("[data-hd-count]");
+  const toast = hd.querySelector("[data-hd-toast]");
+  let n = 1284, i = 0;
+  setInterval(() => {
+    const row = rows[i % rows.length];
+    const pill = row.querySelector("[data-hd-pill]");
+    const was = { cls: pill.className, text: pill.textContent };
+    row.classList.add("is-run");
+    pill.className = "hd-pill run";
+    pill.textContent = "Checking";
+    setTimeout(() => {
+      row.classList.remove("is-run");
+      pill.className = was.cls;
+      pill.textContent = was.text;
+      n += 3 + Math.floor(Math.random() * 9);
+      count.textContent = n.toLocaleString("en-US");
+    }, 1500);
+    i += 1;
+  }, 2600);
+  // The toast stays up for 4 seconds of every 9.
+  setInterval(() => {
+    toast.classList.add("is-hidden");
+    setTimeout(() => toast.classList.remove("is-hidden"), 5000);
+  }, 9000);
+}

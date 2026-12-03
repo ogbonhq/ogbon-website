@@ -1,0 +1,42 @@
+    <section class="section" id="ogbon-1" aria-labelledby="model-title">
+      <div class="wrap">
+        <div class="model">
+          <div class="model-text">
+            <p class="model-eyebrow">Introducing ogbon-1</p>
+            <h2 class="h2" id="model-title">A 30B security model with <span>insurance built&nbsp;in</span></h2>
+            <p class="lead">ogbon-1 is our own AI model for security. It's trained on what our team learned taking apart how more than 100 banks handle logins, payments and apps, so it finds the way in before an attacker&nbsp;does.</p>
+            <p class="lead">It writes the fix for your engineers to approve. If an attacker still gets through, we refund what you paid, or pay for the loss if you added&nbsp;insurance.</p>
+            <div class="model-ctas">
+              <a class="btn btn-primary" href="/ogbon-1">Meet ogbon-1</a>
+              <a class="btn btn-outline" href="https://my.ogbon.com">%APPLE%Download for Mac</a>
+            </div>
+          </div>
+          <div class="model-art" aria-hidden="true">
+            <div class="model-win">
+              <div class="mw-bar"><span class="mw-dots"><i></i><i></i><i></i></span><span>Ogbon Harness</span><span class="mw-model">ogbon-1 · 30B</span></div>
+              <div class="mw-body">
+                <p class="mw-ask">Can anyone move money without a second approval in the payments service?</p>
+                <div class="mw-answer">
+                  <p class="mw-who"><span class="mw-mark">%LOGO%</span>ogbon-1</p>
+                  <p>Yes. <code>POST /v1/transfers</code> trusts the limit sent by the app, so a changed request can skip the second approval.</p>
+                  <p class="mw-tags"><span class="sw-tag crit">Critical</span><span class="sw-tag money">$210,000 at risk</span></p>
+                  <p>Here's the fix:</p>
+                  <div class="mw-diff">
+                    <div class="del"><span>-</span><span>const limit = req.body.limit;</span></div>
+                    <div class="add"><span>+</span><span>const limit = await limits.forAccount(req.user.accountId);</span></div>
+                    <div class="add"><span>+</span><span>if (amount &gt; limit) return requireSecondApproval(req);</span></div>
+                  </div>
+                  <p class="mw-actions"><span class="mw-btn">Open pull request</span><span class="mw-btn ghost">Explain</span><span class="mw-note">We retest after you merge</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <ul class="model-facts">
+          <li><b>30B</b><span>Parameters, trained for security</span></li>
+          <li><b>1 GPU</b><span>Runs in our cloud or on your own servers</span></li>
+          <li><b>$50</b><span>Per device a month, on Mac and Windows</span></li>
+          <li><b>Insured</b><span>We refund you, or pay the loss, if an attacker gets through</span></li>
+        </ul>
+      </div>
+    </section>
