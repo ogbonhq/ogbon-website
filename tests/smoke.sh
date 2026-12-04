@@ -49,7 +49,7 @@ fi
 expect /sitemap.xml 200 '^content-type: (text|application)/xml' '^cache-control: no-cache$'
 expect /site.webmanifest 200 '^content-type: application/manifest\+json' '^cache-control: no-cache$'
 
-for p in report how-it-works ogbon-1 cover cover-terms pentesting cctv blog newsroom blog/forgotten-subdomains pricing incident about privacy terms; do
+for p in report how-it-works ogbon-1 cover cover-terms pentesting cbn cctv blog newsroom blog/forgotten-subdomains pricing incident about privacy terms; do
   expect "/$p.html" 301 "^location: (https://[^/]+)?/$p\$"
 done
 for p in /team.html /team /careers.html /compare.html /compare /research.html /research; do
