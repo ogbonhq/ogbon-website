@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
 import pixel  # noqa: E402
-CSS_V = "20261204-4"
+CSS_V = "20261204-5"
 JS_V = "20261204-1"
 OG_V = "13"
 SITE = "https://ogbon.com"
@@ -72,6 +72,7 @@ PRODUCTS = [
     ("/pentesting#active-offense", "Active offense", "Testing that never stops"),
     ("/cctv", "CCTV for cyberattacks", "Replay every attack and pentest"),
     ("/cover", "Insurance", "A refund, or cover, if an attack gets through"),
+    ("/cbn", "CBN compliance", "Maps to the 2024 framework for banks", "r-africa"),
 ]
 FOOTER = [
     ("Product", [("/pentesting", "Penetration testing"), ("/cctv", "CCTV for cyberattacks"), ("/ogbon-1", "Security LLM"), ("/cover", "Insurance"), ("/how-it-works", "How it works"), ("/pricing", "Pricing")]),
@@ -120,10 +121,10 @@ def nav(current):
 
     def products():
         items = "\n".join(
-            f'            <a href="{h}"{" aria-current=\"page\"" if h == here else ""}><b>{l}</b><span>{d}</span></a>'
-            for h, l, d in PRODUCTS
+            f'            <a href="{p[0]}"{f' class="{p[3]}"' if len(p) > 3 else ""}{" aria-current=\"page\"" if p[0] == here else ""}><b>{p[1]}</b><span>{p[2]}</span></a>'
+            for p in PRODUCTS
         )
-        active = " is-current" if here in {h for h, _, _ in PRODUCTS} else ""
+        active = " is-current" if here in {p[0] for p in PRODUCTS} else ""
         return f"""          <div class="nav-dd{active}">
             <button class="nav-dd-btn" type="button" aria-expanded="false" aria-controls="nav-products">Products{pixel.NAV_ICONS["chevron"]}</button>
             <div class="nav-dd-menu" id="nav-products">
@@ -331,7 +332,7 @@ home = f"""    <div class="frame">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-main">
           <h1 id="hero-title">Cybersecurity with <span>insurance&nbsp;built&nbsp;in</span></h1>
-          <p class="hero-sub">AI pentesting and remediation for your apps, APIs and cloud.<br class="br-xl"> If an attacker gets through, we refund you or cover the&nbsp;loss.</p>
+          <p class="hero-sub">Continuous AI pentesting and remediation for your apps, APIs and cloud. If an attacker gets through, we refund you or cover the&nbsp;loss.</p>
           <div class="hero-actions">
             <a class="btn btn-light" href="/report">Get free security report</a>
             <a class="btn btn-ghost-light" data-email="Sales" href="#contact">Contact sales</a>
@@ -455,7 +456,7 @@ home = f"""    <div class="frame">
           <article class="card">
             <span class="badge badge-lilac">{icon("money")}</span>
             <h2 class="h2" id="who-title" style="margin-top:18px">Built for anyone who holds money or&nbsp;data</h2>
-            <p class="lead">Ogbon is for organisations where an attack means stolen money, or fines for leaked data: banks, fintechs, payment companies and lenders, insurers, government agencies, hospitals, and telecoms and energy companies, in {region("the US, the UK and across&nbsp;Africa", "the US and the&nbsp;UK")}.</p>
+            <p class="lead">Ogbon is for organisations where an attack means stolen money, or fines for leaked data: banks, fintechs, payment companies and lenders, insurers, government agencies, hospitals, and telecoms and energy companies, in {region("the US, the UK and across&nbsp;Africa", "the US and the&nbsp;UK")}.{region(' Nigerian banks get a <a class="link" href="/cbn">clause-by-clause map to the CBN&nbsp;framework</a>.', "")}</p>
             <ul class="tags" aria-label="Who uses Ogbon">
               <li>Banks and fintech</li><li>Payments and lending</li><li>Insurance</li><li>Government</li><li>Healthcare</li><li>Telecoms and energy</li>
             </ul>
@@ -1077,14 +1078,14 @@ pricing = f"""    <div class="frame">
       <section class="page-hero theme-purple" aria-labelledby="page-title">
         <div class="wrap">
           <h1 id="page-title">Plans and <span>pricing</span></h1>
-          <p>Pay only for the products you need. <br class="br-wide">Every one comes with our refund&nbsp;guarantee.</p>
+          <p>Every one comes with our refund&nbsp;guarantee.</p>
         </div>
       </section>
     </div>
 
     <section class="section pk-sec" aria-labelledby="pk-title">
       <div class="wrap">
-        <div class="head head-left"><h2 class="h2" id="pk-title">Pick what you <span>need</span></h2><p class="lead">Each product has its own price. Switch on what you&nbsp;need.</p></div>
+        <div class="head head-left"><h2 class="h2" id="pk-title">Pick what you <span>need</span></h2><p class="lead">Each product has its own&nbsp;price.</p></div>
         {picker_html()}
       </div>
     </section>
@@ -1445,7 +1446,7 @@ pentesting = f"""    <div class="frame">
         <div class="cards cards-3">
           <article class="card"><h3 style="margin-top:0">For engineers</h3><p>Each finding with proof, the steps to reproduce it and a remediation ready to&nbsp;review.</p></article>
           <article class="card"><h3 style="margin-top:0">For leadership</h3><p>Your risk in {region("dollars, pounds or naira", "dollars or pounds")}, how it is changing, and what your team remediated this&nbsp;month.</p></article>
-          <article class="card"><h3 style="margin-top:0">For auditors</h3><p>A record of every test, finding, remediation and retest, ready for SOC 2, ISO 27001, PCI DSS{region(", GDPR and NDPA&nbsp;reviews", " and GDPR&nbsp;reviews")}.</p></article>
+          <article class="card"><h3 style="margin-top:0">For auditors</h3><p>A record of every test, finding, remediation and retest, ready for SOC 2, ISO 27001, PCI DSS{region(", GDPR, NDPA and <a class=\"link\" href=\"/cbn\">CBN&nbsp;reviews</a>", " and GDPR&nbsp;reviews")}.</p></article>
         </div>
       </div>
     </section>
@@ -1754,6 +1755,126 @@ notfound = """    <div class="frame">
     </div>
 """
 
+# ---------------------------------------------------------------- CBN cybersecurity framework (Nigerian banks and PSBs)
+# The CBN Risk-Based Cybersecurity Framework and Guidelines for DMBs and PSBs (May 2024, in force July 1, 2024). Ogbon
+# maps to the clauses it can test or evidence from the outside; the obligations stay with the bank. Never say Ogbon
+# makes a bank compliant. The dashboard's CBN page (findings by clause, monthly report, incident form) is the product.
+cbn_rows = [
+    ("Section 2.2(iii), Appendix II 1.2(e)", "A third-party penetration test at least once a year, and more often for internet-facing financial apps",
+     '<a class="link" href="/pentesting">AI Pentesting</a>, run continuously, with every finding validated by our security team'),
+    ("Appendix II 1.1(a)", "An up-to-date inventory of every IT asset, on premises and in the cloud",
+     '<a class="link" href="/pentesting#attack-surface">Attack surface management</a> discovers every internet-facing asset and keeps the inventory current'),
+    ("Appendix II 1.2(b)", "Vulnerability assessments reported to the steering committee and senior management every quarter",
+     "Findings ranked by severity and money at risk, with a report ready for every quarter"),
+    ("Appendix III 1.9(a) and (d)", "Remediation timelines by category, and confirmation that each fix worked",
+     '<a class="link" href="/ogbon-1">ogbon-1</a> writes each remediation, every finding has a due date, and we retest until it passes'),
+    ("Appendix III 3(b)", "Cyber drills and table-top exercises, run regularly",
+     "Phishing simulations by email, SMS, WhatsApp, voice calls and deepfakes, with results for your auditors"),
+    ("Appendix III 3(f)", "Forensic evidence gathered in a way that holds up",
+     '<a class="link" href="/cctv">CCTV for cyberattacks</a> keeps a replay of every incident and pentest, outside your systems'),
+    ("Section 2.3(viii)", "Insurance cover for technology risks you can insure",
+     '<a class="link" href="/cover">Insurance</a> backed by Casava, an insurer licensed by NAICOM'),
+    ("Appendix II 1.3(g)", "A cyber-threat intelligence report to CBN by the 5th of every month",
+     "Prepared in your dashboard from your mapping, pentests and simulations, in the CBN template"),
+    ("Section 5.0(v)", "Cyber incidents reported to CBN within 24 hours",
+     "Our responders join within four hours, and your dashboard pre-fills the CBN incident report"),
+]
+cbn_rows_html = "\n".join(
+    f'              <tr><th scope="row">{c}</th><td>{a}</td><td>{o}</td></tr>' for c, a, o in cbn_rows
+)
+cbn_reports = [
+    ("file", "", "Monthly threat report", "Due to the Banking Supervision Department by the 5th. Ogbon fills each threat in CBN's template, with likelihood, impact and residual risk, ready to sign and send as a&nbsp;PDF."),
+    ("clock", " badge-pink", "24-hour incident report", "We check your incident against the Appendix I definition, then pre-fill the CBN form with what we already know. You add the rest and send it on&nbsp;time."),
+    ("check", " badge-lilac", "Yearly self-assessment", "Your self-assessment is due by February 28. A year of pentests, retests, simulations and incidents is kept together, ready to back up your&nbsp;answers."),
+]
+cbn_reports_html = "\n".join(
+    f'          <article class="card"><span class="badge{b}">{icon(i)}</span><h3>{h}</h3><p>{p}</p></article>'
+    for i, b, h, p in cbn_reports
+)
+cbn = f"""    <div class="frame">
+      <section class="page-hero theme-ink" aria-labelledby="page-title">
+        <div class="wrap">
+          <h1 id="page-title">CBN cybersecurity, <span>mapped by clause</span></h1>
+          <p>Ogbon maps to CBN's 2024 framework for banks and PSBs,<br class="br-wide"> and prepares the reports CBN expects from you every&nbsp;month.</p>
+          <div class="hero-actions">
+            <a class="btn btn-light" data-email="Book a demo: CBN framework" href="#contact">Get a demo</a>
+            <a class="btn btn-ghost-light" href="/report">Get free security report</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="section" aria-labelledby="why-title">
+      <div class="wrap split">
+        <div>
+          <h2 class="h2" id="why-title">Built around the <span>2024 framework</span></h2>
+          <p class="lead">Since July 1, 2024, every commercial, merchant, non-interest and payment service bank in Nigeria must meet CBN's minimum cybersecurity controls. Ogbon covers the controls that need testing from the outside, and keeps the evidence your examiners ask&nbsp;for.</p>
+        </div>
+        <ul class="checks">
+          <li><span class="tick">{icon("check")}</span>Penetration testing validated by our security team</li>
+          <li><span class="tick">{icon("check")}</span>A live inventory of every internet-facing asset</li>
+          <li><span class="tick">{icon("check")}</span>Remediation deadlines, with a retest for every fix</li>
+          <li><span class="tick">{icon("check")}</span>Insurance for technology risk, backed by Casava</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-tight" aria-labelledby="clauses-title">
+      <div class="wrap">
+        <div class="head head-left"><h2 class="h2" id="clauses-title">Clause by <span>clause</span></h2></div>
+        <div class="table-wrap">
+          <table class="table table-cbn">
+            <thead><tr><th scope="col">Clause</th><th scope="col">What CBN asks for</th><th scope="col">How Ogbon helps</th></tr></thead>
+            <tbody>
+{cbn_rows_html}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight" aria-labelledby="reports-title">
+      <div class="wrap">
+        <div class="head"><h2 class="h2" id="reports-title">Reports we prepare <span>for you</span></h2></div>
+        <div class="cards cards-3">
+{cbn_reports_html}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight" aria-labelledby="inside-title">
+      <div class="wrap split">
+        <div>
+          <h2 class="h2" id="inside-title">What stays with <span>your team</span></h2>
+          <p class="lead">Ogbon tests and monitors from the outside. These controls need access inside your network, so they stay with your team or your SOC&nbsp;provider.</p>
+        </div>
+        <ul class="checks">
+          <li><span class="tick tick-x">{icon("x")}</span>24/7 monitoring through a security operations centre</li>
+          <li><span class="tick tick-x">{icon("x")}</span>Quarterly internal vulnerability scans</li>
+          <li><span class="tick tick-x">{icon("x")}</span>Logging, log retention and privileged access reviews</li>
+          <li><span class="tick tick-x">{icon("x")}</span>Backups and restore tests</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-tight" aria-labelledby="fintech-title">
+      <div class="wrap split">
+        <div>
+          <h2 class="h2" id="fintech-title">Connecting a fintech <span>to a bank?</span></h2>
+          <p class="lead">Under Section 4.7 and Appendix II 1.4, banks must assess every fintech and vendor that connects to them by API. An Ogbon report shows your latest pentest, the fixes we retested and your insurance, so the bank's review moves&nbsp;faster.</p>
+        </div>
+        <div class="card"><p class="fine" style="margin:0">Ogbon helps you meet the framework's requirements. It doesn't certify compliance, and the obligations under the framework stay with your institution. Confirm with your examiners how they treat each piece of&nbsp;evidence.</p></div>
+      </div>
+    </section>
+
+    <div class="frame">
+      <section class="cta" aria-labelledby="cta-title">
+        <h2 class="h2" id="cta-title">See your findings against each CBN&nbsp;clause</h2>
+        <p>Book a 30-minute demo. We'll map your attack surface and show what we find, clause by&nbsp;clause.</p>
+        <div class="hero-actions" style="margin-top:32px"><a class="btn btn-light" data-email="Book a demo: CBN framework" href="#contact">Get a demo</a><a class="btn btn-ghost-light" href="/report">Get free security report</a></div>
+      </section>
+    </div>
+"""
 PAGES = [
     ("index.html", "Ogbon · Cybersecurity with insurance built in",
      "Cybersecurity with insurance built in, for digital businesses. Ogbon checks your systems every day and helps you fix them, and refunds your fees or pays for the loss if an attack gets through.",
@@ -1788,6 +1909,9 @@ PAGES = [
     ("pentesting.html", "AI penetration testing, proven by people · Ogbon",
      "Ogbon's AI pentesting tests your web and mobile apps, APIs and cloud every day. Our security team proves each finding, ranked by the money or data it puts at risk.",
      pentesting, "index, follow", ""),
+    ("cbn.html", "CBN cybersecurity framework for banks and PSBs · Ogbon",
+     "Ogbon maps to the CBN Risk-Based Cybersecurity Framework for banks and payment service banks: penetration testing, asset inventory, remediation, insurance, and the monthly and incident reports CBN expects.",
+     cbn, "index, follow", ""),
     ("cctv.html", "CCTV for cyberattacks · Ogbon",
      "Ogbon records what happens across your systems and every pentest we run, so you can replay exactly what happened, step by step. The record is kept where attackers can't reach it.",
      cctv, "index, follow", ""),

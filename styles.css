@@ -950,3 +950,9 @@ body.modal-open { overflow: hidden; }
   .hd-figs b { font-size: 28px; }
   .hd em { font-size: 12px; }
 }
+
+/* CBN framework page: the clause column stays narrow and readable */
+.table-cbn { min-width: 760px; }
+.table-cbn tbody th { width: 22%; font-size: 14px; color: var(--purple); }
+.table-cbn td:nth-child(2) { width: 36%; }
+.table-cbn td:last-child { color: var(--purple); }

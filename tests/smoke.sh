@@ -33,7 +33,7 @@ WEEK='^cache-control: public, max-age=604800$'
 SECURITY=('^strict-transport-security: max-age=31536000' '^x-content-type-options: nosniff$'
           '^referrer-policy: strict-origin-when-cross-origin$' '^x-frame-options: SAMEORIGIN$')
 
-for p in / /index.html /report /how-it-works /ogbon-1 /privacy /terms /cover /cover-terms /pentesting /cctv /blog /newsroom /blog/forgotten-subdomains /newsroom/cctv-for-cyberattacks /pricing /incident /about; do
+for p in / /index.html /report /how-it-works /ogbon-1 /privacy /terms /cover /cover-terms /pentesting /cbn /cctv /blog /newsroom /blog/forgotten-subdomains /newsroom/cctv-for-cyberattacks /pricing /incident /about; do
   expect "$p" 200 "${PAGE[@]}" "${SECURITY[@]}"
 done
 for p in /styles.css?v=1 /script.js?v=1 /favicon.ico /favicon.svg /apple-touch-icon.png; do
