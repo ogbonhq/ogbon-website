@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
 import pixel  # noqa: E402
-CSS_V = "20261204-2"
+CSS_V = "20261204-4"
 JS_V = "20261204-1"
 OG_V = "13"
 SITE = "https://ogbon.com"
@@ -68,7 +68,7 @@ NAV = [
 ]
 PRODUCTS = [
     ("/pentesting", "Penetration testing", "AI pentests, every finding proven"),
-    ("/pentesting#attack-surface", "Attack surface management", "Find every system you expose"),
+    ("/pentesting#attack-surface", "Attack surface management", "Discover every internet-facing asset"),
     ("/pentesting#active-offense", "Active offense", "Testing that never stops"),
     ("/cctv", "CCTV for cyberattacks", "Replay every attack and pentest"),
     ("/cover", "Insurance", "A refund, or cover, if an attack gets through"),
@@ -276,7 +276,7 @@ FAQ = [
     ("Is Ogbon an insurance company?",
      "No. Ogbon is a cybersecurity company with insurance built in. If an attacker gets through, we refund the platform fees you paid in the 12 months before. If you add insurance, we also pay for the loss, up to your limit, and manage your claim with you from start to finish."),
     ("What is the refund guarantee?",
-     "It comes with every product. If an attacker gets through while you're on Ogbon, we refund the platform fees you paid in the 12 months before the attack. It starts once Ogbon is installed across all your systems, you've fixed what our checks found and your security score reaches 80 out of 100. It stays on while your score stays there."),
+     "It comes with every product. If an attacker gets through while you're on Ogbon, we refund the platform fees you paid in the 12 months before the attack. It starts once Ogbon is installed across all your systems, you've remediated what we found and your security score reaches 80 out of 100. It stays on while your score stays there."),
     ("Do I need insurance as well?",
      "It depends on what an attack could cost you. The refund gives back what you paid us. Insurance pays for stolen money, data breach costs and fines where the law allows, and getting back to work. Your free security report shows what an attack could cost, so you can decide."),
     ("Is Ogbon's insurance an insurance policy?",
@@ -292,15 +292,15 @@ FAQ = [
     ("What is CCTV for cyberattacks?",
      "Ogbon records what happens across your systems and every pentest we run, and keeps the recording where an attacker can't change it. If something goes wrong, you and our responders can replay exactly what happened, step by step."),
     ("How long does setup take?",
-     "Connecting your systems takes about an hour of your IT team's time. Your refund guarantee and insurance start once you've fixed what our checks found and your security score reaches 80 out of 100. How long that takes depends on how much there is to fix."),
+     "Connecting your systems takes about an hour of your IT team's time. Your refund guarantee and insurance start once you've remediated what we found and your security score reaches 80 out of 100. How long that takes depends on how much there is to fix."),
     ("What is ogbon-1?",
      "ogbon-1 is Ogbon's own 30B security model. It finds and fixes security problems across your code, cloud and systems. Your engineering and IT teams use it through Ogbon Harness or the Ogbon API, and it's included in every plan."),
     ("Can we keep our code on our own servers?",
      "Yes. ogbon-1 runs on a single GPU, so you can host it yourself and your code never leaves your network. We never use customer code to train our models."),
     ("Do you cover money stolen through hacked accounts or leaked API keys?",
      "Yes, if you add insurance, up to your limit."),
-    ("What if we can't fix something in time?",
-     "Tell us before the due date and we'll agree a new date or another fix. Your refund guarantee and insurance are only affected if a critical issue is left open past its due date without telling us."),
+    ("What if we can't remediate something in time?",
+     "Tell us before the due date and we'll agree a new date or another remediation plan. Your refund guarantee and insurance are only affected if a critical issue is left open past its due date without telling us."),
     ("Which currencies do you work in?",
      ("US dollars, pounds sterling and naira. Your prices, insurance limits and reports are set in the currency you choose.",
       "US dollars and pounds sterling. Your prices, insurance limits and reports are set in the currency you choose.")),
@@ -331,7 +331,7 @@ home = f"""    <div class="frame">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-main">
           <h1 id="hero-title">Cybersecurity with <span>insurance&nbsp;built&nbsp;in</span></h1>
-          <p class="hero-sub">We check your web and mobile apps, APIs and cloud every day and help your team fix what we find. If an attacker still gets through, we refund your platform fees, or pay for the loss if you add&nbsp;insurance.</p>
+          <p class="hero-sub">AI pentesting and remediation for your apps, APIs and cloud.<br class="br-xl"> If an attacker gets through, we refund you or cover the&nbsp;loss.</p>
           <div class="hero-actions">
             <a class="btn btn-light" href="/report">Get free security report</a>
             <a class="btn btn-ghost-light" data-email="Sales" href="#contact">Contact sales</a>
@@ -405,7 +405,7 @@ home = f"""    <div class="frame">
       <div class="wrap split">
         <div>
           <h2 class="h2" id="naira-title">See your risk <span>as a&nbsp;cost</span></h2>
-          <p class="lead">Every finding comes with an amount in {region("dollars, pounds or naira", "dollars or pounds")}: what it could cost you this year, and how much fixing it&nbsp;saves.</p>
+          <p class="lead">Every finding comes with an amount in {region("dollars, pounds or naira", "dollars or pounds")}: what it could cost you this year, and how much remediating it&nbsp;saves.</p>
           <a class="btn btn-primary" href="/report">Get your free report</a>
         </div>
         <div class="panel">
@@ -415,7 +415,7 @@ home = f"""    <div class="frame">
             <div class="loss-fix">
               <span class="badge">{icon("lock")}</span>
               <div>
-                <p>Turn on two-step login for cloud and admin accounts</p>
+                <p>Enforce MFA on cloud and admin accounts</p>
                 <span class="loss-save">Reduces expected loss by {money(45_000, True, 19_000_000)}</span>
               </div>
             </div>
@@ -428,7 +428,7 @@ home = f"""    <div class="frame">
       <div class="wrap split">
         <div class="panel panel-pink">
           <ul class="flow" aria-label="How cover works">
-            <li><span class="badge">{icon("monitor")}</span><span>Daily checks<small>Web and mobile apps, APIs, cloud and internal systems</small></span></li>
+            <li><span class="badge">{icon("monitor")}</span><span>Continuous scanning<small>Web and mobile apps, APIs, cloud and internal systems</small></span></li>
             <li><span class="badge badge-blue">{icon("code")}</span><span>Every change reviewed<small>ogbon-1 on each pull request</small></span></li>
             <li><span class="badge badge-pink">{icon("phone")}</span><span>Responder on the line<small>Within an hour of your report</small></span></li>
             <li><span class="badge badge-lilac">{icon("money")}</span><span>Loss paid<small>Small, clear claims the same day</small></span></li>
@@ -595,8 +595,8 @@ report = f"""    <div class="frame">
           <h2>What's in your report</h2>
           <ol class="numbered" style="margin-top:24px">
             <li>Expected loss for the year, in your currency, broken down by account takeover, ransomware, data breach and&nbsp;downtime.</li>
-            <li>Your five biggest risks, such as exposed admin pages, staff passwords in public leaks, public code with secret keys, or email that can be&nbsp;faked.</li>
-            <li>What to fix first, and how much each fix reduces your expected&nbsp;loss.</li>
+            <li>Your five biggest risks, such as exposed admin panels, leaked staff credentials, secrets in public repositories, or email spoofing from a missing DMARC&nbsp;policy.</li>
+            <li>What to remediate first, and how much each remediation reduces your expected&nbsp;loss.</li>
           </ol>
         </div>
       </div>
@@ -654,11 +654,11 @@ results = f"""    <div class="frame">
 
 # ---------------------------------------------------------------- How it works
 steps = [
-    ("Get your free security report", "Tell us your company domain. We check what attackers can see from outside and show you your biggest risks and what they could cost&nbsp;you. Then pick the products you need and sign up online, or talk it through with our&nbsp;team."),
+    ("Get your free security report", "Tell us your company domain. We map your external attack surface and show you your biggest risks and what they could cost&nbsp;you. Then pick the products you need and sign up online, or talk it through with our&nbsp;team."),
     ("Connect your systems", "Connect your cloud accounts on AWS, Google Cloud or Azure, your code and all your internal systems, with read-only access. Install the Ogbon app on staff laptops, on Mac or Windows. Setup takes about an&nbsp;hour."),
-    ("Fix what matters", "Ogbon lists first the fixes that stop attackers stealing money or leaking data you could be fined for. ogbon-1 prepares each fix, from a cloud setting to a code change, and your team approves it. Your score updates as you&nbsp;go."),
-    ("Get protected", "Your refund guarantee, and your insurance if you added it, start once Ogbon is installed across all your systems, you've fixed what our checks found and your security score reaches 80 out of 100. They stay on while your score stays&nbsp;there."),
-    ("We keep watch", "Ogbon checks your systems every day and spots attacks as they happen. Report a problem " + region("on WhatsApp", "by email") + " or from your dashboard at any time. A responder calls back within an hour, and we handle your&nbsp;claim."),
+    ("Remediate what matters", "Ogbon prioritises the vulnerabilities that could lead to stolen money or a reportable data breach. ogbon-1 prepares each remediation, from a cloud setting to a code change, and your team approves it. Your score updates as you&nbsp;go."),
+    ("Get protected", "Your refund guarantee, and your insurance if you added it, start once Ogbon is installed across all your systems, you've remediated what we found and your security score reaches 80 out of 100. They stay on while your score stays&nbsp;there."),
+    ("We keep watch", "Ogbon monitors your systems continuously and detects attacks as they happen. Report a problem " + region("on WhatsApp", "by email") + " or from your dashboard at any time. A responder calls back within an hour, and we handle your&nbsp;claim."),
 ]
 steps_html = "\n".join(
     f"""          <li class="step"><span class="step-num">{i}</span><div><h2>{h}</h2><p>{tbd(p)}</p></div></li>"""
@@ -742,10 +742,10 @@ excl = [
 excl_html = "\n".join(f'            <li><span class="tick tick-x">{icon("x")}</span>{e}</li>' for e in excl)
 basics = [
     "Ogbon is connected to your web and mobile apps, APIs, cloud and code",
-    "Two-step login is on for all admin and cloud accounts",
+    "MFA is enforced on all admin and cloud accounts",
     "No critical issue is left open past its due date",
-    "Payments above your set limit need two approvals",
-    "Backups are kept where attackers can't change them, and tested every quarter",
+    "Payments above your set limit need dual approval",
+    "Backups are immutable and restore-tested every quarter",
     "Incidents are reported to us within 72 hours",
 ]
 basics_html = "\n".join(f"          <li>{b}</li>" for b in basics)
@@ -768,7 +768,7 @@ cover = f"""    <div class="frame">
             <h3>Refund guarantee</h3>
             <p class="choice-price">With every product</p>
             <p>If an attacker gets through while you're on Ogbon, we refund the platform fees you paid in the 12 months before the&nbsp;attack.</p>
-            <p class="fine">It starts once Ogbon is on all your systems, you've fixed what our checks found and your security score reaches 80 out of&nbsp;100.</p>
+            <p class="fine">It starts once Ogbon is on all your systems, you've remediated what we found and your security score reaches 80 out of&nbsp;100.</p>
           </article>
           <article class="card choice is-featured">
             <span class="badge badge-pink">{icon("money")}</span>
@@ -848,7 +848,7 @@ cover = f"""    <div class="frame">
       <div class="wrap">
         <div class="head head-left">
           <h2 class="h2" id="basics-title">Staying protected</h2>
-          <p class="lead">Your refund guarantee and insurance start once Ogbon is installed across all your systems, you've fixed what our checks found and your security score reaches 80 out of&nbsp;100. To keep them on, keep your score there and these six basics in place. Each one shows as green or red on your&nbsp;dashboard.</p>
+          <p class="lead">Your refund guarantee and insurance start once Ogbon is installed across all your systems, you've remediated what we found and your security score reaches 80 out of&nbsp;100. To keep them on, keep your score there and these six basics in place. Each one shows as green or red on your&nbsp;dashboard.</p>
         </div>
         <ol class="basics">
 {basics_html}
@@ -877,8 +877,8 @@ COVER_TERMS = [
     ("The refund guarantee", [
         "If an attacker gets through while you're on an Ogbon plan, we refund the platform fees you paid in the 12 months "
         "before the attack.",
-        "It applies only if, when the attack happened, Ogbon was installed across all your systems, you had fixed what "
-        "our checks found by the due dates, your security score was at or above 80 out of 100, "
+        "It applies only if, when the attack happened, Ogbon was installed across all your systems, you had remediated what "
+        "we found by the due dates, your security score was at or above 80 out of 100, "
         "the six basics were in place, and you report the attack within 72 hours.",
     ]),
     ("What we pay for", [[f"{a}: {b[0].lower() + b[1:]}." for a, b in rows]]),
@@ -891,7 +891,7 @@ COVER_TERMS = [
     ("When protection starts", [
         "Your refund guarantee, and your insurance if you added it, start once all three of these are true:",
         ["Ogbon is installed across all your systems: cloud accounts, code, apps and staff laptops.",
-         "You've fixed what our checks found.",
+         "You've remediated what we found.",
          "Your security score reaches 80 out of 100."],
         "Your dashboard shows when you get there. Attacks that start before then aren't covered.",
     ]),
@@ -947,30 +947,30 @@ PICKER = [
      "desc": "AI agents attack your web and mobile apps and APIs the way a real attacker would. Our security team proves every finding.",
      "qty": {"one": "root domain or asset", "many": "root domains or assets", "options": [1, 2, 3, 5, 10]},
      "chips": ("Tests", ["Web apps", "Mobile apps", "APIs"]),
-     "includes": ["Every finding proven by our security team", "Proof, steps to reproduce and the fix", "Retests after you fix",
+     "includes": ["Every finding proven by our security team", "Proof of concept, steps to reproduce and remediation guidance", "Retests after remediation",
                   "A report for your auditors", "Findings ranked by the money and data at risk"]},
     {"key": "surface", "group": "Find", "name": "Attack surface", "price": "surface", "unit": "per asset a month",
-     "desc": "Everything you expose to the internet, found and checked every day.",
+     "desc": "External attack surface management: every internet-facing asset, discovered and scanned every day.",
      "qty": {"one": "asset", "many": "assets", "options": [1, 3, 5, 10, 25]},
      "chips": ("Alerts in", ["Email", "Slack", "Teams", "WhatsApp"]),
-     "includes": ["Every domain, subdomain, app and API found", "Checked every day", "Alerts the day something new is exposed",
-                  "Leaked keys and passwords found", "Issues ranked by the money and data at risk"]},
+     "includes": ["Every domain, subdomain, app and API found", "Scanned every day", "Alerts the day a new exposure appears",
+                  "Leaked credentials and exposed secrets", "Issues ranked by the money and data at risk"]},
     {"key": "cctv", "group": "Understand", "name": "CCTV for cyberattacks", "price": "cctv", "unit": "a month",
      "desc": "A recording of what happens across your systems and every pentest, kept where attackers can't change it.",
      "chips": ("Records", ["Apps", "Cloud", "Laptops", "Pentests"]),
      "includes": ["Replay any incident step by step", "Every pentest recorded", "Evidence for responders, claims and auditors",
                   "Kept where attackers can't change it"]},
     {"key": "ogbon1", "group": "Fix", "name": "ogbon-1", "price": "ogbon1", "unit": "per device a month",
-     "desc": "Our security model writes each fix, from a code change to a cloud setting, and your team approves it.",
+     "desc": "Our security model writes each remediation, from a code change to a cloud configuration, and your team approves it.",
      "qty": {"one": "device", "many": "devices", "options": [5, 10, 25, 50, 100]},
      "chips": ("Works in", ["Ogbon Harness", "GitHub", "GitLab", "Mac and Windows"]),
-     "includes": ["Fixes for code, cloud and laptops", "Pull requests your team reviews", "Retest after every fix",
+     "includes": ["Remediation for code, cloud and endpoints", "Pull requests your team reviews", "Retest after every remediation",
                   "Runs on one GPU, even on your own servers"]},
     {"key": "drills", "group": "Train", "name": "Security drills", "price": "drills", "unit": "per person a month",
-     "desc": "Fake phishing emails, texts, WhatsApp messages, calls and deepfakes for your staff, with a short lesson for anyone who falls for one.",
+     "desc": "Phishing simulations by email, SMS, WhatsApp, voice calls and deepfakes, with just-in-time training for anyone who falls for one.",
      "qty": {"one": "person", "many": "people", "options": [10, 25, 50, 100, 250]},
      "chips": ("Drills by", ["Email", "SMS", "WhatsApp", "Phone calls", "Deepfakes"]),
-     "includes": ["A new drill every month", "A short lesson the moment someone falls for one", "Results by team",
+     "includes": ["A new simulation every month", "Just-in-time training the moment someone clicks", "Results by team",
                   "Evidence for your auditors"]},
     {"key": "insurance", "group": "Protect", "name": "Insurance", "quote": True, "unit": "by quote",
      "desc": "Pays for stolen money, data breach costs and fines where the law allows, up to your limit. Priced from your size, industry and security score.",
@@ -1060,8 +1060,8 @@ def price_list_html():
         if p["group"] not in [g for g, _ in groups]:
             groups.append((p["group"], []))
         dict(groups)[p["group"]].append(p)
-    notes = {"Find": "Find what attackers can reach.", "Understand": "See what happened, step by step.",
-             "Fix": "Fix what we find.", "Train": "Train your staff to spot attacks.", "Protect": "Get paid if an attack gets through."}
+    notes = {"Find": "Map and test your attack surface.", "Understand": "Forensic replay of every incident.",
+             "Fix": "Remediate what we find.", "Train": "Build your team's security awareness.", "Protect": "Get paid if an attack gets through."}
     body = ""
     for g, items in groups:
         body += f'<tr class="pl-group"><th scope="rowgroup" colspan="3"><b>{g}</b><span>{notes.get(g, "")}</span></th></tr>'
@@ -1327,21 +1327,21 @@ about = f"""    <div class="frame">
 
 # ---------------------------------------------------------------- Penetration testing
 pt_steps = [
-    ("Map everything you expose", "Ogbon finds your web and mobile apps, APIs, cloud services and forgotten subdomains, including the ones your team no longer tracks. Each one goes on a live inventory."),
-    ("Attack it like a real attacker", "ogbon-1 runs the test: it explores each system, tries the ways in that attackers use today, and chains small flaws into real attack paths. It runs in hours, not weeks."),
-    ("Prove every finding", "Our security team checks each finding by hand before it reaches you. You get only real, exploitable issues, each with proof, the steps to reproduce it and the money it puts at&nbsp;risk."),
-    ("Fix, then retest", "ogbon-1 prepares the fix and your team approves it. We retest straight away and close the finding when the fix holds. Your report and score update on their&nbsp;own."),
+    ("Map your attack surface", "Ogbon discovers your web and mobile apps, APIs, cloud services and forgotten subdomains, including the ones your team no longer tracks. Each one goes on a live inventory."),
+    ("Attack it like a real attacker", "ogbon-1 runs the test: it explores each system, tries the techniques attackers use today, and chains low-severity flaws into real attack paths. It runs in hours, not weeks."),
+    ("Prove every finding", "Our security team validates each finding by hand before it reaches you. You get only real, exploitable issues, each with proof, the steps to reproduce it and the money it puts at&nbsp;risk."),
+    ("Remediate, then retest", "ogbon-1 prepares the remediation and your team approves it. We retest straight away and close the finding once the remediation is verified. Your report and score update on their&nbsp;own."),
 ]
 pt_steps_html = "\n".join(
     f"""          <li class="step"><span class="step-num">{i}</span><div><h2>{h}</h2><p>{tbd(p)}</p></div></li>"""
     for i, (h, p) in enumerate(pt_steps, 1)
 )
 pt_scope = [
-    ("Web apps", "Logins, sessions, payments and the business rules behind them."),
-    ("APIs", "Partner and mobile APIs that return more data or do more than they&nbsp;should."),
+    ("Web apps", "Authentication, session management, payments and business logic."),
+    ("APIs", "Partner and mobile APIs: broken object-level authorisation, excessive data exposure and missing rate&nbsp;limits."),
     ("Mobile apps", "Android and iOS apps, and the servers they talk&nbsp;to."),
-    ("Cloud", "AWS, Google Cloud and Azure: settings, roles and exposed&nbsp;services."),
-    ("Internal network", "What an attacker can reach once they are inside, tested&nbsp;safely."),
+    ("Cloud", "AWS, Google Cloud and Azure: misconfigurations, IAM roles and exposed&nbsp;services."),
+    ("Internal network", "Lateral movement and privilege escalation once inside, tested&nbsp;safely."),
     ("AI and LLM apps", "Chatbots and AI features: prompt injection, data leaks and unsafe&nbsp;actions."),
 ]
 pt_scope_html = "\n".join(f'          <article class="card"><h3 style="margin-top:0">{h}</h3><p>{p}</p></article>' for h, p in pt_scope)
@@ -1443,9 +1443,9 @@ pentesting = f"""    <div class="frame">
       <div class="wrap">
         <div class="head"><h2 class="h2" id="reports-title">Reports for your engineers, your board and your <span>regulators</span></h2></div>
         <div class="cards cards-3">
-          <article class="card"><h3 style="margin-top:0">For engineers</h3><p>Each finding with proof, the steps to reproduce it and a fix ready to&nbsp;review.</p></article>
-          <article class="card"><h3 style="margin-top:0">For leadership</h3><p>Your risk in {region("dollars, pounds or naira", "dollars or pounds")}, how it is changing, and what your team fixed this&nbsp;month.</p></article>
-          <article class="card"><h3 style="margin-top:0">For auditors</h3><p>A record of every test, finding, fix and retest, ready for SOC 2, ISO 27001, PCI DSS{region(", GDPR and NDPA&nbsp;reviews", " and GDPR&nbsp;reviews")}.</p></article>
+          <article class="card"><h3 style="margin-top:0">For engineers</h3><p>Each finding with proof, the steps to reproduce it and a remediation ready to&nbsp;review.</p></article>
+          <article class="card"><h3 style="margin-top:0">For leadership</h3><p>Your risk in {region("dollars, pounds or naira", "dollars or pounds")}, how it is changing, and what your team remediated this&nbsp;month.</p></article>
+          <article class="card"><h3 style="margin-top:0">For auditors</h3><p>A record of every test, finding, remediation and retest, ready for SOC 2, ISO 27001, PCI DSS{region(", GDPR and NDPA&nbsp;reviews", " and GDPR&nbsp;reviews")}.</p></article>
         </div>
       </div>
     </section>
@@ -1584,7 +1584,7 @@ ogbon1 = f"""    <div class="frame">
       <section class="page-hero theme-ink" aria-labelledby="page-title">
         <div class="wrap">
           <h1 id="page-title">Find and fix security gaps <span>across your organisation</span></h1>
-          <p>ogbon-1 is our 30B AI model built for security. It finds weak spots, spots attacks as they happen and prepares the fixes. Use it on your team's Mac and Windows laptops, across your code, cloud and servers, for {money(50, True)} per device a&nbsp;month.</p>
+          <p>ogbon-1 is our 30B AI model built for security. It finds vulnerabilities, detects attacks as they happen and prepares the remediation. Use it on your team's Mac and Windows laptops, across your code, cloud and servers, for {money(50, True)} per device a&nbsp;month.</p>
           <div class="hero-actions">
             <a class="btn btn-light" href="https://my.ogbon.com">{icon("apple")}Download for Mac</a>
             <a class="btn btn-light" href="https://my.ogbon.com">{icon("windows")}Download for Windows</a>
@@ -1597,9 +1597,9 @@ ogbon1 = f"""    <div class="frame">
       <div class="wrap">
         <div class="head"><h2 class="h2" id="does-title">What <span>ogbon-1 does</span></h2></div>
         <ol class="cards cards-3">
-          <li class="card"><span class="badge">{icon("monitor")}</span><h3>Finds gaps everywhere</h3><p>It checks your apps, cloud accounts, servers, laptops and build pipelines for weak spots an attacker could use, like exposed keys, risky settings and accounts with too much&nbsp;access.</p></li>
-          <li class="card"><span class="badge badge-pink">{icon("shield")}</span><h3>Spots attacks as they happen</h3><p>It watches for hijacked accounts, unusual logins and suspicious activity on your systems and devices, and joins related alerts into one incident for your&nbsp;team.</p></li>
-          <li class="card"><span class="badge badge-lilac">{icon("check")}</span><h3>Fixes them</h3><p>ogbon-1 prepares the fix, from a cloud setting to a code change or a device policy. Your team approves it before it goes&nbsp;in.</p></li>
+          <li class="card"><span class="badge">{icon("monitor")}</span><h3>Finds vulnerabilities everywhere</h3><p>It scans your apps, cloud, servers, endpoints and CI/CD pipelines for what an attacker could exploit, like exposed secrets, misconfigurations and excessive&nbsp;privileges.</p></li>
+          <li class="card"><span class="badge badge-pink">{icon("shield")}</span><h3>Detects attacks as they happen</h3><p>It watches for account takeover, anomalous logins and suspicious activity on your systems and devices, and joins related alerts into one incident for your&nbsp;team.</p></li>
+          <li class="card"><span class="badge badge-lilac">{icon("check")}</span><h3>Remediates them</h3><p>ogbon-1 prepares the remediation, from a cloud configuration to a code change or a device policy. Your team approves it before it goes&nbsp;in.</p></li>
         </ol>
       </div>
     </section>
@@ -1627,7 +1627,7 @@ ogbon1 = f"""    <div class="frame">
             <dl class="cov-list">
               <div><dt>SAST</dt><dd>Code flaws, like injection and broken access checks</dd></div>
               <div><dt>SCA</dt><dd>Open-source libraries with known vulnerabilities</dd></div>
-              <div><dt>Secrets</dt><dd>Passwords and API keys left in code</dd></div>
+              <div><dt>Secrets</dt><dd>Hard-coded passwords and API keys</dd></div>
               <div><dt>SBOM</dt><dd>A full list of the software inside your apps</dd></div>
               <div><dt>DAST</dt><dd>Your web apps, mobile apps and APIs, tested from the outside</dd></div>
               <div><dt>Image scan</dt><dd>Container images, before they ship</dd></div>
@@ -1675,7 +1675,7 @@ ogbon1 = f"""    <div class="frame">
             <div class="dash-list" style="padding-top:12px">
               <ul>
                 <li><span>Missing access check on an endpoint<small>Code · {money(30_000, True, 12_000_000)} at risk</small></span><span class="status status-bad">Critical</span></li>
-                <li><span>Two-step login off for cloud admins<small>Cloud · {money(45_000, True, 19_000_000)} at risk</small></span><span class="status status-warn">Fix</span></li>
+                <li><span>MFA off for cloud admins<small>Cloud · {money(45_000, True, 19_000_000)} at risk</small></span><span class="status status-warn">Fix</span></li>
                 <li><span>Injection flaw in a search endpoint<small>Code · {money(20_000, True, 8_500_000)} at risk</small></span><span class="status status-warn">Fix</span></li>
               </ul>
             </div>

@@ -2,8 +2,8 @@
           <article class="show-row">
             <div class="show-text">
               <p class="show-eyebrow">AI pentests</p>
-              <h3>Prove what an attacker can&nbsp;reach</h3>
-              <p>AI agents test your web and mobile apps and APIs every day, the way an attacker would. Our security team proves each finding before it reaches&nbsp;you.</p>
+              <h3>Prove what's exploitable</h3>
+              <p>AI agents pentest your web and mobile apps and APIs every day, the way an attacker would. Our security team validates each finding before it reaches&nbsp;you.</p>
               <ul class="show-chips"><li>Web apps</li><li>Mobile apps</li><li>APIs</li><li>Attack surface</li><li>Retests</li></ul>
               <a class="link" href="/pentesting">Explore AI pentests %ARROW%</a>
             </div>
@@ -26,16 +26,16 @@ GET /v2/orders/88213        <span class="g">200 OK</span>
 
           <article class="show-row is-flip">
             <div class="show-text">
-              <p class="show-eyebrow">Fix with ogbon-1</p>
-              <h3>Fix it where it&nbsp;starts</h3>
-              <p>ogbon-1 writes each fix, from a code change to a cloud setting, and opens a pull request. Your team reviews it, and we retest once it&nbsp;ships.</p>
-              <ul class="show-chips"><li>Code fixes</li><li>Cloud settings</li><li>Pull requests</li><li>Ogbon Harness</li><li>Mac and Windows</li></ul>
+              <p class="show-eyebrow">Remediation with ogbon-1</p>
+              <h3>Remediate the root&nbsp;cause</h3>
+              <p>ogbon-1 writes each remediation, from a code change to a cloud configuration, and opens a pull request. Your team reviews it, and we retest once it&nbsp;ships.</p>
+              <ul class="show-chips"><li>Code remediation</li><li>Misconfigurations</li><li>Pull requests</li><li>Ogbon Harness</li><li>Mac and Windows</li></ul>
               <a class="link" href="/ogbon-1">Meet ogbon-1 %ARROW%</a>
             </div>
             <div class="show-art" aria-hidden="true">
               <div class="show-win">
                 <p class="sw-crumbs">acme <i>/</i> orders-api <i>/</i> <b>Pull request #482</b></p>
-                <div class="sw-head"><h4>Suggested fix</h4><span class="sw-pill ok">Retest passed</span></div>
+                <div class="sw-head"><h4>Suggested remediation</h4><span class="sw-pill ok">Retest passed</span></div>
                 <p class="sw-sub">The orders endpoint returned any order by its ID. The fix checks that the order belongs to the signed-in customer.</p>
                 <div class="sw-file mono">src/routes/orders.js</div>
                 <div class="sw-diff mono">
@@ -75,7 +75,7 @@ GET /v2/orders/88213        <span class="g">200 OK</span>
                     <tr><td><span class="sw-tag crit">High</span></td><td><b>Storage bucket</b><small>customer-exports</small></td><td>Anyone can read it</td><td class="mono">$61k</td></tr>
                     <tr><td><span class="sw-tag crit">High</span></td><td><b>Security group</b><small>sg-0a1b2c</small></td><td>Database port open to the internet</td><td class="mono">$52k</td></tr>
                     <tr><td><span class="sw-tag med">Medium</span></td><td><b>Access key</b><small>ci-deploy</small></td><td>Not rotated in 400 days</td><td class="mono">$14k</td></tr>
-                    <tr><td><span class="sw-tag med">Medium</span></td><td><b>Workspace admins</b><small>2 accounts</small></td><td>No two-step login</td><td class="mono">$9k</td></tr>
+                    <tr><td><span class="sw-tag med">Medium</span></td><td><b>Workspace admins</b><small>2 accounts</small></td><td>No MFA</td><td class="mono">$9k</td></tr>
                   </tbody>
                 </table>
               </div>
