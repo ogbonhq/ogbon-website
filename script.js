@@ -367,33 +367,36 @@ if (loop) {
   set(0);
 }
 
-// Hero dashboard: checks re-run one at a time, the resource count ticks up, and an ogbon-1 fix toast comes and goes.
-// Everything is shown in its finished state first, and nothing moves for visitors who prefer less motion.
+// Hero dashboard: each asset is retested in turn, mapping finds the odd new asset, and the line at the bottom shows
+// the latest thing ogbon-1 or a retest did. Everything starts in its finished state, and nothing moves for visitors
+// who prefer less motion.
 const hd = document.querySelector("[data-hd]");
 if (hd && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const rows = [...hd.querySelectorAll("[data-hd-row]")];
   const count = hd.querySelector("[data-hd-count]");
-  const toast = hd.querySelector("[data-hd-toast]");
-  let n = 1284, i = 0;
+  const msg = hd.querySelector("[data-hd-msg]");
+  const messages = [
+    "ogbon-1 wrote a fix for api.yourcompany.com",
+    "Retest passed on app.yourcompany.com",
+    "New asset mapped: staging.yourcompany.com",
+    "Pentest finished on pay.yourcompany.com",
+  ];
+  let n = 214, i = 0, m = 0;
   setInterval(() => {
-    const row = rows[i % rows.length];
-    const pill = row.querySelector("[data-hd-pill]");
-    const was = { cls: pill.className, text: pill.textContent };
-    row.classList.add("is-run");
-    pill.className = "hd-pill run";
-    pill.textContent = "Checking";
-    setTimeout(() => {
-      row.classList.remove("is-run");
-      pill.className = was.cls;
-      pill.textContent = was.text;
-      n += 3 + Math.floor(Math.random() * 9);
-      count.textContent = n.toLocaleString("en-US");
-    }, 1500);
+    const st = rows[i % rows.length].querySelector("[data-hd-st]");
+    const was = { cls: st.className, text: st.textContent };
+    st.className = "hd-st run";
+    st.textContent = "Testing";
+    setTimeout(() => { st.className = was.cls; st.textContent = was.text; }, 1600);
     i += 1;
-  }, 2600);
-  // The toast stays up for 4 seconds of every 9.
+  }, 2800);
   setInterval(() => {
-    toast.classList.add("is-hidden");
-    setTimeout(() => toast.classList.remove("is-hidden"), 5000);
-  }, 9000);
+    msg.classList.add("is-out");
+    setTimeout(() => {
+      m = (m + 1) % messages.length;
+      msg.textContent = messages[m];
+      if (messages[m].startsWith("New asset")) { n += 1; count.textContent = n.toLocaleString("en-US"); }
+      msg.classList.remove("is-out");
+    }, 350);
+  }, 4200);
 }

@@ -11,8 +11,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
 import pixel  # noqa: E402
-CSS_V = "20261203-7"
-JS_V = "20261203-2"
+CSS_V = "20261204-2"
+JS_V = "20261204-1"
 OG_V = "13"
 SITE = "https://ogbon.com"
 TAGLINE = "Cybersecurity with insurance built in."
@@ -342,33 +342,34 @@ home = f"""    <div class="frame">
           <figure class="hd" aria-label="Example Ogbon dashboard" data-hd>
             <div class="hd-top">
               <span class="hd-domain"><i class="hd-live" aria-hidden="true"></i>yourcompany.com</span>
-              <span class="hd-pill ok">Protected</span>
+              <span class="hd-state">Protected</span>
             </div>
-            <div class="hd-stats">
-              <div class="hd-score">
-                <svg viewBox="0 0 64 64" class="hd-ring" aria-hidden="true"><circle cx="32" cy="32" r="27" class="hd-ring-bg"/><circle cx="32" cy="32" r="27" class="hd-ring-fg" pathLength="100" stroke-dasharray="84 100"/><line x1="32" y1="2" x2="32" y2="10" class="hd-ring-mark" transform="rotate(18 32 32)"/></svg>
-                <span><b><span data-hd-score>84</span><small> / 100</small></b><em>Security score</em><em class="hd-need">80 needed for cover</em></span>
+            <div class="hd-figs">
+              <div>
+                <em>Security score</em>
+                <b>84<small>/100</small></b>
+                <span class="hd-bar" aria-hidden="true"><i style="width: 84%"></i><s style="left: 80%"></s></span>
+                <em class="hd-dim">80 needed for cover</em>
               </div>
-              <div class="hd-ins">
+              <div>
                 <em>Insured up to</em>
                 <b>{money(1_000_000, ngn=75_000_000)}</b>
                 <em class="hd-ok">Refund guarantee on</em>
               </div>
             </div>
             <div class="hd-list">
-              <p class="hd-list-head"><span>Today's checks</span><span class="hd-count"><span data-hd-count>1,284</span> resources</span></p>
+              <p class="hd-list-head"><span><span data-hd-count>214</span> assets mapped</span><span>Pentested today</span></p>
               <ul>
-                <li data-hd-row><span>Web app<small>Admin page open to the internet</small></span><span class="hd-pill warn" data-hd-pill>Fix</span></li>
-                <li data-hd-row><span>Mobile app<small>Access check missing on 1 endpoint</small></span><span class="hd-pill bad" data-hd-pill>Critical</span></li>
-                <li data-hd-row><span>API<small>Partner API returns full account records</small></span><span class="hd-pill warn" data-hd-pill>Fix</span></li>
-                <li data-hd-row><span>Cloud<small>3 accounts checked</small></span><span class="hd-pill ok" data-hd-pill>OK</span></li>
-                <li data-hd-row><span>Code<small>12 repositories checked</small></span><span class="hd-pill ok" data-hd-pill>OK</span></li>
+                <li data-hd-row><span><b>admin.yourcompany.com</b><small>Back office open to the internet</small></span><span class="hd-st fix" data-hd-st>Fixing</span></li>
+                <li data-hd-row><span><b>api.yourcompany.com</b><small>Partner API returns full account records</small></span><span class="hd-st bad" data-hd-st>Critical</span></li>
+                <li data-hd-row><span><b>app.yourcompany.com</b><small>Access check missing on 1 endpoint</small></span><span class="hd-st ok" data-hd-st>Retest passed</span></li>
+                <li data-hd-row><span><b>pay.yourcompany.com</b><small>Checkout and payment pages</small></span><span class="hd-st ok" data-hd-st>Clear</span></li>
               </ul>
             </div>
-            <div class="hd-toast" data-hd-toast aria-hidden="true">
-              <span class="hd-toast-mark">{LOGO}</span>
-              <span><b>ogbon-1 wrote a fix</b><small>Mobile app · Pull request #482</small></span>
-              <span class="hd-toast-btn">Review</span>
+            <div class="hd-foot" aria-hidden="true">
+              <span class="hd-foot-mark">{LOGO}</span>
+              <span class="hd-foot-text" data-hd-msg>ogbon-1 wrote a fix for api.yourcompany.com</span>
+              <span class="hd-foot-go">Open</span>
             </div>
           </figure>
         </div>

@@ -42,7 +42,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Manrope:wght@500;600&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=20261203-7">
+  <link rel="stylesheet" href="/styles.css?v=20261204-2">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -142,33 +142,34 @@
           <figure class="hd" aria-label="Example Ogbon dashboard" data-hd>
             <div class="hd-top">
               <span class="hd-domain"><i class="hd-live" aria-hidden="true"></i>yourcompany.com</span>
-              <span class="hd-pill ok">Protected</span>
+              <span class="hd-state">Protected</span>
             </div>
-            <div class="hd-stats">
-              <div class="hd-score">
-                <svg viewBox="0 0 64 64" class="hd-ring" aria-hidden="true"><circle cx="32" cy="32" r="27" class="hd-ring-bg"/><circle cx="32" cy="32" r="27" class="hd-ring-fg" pathLength="100" stroke-dasharray="84 100"/><line x1="32" y1="2" x2="32" y2="10" class="hd-ring-mark" transform="rotate(18 32 32)"/></svg>
-                <span><b><span data-hd-score>84</span><small> /&nbsp;100</small></b><em>Security score</em><em class="hd-need">80 needed for cover</em></span>
+            <div class="hd-figs">
+              <div>
+                <em>Security score</em>
+                <b>84<small>/100</small></b>
+                <span class="hd-bar" aria-hidden="true"><i style="width: 84%"></i><s style="left: 80%"></s></span>
+                <em class="hd-dim">80 needed for cover</em>
               </div>
-              <div class="hd-ins">
+              <div>
                 <em>Insured up to</em>
                 <b><span class="money" data-usd="1e+06" data-ngn="7.5e+07">$1m</span></b>
                 <em class="hd-ok">Refund guarantee on</em>
               </div>
             </div>
             <div class="hd-list">
-              <p class="hd-list-head"><span>Today's&nbsp;checks</span><span class="hd-count"><span data-hd-count>1,284</span> resources</span></p>
+              <p class="hd-list-head"><span><span data-hd-count>214</span> assets&nbsp;mapped</span><span>Pentested&nbsp;today</span></p>
               <ul>
-                <li data-hd-row><span>Web app<small>Admin page open to the&nbsp;internet</small></span><span class="hd-pill warn" data-hd-pill>Fix</span></li>
-                <li data-hd-row><span>Mobile app<small>Access check missing on 1&nbsp;endpoint</small></span><span class="hd-pill bad" data-hd-pill>Critical</span></li>
-                <li data-hd-row><span>API<small>Partner API returns full account&nbsp;records</small></span><span class="hd-pill warn" data-hd-pill>Fix</span></li>
-                <li data-hd-row><span>Cloud<small>3 accounts&nbsp;checked</small></span><span class="hd-pill ok" data-hd-pill>OK</span></li>
-                <li data-hd-row><span>Code<small>12 repositories&nbsp;checked</small></span><span class="hd-pill ok" data-hd-pill>OK</span></li>
+                <li data-hd-row><span><b>admin.yourcompany.com</b><small>Back office open to the&nbsp;internet</small></span><span class="hd-st fix" data-hd-st>Fixing</span></li>
+                <li data-hd-row><span><b>api.yourcompany.com</b><small>Partner API returns full account&nbsp;records</small></span><span class="hd-st bad" data-hd-st>Critical</span></li>
+                <li data-hd-row><span><b>app.yourcompany.com</b><small>Access check missing on 1&nbsp;endpoint</small></span><span class="hd-st ok" data-hd-st>Retest&nbsp;passed</span></li>
+                <li data-hd-row><span><b>pay.yourcompany.com</b><small>Checkout and payment&nbsp;pages</small></span><span class="hd-st ok" data-hd-st>Clear</span></li>
               </ul>
             </div>
-            <div class="hd-toast" data-hd-toast aria-hidden="true">
-              <span class="hd-toast-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 5" shape-rendering="crispEdges" fill="currentColor" class="logo-svg" aria-hidden="true"><rect x="8" y="0" width="1" height="1"/><rect x="0" y="1" width="3" height="1"/><rect x="4" y="1" width="3" height="1"/><rect x="8" y="1" width="2" height="1"/><rect x="12" y="1" width="3" height="1"/><rect x="16" y="1" width="2" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="14" y="2" width="1" height="1"/><rect x="16" y="2" width="1" height="1"/><rect x="18" y="2" width="1" height="1"/><rect x="0" y="3" width="3" height="1"/><rect x="5" y="3" width="2" height="1"/><rect x="8" y="3" width="3" height="1"/><rect x="12" y="3" width="3" height="1"/><rect x="16" y="3" width="1" height="1"/><rect x="18" y="3" width="1" height="1"/><rect x="20" y="3" width="1" height="1"/><rect x="4" y="4" width="2" height="1"/></svg></span>
-              <span><b>ogbon-1 wrote a&nbsp;fix</b><small>Mobile app · Pull request&nbsp;#482</small></span>
-              <span class="hd-toast-btn">Review</span>
+            <div class="hd-foot" aria-hidden="true">
+              <span class="hd-foot-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 5" shape-rendering="crispEdges" fill="currentColor" class="logo-svg" aria-hidden="true"><rect x="8" y="0" width="1" height="1"/><rect x="0" y="1" width="3" height="1"/><rect x="4" y="1" width="3" height="1"/><rect x="8" y="1" width="2" height="1"/><rect x="12" y="1" width="3" height="1"/><rect x="16" y="1" width="2" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="14" y="2" width="1" height="1"/><rect x="16" y="2" width="1" height="1"/><rect x="18" y="2" width="1" height="1"/><rect x="0" y="3" width="3" height="1"/><rect x="5" y="3" width="2" height="1"/><rect x="8" y="3" width="3" height="1"/><rect x="12" y="3" width="3" height="1"/><rect x="16" y="3" width="1" height="1"/><rect x="18" y="3" width="1" height="1"/><rect x="20" y="3" width="1" height="1"/><rect x="4" y="4" width="2" height="1"/></svg></span>
+              <span class="hd-foot-text" data-hd-msg>ogbon-1 wrote a fix for&nbsp;api.yourcompany.com</span>
+              <span class="hd-foot-go">Open</span>
             </div>
           </figure>
         </div>
@@ -188,7 +189,7 @@
             <p class="lead">It writes the fix for your engineers to approve. If an attacker still gets through, we refund what you paid, or pay for the loss if you&nbsp;added&nbsp;insurance.</p>
             <div class="model-ctas">
               <a class="btn btn-primary" href="/ogbon-1">Meet&nbsp;ogbon-1</a>
-              <a class="btn btn-outline" href="https://my.ogbon.com"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#apple"/></svg>Download for&nbsp;Mac</a>
+              <a class="btn btn-outline" href="https://my.ogbon.com"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#apple"/></svg>Download for&nbsp;Mac</a>
             </div>
           </div>
           <div class="model-art" aria-hidden="true">
@@ -232,7 +233,7 @@
               <h3>Prove what an attacker&nbsp;can&nbsp;reach</h3>
               <p>AI agents test your web and mobile apps and APIs every day, the way an attacker would. Our security team proves each finding before it&nbsp;reaches&nbsp;you.</p>
               <ul class="show-chips"><li>Web&nbsp;apps</li><li>Mobile&nbsp;apps</li><li>APIs</li><li>Attack&nbsp;surface</li><li>Retests</li></ul>
-              <a class="link" href="/pentesting">Explore AI&nbsp;pentests <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#arrow"/></svg></a>
+              <a class="link" href="/pentesting">Explore AI&nbsp;pentests <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#arrow"/></svg></a>
             </div>
             <div class="show-art" aria-hidden="true">
               <div class="show-win">
@@ -257,7 +258,7 @@ GET /v2/orders/88213        <span class="g">200&nbsp;OK</span>
               <h3>Fix it where&nbsp;it&nbsp;starts</h3>
               <p>ogbon-1 writes each fix, from a code change to a cloud setting, and opens a pull request. Your team reviews it, and we retest once&nbsp;it&nbsp;ships.</p>
               <ul class="show-chips"><li>Code&nbsp;fixes</li><li>Cloud&nbsp;settings</li><li>Pull&nbsp;requests</li><li>Ogbon&nbsp;Harness</li><li>Mac and&nbsp;Windows</li></ul>
-              <a class="link" href="/ogbon-1">Meet&nbsp;ogbon-1 <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#arrow"/></svg></a>
+              <a class="link" href="/ogbon-1">Meet&nbsp;ogbon-1 <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#arrow"/></svg></a>
             </div>
             <div class="show-art" aria-hidden="true">
               <div class="show-win">
@@ -285,7 +286,7 @@ GET /v2/orders/88213        <span class="g">200&nbsp;OK</span>
               <h3>Check the systems behind&nbsp;your&nbsp;apps</h3>
               <p>Read-only access to your cloud and staff accounts. We find the settings that let attackers in, and rank them by the money and data&nbsp;at&nbsp;risk.</p>
               <ul class="show-chips"><li>AWS</li><li>Google&nbsp;Cloud</li><li>Azure</li><li>Google&nbsp;Workspace</li><li>Microsoft&nbsp;365</li></ul>
-              <a class="link" href="/how-it-works">See how it&nbsp;works <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#arrow"/></svg></a>
+              <a class="link" href="/how-it-works">See how it&nbsp;works <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#arrow"/></svg></a>
             </div>
             <div class="show-art" aria-hidden="true">
               <div class="show-win">
@@ -315,7 +316,7 @@ GET /v2/orders/88213        <span class="g">200&nbsp;OK</span>
               <h3>See your protection,&nbsp;every&nbsp;day</h3>
               <p>Your security score, refund guarantee and insurance in one place. If something happens, report it and a responder calls you back within&nbsp;an&nbsp;hour.</p>
               <ul class="show-chips"><li>Security&nbsp;score</li><li>Refund&nbsp;guarantee</li><li>Insurance</li><li>Claims</li><li>Incident&nbsp;response</li></ul>
-              <a class="link" href="/cover">How the refund and insurance&nbsp;work <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#arrow"/></svg></a>
+              <a class="link" href="/cover">How the refund and insurance&nbsp;work <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#arrow"/></svg></a>
             </div>
             <div class="show-art" aria-hidden="true">
               <div class="show-win">
@@ -401,7 +402,7 @@ GET /v2/orders/88213        <span class="g">200&nbsp;OK</span>
         <div>
           <h2 class="h2" id="cctv-title">CCTV for <span>cyberattacks</span></h2>
           <p class="lead">Ogbon records what happens across your systems and every pentest we run, and keeps the recording where attackers can't reach it. If something goes wrong, you can replay exactly what happened, step&nbsp;by&nbsp;step.</p>
-          <a class="link" href="/cctv">How CCTV&nbsp;works <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#arrow"/></svg></a>
+          <a class="link" href="/cctv">How CCTV&nbsp;works <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#arrow"/></svg></a>
         </div>
         <div class="card card-illus" style="width:100%"><div class="card-art"><svg viewBox="0 0 320 180" shape-rendering="crispEdges" aria-hidden="true"><rect x="296" y="26" width="8" height="8" fill="#9C88A0"/><rect x="280" y="34" width="8" height="8" fill="#9C88A0"/><rect x="32" y="42" width="16" height="8" fill="#9C88A0"/><rect x="248" y="42" width="8" height="8" fill="#9C88A0"/><rect x="264" y="42" width="8" height="8" fill="#9C88A0"/><rect x="32" y="50" width="8" height="8" fill="#9C88A0"/><rect x="232" y="50" width="8" height="8" fill="#9C88A0"/><rect x="32" y="58" width="8" height="8" fill="#9C88A0"/><rect x="200" y="58" width="8" height="8" fill="#320A37"/><rect x="216" y="58" width="8" height="8" fill="#9C88A0"/><rect x="32" y="66" width="8" height="8" fill="#9C88A0"/><rect x="64" y="66" width="120" height="8" fill="#320A37"/><rect x="192" y="66" width="16" height="8" fill="#320A37"/><rect x="32" y="74" width="8" height="8" fill="#9C88A0"/><rect x="64" y="74" width="8" height="8" fill="#320A37"/><rect x="72" y="74" width="104" height="8" fill="#FFFFFF"/><rect x="176" y="74" width="16" height="8" fill="#320A37"/><rect x="200" y="74" width="8" height="8" fill="#320A37"/><rect x="32" y="82" width="8" height="8" fill="#9C88A0"/><rect x="64" y="82" width="8" height="8" fill="#320A37"/><rect x="72" y="82" width="104" height="8" fill="#FFFFFF"/><rect x="176" y="82" width="8" height="8" fill="#320A37"/><rect x="200" y="82" width="8" height="8" fill="#320A37"/><rect x="32" y="90" width="32" height="8" fill="#9C88A0"/><rect x="64" y="90" width="8" height="8" fill="#320A37"/><rect x="72" y="90" width="32" height="8" fill="#FFFFFF"/><rect x="104" y="90" width="56" height="8" fill="#C8C8FF"/><rect x="160" y="90" width="16" height="8" fill="#FFFFFF"/><rect x="176" y="90" width="8" height="8" fill="#320A37"/><rect x="200" y="90" width="8" height="8" fill="#320A37"/><rect x="32" y="98" width="8" height="8" fill="#9C88A0"/><rect x="64" y="98" width="8" height="8" fill="#320A37"/><rect x="72" y="98" width="104" height="8" fill="#FFFFFF"/><rect x="176" y="98" width="8" height="8" fill="#320A37"/><rect x="200" y="98" width="8" height="8" fill="#320A37"/><rect x="32" y="106" width="8" height="8" fill="#9C88A0"/><rect x="64" y="106" width="8" height="8" fill="#320A37"/><rect x="72" y="106" width="104" height="8" fill="#FFFFFF"/><rect x="176" y="106" width="16" height="8" fill="#320A37"/><rect x="200" y="106" width="8" height="8" fill="#320A37"/><rect x="32" y="114" width="8" height="8" fill="#9C88A0"/><rect x="64" y="114" width="120" height="8" fill="#320A37"/><rect x="192" y="114" width="16" height="8" fill="#320A37"/><rect x="32" y="122" width="8" height="8" fill="#9C88A0"/><rect x="200" y="122" width="8" height="8" fill="#320A37"/><rect x="216" y="122" width="8" height="8" fill="#9C88A0"/><rect x="232" y="122" width="8" height="8" fill="#9C88A0"/><rect x="32" y="130" width="8" height="8" fill="#9C88A0"/><rect x="248" y="130" width="8" height="8" fill="#9C88A0"/><rect x="264" y="130" width="8" height="8" fill="#9C88A0"/><rect x="32" y="138" width="16" height="8" fill="#9C88A0"/><rect x="280" y="138" width="8" height="8" fill="#9C88A0"/><rect x="296" y="138" width="8" height="8" fill="#9C88A0"/><rect x="256" y="154" width="16" height="8" fill="#1362DD"/><rect x="216" y="162" width="56" height="8" fill="#1362DD"/><rect x="272" y="162" width="32" height="8" fill="#9C88A0"/><rect x="256" y="170" width="16" height="8" fill="#1362DD"/><g class="fade"><rect x="80" y="82" width="16" height="8" fill="#1362DD"/><rect x="80" y="90" width="16" height="8" fill="#1362DD"/></g></svg></div><p style="margin-top:18px;color:var(--muted)">Evidence for responders, claims and auditors, recorded before you&nbsp;need&nbsp;it.</p></div>
       </div>
@@ -419,7 +420,7 @@ GET /v2/orders/88213        <span class="g">200&nbsp;OK</span>
             <p class="loss-label">Expected loss this&nbsp;year</p>
             <p class="loss-num"><span class="money" data-usd="120000" data-ngn="4.8e+07" data-fmt="full">$120,000</span></p>
             <div class="loss-fix">
-              <span class="badge"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#lock"/></svg></span>
+              <span class="badge"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#lock"/></svg></span>
               <div>
                 <p>Turn on two-step login for cloud and admin&nbsp;accounts</p>
                 <span class="loss-save">Reduces expected loss by <span class="money" data-usd="45000" data-ngn="1.9e+07" data-fmt="full">$45,000</span></span>
@@ -434,22 +435,22 @@ GET /v2/orders/88213        <span class="g">200&nbsp;OK</span>
       <div class="wrap split">
         <div class="panel panel-pink">
           <ul class="flow" aria-label="How cover works">
-            <li><span class="badge"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#monitor"/></svg></span><span>Daily checks<small>Web and mobile apps, APIs, cloud and internal&nbsp;systems</small></span></li>
-            <li><span class="badge badge-blue"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#code"/></svg></span><span>Every change reviewed<small>ogbon-1 on each pull&nbsp;request</small></span></li>
-            <li><span class="badge badge-pink"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#phone"/></svg></span><span>Responder on the line<small>Within an hour of your&nbsp;report</small></span></li>
-            <li><span class="badge badge-lilac"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#money"/></svg></span><span>Loss paid<small>Small, clear claims the same&nbsp;day</small></span></li>
+            <li><span class="badge"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#monitor"/></svg></span><span>Daily checks<small>Web and mobile apps, APIs, cloud and internal&nbsp;systems</small></span></li>
+            <li><span class="badge badge-blue"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#code"/></svg></span><span>Every change reviewed<small>ogbon-1 on each pull&nbsp;request</small></span></li>
+            <li><span class="badge badge-pink"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#phone"/></svg></span><span>Responder on the line<small>Within an hour of your&nbsp;report</small></span></li>
+            <li><span class="badge badge-lilac"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#money"/></svg></span><span>Loss paid<small>Small, clear claims the same&nbsp;day</small></span></li>
           </ul>
         </div>
         <div>
           <h2 class="h2" id="covered-title">What insurance <span>pays&nbsp;for</span></h2>
           <ul class="checks">
-            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#check"/></svg></span>Money stolen after attackers take over your accounts, systems or API&nbsp;keys</li>
-            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#check"/></svg></span>Ransomware investigation and&nbsp;recovery</li>
-            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#check"/></svg></span>Data breach response, including notifying customers and data protection&nbsp;regulators</li>
-            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#check"/></svg></span>Income lost while your systems are&nbsp;down</li>
-            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#check"/></svg></span>Incident responders from the first&nbsp;call</li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#check"/></svg></span>Money stolen after attackers take over your accounts, systems or API&nbsp;keys</li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#check"/></svg></span>Ransomware investigation and&nbsp;recovery</li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#check"/></svg></span>Data breach response, including notifying customers and data protection&nbsp;regulators</li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#check"/></svg></span>Income lost while your systems are&nbsp;down</li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#check"/></svg></span>Incident responders from the first&nbsp;call</li>
           </ul>
-          <a class="link" href="/cover">See what's&nbsp;covered <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#arrow"/></svg></a>
+          <a class="link" href="/cover">See what's&nbsp;covered <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#arrow"/></svg></a>
           <p class="backed r-africa"><span class="backed-label">Insurance in Africa backed&nbsp;by</span><a href="https://casava.com/" target="_blank" rel="noopener" aria-label="Casava (opens in a new tab)"><img src="/assets/partners/casava.png" alt="Casava" width="112" height="27"></a><span class="backed-note">Licensed by&nbsp;NAICOM</span></p>
         </div>
       </div>
@@ -459,7 +460,7 @@ GET /v2/orders/88213        <span class="g">200&nbsp;OK</span>
       <div class="wrap">
         <div class="cards">
           <article class="card">
-            <span class="badge badge-lilac"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#money"/></svg></span>
+            <span class="badge badge-lilac"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#money"/></svg></span>
             <h2 class="h2" id="who-title" style="margin-top:18px">Built for anyone who holds money&nbsp;or&nbsp;data</h2>
             <p class="lead">Ogbon is for organisations where an attack means stolen money, or fines for leaked data: banks, fintechs, payment companies and lenders, insurers, government agencies, hospitals, and telecoms and energy companies, in <span class="r-africa">the US, the UK and&nbsp;across&nbsp;Africa</span><span class="r-global">the US and&nbsp;the&nbsp;UK</span>.</p>
             <ul class="tags" aria-label="Who uses Ogbon">
@@ -467,7 +468,7 @@ GET /v2/orders/88213        <span class="g">200&nbsp;OK</span>
             </ul>
           </article>
           <article class="card">
-            <span class="badge badge-pink"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#shield"/></svg></span>
+            <span class="badge badge-pink"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#shield"/></svg></span>
             <h2 class="h2" style="margin-top:18px">Insurance priced on how secure you&nbsp;are</h2>
             <p class="lead">Insurers usually price cyber insurance from a yearly questionnaire. We check your systems every day, so your price reflects how you're really set up. Fix more, and you pay less at renewal. If you don't claim, part of your insurance money comes back as&nbsp;security&nbsp;work.</p>
           </article>
@@ -483,9 +484,9 @@ GET /v2/orders/88213        <span class="g">200&nbsp;OK</span>
         </div>
         <div class="panel">
           <ul class="flow" aria-label="Audit evidence">
-            <li><span class="badge"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#file"/></svg></span><span>SOC 2 and ISO 27001<small>Evidence pack, ready to&nbsp;download</small></span></li>
-            <li><span class="badge badge-pink"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#file"/></svg></span><span><span class="r-africa">GDPR, UK GDPR and the Nigeria Data Protection&nbsp;Act</span><span class="r-global">GDPR and UK&nbsp;GDPR</span><small>Evidence pack, ready to&nbsp;download</small></span></li>
-            <li><span class="badge badge-lilac"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#file"/></svg></span><span><span class="r-africa">PCI DSS and the CBN cybersecurity&nbsp;framework</span><span class="r-global">PCI&nbsp;DSS</span><small>Evidence pack, ready to&nbsp;download</small></span></li>
+            <li><span class="badge"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#file"/></svg></span><span>SOC 2 and ISO 27001<small>Evidence pack, ready to&nbsp;download</small></span></li>
+            <li><span class="badge badge-pink"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#file"/></svg></span><span><span class="r-africa">GDPR, UK GDPR and the Nigeria Data Protection&nbsp;Act</span><span class="r-global">GDPR and UK&nbsp;GDPR</span><small>Evidence pack, ready to&nbsp;download</small></span></li>
+            <li><span class="badge badge-lilac"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#file"/></svg></span><span><span class="r-africa">PCI DSS and the CBN cybersecurity&nbsp;framework</span><span class="r-global">PCI&nbsp;DSS</span><small>Evidence pack, ready to&nbsp;download</small></span></li>
           </ul>
         </div>
       </div>
@@ -496,75 +497,75 @@ GET /v2/orders/88213        <span class="g">200&nbsp;OK</span>
         <div class="head"><h2 class="h2" id="faq-title">Questions</h2></div>
         <div class="faq">
           <details>
-            <summary>Is Ogbon an insurance&nbsp;company?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#plus"/></svg></summary>
+            <summary>Is Ogbon an insurance&nbsp;company?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#plus"/></svg></summary>
             <p>No. Ogbon is a cybersecurity company with insurance built in. If an attacker gets through, we refund the platform fees you paid in the 12 months before. If you add insurance, we also pay for the loss, up to your limit, and manage your claim with you from start to&nbsp;finish.</p>
           </details>
           <details>
-            <summary>What is the refund&nbsp;guarantee?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#plus"/></svg></summary>
+            <summary>What is the refund&nbsp;guarantee?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#plus"/></svg></summary>
             <p>It comes with every product. If an attacker gets through while you're on Ogbon, we refund the platform fees you paid in the 12 months before the attack. It starts once Ogbon is installed across all your systems, you've fixed what our checks found and your security score reaches 80 out of 100. It stays on while your score stays&nbsp;there.</p>
           </details>
           <details>
-            <summary>Do I need insurance as&nbsp;well?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#plus"/></svg></summary>
+            <summary>Do I need insurance as&nbsp;well?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#plus"/></svg></summary>
             <p>It depends on what an attack could cost you. The refund gives back what you paid us. Insurance pays for stolen money, data breach costs and fines where the law allows, and getting back to work. Your free security report shows what an attack could cost, so you can&nbsp;decide.</p>
           </details>
           <details>
-            <summary>Is Ogbon's insurance an insurance&nbsp;policy?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#plus"/></svg></summary>
+            <summary>Is Ogbon's insurance an insurance&nbsp;policy?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#plus"/></svg></summary>
             <p><span class="r-africa">No. It's a warranty from Ogbon, backed by Casava, an insurer licensed by NAICOM in Nigeria. You'll get the full warranty terms before you&nbsp;sign.</span><span class="r-global">No. It's a warranty from Ogbon. In the US and UK it will be backed by insurers licensed in each country. You'll get the full warranty terms before you&nbsp;sign.</span></p>
           </details>
           <details>
-            <summary>Which countries does Ogbon work&nbsp;in?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#plus"/></svg></summary>
+            <summary>Which countries does Ogbon work&nbsp;in?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#plus"/></svg></summary>
             <p><span class="r-africa">The US, the UK and across Africa. Security work, ogbon-1 and incident response are the same everywhere. Insurance for customers in Africa is backed by&nbsp;Casava.</span><span class="r-global">The US and the UK. Security work, ogbon-1, incident response and the refund guarantee start straight away. Insurance will be backed by insurers licensed in each country. Contact sales for start&nbsp;dates.</span></p>
           </details>
           <details>
-            <summary>Do you install anything on our&nbsp;laptops?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#plus"/></svg></summary>
+            <summary>Do you install anything on our&nbsp;laptops?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#plus"/></svg></summary>
             <p>Only if you turn on endpoint protection for laptops and servers. Everything else connects read-only to your web and mobile apps, APIs, cloud and internal&nbsp;systems.</p>
           </details>
           <details>
-            <summary>What data can Ogbon&nbsp;see?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#plus"/></svg></summary>
+            <summary>What data can Ogbon&nbsp;see?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#plus"/></svg></summary>
             <p>Configuration and access settings from the cloud accounts and systems you connect, and the code repositories you choose. We don't read emails, chats or documents. Access is read-only and you can disconnect at any&nbsp;time.</p>
           </details>
           <details>
-            <summary>What is CCTV for&nbsp;cyberattacks?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#plus"/></svg></summary>
+            <summary>What is CCTV for&nbsp;cyberattacks?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#plus"/></svg></summary>
             <p>Ogbon records what happens across your systems and every pentest we run, and keeps the recording where an attacker can't change it. If something goes wrong, you and our responders can replay exactly what happened, step by&nbsp;step.</p>
           </details>
           <details>
-            <summary>How long does setup&nbsp;take?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#plus"/></svg></summary>
+            <summary>How long does setup&nbsp;take?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#plus"/></svg></summary>
             <p>Connecting your systems takes about an hour of your IT team's time. Your refund guarantee and insurance start once you've fixed what our checks found and your security score reaches 80 out of 100. How long that takes depends on how much there is to&nbsp;fix.</p>
           </details>
           <details>
-            <summary>What is&nbsp;ogbon-1?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#plus"/></svg></summary>
+            <summary>What is&nbsp;ogbon-1?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#plus"/></svg></summary>
             <p>ogbon-1 is Ogbon's own 30B security model. It finds and fixes security problems across your code, cloud and systems. Your engineering and IT teams use it through Ogbon Harness or the Ogbon API, and it's included in every&nbsp;plan.</p>
           </details>
           <details>
-            <summary>Can we keep our code on our own&nbsp;servers?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#plus"/></svg></summary>
+            <summary>Can we keep our code on our own&nbsp;servers?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#plus"/></svg></summary>
             <p>Yes. ogbon-1 runs on a single GPU, so you can host it yourself and your code never leaves your network. We never use customer code to train our&nbsp;models.</p>
           </details>
           <details>
-            <summary>Do you cover money stolen through hacked accounts or leaked API&nbsp;keys?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#plus"/></svg></summary>
+            <summary>Do you cover money stolen through hacked accounts or leaked API&nbsp;keys?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#plus"/></svg></summary>
             <p>Yes, if you add insurance, up to your&nbsp;limit.</p>
           </details>
           <details>
-            <summary>What if we can't fix something in&nbsp;time?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#plus"/></svg></summary>
+            <summary>What if we can't fix something in&nbsp;time?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#plus"/></svg></summary>
             <p>Tell us before the due date and we'll agree a new date or another fix. Your refund guarantee and insurance are only affected if a critical issue is left open past its due date without telling&nbsp;us.</p>
           </details>
           <details>
-            <summary>Which currencies do you work&nbsp;in?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#plus"/></svg></summary>
+            <summary>Which currencies do you work&nbsp;in?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#plus"/></svg></summary>
             <p><span class="r-africa">US dollars, pounds sterling and naira. Your prices, insurance limits and reports are set in the currency you&nbsp;choose.</span><span class="r-global">US dollars and pounds sterling. Your prices, insurance limits and reports are set in the currency you&nbsp;choose.</span></p>
           </details>
           <details>
-            <summary>How quickly are claims&nbsp;paid?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#plus"/></svg></summary>
+            <summary>How quickly are claims&nbsp;paid?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#plus"/></svg></summary>
             <p>With insurance, small, clear claims are paid the same day: incident response costs, and confirmed losses up to <span class="money" data-usd="5000" data-ngn="500000" data-fmt="full">$5,000</span>. For larger claims we decide within 15 working days of getting all documents, and pay within 5 working days of approval. People decide every claim, and a person explains any refusal in&nbsp;writing.</p>
           </details>
           <details>
-            <summary>What is the security&nbsp;giveback?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#plus"/></svg></summary>
+            <summary>What is the security&nbsp;giveback?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#plus"/></svg></summary>
             <p>If you have insurance and the part of your price that pays for it isn't used for claims during the year, we give 10% of it back as extra pentests, fixes or a discount at renewal. We earn more when you stay safe, so we have no reason to refuse a fair&nbsp;claim.</p>
           </details>
           <details>
-            <summary>Does Ogbon help with&nbsp;compliance?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#plus"/></svg></summary>
+            <summary>Does Ogbon help with&nbsp;compliance?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#plus"/></svg></summary>
             <p><span class="r-africa">Yes. Ogbon includes audit evidence mapped to SOC 2, ISO 27001, PCI DSS, GDPR and UK GDPR, the Nigeria Data Protection Act and the CBN risk-based cybersecurity&nbsp;framework.</span><span class="r-global">Yes. Ogbon includes audit evidence mapped to SOC 2, ISO 27001, PCI DSS, GDPR and UK&nbsp;GDPR.</span></p>
           </details>
           <details>
-            <summary>Can we&nbsp;cancel?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261203-7#plus"/></svg></summary>
+            <summary>Can we&nbsp;cancel?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-2#plus"/></svg></summary>
             <p>Yes, at the end of any billing period. We don't refund cover you haven't&nbsp;used.</p>
           </details>
         </div>
@@ -638,6 +639,6 @@ GET /v2/orders/88213        <span class="g">200&nbsp;OK</span>
     </div>
   </footer>
 
-  <script src="/script.js?v=20261203-2" defer></script>
+  <script src="/script.js?v=20261204-1" defer></script>
 </body>
 </html>
