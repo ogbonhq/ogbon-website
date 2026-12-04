@@ -1795,7 +1795,7 @@ cbn = f"""    <div class="frame">
       <section class="page-hero theme-ink" aria-labelledby="page-title">
         <div class="wrap">
           <h1 id="page-title">CBN cybersecurity, <span>mapped by clause</span></h1>
-          <p>Ogbon maps to CBN's 2024 framework for banks and PSBs,<br class="br-wide"> and prepares the reports CBN expects from you every&nbsp;month.</p>
+          <p>Ogbon maps to CBN's 2024 framework for banks and PSBs,<br class="br-wide"> and prepares the reports CBN expects every&nbsp;month.</p>
           <div class="hero-actions">
             <a class="btn btn-light" data-email="Book a demo: CBN framework" href="#contact">Get a demo</a>
             <a class="btn btn-ghost-light" href="/report">Get free security report</a>
