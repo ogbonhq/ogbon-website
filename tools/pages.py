@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
 import pixel  # noqa: E402
-CSS_V = "20261206-14"
+CSS_V = "20261206-15"
 JS_V = "20261206-7"
 OG_V = "15"
 SITE = "https://ogbon.com"
@@ -134,8 +134,7 @@ LEGAL_COMPANY = region(
 ) + " Other company names and logos on this site belong to their&nbsp;owners."
 BACKED = ('<p class="backed{cls} r-africa"><span class="backed-label">Insurance in Africa backed by</span>'
           '<a href="https://casava.com/" target="_blank" rel="noopener" aria-label="Casava (opens in a new tab)">'
-          '<img src="/assets/partners/casava.png" alt="Casava" width="112" height="27"></a>'
-          '<span class="backed-note">Licensed by NAICOM</span></p>')
+          '<img src="/assets/partners/casava.png" alt="Casava" width="112" height="27"></a></p>')
 
 
 def nav(current):
