@@ -19,8 +19,17 @@ const panel = document.createElement("div");
 panel.className = "nav-panel";
 panel.id = "nav-panel";
 panel.hidden = true;
-const links = [...nav.querySelectorAll(".nav-links a")];
-panel.innerHTML = `<ul>${links.map((a) => `<li>${a.outerHTML.replace(/ aria-current="page"/, "")}</li>`).join("")}</ul>`;
+// Each menu's links go under the menu's name; the highlighted free report and Log in come last.
+const plain = (a) => `<li>${a.outerHTML.replace(/ aria-current="page"/, "")}</li>`;
+const rows = [...nav.querySelector(".nav-links").children].map((el) => {
+  if (!el.classList.contains("nav-dd")) return plain(el);
+  const name = el.querySelector(".nav-dd-btn").textContent.trim();
+  const items = [...el.querySelectorAll(".dd-group a")];
+  return `<li><p class="np-head">${name}</p><ul>${items.map(plain).join("")}</ul></li>`;
+});
+const login = nav.querySelector(".nav-login");
+if (login) rows.push(plain(login));
+panel.innerHTML = `<ul>${rows.join("")}</ul>`;
 nav.appendChild(panel);
 const setMenu = (open) => {
   nav.classList.toggle("is-open", open);
@@ -68,14 +77,37 @@ if (reportForm) {
   });
 }
 
-// Products dropdown: opens on hover or focus, and on click for touch screens and keyboards.
-const dd = document.querySelector(".nav-dd");
-if (dd) {
+// Top-bar menus: open on hover or focus, and on click for touch screens and keyboards. One open at a time.
+const dds = [...document.querySelectorAll(".nav-dd")];
+const setDd = (dd, open) => { dd.classList.toggle("is-open", open); dd.querySelector(".nav-dd-btn").setAttribute("aria-expanded", String(open)); };
+dds.forEach((dd) => {
   const btn = dd.querySelector(".nav-dd-btn");
-  const setDd = (open) => { dd.classList.toggle("is-open", open); btn.setAttribute("aria-expanded", String(open)); };
-  btn.addEventListener("click", () => setDd(!dd.classList.contains("is-open")));
-  document.addEventListener("click", (e) => { if (!dd.contains(e.target)) setDd(false); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && dd.classList.contains("is-open")) { setDd(false); btn.focus(); } });
+  btn.addEventListener("click", () => {
+    const open = !dd.classList.contains("is-open");
+    dds.forEach((o) => setDd(o, o === dd && open));
+  });
+  dd.addEventListener("mouseleave", () => setDd(dd, false));
+});
+document.addEventListener("click", (e) => { dds.forEach((dd) => { if (!dd.contains(e.target)) setDd(dd, false); }); });
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  const dd = dds.find((d) => d.classList.contains("is-open"));
+  if (dd) { setDd(dd, false); dd.querySelector(".nav-dd-btn").focus(); }
+});
+
+// Section links under the top bar (Home): the one for the section in view is underlined.
+const subnav = document.querySelector("[data-subnav]");
+if (subnav) {
+  const tabs = [...subnav.querySelectorAll("a")];
+  const targets = tabs.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  const spy = () => {
+    const line = 160;
+    let current = null;
+    targets.forEach((t) => { if (t.getBoundingClientRect().top <= line) current = t; });
+    tabs.forEach((a) => a.classList.toggle("is-active", Boolean(current) && a.getAttribute("href") === `#${current.id}`));
+  };
+  spy();
+  window.addEventListener("scroll", spy, { passive: true });
 }
 
 // Amounts are set in US dollars ([data-usd]). showCurrency can show them in pounds or naira, but pickCurrency
@@ -370,33 +402,81 @@ if (loop) {
 // Hero dashboard: each asset is retested in turn, mapping finds the odd new asset, and the line at the bottom shows
 // the latest thing ogbon-1 or a retest did. Everything starts in its finished state, and nothing moves for visitors
 // who prefer less motion.
-const hd = document.querySelector("[data-hd]");
-if (hd && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const rows = [...hd.querySelectorAll("[data-hd-row]")];
-  const count = hd.querySelector("[data-hd-count]");
-  const msg = hd.querySelector("[data-hd-msg]");
-  const messages = [
-    "ogbon-1 wrote a fix for api.yourcompany.com",
-    "Retest passed on app.yourcompany.com",
-    "New asset mapped: staging.yourcompany.com",
-    "Pentest finished on pay.yourcompany.com",
+// Home hero clip: visitors who ask for less motion see its first frame (the poster) instead.
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.querySelectorAll(".hv-video").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); });
+}
+
+// Home hero: ogbon-1's message and the pixel score bar step through three fixes in turn, one from a product,
+// one from the network and one from the cloud: the finding, the fix, then the retest that turns protection on.
+const hv = document.querySelector("[data-hv]");
+if (hv && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const scoreEl = hv.querySelector("[data-hv-score]");
+  const left = hv.querySelector("[data-hv-left]");
+  const cells = [...hv.querySelectorAll("[data-hv-cells] i")];
+  const text = hv.querySelector("[data-hv-text]");
+  const tags = hv.querySelector("[data-hv-tags]");
+  const btn = hv.querySelector("[data-hv-btn]");
+  const tag = (cls, t) => `<span class="sw-tag ${cls}">${t}</span>`;
+  const PROTECTED = tag("money", "Protected") + tag("info", "Insured up to $1,000,000");
+  const SCENES = [
+    [
+      ["Anyone can replay an approved transfer and withdraw the same money twice. It works on every\u00a0account.",
+        tag("crit", "Critical") + tag("money", "$2,400,000 at risk"), "Open pull request"],
+      ["I opened pull request #482. Every transfer now carries a one-time key, so a replay is\u00a0rejected.",
+        tag("info", "Fixing") + tag("data", "Pull request #482"), "View pull request"],
+      ["Retest passed. Replayed transfers are rejected, and your refund guarantee and insurance are\u00a0on.",
+        PROTECTED, "See your protection"],
+    ],
+    [
+      ["Your VPN gateway has a public exploit. An attacker can use it to reach your core banking\u00a0servers.",
+        tag("crit", "Critical") + tag("money", "$5,800,000 at risk"), "Review the fix"],
+      ["I wrote the patch plan and a firewall rule that blocks the exploit until it's patched. Ready to\u00a0approve.",
+        tag("info", "Fixing") + tag("data", "Network change"), "Approve the change"],
+      ["Retest passed. The exploit no longer works on your VPN gateway, and your protection is\u00a0on.",
+        PROTECTED, "See your protection"],
+    ],
+    [
+      ["A cloud admin key is inside your Android app. Anyone can use it to read 2.1 million customer\u00a0records.",
+        tag("crit", "Critical") + tag("med", "Data breach and fines"), "Open pull request"],
+      ["I opened pull request #517. The app now gets short-lived keys, and the old key is ready to\u00a0revoke.",
+        tag("info", "Fixing") + tag("data", "Pull request #517"), "View pull request"],
+      ["Retest passed. The old key is revoked and your customer records are private\u00a0again.",
+        PROTECTED, "See your protection"],
+    ],
   ];
-  let n = 214, i = 0, m = 0;
+  const STEP = [{ tone: "bad", score: 72, left: "8 to go" }, { tone: "fix", score: 78, left: "2 to go" }, { tone: "ok", score: 84, left: "Protected" }];
+  const STATES = SCENES.flatMap((scene) => scene.map(([t, g, b], n) => ({ ...STEP[n], text: t, tags: g, btn: b })));
+  const swaps = [text, tags, btn, left];
+  swaps.forEach((el) => el.classList.add("hv-swap"));
+  let shown = STATES[0].score;
+  const paint = (v) => {
+    scoreEl.textContent = String(v);
+    cells.forEach((c, n) => c.classList.toggle("on", n < Math.round(v / 5)));
+  };
+  const countTo = (to) => {
+    const from = shown, start = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / 900);
+      paint(Math.round(from + (to - from) * (1 - (1 - t) ** 3)));
+      if (t < 1) requestAnimationFrame(step); else shown = to;
+    };
+    requestAnimationFrame(step);
+  };
+  let i = 0;
   setInterval(() => {
-    const st = rows[i % rows.length].querySelector("[data-hd-st]");
-    const was = { cls: st.className, text: st.textContent };
-    st.className = "hd-st run";
-    st.textContent = "Testing";
-    setTimeout(() => { st.className = was.cls; st.textContent = was.text; }, 1600);
-    i += 1;
-  }, 2800);
-  setInterval(() => {
-    msg.classList.add("is-out");
+    if (document.hidden) return;
+    i = (i + 1) % STATES.length;
+    const st = STATES[i];
+    swaps.forEach((el) => el.classList.add("is-out"));
     setTimeout(() => {
-      m = (m + 1) % messages.length;
-      msg.textContent = messages[m];
-      if (messages[m].startsWith("New asset")) { n += 1; count.textContent = n.toLocaleString("en-US"); }
-      msg.classList.remove("is-out");
-    }, 350);
+      text.textContent = st.text;
+      tags.innerHTML = st.tags;
+      btn.textContent = st.btn;
+      left.textContent = st.left;
+      hv.dataset.tone = st.tone;
+      countTo(st.score);
+      requestAnimationFrame(() => swaps.forEach((el) => el.classList.remove("is-out")));
+    }, 300);
   }, 4200);
 }

@@ -11,9 +11,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
 import pixel  # noqa: E402
-CSS_V = "20261204-5"
-JS_V = "20261204-1"
-OG_V = "13"
+CSS_V = "20261206-14"
+JS_V = "20261206-7"
+OG_V = "15"
 SITE = "https://ogbon.com"
 TAGLINE = "Cybersecurity with insurance built in."
 
@@ -59,25 +59,51 @@ def money(usd, full=False, ngn=None):
 
 
 # Links are absolute so the 404 page works at any depth.
-NAV = [
-    ("/how-it-works", "How it works"),
-    ("products", "Products"),
-    ("/ogbon-1", "Security LLM"),
-    ("/pricing", "Pricing"),
-    ("/about", "About"),
-]
-PRODUCTS = [
-    ("/pentesting", "Penetration testing", "AI pentests, every finding proven"),
-    ("/pentesting#attack-surface", "Attack surface management", "Discover every internet-facing asset"),
-    ("/pentesting#active-offense", "Active offense", "Testing that never stops"),
-    ("/cctv", "CCTV for cyberattacks", "Replay every attack and pentest"),
-    ("/cover", "Insurance", "A refund, or cover, if an attack gets through"),
-    ("/cbn", "CBN compliance", "Maps to the 2024 framework for banks", "r-africa"),
-]
+# The top bar: menus that open into grouped links, then Pricing. A link with a fourth item gets that class
+# (r-africa shows it to visitors in Africa only).
+MENUS = {
+    "Products": {
+        "groups": [
+            ("Security", [
+                ("/pentesting", "AI pentesting", "Every finding proven by our security team"),
+                ("/attack-surface", "Attack surface management", "Every internet-facing asset, scanned daily"),
+                ("/active-offense", "Active offense", "Pentesting that never stops"),
+                ("/cctv", "CCTV for cyberattacks", "Replay every attack and pentest"),
+                ("/ogbon-1", "ogbon-1 security model", "Writes the remediation for your team"),
+            ]),
+            ("Insurance", [
+                ("/cover#refund", "Refund guarantee", "12 months of fees back if an attacker gets in"),
+                ("/cover", "Insurance", "Pays for the loss, up to your limit"),
+                ("/incident", "Incident response", "A responder on the line within an hour"),
+                ("/cbn", "CBN compliance", "Maps to the 2024 framework for banks", "r-africa"),
+            ]),
+        ],
+        "feature": ("/report", "Free security report",
+                    "See what attackers can see about your company, and what it could cost you.", "Get your report"),
+    },
+    "Why Ogbon": {
+        "groups": [(None, [
+            ("/how-it-works", "How it works", "From your first scan to a verified remediation"),
+            ("/#who-we-help", "Who we help", "Companies that hold money or data"),
+            ("/cover#claims", "Claims", "Small, clear claims paid the same day"),
+        ])],
+    },
+    "Company": {
+        "groups": [(None, [
+            ("/about", "About us", "Five years inside 100+ financial institutions"),
+            ("/newsroom", "Newsroom", "Announcements, facts and logos"),
+            ("mailto:secure@ogbon.com", "Contact", "secure@ogbon.com"),
+        ])],
+    },
+}
+NAV = [("menu", "Products"), ("menu", "Why Ogbon"), ("/pricing", "Pricing"), ("menu", "Company")]
 FOOTER = [
-    ("Product", [("/pentesting", "Penetration testing"), ("/cctv", "CCTV for cyberattacks"), ("/ogbon-1", "Security LLM"), ("/cover", "Insurance"), ("/how-it-works", "How it works"), ("/pricing", "Pricing")]),
-    ("Company", [("/about", "About"), ("/blog", "Blog"), ("/newsroom", "Newsroom"), ("/report", "Free security report"), ("/incident", "Under attack?")]),
-    ("Legal", [("/cover-terms", "Cover terms"), ("/privacy", "Privacy"), ("/terms", "Terms")]),
+    ("Security", [("/pentesting", "AI pentesting"), ("/attack-surface", "Attack surface management"), ("/active-offense", "Active offense"), ("/cctv", "CCTV for cyberattacks"),
+                  ("/ogbon-1", "ogbon-1"), ("/how-it-works", "How it works"), ("/pricing", "Pricing")]),
+    ("Insurance", [("/cover#refund", "Refund guarantee"), ("/cover", "Insurance"), ("/cover#claims", "Claims"), ("/incident", "Incident response"),
+                   ("/cover-terms", "Cover terms")]),
+    ("Resources", [("/report", "Free security report"), ("/blog", "Blog"), ("/newsroom", "Newsroom"), ("/cbn", "CBN compliance", "r-africa")]),
+    ("Company", [("/about", "About"), ("mailto:secure@ogbon.com", "Contact"), ("/privacy", "Privacy"), ("/terms", "Terms")]),
 ]
 LEGAL_AFRICA = (
     "Ogbon is not an insurer. Ogbon insurance and the refund guarantee are warranties from "
@@ -115,24 +141,33 @@ BACKED = ('<p class="backed{cls} r-africa"><span class="backed-label">Insurance 
 def nav(current):
     here = "/" + current.removesuffix(".html")
 
-    def link(href, label):
-        cur = ' aria-current="page"' if href == here else ""
-        return f'          <a href="{href}"{cur}>{label}</a>'
+    def cur(href):
+        return ' aria-current="page"' if href == here else ""
 
-    def products():
-        items = "\n".join(
-            f'            <a href="{p[0]}"{f' class="{p[3]}"' if len(p) > 3 else ""}{" aria-current=\"page\"" if p[0] == here else ""}><b>{p[1]}</b><span>{p[2]}</span></a>'
-            for p in PRODUCTS
-        )
-        active = " is-current" if here in {p[0] for p in PRODUCTS} else ""
+    def item(href, label, desc, cls=""):
+        c = f' class="{cls}"' if cls else ""
+        return f'              <a href="{href}"{c}{cur(href)}><b>{label}</b><span>{desc}</span></a>'
+
+    def menu(label):
+        m = MENUS[label]
+        key = "nav-" + label.lower().replace(" ", "-")
+        groups = []
+        for head, items in m["groups"]:
+            top = f'              <p class="dd-head">{head}</p>\n' if head else ""
+            groups.append(f'            <div class="dd-group">\n{top}' + "\n".join(item(*i) for i in items) + "\n            </div>")
+        if m.get("feature"):
+            href, title, desc, go = m["feature"]
+            groups.append(f'            <a class="dd-feature" href="{href}"><b>{title}</b><span>{desc}</span><em>{go} {icon("arrow")}</em></a>')
+        wide = " nav-dd-wide" if len(groups) > 1 else ""
+        active = " is-current" if here in {i[0] for _, items in m["groups"] for i in items} else ""
         return f"""          <div class="nav-dd{active}">
-            <button class="nav-dd-btn" type="button" aria-expanded="false" aria-controls="nav-products">Products{pixel.NAV_ICONS["chevron"]}</button>
-            <div class="nav-dd-menu" id="nav-products">
-{items}
+            <button class="nav-dd-btn" type="button" aria-expanded="false" aria-controls="{key}">{label}{pixel.NAV_ICONS["chevron"]}</button>
+            <div class="nav-dd-menu{wide}" id="{key}">
+{chr(10).join(groups)}
             </div>
           </div>"""
 
-    links = "\n".join(products() if href == "products" else link(href, label) for href, label in NAV)
+    links = "\n".join(menu(label) if href == "menu" else f'          <a href="{href}"{cur(href)}>{label}</a>' for href, label in NAV)
     inc = ' aria-current="page"' if current == "incident.html" else ""
     return f"""  <header class="nav" id="nav">
     <div class="nav-inner">
@@ -142,6 +177,7 @@ def nav(current):
           <a class="nav-incident" href="/incident"{inc}>{pixel.NAV_ICONS["alert"]}Under attack?</a>
       </nav>
       <div class="nav-actions">
+        <a class="nav-login" href="https://my.ogbon.com">Log in</a>
         <a class="btn btn-primary btn-sm" data-email="Book a demo" href="#contact">Get a demo</a>
         <button class="nav-menu" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Menu"><span></span><span></span></button>
       </div>
@@ -150,11 +186,15 @@ def nav(current):
 
 
 def footer():
+    def li(href, label, cls=""):
+        c = f' class="{cls}"' if cls else ""
+        return f'            <li{c}><a href="{href}">{label}</a></li>'
+
     cols = "\n".join(
         f"""        <nav class="footer-col" aria-label="{t}">
           <h2>{t}</h2>
           <ul>
-{chr(10).join(f'            <li><a href="{h}">{l}</a></li>' for h, l in items)}
+{chr(10).join(li(*i) for i in items)}
           </ul>
         </nav>"""
         for t, items in FOOTER
@@ -181,7 +221,19 @@ def footer():
   </footer>"""
 
 
+# The small mono label above each page's headline.
+KICKERS = {
+    "report.html": "Free security report", "report-results.html": "Your security report", "how-it-works.html": "How it works",
+    "cover.html": "Refund guarantee and insurance", "pricing.html": "Pricing", "incident.html": "Incident response",
+    "ogbon-1.html": "ogbon-1 security model", "cover-terms.html": "Legal", "privacy.html": "Legal", "terms.html": "Legal",
+    "pentesting.html": "AI pentesting", "attack-surface.html": "Attack surface management", "active-offense.html": "Active offense", "cbn.html": "CBN compliance", "cctv.html": "CCTV for cyberattacks",
+    "about.html": "About us", "404.html": "Error 404", "blog.html": "Resources", "newsroom.html": "Company",
+}
+
+
 def page(slug, title, desc, body, robots="index, follow", ld=""):
+    if slug in KICKERS:
+        body = body.replace('<h1 id="page-title">', f'<p class="kicker">{KICKERS[slug]}</p>\n          <h1 id="page-title">', 1)
     url = SITE + ("/" if slug == "index.html" else "/" + slug.removesuffix(".html"))
     # One preview image per page, from its own headline (tools/og.py). Report results are personal: home image.
     og = f"{SITE}/assets/og/{'index' if slug == 'report-results.html' else slug.removesuffix('.html')}.png?v={OG_V}"
@@ -231,7 +283,8 @@ def page(slug, title, desc, body, robots="index, follow", ld=""):
   <meta name="twitter:image" content="{og}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Manrope:wght@500;600&display=swap">
+  <link rel="preload" href="/assets/fonts/duplicate-sans/DuplicateSans-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
   <link rel="stylesheet" href="/styles.css?v={CSS_V}">{ld}
 </head>
 <body>
@@ -266,11 +319,29 @@ def cta(head="Start with a free security report",
     </div>"""
 
 
+# Prices in US dollars for every country, per product. None = not set yet: shows a highlighted [$__].
+PRICES = {
+    "pentest": 1_000,     # per root domain or asset, one time
+    "surface": 500,       # per asset a month
+    "cctv": 500,          # a month
+    "ogbon1": 50,         # per device a month
+    "drills": 50,         # per person a month
+}
+
+
+WITH_EVERY_PRODUCT = "Every product comes with the refund guarantee and 24/7 incident response."
+
+
+def price_text(k):
+    v = PRICES.get(k)
+    return money(v, True) if v is not None else tbd("[$__]")
+
+
 # ---------------------------------------------------------------- Home
 # Product rows with dashboard mock-ups, in tools/partials/showcase.html.
 # ogbon-1, introduced right under the hero, in tools/partials/model.html.
-MODEL = (ROOT / "tools/partials/model.html").read_text().rstrip().replace("%APPLE%", icon("apple")).replace("%LOGO%", LOGO)
-# How Ogbon works, as a loop from the way in to a verified fix, in tools/partials/loop.html.
+MODEL = (ROOT / "tools/partials/model.html").read_text().rstrip().replace("%APPLE%", icon("apple")).replace("%LOGO%", LOGO).replace("%ARROW%", icon("arrow"))
+# How Ogbon works, as a loop from the way in to a verified fix (on /how-it-works), in tools/partials/loop.html.
 LOOP = (ROOT / "tools/partials/loop.html").read_text().rstrip()
 SHOWCASE = (ROOT / "tools/partials/showcase.html").read_text().rstrip().replace("%ARROW%", icon("arrow"))
 FAQ = [
@@ -328,167 +399,230 @@ faq_ld = ",\n".join(
     for q, a in ((q, a[1] if isinstance(a, tuple) else a) for q, a in FAQ) if "[" not in a
 )
 
-home = f"""    <div class="frame">
-      <section class="hero" aria-labelledby="hero-title">
+# Products on Home, in two groups the way the nav has them: href, name, icon, what it does, price line.
+HOME_PRODUCTS = [
+    ("Security", [
+        ("/pentesting", "AI pentesting", "key", "AI agents attack your web and mobile apps and APIs. Our security team proves every finding.",
+         f"{price_text('pentest')} per root domain or asset, one time"),
+        ("/attack-surface", "Attack surface management", "globe", "Every internet-facing asset discovered and scanned each day, with an alert when a new one appears.",
+         f"{price_text('surface')} per asset a month"),
+        ("/cctv", "CCTV for cyberattacks", "monitor", "A recording of your systems and every pentest, kept where attackers can't change it.",
+         f"{price_text('cctv')} a month"),
+        ("/ogbon-1", "ogbon-1", "code", "Our 30B security model writes each remediation as a pull request or a configuration change.",
+         f"{price_text('ogbon1')} per device a month"),
+        ("/pricing", "Security drills", "chat", "Phishing drills by email, SMS, WhatsApp, phone calls and deepfakes, with training for anyone who clicks.",
+         f"{price_text('drills')} per person a month"),
+    ]),
+    ("Insurance", [
+        ("/cover#refund", "Refund guarantee", "shield", "If an attacker gets through, we refund the platform fees you paid in the 12 months before.",
+         "Included with every product"),
+        ("/cover", "Insurance", "money", "Pays for stolen money, ransomware recovery, data breach costs and lost income, up to your limit.",
+         "Priced by quote"),
+        ("/incident", "Incident response", "phone", "Report an incident and a responder calls you back within an hour, day or night.",
+         "Included with every product"),
+    ]),
+]
+home_products = "\n".join(
+    f"""        <div class="prod-group">
+          <h3 class="prod-head">{group}</h3>
+          <div class="prod-grid">
+{chr(10).join(f'''            <a class="prod" href="{h}">
+              <span class="badge">{icon(ic)}</span>
+              <span class="prod-go">{icon("arrow")}</span>
+              <b>{name}</b>
+              <p>{desc}</p>
+              <span class="prod-price">{price}</span>
+            </a>''' for h, name, ic, desc, price in items)}
+          </div>
+        </div>"""
+    for group, items in HOME_PRODUCTS
+)
+
+# Home hero visual: the looping clip with stepped pixel corners from the logo, a lilac block offset behind it
+# (like the buttons' shadow), a pixel score bar and an ogbon-1 message. script.js steps both through one fix:
+# a critical finding, the pull request, then the retest that turns protection on. The clip lives at
+# assets/hero/hero-loop.mp4 (square, muted, first and last frames the same) with hero-poster.jpg as its first
+# frame. Until the clip is added, a dark pixel panel stands in so the page never shows a broken video.
+HERO_DIR = ROOT / "assets/hero"
+if (HERO_DIR / "hero-loop.mp4").exists():
+    webm = '<source src="/assets/hero/hero-loop.webm" type="video/webm">' if (HERO_DIR / "hero-loop.webm").exists() else ""
+    poster = ' poster="/assets/hero/hero-poster.jpg"' if (HERO_DIR / "hero-poster.jpg").exists() else ""
+    HERO_MEDIA = f'<video class="hv-video" autoplay muted loop playsinline preload="auto"{poster} aria-hidden="true">{webm}<source src="/assets/hero/hero-loop.mp4" type="video/mp4"></video>'
+else:
+    HERO_MEDIA = '<div class="hv-stand-in" aria-hidden="true"></div>'
+HV_CELLS = "".join(f'<i{" class=\"on\"" if n < 14 else ""}></i>' for n in range(20))
+HERO_VISUAL = f"""        <figure class="hero-visual" aria-label="Example: ogbon-1 finds a critical vulnerability, writes the fix and retests it, and the company's refund guarantee and insurance switch on" data-hv>
+          <div class="hv-media">
+            {HERO_MEDIA}
+            <div class="hv-score" aria-hidden="true">
+              <p class="hv-s-top"><i class="hv-live"></i>yourcompany.com</p>
+              <p class="hv-s-num"><b data-hv-score>72</b><span>/100</span><em data-hv-left>8 to go</em></p>
+              <div class="hv-cells" data-hv-cells>{HV_CELLS}<s></s></div>
+              <p class="hv-s-foot"><span>Score</span><span>Protected at 80</span></p>
+            </div>
+          </div>
+          <div class="hv-msg" aria-hidden="true">
+            <p class="hv-m-head"><span class="hv-mark"><svg viewBox="0 0 3 3" shape-rendering="crispEdges" fill="currentColor"><rect width="3" height="1"/><rect y="1" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect y="2" width="3" height="1"/></svg></span><b>ogbon-1</b><span>now</span></p>
+            <p class="hv-m-text" data-hv-text>Anyone can replay an approved transfer and withdraw the same money twice. It works on every&nbsp;account.</p>
+            <p class="hv-m-tags" data-hv-tags><span class="sw-tag crit">Critical</span><span class="sw-tag money">{money(2_400_000, True)} at risk</span></p>
+            <p class="hv-m-actions"><span class="hv-m-btn" data-hv-btn>Open pull request</span><span class="hv-m-ghost">Explain</span></p>
+          </div>
+        </figure>"""
+
+
+home = f"""    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
         <div class="hero-main">
           <h1 id="hero-title">Cybersecurity with <span>insurance&nbsp;built&nbsp;in</span></h1>
-          <p class="hero-sub">Continuous AI pentesting and remediation for your apps, APIs and cloud. If an attacker gets through, we refund you or cover the&nbsp;loss.</p>
+          <p class="hero-sub">Our security tools find and remediate vulnerabilities in your products and networks. If an attacker still gets through, our cyber insurance pays you&nbsp;back.</p>
           <div class="hero-actions">
-            <a class="btn btn-light" href="/report">Get free security report</a>
-            <a class="btn btn-ghost-light" data-email="Sales" href="#contact">Contact sales</a>
+            <a class="btn btn-primary" href="/report">Free risk assessment</a>
+            <a class="link" data-email="Sales" href="#contact">Contact sales {icon("arrow")}</a>
           </div>
-          {BACKED.format(cls=" backed-hero")}
+          {BACKED.format(cls="")}
         </div>
-        <div class="hero-side hero-side-dark">
-          <figure class="hd" aria-label="Example Ogbon dashboard" data-hd>
-            <div class="hd-top">
-              <span class="hd-domain"><i class="hd-live" aria-hidden="true"></i>yourcompany.com</span>
-              <span class="hd-state">Protected</span>
-            </div>
-            <div class="hd-figs">
-              <div>
-                <em>Security score</em>
-                <b>84<small>/100</small></b>
-                <span class="hd-bar" aria-hidden="true"><i style="width: 84%"></i><s style="left: 80%"></s></span>
-                <em class="hd-dim">80 needed for cover</em>
-              </div>
-              <div>
-                <em>Insured up to</em>
-                <b>{money(1_000_000, ngn=75_000_000)}</b>
-                <em class="hd-ok">Refund guarantee on</em>
-              </div>
-            </div>
-            <div class="hd-list">
-              <p class="hd-list-head"><span><span data-hd-count>214</span> assets mapped</span><span>Pentested today</span></p>
-              <ul>
-                <li data-hd-row><span><b>admin.yourcompany.com</b><small>Back office open to the internet</small></span><span class="hd-st fix" data-hd-st>Fixing</span></li>
-                <li data-hd-row><span><b>api.yourcompany.com</b><small>Partner API returns full account records</small></span><span class="hd-st bad" data-hd-st>Critical</span></li>
-                <li data-hd-row><span><b>app.yourcompany.com</b><small>Access check missing on 1 endpoint</small></span><span class="hd-st ok" data-hd-st>Retest passed</span></li>
-                <li data-hd-row><span><b>pay.yourcompany.com</b><small>Checkout and payment pages</small></span><span class="hd-st ok" data-hd-st>Clear</span></li>
-              </ul>
-            </div>
-            <div class="hd-foot" aria-hidden="true">
-              <span class="hd-foot-mark">{LOGO}</span>
-              <span class="hd-foot-text" data-hd-msg>ogbon-1 wrote a fix for api.yourcompany.com</span>
-              <span class="hd-foot-go">Open</span>
-            </div>
-          </figure>
-        </div>
-      </section>
-    </div>
+{HERO_VISUAL}
+      </div>
+    </section>
 
     <!-- Customer logos: add once there are customers who agree to be named.
          Line above the logos: "Used by digital businesses" -->
 
-{MODEL}
-    <section class="section section-tight" id="product" aria-labelledby="product-title">
+    <nav class="subnav" aria-label="On this page" data-subnav>
+      <div class="wrap">
+        <a href="#approach">Our approach</a>
+        <a href="#insurance">Insurance</a>
+        <a href="#who-we-help">Who we help</a>
+        <a href="#ogbon-1">ogbon-1</a>
+        <a href="#products">Products</a>
+        <a href="#faq">Questions</a>
+      </div>
+    </nav>
+
+    <section class="section" id="approach" aria-labelledby="approach-title">
       <div class="wrap">
         <div class="head">
-          <h2 class="h2" id="product-title">Everything you need to protect your organisation, <span class="nowrap">from app to code</span></h2>
+          <p class="kicker">Our approach</p>
+          <h2 class="h2" id="approach-title">Find, prove, remediate and insure, <span class="nowrap">in one platform</span></h2>
         </div>
 {SHOWCASE}
       </div>
     </section>
 
-{LOOP}
-    <section class="section section-tight" id="cctv" aria-labelledby="cctv-title">
-      <div class="wrap split">
-        <div>
-          <h2 class="h2" id="cctv-title">CCTV for <span>cyberattacks</span></h2>
-          <p class="lead">Ogbon records what happens across your systems and every pentest we run, and keeps the recording where attackers can't reach it. If something goes wrong, you can replay exactly what happened, step by&nbsp;step.</p>
-          <a class="link" href="/cctv">How CCTV works {icon("arrow")}</a>
+    <section class="band band-ink" id="insurance" aria-labelledby="insurance-title">
+      <div class="wrap band-split">
+        <div class="mosaic" aria-hidden="true">
+          <i class="m-lilac"></i>
+          <div class="m-card m-wide"><small>Refund guarantee</small><b>Active</b><span class="m-ok">12 months of fees back</span></div>
+          <i class="m-blue m-icon">{icon("shield")}</i>
+          <i class="m-pink m-icon">{icon("money")}</i>
+          <i class="m-blue"></i>
+          <div class="m-card m-wide"><small>Insurance limit</small><b>{money(1_000_000, True, 75_000_000)}</b><span>This year</span></div>
+          <div class="m-card m-wide"><small>Claim paid the same day</small><b>{money(3_200, True)}</b><span>Stolen funds</span></div>
+          <i class="m-pixels"></i>
+          <i class="m-lilac m-icon">{icon("phone")}</i>
         </div>
-        <div class="card card-illus" style="width:100%">{art("cctv")}<p style="margin-top:18px;color:var(--muted)">Evidence for responders, claims and auditors, recorded before you need&nbsp;it.</p></div>
-      </div>
-    </section>
-
-    <section class="section section-tight" aria-labelledby="naira-title">
-      <div class="wrap split">
-        <div>
-          <h2 class="h2" id="naira-title">See your risk <span>as a&nbsp;cost</span></h2>
-          <p class="lead">Every finding comes with an amount in {region("dollars, pounds or naira", "dollars or pounds")}: what it could cost you this year, and how much remediating it&nbsp;saves.</p>
-          <a class="btn btn-primary" href="/report">Get your free report</a>
-        </div>
-        <div class="panel">
-          <figure class="loss" aria-label="Example from an Ogbon report">
-            <p class="loss-label">Expected loss this year</p>
-            <p class="loss-num">{money(120_000, True, 48_000_000)}</p>
-            <div class="loss-fix">
-              <span class="badge">{icon("lock")}</span>
-              <div>
-                <p>Enforce MFA on cloud and admin accounts</p>
-                <span class="loss-save">Reduces expected loss by {money(45_000, True, 19_000_000)}</span>
-              </div>
-            </div>
-          </figure>
+        <div class="band-text">
+          <p class="kicker">Refund guarantee and insurance</p>
+          <h2 class="h2" id="insurance-title">If an attacker gets through, <span>we&nbsp;pay</span></h2>
+          <p class="lead">Every Ogbon product comes with a refund of the platform fees you paid in the 12 months before an attack. Add insurance and we also pay for the loss, up to your limit, priced on how secure your systems really&nbsp;are.</p>
+          <div class="band-actions">
+            <a class="btn btn-light" href="/cover">See what insurance pays for</a>
+            <a class="link" data-email="Sales: insurance quote" href="#contact">Get a quote {icon("arrow")}</a>
+          </div>
+          {BACKED.format(cls=" backed-dark")}
         </div>
       </div>
-    </section>
-
-    <section class="section section-tight" aria-labelledby="covered-title">
-      <div class="wrap split">
-        <div class="panel panel-pink">
-          <ul class="flow" aria-label="How cover works">
-            <li><span class="badge">{icon("monitor")}</span><span>Continuous scanning<small>Web and mobile apps, APIs, cloud and internal systems</small></span></li>
-            <li><span class="badge badge-blue">{icon("code")}</span><span>Every change reviewed<small>ogbon-1 on each pull request</small></span></li>
-            <li><span class="badge badge-pink">{icon("phone")}</span><span>Responder on the line<small>Within an hour of your report</small></span></li>
-            <li><span class="badge badge-lilac">{icon("money")}</span><span>Loss paid<small>Small, clear claims the same day</small></span></li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="h2" id="covered-title">What insurance <span>pays&nbsp;for</span></h2>
-          <ul class="checks">
-            <li><span class="tick">{icon("check")}</span>Money stolen after attackers take over your accounts, systems or API keys</li>
-            <li><span class="tick">{icon("check")}</span>Ransomware investigation and recovery</li>
-            <li><span class="tick">{icon("check")}</span>Data breach response, including notifying customers and data protection regulators</li>
-            <li><span class="tick">{icon("check")}</span>Income lost while your systems are down</li>
-            <li><span class="tick">{icon("check")}</span>Incident responders from the first call</li>
-          </ul>
-          <a class="link" href="/cover">See what's covered {icon("arrow")}</a>
-          {BACKED.format(cls="")}
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-tight" aria-labelledby="who-title">
       <div class="wrap">
-        <div class="cards">
+        <ul class="cov4" aria-label="What insurance pays for">
+          <li><span class="badge">{icon("money")}</span><b>Stolen money</b><p>After attackers take over your accounts, systems or API&nbsp;keys.</p></li>
+          <li><span class="badge">{icon("lock")}</span><b>Ransomware</b><p>Investigation, recovery and getting your systems back&nbsp;online.</p></li>
+          <li><span class="badge">{icon("file")}</span><b>Data breach</b><p>Notifying customers and regulators, and fines where the law&nbsp;allows.</p></li>
+          <li><span class="badge">{icon("clock")}</span><b>Downtime</b><p>Income you lose while your systems are&nbsp;down.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="who-we-help" aria-labelledby="who-title">
+      <div class="wrap">
+        <div class="head">
+          <p class="kicker">Who we help</p>
+          <h2 class="h2" id="who-title">How Ogbon helps each&nbsp;team</h2>
+        </div>
+        <div class="cards cards-3 help">
           <article class="card">
             <span class="badge badge-lilac">{icon("money")}</span>
-            <h2 class="h2" id="who-title" style="margin-top:18px">Built for anyone who holds money or&nbsp;data</h2>
-            <p class="lead">Ogbon is for organisations where an attack means stolen money, or fines for leaked data: banks, fintechs, payment companies and lenders, insurers, government agencies, hospitals, and telecoms and energy companies, in {region("the US, the UK and across&nbsp;Africa", "the US and the&nbsp;UK")}.{region(' Nigerian banks get a <a class="link" href="/cbn">clause-by-clause map to the CBN&nbsp;framework</a>.', "")}</p>
-            <ul class="tags" aria-label="Who uses Ogbon">
-              <li>Banks and fintech</li><li>Payments and lending</li><li>Insurance</li><li>Government</li><li>Healthcare</li><li>Telecoms and energy</li>
-            </ul>
+            <h3>For business leaders</h3>
+            <p>See your cyber risk as an amount of money, choose your insurance limit, and download evidence for SOC 2, ISO 27001 and GDPR&nbsp;audits.</p>
+            <a class="link" href="/report">Get your free report {icon("arrow")}</a>
           </article>
           <article class="card">
             <span class="badge badge-pink">{icon("shield")}</span>
-            <h2 class="h2" style="margin-top:18px">Insurance priced on how secure you are</h2>
-            <p class="lead">Insurers usually price cyber insurance from a yearly questionnaire. We check your systems every day, so your price reflects how you're really set up. Fix more, and you pay less at renewal. If you don't claim, part of your insurance money comes back as security&nbsp;work.</p>
+            <h3>For security and IT teams</h3>
+            <p>Continuous AI pentesting and attack surface management, every finding validated by our team, and CCTV that records every attack and&nbsp;pentest.</p>
+            <a class="link" href="/pentesting">Explore AI pentesting {icon("arrow")}</a>
+          </article>
+          <article class="card">
+            <span class="badge">{icon("code")}</span>
+            <h3>For engineering teams</h3>
+            <p>ogbon-1 reviews each pull request and writes the remediation for your team to approve. Run it in our cloud or on one GPU of your&nbsp;own.</p>
+            <a class="link" href="/ogbon-1">Meet ogbon-1 {icon("arrow")}</a>
           </article>
         </div>
-      </div>
-    </section>
-
-    <section class="section section-tight" aria-labelledby="audit-title">
-      <div class="wrap split">
-        <div>
-          <h2 class="h2" id="audit-title">Ready for SOC 2, ISO 27001 and <span>GDPR&nbsp;audits</span></h2>
-          <p class="lead">Download evidence mapped to the frameworks your customers, auditors and regulators ask for, whenever they ask for&nbsp;it.</p>
-        </div>
-        <div class="panel">
-          <ul class="flow" aria-label="Audit evidence">
-            <li><span class="badge">{icon("file")}</span><span>SOC 2 and ISO 27001<small>Evidence pack, ready to download</small></span></li>
-            <li><span class="badge badge-pink">{icon("file")}</span><span>{region("GDPR, UK GDPR and the Nigeria Data Protection Act", "GDPR and UK GDPR")}<small>Evidence pack, ready to download</small></span></li>
-            <li><span class="badge badge-lilac">{icon("file")}</span><span>{region("PCI DSS and the CBN cybersecurity framework", "PCI DSS")}<small>Evidence pack, ready to download</small></span></li>
+        <div class="industries">
+          <p><b>Built for anyone who holds money or data,</b> in {region("the US, the UK and across&nbsp;Africa", "the US and the&nbsp;UK")}.</p>
+          <ul class="tags" aria-label="Who uses Ogbon">
+            <li>Banks and fintech</li><li>Payments and lending</li><li>Insurance</li><li>Government</li><li>Healthcare</li><li>Telecoms and energy</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <section class="section section-tight" id="faq" aria-labelledby="faq-title">
+{MODEL}
+
+    <section class="section" id="products" aria-labelledby="products-title">
       <div class="wrap">
-        <div class="head"><h2 class="h2" id="faq-title">Questions</h2></div>
+        <div class="head">
+          <p class="kicker">Products</p>
+          <h2 class="h2" id="products-title">Pay only for the products you&nbsp;need</h2>
+          <p class="lead">{WITH_EVERY_PRODUCT}</p>
+        </div>
+{home_products}
+        <p class="prod-more"><a class="link" href="/pricing">See pricing {icon("arrow")}</a></p>
+      </div>
+    </section>
+
+    <section class="band band-ink" aria-labelledby="start-title">
+      <div class="wrap">
+        <div class="head head-left">
+          <h2 class="h2" id="start-title">Start with what an attacker can&nbsp;see</h2>
+        </div>
+        <div class="res-grid">
+          <article>
+            <span class="badge">{icon("globe")}</span>
+            <h3>Free security report</h3>
+            <p>See what attackers can see about your company from the outside, your biggest risks, and what they could cost&nbsp;you.</p>
+            <a class="link" href="/report">Get your free report {icon("arrow")}</a>
+          </article>
+          <article>
+            <span class="badge">{icon("file")}</span>
+            <h3>Audit evidence</h3>
+            <p>Evidence packs mapped to SOC 2, ISO 27001, PCI DSS and {region("GDPR, the Nigeria Data Protection Act and the CBN framework", "GDPR and UK GDPR")}, ready when your auditors&nbsp;ask.</p>
+            {region(f'<a class="link" href="/cbn">See the CBN framework map {icon("arrow")}</a>', f'<a class="link" href="/how-it-works">See how it works {icon("arrow")}</a>')}
+          </article>
+          <article>
+            <span class="badge">{icon("phone")}</span>
+            <h3>Under attack?</h3>
+            <p>Contact our responders now, even if you're not sure it's an attack. We're available 24 hours a day, 7 days a&nbsp;week.</p>
+            <a class="link" href="/incident">Get help now {icon("arrow")}</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="head"><p class="kicker">Questions</p><h2 class="h2" id="faq-title">Questions about&nbsp;Ogbon</h2></div>
         <div class="faq">
 {faq_html}
         </div>
@@ -549,8 +683,8 @@ STAFF_OPTS, INDUSTRY_OPTS, COUNTRY_OPTS = (CHOOSE + o for o in (STAFF_OPTS, INDU
 report = f"""    <div class="frame">
       <section class="page-hero" aria-labelledby="page-title">
         <div class="wrap">
-          <h1 id="page-title">Free security <span>report</span></h1>
-          <p>Find out what attackers can see about your company from the outside, and what it could cost you. It takes under 10 minutes and nothing gets&nbsp;installed.</p>
+          <h1 id="page-title">See what attackers can see about <span>your&nbsp;company</span></h1>
+          <p>Your biggest risks and what they could cost. <br class="br-wide">Under 10 minutes, nothing to&nbsp;install.</p>
         </div>
       </section>
     </div>
@@ -662,20 +796,22 @@ steps = [
     ("We keep watch", "Ogbon monitors your systems continuously and detects attacks as they happen. Report a problem " + region("on WhatsApp", "by email") + " or from your dashboard at any time. A responder calls back within an hour, and we handle your&nbsp;claim."),
 ]
 steps_html = "\n".join(
-    f"""          <li class="step"><span class="step-num">{i}</span><div><h2>{h}</h2><p>{tbd(p)}</p></div></li>"""
+    f"""          <li class="step"><span class="step-num">{i}</span><div><h3>{h}</h3><p>{tbd(p)}</p></div></li>"""
     for i, (h, p) in enumerate(steps, 1)
 )
 how = f"""    <div class="frame">
       <section class="page-hero theme-purple" aria-labelledby="page-title">
         <div class="wrap">
-          <h1 id="page-title">How Ogbon <span>works</span></h1>
-          <p>It starts with a free security report. After about an <br class="br-wide">hour of setup, Ogbon runs in the&nbsp;background.</p>
+          <h1 id="page-title">Find, prove, remediate and <span>stay&nbsp;protected</span></h1>
+          <p>Start with a free report. After an hour of setup, <br class="br-wide">Ogbon runs in the&nbsp;background.</p>
         </div>
       </section>
     </div>
 
+{LOOP}
     <section class="section">
       <div class="wrap">
+        <div class="head head-left"><p class="kicker">Getting started</p><h2 class="h2">Get protected in five&nbsp;steps</h2></div>
         <ol class="steps">
 {steps_html}
         </ol>
@@ -754,13 +890,13 @@ cover = f"""    <div class="frame">
       <section class="page-hero" aria-labelledby="page-title">
         <div class="wrap">
           <h1 id="page-title">If an attacker gets through, <span>we&nbsp;pay</span></h1>
-          <p>Every product comes with our refund guarantee. Add insurance and we also pay for stolen money, data breach costs and fines where the law allows, and getting back to&nbsp;work.</p>
+          <p>A refund guarantee with every product. <br class="br-wide">Add insurance and we pay for the&nbsp;loss.</p>
           {BACKED.format(cls=" backed-hero")}
         </div>
       </section>
     </div>
 
-    <section class="section" aria-labelledby="folds-title">
+    <section class="section" id="refund" aria-labelledby="folds-title">
       <div class="wrap">
         <div class="head head-left"><h2 class="h2" id="folds-title">Two kinds of <span>protection</span></h2></div>
         <div class="cards">
@@ -935,13 +1071,6 @@ YES = f'<span class="yes" aria-label="Included">{icon("check")}</span>'
 NO = '<span class="no" aria-label="Not included">·</span>'
 # ---- Pricing: each product priced on its own, grouped the way the dashboard is (Find, Understand, Fix, Train), plus
 # insurance. Prices in US dollars for every country. None = not set yet: shows a highlighted [$__].
-PRICES = {
-    "pentest": 1_000,     # per root domain or asset, one time
-    "surface": 500,       # per asset a month
-    "cctv": 500,          # a month
-    "ogbon1": 50,         # per device a month
-    "drills": 50,         # per person a month
-}
 PICKER = [
     {"key": "pentest", "group": "Find", "name": "AI Pentesting", "price": "pentest", "once": True,
      "unit": "per root domain or asset, one time",
@@ -980,12 +1109,6 @@ PICKER = [
                   "Data breach costs, notifications and fines where the law allows", "Income lost while your systems are down",
                   "Small, clear claims paid the same day"]},
 ]
-WITH_EVERY_PRODUCT = "Every product comes with the refund guarantee and 24/7 incident response."
-
-
-def price_text(k):
-    v = PRICES.get(k)
-    return money(v, True) if v is not None else tbd("[$__]")
 
 
 def picker_html():
@@ -1077,7 +1200,7 @@ def price_list_html():
 pricing = f"""    <div class="frame">
       <section class="page-hero theme-purple" aria-labelledby="page-title">
         <div class="wrap">
-          <h1 id="page-title">Plans and <span>pricing</span></h1>
+          <h1 id="page-title">Pay only for the products <span>you&nbsp;need</span></h1>
           <p>Every one comes with our refund&nbsp;guarantee.</p>
         </div>
       </section>
@@ -1085,7 +1208,7 @@ pricing = f"""    <div class="frame">
 
     <section class="section pk-sec" aria-labelledby="pk-title">
       <div class="wrap">
-        <div class="head head-left"><h2 class="h2" id="pk-title">Pick what you <span>need</span></h2><p class="lead">Each product has its own&nbsp;price.</p></div>
+        <div class="head head-left"><h2 class="h2" id="pk-title">Choose your <span>products</span></h2><p class="lead">Each product has its own&nbsp;price.</p></div>
         {picker_html()}
       </div>
     </section>
@@ -1275,8 +1398,8 @@ incident = f"""    <div class="frame">
 about = f"""    <div class="frame">
       <section class="page-hero theme-deep" aria-labelledby="page-title">
         <div class="wrap">
-          <h1 id="page-title">About <span>Ogbon</span></h1>
-          <p>We spent five years inside more than 100 financial institutions. <br class="br-wide">Now we use what we learned to protect digital&nbsp;businesses.</p>
+          <h1 id="page-title">We protect companies that hold money <span>and&nbsp;data</span></h1>
+          <p>Five years inside 100+ financial institutions <br class="br-wide">showed us where attackers get&nbsp;in.</p>
         </div>
       </section>
     </div>
@@ -1316,7 +1439,7 @@ about = f"""    <div class="frame">
             </div>
           </li>
         </ol>
-        <div class="facts">
+        <div class="facts r-africa">
           <article class="card r-africa"><span class="badge">{icon("shield")}</span><h2 style="margin-top:18px">Partners</h2><p class="backed"><a href="https://casava.com/" target="_blank" rel="noopener" aria-label="Casava (opens in a new tab)"><img src="/assets/partners/casava.png" alt="Casava" width="112" height="27"></a></p><p>In Africa, our cover warranty is backed by Casava, an insurer licensed by NAICOM in Nigeria, and by a reinsurer. In the US and UK it will be backed by insurers licensed there. Investigations are carried out by our own experts.</p></article>
           <article class="card"><span class="badge badge-lilac">{icon("chat")}</span><h2 style="margin-top:18px">Contact</h2><p><a class="link" href="mailto:secure@ogbon.com">secure@ogbon.com</a><span class="r-africa"><br><a href="tel:+2347107144122">+234 710 714 4122</a></span><br>14B Grace Anjous Street, Lekki Phase 1, Lekki, Lagos&nbsp;State</p></article>
         </div>
@@ -1351,7 +1474,7 @@ pentesting = f"""    <div class="frame">
       <section class="page-hero theme-ink" aria-labelledby="page-title">
         <div class="wrap">
           <h1 id="page-title">AI pentesting, <span>proven by&nbsp;people</span></h1>
-          <p>ogbon-1 attacks your web and mobile apps, APIs and cloud the way a real attacker would, every day. Our security team proves each finding is real before it reaches you, with the money it puts at&nbsp;risk.</p>
+          <p>ogbon-1 attacks your products and networks, <br class="br-wide">and our team proves every&nbsp;finding.</p>
           <div class="hero-actions">
             <a class="btn btn-light" data-email="Book a demo: penetration testing" href="#contact">Get a demo</a>
             <a class="btn btn-ghost-light" href="/report">Get free security report</a>
@@ -1415,28 +1538,14 @@ pentesting = f"""    <div class="frame">
       </div>
     </section>
 
-    <section class="section section-tight" id="attack-surface" aria-labelledby="asm-title">
-      <div class="wrap split">
-        <div class="card card-illus" style="width:100%">{art("forgotten")}<p style="margin-top:18px;color:var(--muted)">The test server from 2019 that nobody remembers is often where an attack&nbsp;starts.</p></div>
-        <div>
-          <h2 class="h2" id="asm-title">Attack surface <span>management</span></h2>
-          <p class="lead">You can't protect what you don't know about. Ogbon keeps a live list of everything you expose to the internet: domains, subdomains, apps, APIs, cloud services and open ports. When something new appears, we test it the same&nbsp;day.</p>
+    <section class="section section-tight" aria-labelledby="pt-more-title">
+      <div class="wrap">
+        <div class="head"><p class="kicker">Works with</p><h2 class="h2" id="pt-more-title">Pentesting is one part of the <span>platform</span></h2></div>
+        <div class="cards cards-3">
+          <a class="card prod" href="/attack-surface"><span class="badge">{icon("globe")}</span><span class="prod-go">{icon("arrow")}</span><b>Attack surface management</b><p>A live inventory of everything you expose, so every new asset gets&nbsp;tested.</p></a>
+          <a class="card prod" href="/active-offense"><span class="badge">{icon("key")}</span><span class="prod-go">{icon("arrow")}</span><b>Active offense</b><p>The pentest keeps running on every release, new system and new attack&nbsp;method.</p></a>
+          <a class="card prod" href="/cctv"><span class="badge">{icon("monitor")}</span><span class="prod-go">{icon("arrow")}</span><b>CCTV for cyberattacks</b><p>Every test recorded, so you can replay exactly what it did, step by&nbsp;step.</p></a>
         </div>
-      </div>
-    </section>
-
-    <section class="section section-tight" id="active-offense" aria-labelledby="offense-title">
-      <div class="wrap split">
-        <div>
-          <h2 class="h2" id="offense-title">Active <span>offense</span></h2>
-          <p class="lead">Attackers don't wait for your yearly test window, so neither do we. Active offense keeps the pentest running: every release, new system and new type of attack gets tested as it appears, and every fix is retested before we close&nbsp;it.</p>
-          <ul class="checks" style="margin-top:24px">
-            <li><span class="tick">{icon("check")}</span>Tests start when you ship, not when the calendar says</li>
-            <li><span class="tick">{icon("check")}</span>New attack methods tested across your systems within days</li>
-            <li><span class="tick">{icon("check")}</span>Patterns across findings, so the same mistake stops coming back</li>
-          </ul>
-        </div>
-        <div class="card card-illus" style="width:100%">{art("checks")}<p style="margin-top:18px;color:var(--muted)">Every system, checked every&nbsp;day.</p></div>
       </div>
     </section>
 
@@ -1471,6 +1580,174 @@ pentesting = f"""    <div class="frame">
     </div>
 """
 
+# ---------------------------------------------------------------- Attack surface management
+asm_finds = [
+    ("Domains and subdomains", "Every domain you own and every subdomain under it, including the test and staging ones nobody&nbsp;tracks."),
+    ("Web and mobile apps", "Customer apps, admin panels and back offices, and the servers your mobile apps talk&nbsp;to."),
+    ("APIs", "Public, partner and mobile APIs, including old versions that still answer&nbsp;requests."),
+    ("Cloud services", "Storage, databases, load balancers and functions on AWS, Google Cloud and Azure that the internet can&nbsp;reach."),
+    ("Open ports and network services", "VPN gateways, remote access, databases and admin services exposed on your&nbsp;network."),
+    ("Exposed secrets", "API keys, cloud keys and passwords left in public code, apps and files, before an attacker finds&nbsp;them."),
+]
+asm_finds_html = "\n".join(f'          <article class="card"><h3 style="margin-top:0">{h}</h3><p>{p}</p></article>' for h, p in asm_finds)
+asm_steps = [
+    ("Start from your domain", "Tell us your main domain. Ogbon finds everything connected to it: subdomains, certificates, cloud services, IP ranges and the apps and APIs behind&nbsp;them."),
+    ("Scan every day", "Each asset is checked every day for vulnerabilities, misconfigurations, exposed secrets and services that shouldn't be&nbsp;public."),
+    ("Alert the day something changes", "A new subdomain, an open port or a leaked key reaches your team the same day by email, Slack, Teams or&nbsp;WhatsApp."),
+    ("Test it, then rank it", "New assets go straight into AI pentesting, and every issue is ranked by the money and data it puts at&nbsp;risk."),
+]
+asm_steps_html = "\n".join(
+    f"""          <li class="step"><span class="step-num">{i}</span><div><h3>{h}</h3><p>{p}</p></div></li>"""
+    for i, (h, p) in enumerate(asm_steps, 1)
+)
+
+attack_surface = f"""    <div class="frame">
+      <section class="page-hero theme-ink" aria-labelledby="page-title">
+        <div class="wrap">
+          <h1 id="page-title">Everything you expose, <span>found and&nbsp;tested</span></h1>
+          <p>A live inventory of everything you expose online. <br class="br-wide">Anything new gets tested the same&nbsp;day.</p>
+          <div class="hero-actions">
+            <a class="btn btn-light" data-email="Book a demo: attack surface management" href="#contact">Get a demo</a>
+            <a class="btn btn-ghost-light" href="/report">Get free security report</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="section" aria-labelledby="asm-gap-title">
+      <div class="wrap split">
+        <div class="card card-illus" style="width:100%">{art("forgotten")}<p style="margin-top:18px;color:var(--muted)">The test server from 2019 that nobody remembers is often where an attack&nbsp;starts.</p></div>
+        <div>
+          <h2 class="h2" id="asm-gap-title">Attackers find what you <span>forgot</span></h2>
+          <p class="lead">Attackers scan the whole internet every day for forgotten servers, old APIs and open VPN gateways. Most breaches start on a system the security team didn't know was public. Ogbon finds those systems&nbsp;first.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight" aria-labelledby="asm-finds-title">
+      <div class="wrap">
+        <div class="head"><p class="kicker">What we discover</p><h2 class="h2" id="asm-finds-title">Every internet-facing <span>asset</span></h2></div>
+        <div class="cards cards-3">
+{asm_finds_html}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight" aria-labelledby="asm-how-title">
+      <div class="wrap">
+        <div class="head head-left"><p class="kicker">How it works</p><h2 class="h2" id="asm-how-title">From one domain to a live <span>inventory</span></h2></div>
+        <ol class="steps">
+{asm_steps_html}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-tight" aria-labelledby="asm-price-title">
+      <div class="wrap split">
+        <div>
+          <h2 class="h2" id="asm-price-title">{price_text("surface")} per asset a <span>month</span></h2>
+          <p class="lead">Pay for the assets you want watched, and add AI pentesting, CCTV or ogbon-1 when you need them. {WITH_EVERY_PRODUCT}</p>
+          <a class="link" href="/pricing">See pricing {icon("arrow")}</a>
+        </div>
+        <div class="card card-illus" style="width:100%">{art("cover")}<p style="margin-top:18px;color:var(--muted)">If an attacker gets in through an asset we watch, we refund your fees, or pay for the loss with&nbsp;insurance.</p></div>
+      </div>
+    </section>
+
+    <div class="frame">
+      <section class="cta" aria-labelledby="cta-title">
+        <h2 class="h2" id="cta-title">See what you expose to the&nbsp;internet</h2>
+        <p>Enter your domain and we'll map what an attacker can see from the outside, and what it could cost&nbsp;you.</p>
+        <form class="cta-form" action="/report" method="get">
+          <label class="sr-only" for="cta-domain">Company domain</label>
+          <input id="cta-domain" name="domain" type="text" inputmode="url" autocomplete="url" placeholder="yourcompany.com" required>
+          <button class="btn btn-light" type="submit">Get my report</button>
+        </form>
+      </section>
+    </div>
+"""
+
+# ---------------------------------------------------------------- Active offense
+ao_triggers = [
+    ("A new release", "Every deploy from GitHub, GitLab or Bitbucket starts a test of what changed, so a new flaw doesn't sit in production for&nbsp;months."),
+    ("A new system", "When attack surface management finds a new app, API, server or open port, active offense tests it the same&nbsp;day."),
+    ("A new attack method", "When a new exploit is published, we test your systems for it within days, before attackers&nbsp;arrive."),
+    ("A remediation to verify", "Every fix is retested as soon as it ships. A finding is closed only when the retest&nbsp;passes."),
+]
+ao_triggers_html = "\n".join(f'          <article class="card"><h3 style="margin-top:0">{h}</h3><p>{p}</p></article>' for h, p in ao_triggers)
+
+active_offense = f"""    <div class="frame">
+      <section class="page-hero theme-ink" aria-labelledby="page-title">
+        <div class="wrap">
+          <h1 id="page-title">Pentesting that never <span>stops</span></h1>
+          <p>We test every release, new system and attack method <br class="br-wide">the day it&nbsp;appears.</p>
+          <div class="hero-actions">
+            <a class="btn btn-light" data-email="Book a demo: active offense" href="#contact">Get a demo</a>
+            <a class="btn btn-ghost-light" href="/report">Get free security report</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="section" aria-labelledby="ao-gap-title">
+      <div class="wrap split">
+        <div>
+          <h2 class="h2" id="ao-gap-title">Attackers don't wait for your test <span>window</span></h2>
+          <p class="lead">A yearly pentest is out of date after your next release. Active offense keeps ogbon-1 and our security team attacking your products and networks all year, the way a real attacker&nbsp;would.</p>
+          <ul class="checks" style="margin-top:24px">
+            <li><span class="tick">{icon("check")}</span>Tests start when you ship, not when the calendar says</li>
+            <li><span class="tick">{icon("check")}</span>New attack methods tested across your systems within days</li>
+            <li><span class="tick">{icon("check")}</span>Patterns across findings, so the same mistake stops coming back</li>
+          </ul>
+        </div>
+        <div class="card card-illus" style="width:100%">{art("checks")}<p style="margin-top:18px;color:var(--muted)">Every system, checked every&nbsp;day.</p></div>
+      </div>
+    </section>
+
+    <section class="section section-tight" aria-labelledby="ao-when-title">
+      <div class="wrap">
+        <div class="head"><p class="kicker">What starts a test</p><h2 class="h2" id="ao-when-title">Four things set it <span>off</span></h2></div>
+        <div class="cards">
+{ao_triggers_html}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight" aria-labelledby="ao-vs-title">
+      <div class="wrap">
+        <div class="head"><h2 class="h2" id="ao-vs-title">A yearly pentest against <span>active offense</span></h2></div>
+        <div class="cards">
+          <article class="card">
+            <h3 style="margin-top:0">Yearly pentest</h3>
+            <ul class="checks" style="margin-top:18px">
+              <li><span class="tick tick-x">{icon("x")}</span>A few systems, tested for a few weeks</li>
+              <li><span class="tick tick-x">{icon("x")}</span>Out of date after the next release</li>
+              <li><span class="tick tick-x">{icon("x")}</span>New attack methods wait until next year</li>
+              <li><span class="tick tick-x">{icon("x")}</span>Retests booked and paid for separately</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3 style="margin-top:0">Active offense</h3>
+            <ul class="checks" style="margin-top:18px">
+              <li><span class="tick">{icon("check")}</span>Every product and network system, all year</li>
+              <li><span class="tick">{icon("check")}</span>Tested on every release</li>
+              <li><span class="tick">{icon("check")}</span>New attack methods tested within days</li>
+              <li><span class="tick">{icon("check")}</span>Every remediation retested as it ships</li>
+              <li><span class="tick">{icon("check")}</span><span>Every test recorded in <a class="link-inline" href="/cctv">CCTV</a></span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="frame">
+      <section class="cta" aria-labelledby="cta-title">
+        <h2 class="h2" id="cta-title">Keep the pentest&nbsp;running</h2>
+        <p>Book a 30-minute demo. We'll show you how active offense tests your releases, new systems and new attack methods as they&nbsp;appear.</p>
+        <div class="hero-actions" style="margin-top:32px"><a class="btn btn-light" data-email="Book a demo: active offense" href="#contact">Get a demo</a><a class="btn btn-ghost-light" href="/report">Get free security report</a></div>
+      </section>
+    </div>
+"""
+
 # ---------------------------------------------------------------- CCTV for cyberattacks
 cctv_events = [
     ("02:14", "Login to the admin dashboard from a new country", ""),
@@ -1494,8 +1771,8 @@ cctv_uses_html = "\n".join(f'          <article class="card"><h3 style="margin-t
 cctv = f"""    <div class="frame">
       <section class="page-hero theme-ink" aria-labelledby="page-title">
         <div class="wrap">
-          <h1 id="page-title">CCTV for <span>cyberattacks</span></h1>
-          <p>Ogbon records what happens across your systems and every pentest we run. If something goes wrong, you can replay exactly what happened, step by&nbsp;step.</p>
+          <h1 id="page-title">Replay every attack, <span>step by&nbsp;step</span></h1>
+          <p>Your systems and every pentest, recorded <br class="br-wide">where attackers can't change&nbsp;it.</p>
           <div class="hero-actions">
             <a class="btn btn-light" data-email="Book a demo: CCTV" href="#contact">Get a demo</a>
             <a class="btn btn-ghost-light" href="/report">Get free security report</a>
@@ -1585,7 +1862,7 @@ ogbon1 = f"""    <div class="frame">
       <section class="page-hero theme-ink" aria-labelledby="page-title">
         <div class="wrap">
           <h1 id="page-title">Find and fix security gaps <span>across your organisation</span></h1>
-          <p>ogbon-1 is our 30B AI model built for security. It finds vulnerabilities, detects attacks as they happen and prepares the remediation. Use it on your team's Mac and Windows laptops, across your code, cloud and servers, for {money(50, True)} per device a&nbsp;month.</p>
+          <p>Finds vulnerabilities and writes the remediation. <br class="br-wide">{money(50, True)} per device a&nbsp;month.</p>
           <div class="hero-actions">
             <a class="btn btn-light" href="https://my.ogbon.com">{icon("apple")}Download for Mac</a>
             <a class="btn btn-light" href="https://my.ogbon.com">{icon("windows")}Download for Windows</a>
@@ -1763,7 +2040,7 @@ cbn_rows = [
     ("Section 2.2(iii), Appendix II 1.2(e)", "A third-party penetration test at least once a year, and more often for internet-facing financial apps",
      '<a class="link" href="/pentesting">AI Pentesting</a>, run continuously, with every finding validated by our security team'),
     ("Appendix II 1.1(a)", "An up-to-date inventory of every IT asset, on premises and in the cloud",
-     '<a class="link" href="/pentesting#attack-surface">Attack surface management</a> discovers every internet-facing asset and keeps the inventory current'),
+     '<a class="link" href="/attack-surface">Attack surface management</a> discovers every internet-facing asset and keeps the inventory current'),
     ("Appendix II 1.2(b)", "Vulnerability assessments reported to the steering committee and senior management every quarter",
      "Findings ranked by severity and money at risk, with a report ready for every quarter"),
     ("Appendix III 1.9(a) and (d)", "Remediation timelines by category, and confirmation that each fix worked",
@@ -1795,7 +2072,7 @@ cbn = f"""    <div class="frame">
       <section class="page-hero theme-ink" aria-labelledby="page-title">
         <div class="wrap">
           <h1 id="page-title">CBN cybersecurity, <span>mapped by clause</span></h1>
-          <p>Ogbon maps to CBN's 2024 framework for banks and PSBs,<br class="br-wide"> and prepares the reports CBN expects every&nbsp;month.</p>
+          <p>For banks and PSBs, with the monthly <br class="br-wide">reports CBN&nbsp;expects.</p>
           <div class="hero-actions">
             <a class="btn btn-light" data-email="Book a demo: CBN framework" href="#contact">Get a demo</a>
             <a class="btn btn-ghost-light" href="/report">Get free security report</a>
@@ -1876,7 +2153,7 @@ cbn = f"""    <div class="frame">
     </div>
 """
 PAGES = [
-    ("index.html", "Ogbon · Cybersecurity with insurance built in",
+    ("index.html", "Ogbon | Cybersecurity & Cyber Insurance",
      "Cybersecurity with insurance built in, for digital businesses. Ogbon checks your systems every day and helps you fix them, and refunds your fees or pays for the loss if an attack gets through.",
      home, "index, follow", home_ld),
     ("report.html", "Free cybersecurity report for your company · Ogbon",
@@ -1909,6 +2186,12 @@ PAGES = [
     ("pentesting.html", "AI penetration testing, proven by people · Ogbon",
      "Ogbon's AI pentesting tests your web and mobile apps, APIs and cloud every day. Our security team proves each finding, ranked by the money or data it puts at risk.",
      pentesting, "index, follow", ""),
+    ("attack-surface.html", "Attack surface management · Ogbon",
+     "Ogbon keeps a live inventory of every domain, app, API, cloud service and network service you expose, scans it every day and tests anything new the same day.",
+     attack_surface, "index, follow", ""),
+    ("active-offense.html", "Active offense: pentesting that never stops · Ogbon",
+     "Active offense tests every release, new system and new attack method as it appears, and retests every remediation before closing it.",
+     active_offense, "index, follow", ""),
     ("cbn.html", "CBN cybersecurity framework for banks and PSBs · Ogbon",
      "Ogbon maps to the CBN Risk-Based Cybersecurity Framework for banks and payment service banks: penetration testing, asset inventory, remediation, insurance, and the monthly and incident reports CBN expects.",
      cbn, "index, follow", ""),
@@ -1984,7 +2267,7 @@ blog = f"""    <div class="frame">
       <section class="page-hero" aria-labelledby="page-title">
         <div class="wrap">
           <h1 id="page-title">The Ogbon <span>blog</span></h1>
-          <p>How attacks happen, how to find the gaps attackers use, and how to fix them. Practical guides from the Ogbon&nbsp;team.</p>
+          <p>How attacks happen and how to stop them. <br class="br-wide">Practical guides from the Ogbon&nbsp;team.</p>
         </div>
       </section>
     </div>
@@ -2018,7 +2301,7 @@ newsroom = f"""    <div class="frame">
       <section class="page-hero theme-ink" aria-labelledby="page-title">
         <div class="wrap">
           <h1 id="page-title">Ogbon <span>newsroom</span></h1>
-          <p>Announcements from Ogbon, and everything you need to write about us: our story in a paragraph, key facts, logos and photos.</p>
+          <p>Ogbon announcements, plus our story, <br class="br-wide">key facts and logos for the&nbsp;press.</p>
         </div>
       </section>
     </div>

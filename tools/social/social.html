@@ -1,27 +1,29 @@
 <!doctype html>
 <!-- Source for the social media images in social/. Rendered by tools/social/render.sh,
      which opens this file once per asset as social.html?a=<name> at that asset's size.
-     Same look as ogbon.com: royal-blue panel, white and lilac type in Manrope, deep purple,
-     lavender cards, the pixel wordmark and the site's line illustrations. -->
+     Same look as ogbon.com: royal-blue panel, white and lilac type in Mono's fonts (Duplicate Sans for the
+     headline from assets/fonts, DM Sans and DM Mono), deep purple, lavender cards, the pixel wordmark and the
+     site's line illustrations. Chrome needs --allow-file-access-from-files to load the local font. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Manrope:wght@500;600&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=block">
 <style>
+  @font-face { font-family: "Duplicate Sans"; src: url("../../assets/fonts/duplicate-sans/DuplicateSans-Medium.woff2") format("woff2"); font-weight: 500; font-display: block; }
   :root { --purple: #320A37; --blue: #1362DD; --lilac: #C8C8FF; --lav: #EBEBFF; --muted: rgba(50, 10, 55, 0.7); }
-  html, body { margin: 0; overflow: hidden; background: var(--blue); color: #fff; -webkit-font-smoothing: antialiased; font-family: "Inter", sans-serif; }
+  html, body { margin: 0; overflow: hidden; background: var(--blue); color: #fff; -webkit-font-smoothing: antialiased; font-family: "DM Sans", sans-serif; }
   body { position: relative; box-sizing: border-box; }
   .layer { position: absolute; inset: 0; box-sizing: border-box; display: flex; }
-  h1 { margin: 0; font: 500 80px/1.06 "Manrope", sans-serif; letter-spacing: -0.03em; }
+  h1 { margin: 0; font: 500 80px/1.06 "Duplicate Sans", "DM Sans", sans-serif; letter-spacing: -0.03em; }
   h1 span { color: var(--lilac); }
-  .sub { margin: 0; font: 400 30px/1.45 "Inter", sans-serif; color: rgba(255, 255, 255, 0.88); }
-  .url { margin: 0; font: 500 24px/1 "Inter", sans-serif; color: rgba(255, 255, 255, 0.82); }
+  .sub { margin: 0; font: 400 30px/1.45 "DM Sans", sans-serif; color: rgba(255, 255, 255, 0.88); }
+  .url { margin: 0; font: 500 24px/1 "DM Sans", sans-serif; color: rgba(255, 255, 255, 0.82); }
   .logo { display: block; }
   .card { background: var(--lav); border-radius: 24px; display: grid; place-items: center; color: rgba(50, 10, 55, 0.55); }
   .card svg { width: 100%; height: auto; display: block; }
   .card svg [stroke] { vector-effect: non-scaling-stroke; }
   .card .soft { stroke: rgba(50, 10, 55, 0.3); }
-  .card text { stroke: none; fill: rgba(50, 10, 55, 0.55); font: 400 9px/1 ui-monospace, Menlo, monospace; }
+  .card text { stroke: none; fill: rgba(50, 10, 55, 0.55); font: 400 9px/1 "DM Mono", ui-monospace, Menlo, monospace; }
   .white { background: #fff; color: var(--purple); }
 </style>
 </head>

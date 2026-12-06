@@ -21,7 +21,7 @@ size() {
 
 ASSETS="${*:-avatar-mark avatar-wordmark x-header linkedin-banner linkedin-cover square story dashboard-og}"
 for a in $ASSETS; do
-  "$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=2 \
+  "$CHROME" --headless=new --disable-gpu --allow-file-access-from-files --hide-scrollbars --force-device-scale-factor=2 \
     --window-size="$(size "$a")" --virtual-time-budget=8000 \
     --screenshot="$PWD/social/$a.png" "file://$PWD/tools/social/social.html?a=$a" 2>/dev/null
   echo "social/$a.png"

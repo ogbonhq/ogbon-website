@@ -1,11 +1,41 @@
         <div class="show">
           <article class="show-row">
             <div class="show-text">
-              <p class="show-eyebrow">AI pentests</p>
-              <h3>Prove what's exploitable</h3>
-              <p>AI agents pentest your web and mobile apps and APIs every day, the way an attacker would. Our security team validates each finding before it reaches&nbsp;you.</p>
-              <ul class="show-chips"><li>Web apps</li><li>Mobile apps</li><li>APIs</li><li>Attack surface</li><li>Retests</li></ul>
-              <a class="link" href="/pentesting">Explore AI pentests %ARROW%</a>
+              <p class="show-eyebrow"><span>01</span>Find</p>
+              <h3>See every exposure, ranked by the money at&nbsp;risk</h3>
+              <p>Ogbon maps your products and networks every day: web and mobile apps, APIs, cloud and internal systems. We find the services and settings that let attackers in, and rank each one by the money and data it puts at&nbsp;risk.</p>
+              <ul class="show-chips"><li>Attack surface</li><li>AWS</li><li>Google Cloud</li><li>Azure</li><li>Kubernetes</li><li>Internal networks</li></ul>
+              <a class="link" href="/how-it-works">See how it works %ARROW%</a>
+            </div>
+            <div class="show-art" aria-hidden="true">
+              <div class="show-win">
+                <p class="sw-crumbs">acme <i>/</i> Cloud <i>/</i> <b>aws-prod</b></p>
+                <div class="sw-head"><h4>Settings to fix</h4><span class="sw-pill">Ranked by money at risk</span></div>
+                <div class="sw-stats">
+                  <div><b>1,284</b><small>Resources checked</small></div>
+                  <div><b>37</b><small>Settings to fix</small></div>
+                  <div><b class="blue">$214k</b><small>At risk</small></div>
+                </div>
+                <table class="sw-table">
+                  <thead><tr><th>Severity</th><th>Resource</th><th>Finding</th><th>At risk</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="sw-tag crit">High</span></td><td><b>Storage bucket</b><small>customer-exports</small></td><td>Anyone can read it</td><td class="mono">$61k</td></tr>
+                    <tr><td><span class="sw-tag crit">High</span></td><td><b>Security group</b><small>sg-0a1b2c</small></td><td>Database port open to the internet</td><td class="mono">$52k</td></tr>
+                    <tr><td><span class="sw-tag med">Medium</span></td><td><b>Access key</b><small>ci-deploy</small></td><td>Not rotated in 400 days</td><td class="mono">$14k</td></tr>
+                    <tr><td><span class="sw-tag med">Medium</span></td><td><b>VPN gateway</b><small>vpn-edge-01</small></td><td>Missing a security patch</td><td class="mono">$9k</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+
+          <article class="show-row">
+            <div class="show-text">
+              <p class="show-eyebrow"><span>02</span>Prove</p>
+              <h3>Prove what an attacker can&nbsp;exploit</h3>
+              <p>AI agents pentest your apps and APIs the way an attacker would, and follow each entry point as far as it goes. Our security team validates every finding with a proof of&nbsp;concept.</p>
+              <ul class="show-chips"><li>Web apps</li><li>Mobile apps</li><li>APIs</li><li>Business logic</li><li>Retests</li></ul>
+              <a class="link" href="/pentesting">Explore AI pentesting %ARROW%</a>
             </div>
             <div class="show-art" aria-hidden="true">
               <div class="show-win">
@@ -24,9 +54,9 @@ GET /v2/orders/88213        <span class="g">200 OK</span>
             </div>
           </article>
 
-          <article class="show-row is-flip">
+          <article class="show-row">
             <div class="show-text">
-              <p class="show-eyebrow">Remediation with ogbon-1</p>
+              <p class="show-eyebrow"><span>03</span>Remediate</p>
               <h3>Remediate the root&nbsp;cause</h3>
               <p>ogbon-1 writes each remediation, from a code change to a cloud configuration, and opens a pull request. Your team reviews it, and we retest once it&nbsp;ships.</p>
               <ul class="show-chips"><li>Code remediation</li><li>Misconfigurations</li><li>Pull requests</li><li>Ogbon Harness</li><li>Mac and Windows</li></ul>
@@ -54,37 +84,7 @@ GET /v2/orders/88213        <span class="g">200 OK</span>
 
           <article class="show-row">
             <div class="show-text">
-              <p class="show-eyebrow">Cloud and staff accounts</p>
-              <h3>Check the systems behind your&nbsp;apps</h3>
-              <p>Read-only access to your cloud and staff accounts. We find the settings that let attackers in, and rank them by the money and data at&nbsp;risk.</p>
-              <ul class="show-chips"><li>AWS</li><li>Google Cloud</li><li>Azure</li><li>Google Workspace</li><li>Microsoft 365</li></ul>
-              <a class="link" href="/how-it-works">See how it works %ARROW%</a>
-            </div>
-            <div class="show-art" aria-hidden="true">
-              <div class="show-win">
-                <p class="sw-crumbs">acme <i>/</i> Cloud <i>/</i> <b>aws-prod</b></p>
-                <div class="sw-head"><h4>Settings to fix</h4><span class="sw-pill">Ranked by money at risk</span></div>
-                <div class="sw-stats">
-                  <div><b>1,284</b><small>Resources checked</small></div>
-                  <div><b>37</b><small>Settings to fix</small></div>
-                  <div><b class="blue">$214k</b><small>At risk</small></div>
-                </div>
-                <table class="sw-table">
-                  <thead><tr><th>Severity</th><th>Resource</th><th>Finding</th><th>At risk</th></tr></thead>
-                  <tbody>
-                    <tr><td><span class="sw-tag crit">High</span></td><td><b>Storage bucket</b><small>customer-exports</small></td><td>Anyone can read it</td><td class="mono">$61k</td></tr>
-                    <tr><td><span class="sw-tag crit">High</span></td><td><b>Security group</b><small>sg-0a1b2c</small></td><td>Database port open to the internet</td><td class="mono">$52k</td></tr>
-                    <tr><td><span class="sw-tag med">Medium</span></td><td><b>Access key</b><small>ci-deploy</small></td><td>Not rotated in 400 days</td><td class="mono">$14k</td></tr>
-                    <tr><td><span class="sw-tag med">Medium</span></td><td><b>Workspace admins</b><small>2 accounts</small></td><td>No MFA</td><td class="mono">$9k</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </article>
-
-          <article class="show-row is-flip">
-            <div class="show-text">
-              <p class="show-eyebrow">Refund and insurance</p>
+              <p class="show-eyebrow"><span>04</span>Insure</p>
               <h3>See your protection, every&nbsp;day</h3>
               <p>Your security score, refund guarantee and insurance in one place. If something happens, report it and a responder calls you back within an&nbsp;hour.</p>
               <ul class="show-chips"><li>Security score</li><li>Refund guarantee</li><li>Insurance</li><li>Claims</li><li>Incident response</li></ul>

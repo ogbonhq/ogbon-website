@@ -19,7 +19,7 @@ for page in sorted([*ROOT.glob("*.html"), *ROOT.glob("blog/*.html"), *ROOT.glob(
     target = out / rel
     target.parent.mkdir(parents=True, exist_ok=True)
     for attempt in range(3):  # headless Chrome is occasionally killed; try again
-        r = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
+        r = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--allow-file-access-from-files", "--hide-scrollbars", "--force-device-scale-factor=1",
                             "--window-size=1200,630", "--virtual-time-budget=8000", f"--screenshot={target}", url],
                            stderr=subprocess.DEVNULL, stdout=subprocess.DEVNULL)
         if r.returncode == 0:

@@ -30,7 +30,7 @@
   <meta property="og:url" content="https://ogbon.com/incident">
   <meta property="og:title" content="Under attack? 24/7 emergency help · Ogbon">
   <meta property="og:description" content="Under attack? Contact Ogbon now, even if you&#x27;re not sure it&#x27;s an attack. A responder calls you back within an hour, 24 hours a day, 7 days a week.">
-  <meta property="og:image" content="https://ogbon.com/assets/og/incident.png?v=13">
+  <meta property="og:image" content="https://ogbon.com/assets/og/incident.png?v=15">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Under attack? 24/7 emergency help · Ogbon">
@@ -38,11 +38,12 @@
   <meta name="twitter:site" content="@ogbonhq">
   <meta name="twitter:title" content="Under attack? 24/7 emergency help · Ogbon">
   <meta name="twitter:description" content="Under attack? Contact Ogbon now, even if you&#x27;re not sure it&#x27;s an attack. A responder calls you back within an hour, 24 hours a day, 7 days a week.">
-  <meta name="twitter:image" content="https://ogbon.com/assets/og/incident.png?v=13">
+  <meta name="twitter:image" content="https://ogbon.com/assets/og/incident.png?v=15">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Manrope:wght@500;600&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=20261204-5">
+  <link rel="preload" href="/assets/fonts/duplicate-sans/DuplicateSans-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+  <link rel="stylesheet" href="/styles.css?v=20261206-14">
 </head>
 <body>
   <a class="skip" href="#main">Skip to&nbsp;content</a>
@@ -50,24 +51,52 @@
     <div class="nav-inner">
       <a class="nav-logo" href="/" aria-label="Ogbon home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 5" shape-rendering="crispEdges" fill="currentColor" class="logo-svg" aria-hidden="true"><rect x="8" y="0" width="1" height="1"/><rect x="0" y="1" width="3" height="1"/><rect x="4" y="1" width="3" height="1"/><rect x="8" y="1" width="2" height="1"/><rect x="12" y="1" width="3" height="1"/><rect x="16" y="1" width="2" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="14" y="2" width="1" height="1"/><rect x="16" y="2" width="1" height="1"/><rect x="18" y="2" width="1" height="1"/><rect x="0" y="3" width="3" height="1"/><rect x="5" y="3" width="2" height="1"/><rect x="8" y="3" width="3" height="1"/><rect x="12" y="3" width="3" height="1"/><rect x="16" y="3" width="1" height="1"/><rect x="18" y="3" width="1" height="1"/><rect x="20" y="3" width="1" height="1"/><rect x="4" y="4" width="2" height="1"/></svg></a>
       <nav class="nav-links" aria-label="Primary">
-          <a href="/how-it-works">How it&nbsp;works</a>
-          <div class="nav-dd">
+          <div class="nav-dd is-current">
             <button class="nav-dd-btn" type="button" aria-expanded="false" aria-controls="nav-products">Products<svg viewBox="0 0 7 5" width="14" height="10" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="1" width="1" height="1" fill="currentColor"/><rect x="5" y="1" width="1" height="1" fill="currentColor"/><rect x="2" y="2" width="1" height="1" fill="currentColor"/><rect x="4" y="2" width="1" height="1" fill="currentColor"/><rect x="3" y="3" width="1" height="1" fill="currentColor"/></svg></button>
-            <div class="nav-dd-menu" id="nav-products">
-            <a href="/pentesting"><b>Penetration&nbsp;testing</b><span>AI pentests, every finding&nbsp;proven</span></a>
-            <a href="/pentesting#attack-surface"><b>Attack surface&nbsp;management</b><span>Discover every internet-facing&nbsp;asset</span></a>
-            <a href="/pentesting#active-offense"><b>Active&nbsp;offense</b><span>Testing that never&nbsp;stops</span></a>
-            <a href="/cctv"><b>CCTV for&nbsp;cyberattacks</b><span>Replay every attack and&nbsp;pentest</span></a>
-            <a href="/cover"><b>Insurance</b><span>A refund, or cover, if an attack gets&nbsp;through</span></a>
-            <a href="/cbn" class="r-africa"><b>CBN&nbsp;compliance</b><span>Maps to the 2024 framework for&nbsp;banks</span></a>
+            <div class="nav-dd-menu nav-dd-wide" id="nav-products">
+            <div class="dd-group">
+              <p class="dd-head">Security</p>
+              <a href="/pentesting"><b>AI&nbsp;pentesting</b><span>Every finding proven by our security&nbsp;team</span></a>
+              <a href="/attack-surface"><b>Attack surface&nbsp;management</b><span>Every internet-facing asset, scanned&nbsp;daily</span></a>
+              <a href="/active-offense"><b>Active&nbsp;offense</b><span>Pentesting that never&nbsp;stops</span></a>
+              <a href="/cctv"><b>CCTV for&nbsp;cyberattacks</b><span>Replay every attack and&nbsp;pentest</span></a>
+              <a href="/ogbon-1"><b>ogbon-1 security&nbsp;model</b><span>Writes the remediation for your&nbsp;team</span></a>
+            </div>
+            <div class="dd-group">
+              <p class="dd-head">Insurance</p>
+              <a href="/cover#refund"><b>Refund&nbsp;guarantee</b><span>12 months of fees back if an attacker gets&nbsp;in</span></a>
+              <a href="/cover"><b>Insurance</b><span>Pays for the loss, up to your&nbsp;limit</span></a>
+              <a href="/incident" aria-current="page"><b>Incident&nbsp;response</b><span>A responder on the line within an&nbsp;hour</span></a>
+              <a href="/cbn" class="r-africa"><b>CBN&nbsp;compliance</b><span>Maps to the 2024 framework for&nbsp;banks</span></a>
+            </div>
+            <a class="dd-feature" href="/report"><b>Free security&nbsp;report</b><span>See what attackers can see about your company, and what it could cost&nbsp;you.</span><em>Get your&nbsp;report <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261206-14#arrow"/></svg></em></a>
             </div>
           </div>
-          <a href="/ogbon-1">Security&nbsp;LLM</a>
+          <div class="nav-dd">
+            <button class="nav-dd-btn" type="button" aria-expanded="false" aria-controls="nav-why-ogbon">Why Ogbon<svg viewBox="0 0 7 5" width="14" height="10" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="1" width="1" height="1" fill="currentColor"/><rect x="5" y="1" width="1" height="1" fill="currentColor"/><rect x="2" y="2" width="1" height="1" fill="currentColor"/><rect x="4" y="2" width="1" height="1" fill="currentColor"/><rect x="3" y="3" width="1" height="1" fill="currentColor"/></svg></button>
+            <div class="nav-dd-menu" id="nav-why-ogbon">
+            <div class="dd-group">
+              <a href="/how-it-works"><b>How it&nbsp;works</b><span>From your first scan to a verified&nbsp;remediation</span></a>
+              <a href="/#who-we-help"><b>Who we&nbsp;help</b><span>Companies that hold money or&nbsp;data</span></a>
+              <a href="/cover#claims"><b>Claims</b><span>Small, clear claims paid the same&nbsp;day</span></a>
+            </div>
+            </div>
+          </div>
           <a href="/pricing">Pricing</a>
-          <a href="/about">About</a>
+          <div class="nav-dd">
+            <button class="nav-dd-btn" type="button" aria-expanded="false" aria-controls="nav-company">Company<svg viewBox="0 0 7 5" width="14" height="10" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="1" width="1" height="1" fill="currentColor"/><rect x="5" y="1" width="1" height="1" fill="currentColor"/><rect x="2" y="2" width="1" height="1" fill="currentColor"/><rect x="4" y="2" width="1" height="1" fill="currentColor"/><rect x="3" y="3" width="1" height="1" fill="currentColor"/></svg></button>
+            <div class="nav-dd-menu" id="nav-company">
+            <div class="dd-group">
+              <a href="/about"><b>About&nbsp;us</b><span>Five years inside 100+ financial&nbsp;institutions</span></a>
+              <a href="/newsroom"><b>Newsroom</b><span>Announcements, facts and&nbsp;logos</span></a>
+              <a href="mailto:secure@ogbon.com"><b>Contact</b><span>secure@ogbon.com</span></a>
+            </div>
+            </div>
+          </div>
           <a class="nav-incident" href="/incident" aria-current="page"><svg class="nav-incident-icon" viewBox="0 0 9 9" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="0" width="3" height="1" fill="currentColor"/><rect x="1" y="1" width="2" height="1" fill="currentColor"/><rect x="6" y="1" width="2" height="1" fill="currentColor"/><rect x="0" y="2" width="1" height="1" fill="currentColor"/><rect x="4" y="2" width="1" height="1" fill="currentColor"/><rect x="8" y="2" width="1" height="1" fill="currentColor"/><rect x="0" y="3" width="1" height="1" fill="currentColor"/><rect x="4" y="3" width="1" height="1" fill="currentColor"/><rect x="8" y="3" width="1" height="1" fill="currentColor"/><rect x="0" y="4" width="1" height="1" fill="currentColor"/><rect x="4" y="4" width="1" height="1" fill="currentColor"/><rect x="8" y="4" width="1" height="1" fill="currentColor"/><rect x="0" y="5" width="1" height="1" fill="currentColor"/><rect x="8" y="5" width="1" height="1" fill="currentColor"/><rect x="0" y="6" width="1" height="1" fill="currentColor"/><rect x="4" y="6" width="1" height="1" fill="currentColor"/><rect x="8" y="6" width="1" height="1" fill="currentColor"/><rect x="1" y="7" width="2" height="1" fill="currentColor"/><rect x="6" y="7" width="2" height="1" fill="currentColor"/><rect x="3" y="8" width="3" height="1" fill="currentColor"/></svg>Under&nbsp;attack?</a>
       </nav>
       <div class="nav-actions">
+        <a class="nav-login" href="https://my.ogbon.com">Log&nbsp;in</a>
         <a class="btn btn-primary btn-sm" data-email="Book a demo" href="#contact">Get a&nbsp;demo</a>
         <button class="nav-menu" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Menu"><span></span><span></span></button>
       </div>
@@ -78,6 +107,7 @@
     <div class="frame">
       <section class="page-hero theme-ink" aria-labelledby="page-title">
         <div class="wrap">
+          <p class="kicker">Incident&nbsp;response</p>
           <h1 id="page-title">Under <span>attack?</span></h1>
           <p>Contact us now, even if you're not sure it's&nbsp;an&nbsp;attack.</p>
         </div>
@@ -87,10 +117,10 @@
     <section class="section">
       <div class="wrap">
         <div class="contact-row">
-          <div class="contact r-africa"><span class="badge"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-5#chat"/></svg></span><p>WhatsApp</p><b><a href="https://wa.me/2347107144122">+234 710 714&nbsp;4122</a></b></div>
-          <div class="contact r-africa"><span class="badge badge-pink"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-5#phone"/></svg></span><p>Phone</p><b><a href="tel:+2347107144122">+234 710 714&nbsp;4122</a></b></div>
-          <div class="contact r-global"><span class="badge"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-5#chat"/></svg></span><p>Email</p><b><a href="mailto:secure@ogbon.com?subject=Under%20attack">secure@ogbon.com</a></b></div>
-          <div class="contact"><span class="badge badge-lilac"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-5#monitor"/></svg></span><p>Or report it from&nbsp;your</p><b><a href="https://my.ogbon.com">Ogbon&nbsp;dashboard</a></b></div>
+          <div class="contact r-africa"><span class="badge"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261206-14#chat"/></svg></span><p>WhatsApp</p><b><a href="https://wa.me/2347107144122">+234 710 714&nbsp;4122</a></b></div>
+          <div class="contact r-africa"><span class="badge badge-pink"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261206-14#phone"/></svg></span><p>Phone</p><b><a href="tel:+2347107144122">+234 710 714&nbsp;4122</a></b></div>
+          <div class="contact r-global"><span class="badge"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261206-14#chat"/></svg></span><p>Email</p><b><a href="mailto:secure@ogbon.com?subject=Under%20attack">secure@ogbon.com</a></b></div>
+          <div class="contact"><span class="badge badge-lilac"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261206-14#monitor"/></svg></span><p>Or report it from&nbsp;your</p><b><a href="https://my.ogbon.com">Ogbon&nbsp;dashboard</a></b></div>
         </div>
         <p class="available">Available 24 hours a day, 7 days a&nbsp;week</p>
       </div>
@@ -99,7 +129,7 @@
     <section class="section section-tight">
       <div class="wrap cards" style="align-items:start">
         <article class="card">
-          <span class="badge badge-pink"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-5#money"/></svg></span>
+          <span class="badge badge-pink"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261206-14#money"/></svg></span>
           <h2 class="h2" style="margin-top:18px;font-size:26px">If money has left your&nbsp;accounts</h2>
           <ol class="numbered" style="margin-top:24px">
             <li>Call your bank and ask them to freeze or recall the&nbsp;transfer.</li>
@@ -110,7 +140,7 @@
           </ol>
         </article>
         <article class="card">
-          <span class="badge badge-lilac"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-5#lock"/></svg></span>
+          <span class="badge badge-lilac"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261206-14#lock"/></svg></span>
           <h2 class="h2" style="margin-top:18px;font-size:26px">If your systems are locked or data has&nbsp;leaked</h2>
           <ol class="numbered" style="margin-top:24px">
             <li>Disconnect affected computers from the network, but leave them switched&nbsp;on.</li>
@@ -137,7 +167,7 @@
             </tbody>
           </table>
         </div>
-        <div class="note"><span class="badge badge-blue"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261204-5#shield"/></svg></span><p>Ogbon has been checking your setup every day, so we already have most of the evidence a claim needs. You won't have to prove what security you had&nbsp;in&nbsp;place.</p></div>
+        <div class="note"><span class="badge badge-blue"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261206-14#shield"/></svg></span><p>Ogbon has been checking your setup every day, so we already have most of the evidence a claim needs. You won't have to prove what security you had&nbsp;in&nbsp;place.</p></div>
       </div>
     </section>
   </main>
@@ -155,31 +185,42 @@
           <li><a href="https://www.instagram.com/ogbonhq" target="_blank" rel="noopener noreferrer" aria-label="Ogbon on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a></li>
         </ul>
         </div>
-        <nav class="footer-col" aria-label="Product">
-          <h2>Product</h2>
+        <nav class="footer-col" aria-label="Security">
+          <h2>Security</h2>
           <ul>
-            <li><a href="/pentesting">Penetration&nbsp;testing</a></li>
+            <li><a href="/pentesting">AI&nbsp;pentesting</a></li>
+            <li><a href="/attack-surface">Attack surface&nbsp;management</a></li>
+            <li><a href="/active-offense">Active&nbsp;offense</a></li>
             <li><a href="/cctv">CCTV for&nbsp;cyberattacks</a></li>
-            <li><a href="/ogbon-1">Security&nbsp;LLM</a></li>
-            <li><a href="/cover">Insurance</a></li>
+            <li><a href="/ogbon-1">ogbon-1</a></li>
             <li><a href="/how-it-works">How it&nbsp;works</a></li>
             <li><a href="/pricing">Pricing</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Insurance">
+          <h2>Insurance</h2>
+          <ul>
+            <li><a href="/cover#refund">Refund&nbsp;guarantee</a></li>
+            <li><a href="/cover">Insurance</a></li>
+            <li><a href="/cover#claims">Claims</a></li>
+            <li><a href="/incident">Incident&nbsp;response</a></li>
+            <li><a href="/cover-terms">Cover&nbsp;terms</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Resources">
+          <h2>Resources</h2>
+          <ul>
+            <li><a href="/report">Free security&nbsp;report</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/newsroom">Newsroom</a></li>
+            <li class="r-africa"><a href="/cbn">CBN&nbsp;compliance</a></li>
           </ul>
         </nav>
         <nav class="footer-col" aria-label="Company">
           <h2>Company</h2>
           <ul>
             <li><a href="/about">About</a></li>
-            <li><a href="/blog">Blog</a></li>
-            <li><a href="/newsroom">Newsroom</a></li>
-            <li><a href="/report">Free security&nbsp;report</a></li>
-            <li><a href="/incident">Under&nbsp;attack?</a></li>
-          </ul>
-        </nav>
-        <nav class="footer-col" aria-label="Legal">
-          <h2>Legal</h2>
-          <ul>
-            <li><a href="/cover-terms">Cover&nbsp;terms</a></li>
+            <li><a href="mailto:secure@ogbon.com">Contact</a></li>
             <li><a href="/privacy">Privacy</a></li>
             <li><a href="/terms">Terms</a></li>
           </ul>
@@ -196,6 +237,6 @@
     </div>
   </footer>
 
-  <script src="/script.js?v=20261204-1" defer></script>
+  <script src="/script.js?v=20261206-7" defer></script>
 </body>
 </html>
