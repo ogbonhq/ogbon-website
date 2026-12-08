@@ -13,7 +13,7 @@ import legal  # noqa: E402
 import pixel  # noqa: E402
 CSS_V = "20261208-9"
 JS_V = "20261208-6"
-OG_V = "16"
+OG_V = "17"
 SITE = "https://ogbon.com"
 TAGLINE = "Cybersecurity with insurance built in."
 
@@ -65,7 +65,7 @@ MENUS = {
     "Products": {
         "groups": [
             ("Security", [
-                ("/pentesting", "AI pentesting", "Every finding proven by our security team"),
+                ("/pentesting", "Swarm Attack", "Every finding proven by our security team"),
                 ("/attack-surface", "Attack surface management", "Every internet-facing asset, scanned daily"),
                 ("/active-offense", "Active offense", "Pentesting that never stops"),
                 ("/cctv", "CCTV for cyberattacks", "Replay every attack and pentest"),
@@ -97,7 +97,7 @@ MENUS = {
 }
 NAV = [("menu", "Products"), ("menu", "Why Ogbon"), ("/pricing", "Pricing"), ("menu", "Company")]
 FOOTER = [
-    ("Security", [("/pentesting", "AI pentesting"), ("/attack-surface", "Attack surface management"), ("/active-offense", "Active offense"), ("/cctv", "CCTV for cyberattacks"),
+    ("Security", [("/pentesting", "Swarm Attack"), ("/attack-surface", "Attack surface management"), ("/active-offense", "Active offense"), ("/cctv", "CCTV for cyberattacks"),
                   ("/ogbon-1", "ogbon-1"), ("/how-it-works", "How it works"), ("/pricing", "Pricing")]),
     ("Insurance", [("/cover#refund", "Refund guarantee"), ("/cover", "Insurance"), ("/cover#claims", "Claims"), ("/incident", "Incident response"),
                    ("/cover-terms", "Cover terms")]),
@@ -224,7 +224,7 @@ KICKERS = {
     "report.html": "Free security report", "report-results.html": "Your security report", "how-it-works.html": "How it works",
     "cover.html": "Refund guarantee and insurance", "pricing.html": "Pricing", "incident.html": "Incident response",
     "ogbon-1.html": "ogbon-1 security model", "cover-terms.html": "Legal", "privacy.html": "Legal", "terms.html": "Legal",
-    "pentesting.html": "AI pentesting", "attack-surface.html": "Attack surface management", "active-offense.html": "Active offense", "cbn.html": "CBN compliance", "cctv.html": "CCTV for cyberattacks",
+    "pentesting.html": "Penetration testing", "attack-surface.html": "Attack surface management", "active-offense.html": "Active offense", "cbn.html": "CBN compliance", "cctv.html": "CCTV for cyberattacks",
     "about.html": "About us", "404.html": "Error 404", "blog.html": "Resources", "newsroom.html": "Company",
 }
 
@@ -418,7 +418,7 @@ faq_ld = ",\n".join(
 # Products on Home, in two groups the way the nav has them: href, name, icon, what it does, price line.
 HOME_PRODUCTS = [
     ("Security", [
-        ("/pentesting", "AI pentesting", "key", "AI agents attack your web and mobile apps and APIs. Our security team proves every finding.",
+        ("/pentesting", "Swarm Attack", "key", "A swarm of AI agents attacks your web and mobile apps and APIs. Our security team proves every finding.",
          f"{price_text('pentest')} per root domain or asset, one time"),
         ("/attack-surface", "Attack surface management", "globe", "Every internet-facing asset discovered and scanned each day, with an alert when a new one appears.",
          f"{price_text('surface')} per asset a month"),
@@ -545,8 +545,8 @@ THREE = f"""        <div class="og-three">
             <div class="og-tile-text">
               <p class="og-k">Prove</p>
               <h3>What an attacker can exploit, with no false&nbsp;alarms</h3>
-              <p>AI agents pentest your apps and APIs the way an attacker would. Our security team proves every finding before it reaches&nbsp;you.</p>
-              <span class="link">AI pentesting {icon("arrow")}</span>
+              <p>A swarm of AI agents pentests your apps and APIs the way an attacker would. Our security team proves every finding before it reaches&nbsp;you.</p>
+              <span class="link">Swarm Attack {icon("arrow")}</span>
             </div>
           </a>
           <a class="og-tile" href="/ogbon-1">
@@ -666,7 +666,7 @@ home = f"""    <section class="hero" data-scan aria-labelledby="hero-title">
     <section class="dv-section" aria-labelledby="live-title">
       <div class="wrap">
 {dv_head("live-title", "A [[yearly pentest]] is out of date after your next release", "Ogbon tests your live systems [[every&nbsp;day]]",
-         "AI pentesting points ogbon-1 at the domains and networks you approve. It maps your attack surface, tests every endpoint, chains what it finds, and our security team proves each finding before it reaches&nbsp;you.")}
+         "Swarm Attack points ogbon-1 at the domains and networks you approve. It maps your attack surface, tests every endpoint, chains what it finds, and our security team proves each finding before it reaches&nbsp;you.")}
 {CASE}
       </div>
     </section>
@@ -1183,9 +1183,9 @@ NO = '<span class="no" aria-label="Not included">·</span>'
 # ---- Pricing: each product priced on its own, grouped the way the dashboard is (Find, Understand, Fix, Train), plus
 # insurance. Prices in US dollars for every country. None = not set yet: shows a highlighted [$__].
 PICKER = [
-    {"key": "pentest", "group": "Find", "name": "AI Pentesting", "price": "pentest", "once": True,
+    {"key": "pentest", "group": "Find", "name": "Swarm Attack", "price": "pentest", "once": True,
      "unit": "per root domain or asset, one time",
-     "desc": "AI agents attack your web and mobile apps and APIs the way a real attacker would. Our security team proves every finding.",
+     "desc": "A swarm of AI agents attacks your web and mobile apps and APIs the way a real attacker would. Our security team proves every finding.",
      "qty": {"one": "root domain or asset", "many": "root domains or assets", "options": [1, 2, 3, 5, 10]},
      "chips": ("Tests", ["Web apps", "Mobile apps", "APIs"]),
      "includes": ["Every finding proven by our security team", "Proof of concept, steps to reproduce and remediation guidance", "Retests after remediation",
@@ -1343,7 +1343,7 @@ pricing = f"""    <div class="frame">
       <div class="wrap">
         <div class="dv-head"><h2 class="dv-h2" id="pl-title"><span>Price list</span> Every product, [[one&nbsp;price]]</h2></div>
         {price_list_html()}
-        <p class="fine">Prices in US dollars for every country, before tax. Monthly products are billed monthly. AI pentests are paid before the test starts. Insurance is quoted from your size, industry and security&nbsp;score.</p>
+        <p class="fine">Prices in US dollars for every country, before tax. Monthly products are billed monthly. Swarm Attack is paid before each pentest starts. Insurance is quoted from your size, industry and security&nbsp;score.</p>
       </div>
     </section>
 
@@ -1408,7 +1408,7 @@ pricing = f"""    <div class="frame">
           <input type="hidden" name="interest" value="">
           <div class="field">
             <span class="field-label">Products</span>
-            <label class="check"><input type="checkbox" name="products" value="AI Pentesting"> AI Pentesting</label>
+            <label class="check"><input type="checkbox" name="products" value="Swarm Attack"> Swarm Attack</label>
             <label class="check"><input type="checkbox" name="products" value="Attack surface"> Attack surface</label>
             <label class="check"><input type="checkbox" name="products" value="CCTV for cyberattacks"> CCTV for cyberattacks</label>
             <label class="check"><input type="checkbox" name="products" value="ogbon-1"> ogbon-1</label>
@@ -1584,8 +1584,8 @@ pt_scope_html = "\n".join(f'          <article class="card"><h3 style="margin-to
 pentesting = f"""    <div class="frame">
       <section class="page-hero theme-ink" aria-labelledby="page-title">
         <div class="wrap">
-          <h1 id="page-title">AI pentesting, <span>proven by&nbsp;people</span></h1>
-          <p>ogbon-1 attacks your products and networks, <br class="br-wide">and our team proves every&nbsp;finding.</p>
+          <h1 id="page-title">Swarm Attack, <span>proven by&nbsp;people</span></h1>
+          <p>A swarm of ogbon-1 agents attacks your products <br class="br-wide">and networks. Our team proves every&nbsp;finding.</p>
           <div class="hero-actions">
             <a class="btn btn-light" data-email="Book a demo: penetration testing" href="#contact">Get a demo</a>
             <a class="btn btn-ghost-light" href="/report">Get free security report</a>
@@ -1682,7 +1682,7 @@ pentesting = f"""    <div class="frame">
       </div>
     </section>
 
-{cta_demo("See an [[AI pentest]] on your own&nbsp;systems", "We'll show you what ogbon-1 finds in your web apps, mobile apps and APIs, and how our team proves&nbsp;it.", "Book a demo: penetration testing")}
+{cta_demo("See a [[Swarm Attack]] on your own&nbsp;systems", "We'll show you what ogbon-1 finds in your web apps, mobile apps and APIs, and how our team proves&nbsp;it.", "Book a demo: penetration testing")}
 """
 
 # ---------------------------------------------------------------- Attack surface management
@@ -1699,7 +1699,7 @@ asm_steps = [
     ("Start from your domain", "Tell us your main domain. Ogbon finds everything connected to it: subdomains, certificates, cloud services, IP ranges and the apps and APIs behind&nbsp;them."),
     ("Scan every day", "Each asset is checked every day for vulnerabilities, misconfigurations, exposed secrets and services that shouldn't be&nbsp;public."),
     ("Alert the day something changes", "A new subdomain, an open port or a leaked key reaches your team the same day by email, Slack, Teams or&nbsp;WhatsApp."),
-    ("Test it, then rank it", "New assets go straight into AI pentesting, and every issue is ranked by the money and data it puts at&nbsp;risk."),
+    ("Test it, then rank it", "New assets go straight into Swarm Attack, and every issue is ranked by the money and data it puts at&nbsp;risk."),
 ]
 asm_steps_html = "\n".join(
     f"""          <li class="step"><span class="step-num">{i}</span><div><h3>{h}</h3><p>{p}</p></div></li>"""
@@ -1751,7 +1751,7 @@ attack_surface = f"""    <div class="frame">
       <div class="wrap split">
         <div>
           <h2 class="dv-h2" id="asm-price-title"><span>Pay for the assets you want [[watched]]</span> [[{price_text("surface")}]] per asset a month</h2>
-          <p class="lead">Add AI pentesting, CCTV or ogbon-1 when you need them. {WITH_EVERY_PRODUCT}</p>
+          <p class="lead">Add Swarm Attack, CCTV or ogbon-1 when you need them. {WITH_EVERY_PRODUCT}</p>
           <a class="link" href="/pricing">See pricing {icon("arrow")}</a>
         </div>
         <div class="card card-illus" style="width:100%">{art("cover")}<p style="margin-top:18px;color:var(--muted)">If an attacker gets in through an asset we watch, we refund your fees, or pay for the loss with&nbsp;insurance.</p></div>
@@ -2121,7 +2121,7 @@ notfound = """    <div class="frame">
 # makes a bank compliant. The dashboard's CBN page (findings by clause, monthly report, incident form) is the product.
 cbn_rows = [
     ("Section 2.2(iii), Appendix II 1.2(e)", "A third-party penetration test at least once a year, and more often for internet-facing financial apps",
-     '<a class="link" href="/pentesting">AI Pentesting</a>, run continuously, with every finding validated by our security team'),
+     '<a class="link" href="/pentesting">Swarm Attack</a>, run continuously, with every finding validated by our security team'),
     ("Appendix II 1.1(a)", "An up-to-date inventory of every IT asset, on premises and in the cloud",
      '<a class="link" href="/attack-surface">Attack surface management</a> discovers every internet-facing asset and keeps the inventory current'),
     ("Appendix II 1.2(b)", "Vulnerability assessments reported to the steering committee and senior management every quarter",
@@ -2242,8 +2242,8 @@ PAGES = [
     ("cover.html", "Refund guarantee and cyber insurance · Ogbon",
      "If an attacker gets through, Ogbon refunds 12 months of platform fees. Add insurance and we pay for stolen money, data breach costs and fines where the law allows, and getting back to work.",
      cover, "index, follow", ""),
-    ("pricing.html", "Pricing: AI Pentesting from $1,000, attack surface from $500 a month · Ogbon",
-     "Pay only for the Ogbon products you need: AI Pentesting, attack surface, CCTV for cyberattacks, ogbon-1 and security drills, each with a refund guarantee. Insurance by quote.",
+    ("pricing.html", "Pricing: Swarm Attack from $1,000, attack surface from $500 a month · Ogbon",
+     "Pay only for the Ogbon products you need: Swarm Attack, attack surface, CCTV for cyberattacks, ogbon-1 and security drills, each with a refund guarantee. Insurance by quote.",
      pricing, "index, follow", ""),
     ("incident.html", "Under attack? 24/7 emergency help · Ogbon",
      "Under attack? Contact Ogbon now, even if you're not sure it's an attack. A responder calls you back within an hour, 24 hours a day, 7 days a week.",
@@ -2260,8 +2260,8 @@ PAGES = [
     ("terms.html", "Terms of service · Ogbon",
      "The terms for using ogbon.com, the free security report and Ogbon's services.",
      terms, "index, follow", ""),
-    ("pentesting.html", "AI penetration testing, proven by people · Ogbon",
-     "Ogbon's AI pentesting tests your web and mobile apps, APIs and cloud every day. Our security team proves each finding, ranked by the money or data it puts at risk.",
+    ("pentesting.html", "Swarm Attack: AI penetration testing, proven by people · Ogbon",
+     "Swarm Attack is Ogbon's AI penetration testing. It tests your web and mobile apps, APIs and cloud every day, and our security team proves each finding.",
      pentesting, "index, follow", ""),
     ("attack-surface.html", "Attack surface management · Ogbon",
      "Ogbon keeps a live inventory of every domain, app, API, cloud service and network service you expose, scans it every day and tests anything new the same day.",

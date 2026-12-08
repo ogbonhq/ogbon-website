@@ -346,12 +346,12 @@ if (pk) {
     else { total.textContent = "By quote"; unit.textContent = ""; }
     const notes = [];
     if (hasMonthly) notes.push("Billed monthly");
-    if (hasMonthly && (once || onceTbd)) notes.push(`plus ${onceTbd ? TBD : usd(once)} one time for AI Pentesting`);
+    if (hasMonthly && (once || onceTbd)) notes.push(`plus ${onceTbd ? TBD : usd(once)} one time for Swarm Attack`);
     if (quote && (hasMonthly || once || onceTbd)) notes.push("plus insurance, by quote");
     $("[data-pk-note]").innerHTML = notes.join(", ");
     const cta = $("[data-pk-cta]");
     cta.dataset.products = picked.join(",");
-    cta.textContent = picked.length === 1 && picked[0] === "AI Pentesting" ? "Book the pentest" : "Get started";
+    cta.textContent = picked.length === 1 && picked[0] === "Swarm Attack" ? "Book the pentest" : "Get started";
   };
   pk.addEventListener("click", (e) => {
     const sw = e.target.closest("[data-pk-switch]");
@@ -377,7 +377,7 @@ const loop = document.querySelector("[data-loop]");
 if (loop) {
   const CARDS = [
     { src: "Attack surface", where: "staging-api.acme.com", tag: "Public", tone: "info", text: "No login on /v2/orders" },
-    { src: "AI pentest", where: "Orders API", tag: "Critical", tone: "crit", text: "48,210 customer orders readable" },
+    { src: "Swarm Attack", where: "Orders API", tag: "Critical", tone: "crit", text: "48,210 customer orders readable" },
     { src: "ogbon-1", where: "Pull request #482", tag: "Fix ready", tone: "info", text: "Checks the order belongs to the customer" },
     { src: "Retest", where: "Orders API", tag: "Passed", tone: "ok", text: "Security score up from 76 to 84" },
   ];
