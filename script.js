@@ -480,3 +480,93 @@ if (hv && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     }, 300);
   }, 4200);
 }
+
+// Dot matrix behind the heroes and the final call to action, after devin.ai/security: columns of small square
+// dots in Ogbon blue that brighten and fade as light runs down them. Drawn once, without motion, for visitors who
+// prefer less motion; paused while off screen or in a background tab.
+document.querySelectorAll("[data-dots]").forEach((host) => {
+  const canvas = document.createElement("canvas");
+  canvas.className = "dots";
+  canvas.setAttribute("aria-hidden", "true");
+  host.prepend(canvas);
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const GAP = 9;
+  const SIZE = 2;
+  let w = 0, h = 0, cols = 0, rows = 0, seeds = [], visible = true, raf = 0, last = 0;
+  const draw = (t) => {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "#4489FF";
+    const s = t / 1000;
+    for (let c = 0; c < cols; c++) {
+      const [phase, speed, bias] = seeds[c];
+      const col = Math.sin(s * speed + phase) * 0.55 + Math.sin(c * 0.09 - s * 0.3) * 0.45 + bias - 0.2;
+      if (col <= 0.04) continue;
+      const head = ((s * speed * 0.09 + phase / 6.28) % 1.3) - 0.15;
+      for (let r = 0; r < rows; r++) {
+        const y = r / rows;
+        const d = (y - head) * 3.4;
+        const streak = Math.exp(-d * d);
+        const a = Math.min(1, col) * (0.14 + 0.86 * streak) * 0.85;
+        if (a < 0.035) continue;
+        ctx.globalAlpha = a;
+        ctx.fillRect(c * GAP, r * GAP, SIZE, SIZE);
+      }
+    }
+    ctx.globalAlpha = 1;
+  };
+  const resize = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = host.clientWidth;
+    h = host.clientHeight;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cols = Math.ceil(w / GAP);
+    rows = Math.ceil(h / GAP);
+    seeds = Array.from({ length: cols }, () => [Math.random() * 6.28, 0.3 + Math.random() * 0.6, Math.random() * 0.3]);
+    draw(still ? 4000 : performance.now());
+  };
+  const tick = (t) => {
+    raf = 0;
+    if (!visible || document.hidden) return;
+    if (t - last > 33) { draw(t); last = t; }
+    raf = requestAnimationFrame(tick);
+  };
+  const start = () => { if (!still && !raf) raf = requestAnimationFrame(tick); };
+  resize();
+  new ResizeObserver(() => resize()).observe(host);
+  if (still) return;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); }).observe(host);
+  document.addEventListener("visibilitychange", start);
+  start();
+});
+
+// Home, live testing panel: when it scrolls into view the endpoint coverage fills and the attack chain lights up
+// one step at a time. Visitors who prefer less motion see the finished state.
+const engage = document.querySelector("[data-engage]");
+if (engage && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+  const steps = [...engage.querySelectorAll(".dv-chain li")];
+  const bar = engage.querySelector("[data-cover-bar]");
+  const label = engage.querySelector("[data-cover]");
+  engage.classList.add("is-pending");
+  bar.style.width = "0%";
+  label.textContent = "0% tested";
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    requestAnimationFrame(() => { bar.style.width = "100%"; });
+    const t0 = performance.now();
+    const count = (t) => {
+      const p = Math.min(1, (t - t0) / 2400);
+      label.textContent = `${Math.round(p * 100)}% tested`;
+      if (p < 1) requestAnimationFrame(count);
+    };
+    requestAnimationFrame(count);
+    steps.forEach((li, i) => setTimeout(() => li.classList.add("on"), 700 + i * 520));
+  }, { threshold: 0.4 });
+  io.observe(engage);
+} else if (engage) {
+  engage.querySelectorAll(".dv-chain li").forEach((li) => li.classList.add("on"));
+}

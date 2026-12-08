@@ -1,30 +1,33 @@
 <!doctype html>
 <!-- Source for the social media images in social/. Rendered by tools/social/render.sh,
      which opens this file once per asset as social.html?a=<name> at that asset's size.
-     Same look as ogbon.com: royal-blue panel, white and lilac type in Mono's fonts (Duplicate Sans for the
-     headline from assets/fonts, DM Sans and DM Mono), deep purple, lavender cards, the pixel wordmark and the
-     site's line illustrations. Chrome needs --allow-file-access-from-files to load the local font. -->
+     Same look as ogbon.com: a near-black ground over the blue dot matrix, white type in Mono's fonts
+     (Duplicate Sans at weight 400 for the headline from assets/fonts, DM Sans and DM Mono), dark cards, the pixel
+     wordmark and the site's line illustrations. Chrome needs --allow-file-access-from-files to load the local font. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=block">
 <style>
-  @font-face { font-family: "Duplicate Sans"; src: url("../../assets/fonts/duplicate-sans/DuplicateSans-Medium.woff2") format("woff2"); font-weight: 500; font-display: block; }
-  :root { --purple: #320A37; --blue: #1362DD; --lilac: #C8C8FF; --lav: #EBEBFF; --muted: rgba(50, 10, 55, 0.7); }
-  html, body { margin: 0; overflow: hidden; background: var(--blue); color: #fff; -webkit-font-smoothing: antialiased; font-family: "DM Sans", sans-serif; }
+  @font-face { font-family: "Duplicate Sans"; src: url("../../assets/fonts/duplicate-sans/DuplicateSans.woff2") format("woff2"); font-weight: 400; font-display: block; }
+  :root { --bg: #141414; --blue: #4489FF; --text: rgba(255, 255, 255, 0.92); --muted: rgba(255, 255, 255, 0.56); }
+  html, body { margin: 0; overflow: hidden; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; font-family: "DM Sans", sans-serif; }
+  canvas.dots { position: absolute; inset: 0; width: 100%; height: 100%; }
   body { position: relative; box-sizing: border-box; }
   .layer { position: absolute; inset: 0; box-sizing: border-box; display: flex; }
-  h1 { margin: 0; font: 500 80px/1.06 "Duplicate Sans", "DM Sans", sans-serif; letter-spacing: -0.03em; }
-  h1 span { color: var(--lilac); }
-  .sub { margin: 0; font: 400 30px/1.45 "DM Sans", sans-serif; color: rgba(255, 255, 255, 0.88); }
-  .url { margin: 0; font: 500 24px/1 "DM Sans", sans-serif; color: rgba(255, 255, 255, 0.82); }
+  h1 { margin: 0; font: 400 80px/1.08 "Duplicate Sans", "DM Sans", sans-serif; letter-spacing: -0.03em; }
+  h1 span { color: inherit; }
+  .sub { margin: 0; font: 400 30px/1.45 "DM Sans", sans-serif; color: var(--muted); }
+  .url { margin: 0; font: 400 24px/1 "DM Sans", sans-serif; color: rgba(255, 255, 255, 0.72); }
   .logo { display: block; }
-  .card { background: var(--lav); border-radius: 24px; display: grid; place-items: center; color: rgba(50, 10, 55, 0.55); }
+  .card { background: #0E0E0E; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; box-sizing: border-box; display: grid; place-items: center; color: rgba(255, 255, 255, 0.45); }
+  /* The illustrations, recoloured for the dark ground as on the site */
+  .card [fill="#C8C8FF"] { fill: #2C4677; } .card [fill="#5A95F2"] { fill: #7AAAFF; } .card [fill="#1362DD"] { fill: #4489FF; }
+  .card [fill="#FFFFFF"] { fill: #1C1C1C; } .card [fill="#320A37"] { fill: #4A4A4A; } .card [fill="#9C88A0"] { fill: #6B6B6B; } .card [fill="#0E4CB0"] { fill: #2D6BD8; }
   .card svg { width: 100%; height: auto; display: block; }
   .card svg [stroke] { vector-effect: non-scaling-stroke; }
-  .card .soft { stroke: rgba(50, 10, 55, 0.3); }
-  .card text { stroke: none; fill: rgba(50, 10, 55, 0.55); font: 400 9px/1 "DM Mono", ui-monospace, Menlo, monospace; }
-  .white { background: #fff; color: var(--purple); }
+  .card .soft { stroke: rgba(255, 255, 255, 0.2); }
+  .card text { stroke: none; fill: rgba(255, 255, 255, 0.5); font: 400 9px/1 "DM Mono", ui-monospace, Menlo, monospace; }
 </style>
 </head>
 <body>
@@ -47,12 +50,31 @@ const SIZES = { "avatar-mark": [1080, 1080], "avatar-wordmark": [1080, 1080], "x
 const [W, H] = SIZES[A];
 document.documentElement.style.width = document.body.style.width = W + "px";
 document.documentElement.style.height = document.body.style.height = H + "px";
+// The site's dot matrix (script.js), as one still frame: columns of 2px blue dots every 9px, each column's
+// brightness from two sine waves with a bright streak, fading out towards the bottom. Off for avatars.
+const dots = (fade = 0.85) => {
+  const c = document.createElement("canvas"); c.className = "dots";
+  const dpr = window.devicePixelRatio || 1; c.width = W * dpr; c.height = H * dpr;
+  const g = c.getContext("2d"); g.scale(dpr, dpr);
+  for (let x = 4, i = 0; x < W; x += 9, i++) {
+    const col = 0.35 + 0.65 * Math.max(0, Math.sin(i * 0.37) * Math.sin(i * 0.11 + 1.3));
+    const head = (Math.sin(i * 1.7) * 0.5 + 0.5) * H;
+    for (let y = 4; y < H; y += 9) {
+      const d = (y - head) / (H * 0.12), streak = Math.exp(-d * d);
+      const fadeY = Math.max(0, 1 - y / (H * fade));
+      const a = Math.min(1, col) * (0.12 + 0.88 * streak) * 0.75 * fadeY;
+      if (a < 0.02) continue;
+      g.fillStyle = `rgba(68, 137, 255, ${a.toFixed(3)})`; g.fillRect(x, y, 2, 2);
+    }
+  }
+  document.body.prepend(c);
+};
 const layer = (style, html) => { const d = document.createElement("div"); d.className = "layer"; d.style.cssText = style; d.innerHTML = html; document.body.appendChild(d); };
 
 ({
   // Profile pictures: content sits inside the centre ~60% so a circle crop keeps it.
   "avatar-mark": () => layer("align-items:center;justify-content:center", mark(400, "#fff")),
-  "avatar-wordmark": () => { document.body.classList.add("white"); layer("align-items:center;justify-content:center", wordmark(620, "#320A37")); },
+  "avatar-wordmark": () => layer("align-items:center;justify-content:center", wordmark(620, "#fff")),
 
   // X: the phone app crops the left and right edges, puts buttons over the top corners
   // and the profile picture over the bottom-left, so everything sits in the centre band
@@ -93,6 +115,7 @@ const layer = (style, html) => { const d = document.createElement("div"); d.clas
     `${wordmark(150, "#fff")}<div style="margin-top:110px;display:flex;flex-direction:column;gap:36px">${headline(96)}<p class="sub" style="max-width:18em;font-size:34px">${SUB}</p></div>` +
     card("margin-top:70px;width:100%;height:420px;padding:24px", COVER) + `<p class="url" style="margin-top:auto">Get your free scan · ogbon.com</p>`),
 })[A]();
+if (!A.startsWith("avatar")) dots();
 </script>
 </body>
 </html>
