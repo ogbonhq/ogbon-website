@@ -637,8 +637,8 @@ gov_html = "\n".join(f'          <li><span class="og-gov-icon">{icon(i)}</span><
 home = f"""    <section class="hero" data-scan aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-main">
-          <h1 id="hero-title">Cybersecurity with insurance built&nbsp;in</h1>
-          <p class="hero-sub">Our security tools find and remediate vulnerabilities in your products and networks. If an attacker still gets through, our cyber insurance pays you&nbsp;back.</p>
+          <h1 id="hero-title">Attackers test you every day. So do&nbsp;we.</h1>
+          <p class="hero-sub">Continuous security testing for fintechs and banks, with a breach warranty up to $10M. Ogbon finds what's exploitable 24/7 and ships the&nbsp;fix.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="/report">Free risk assessment</a>
             <a class="btn btn-outline" data-email="Sales" href="#contact">Contact sales</a>
