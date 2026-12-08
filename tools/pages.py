@@ -2241,7 +2241,7 @@ cbn = f"""    <div class="frame">
 """
 PAGES = [
     ("index.html", "Ogbon | Modern Cybersecurity Platform",
-     "Cybersecurity with insurance built in, for digital businesses. Ogbon checks your systems every day and helps you fix them, and refunds your fees or pays for the loss if an attack gets through.",
+     "Continuous security testing for fintechs and banks, with a breach warranty up to $10M. Ogbon finds what's exploitable 24/7 and ships the fix.",
      home, "index, follow", home_ld),
     ("report.html", "Free cybersecurity report for your company · Ogbon",
      "Find out what attackers can see about your company from the outside, and what it could cost you. It takes under 10 minutes and nothing gets installed.",
