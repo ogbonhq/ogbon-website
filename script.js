@@ -482,7 +482,7 @@ if (hv && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 }
 
 // Pixel scan behind the heroes and the calls to action: square pixels, mostly on the right where they stay clear of
-// the text, and a soft scan that sweeps down, lights each pixel as it passes and leaves a few marked amber, like a
+// the text, and a scan that sweeps down (no drawn line), lights each pixel as it passes and leaves a few marked amber, like a
 // finding. Drawn once, without motion, for visitors who prefer less motion; paused while off screen or hidden.
 document.querySelectorAll("[data-scan]").forEach((host) => {
   const canvas = document.createElement("canvas");
@@ -502,9 +502,9 @@ document.querySelectorAll("[data-scan]").forEach((host) => {
     for (const c of cells) {
       const d = c.y - line;
       let a = c.base, amber = false;
-      if (d < 0) {
-        // A soft glow that fades in over a couple of rows and out over many, so the sweep never reads as a line.
-        a += 0.5 * Math.exp(d / 140) * (1 - Math.exp(d / 30));
+      if (d > -14 && d < 14) a += 0.7 * (1 - Math.abs(d) / 14);
+      else if (d < 0) {
+        a += 0.28 * Math.exp(d / 110);
         if (c.find) { amber = true; a = 0.35 + 0.55 * Math.exp(d / 420); }
       }
       ctx.globalAlpha = Math.min(1, a);
