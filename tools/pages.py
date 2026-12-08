@@ -11,8 +11,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
 import pixel  # noqa: E402
-CSS_V = "20261208-4"
-JS_V = "20261208-4"
+CSS_V = "20261208-5"
+JS_V = "20261208-5"
 OG_V = "16"
 SITE = "https://ogbon.com"
 TAGLINE = "Cybersecurity with insurance built in."
@@ -176,8 +176,8 @@ def nav(current):
           <a class="nav-incident" href="/incident"{inc}>{pixel.NAV_ICONS["alert"]}Under attack?</a>
       </nav>
       <div class="nav-actions">
-        <a class="nav-login" href="https://my.ogbon.com">Log in</a>
-        <a class="btn btn-primary btn-sm" data-email="Book a demo" href="#contact">Get a demo</a>
+        <a class="nav-login" href="https://my.ogbon.com/login" data-key="l" aria-keyshortcuts="L">Login<kbd aria-hidden="true">L</kbd></a>
+        <a class="nav-signup" href="https://my.ogbon.com/signup" data-key="s" aria-keyshortcuts="S">Sign up<kbd aria-hidden="true">S</kbd></a>
         <button class="nav-menu" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Menu"><span></span><span></span></button>
       </div>
     </div>

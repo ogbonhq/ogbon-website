@@ -1129,6 +1129,15 @@ a.link, .link { font-weight: 500; color: var(--text); }
 .nav-links > a, .nav-dd-btn, .nav-login { color: rgba(255, 255, 255, 0.78); font-weight: 400; }
 .nav-links > a:hover, .nav-links > a[aria-current="page"], .nav-dd-btn:hover, .nav-dd.is-current .nav-dd-btn, .nav-dd.is-open .nav-dd-btn, .nav-login:hover { color: #fff; }
 .nav-menu span { background: #fff; }
+/* Login and Sign up, each with its keyboard shortcut in a key badge */
+.nav-login, .nav-signup { display: inline-flex; align-items: center; gap: 10px; font-size: 14.5px; white-space: nowrap; }
+.nav-login { color: rgba(255, 255, 255, 0.62); }
+.nav-signup { height: 36px; padding: 0 8px 0 14px; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; background: #1A1A1A; color: #fff; font-weight: 500; transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease); }
+.nav-signup:hover { background: #222; border-color: rgba(255, 255, 255, 0.14); }
+.nav-actions kbd { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 4px; background: #1F1F1F; color: rgba(255, 255, 255, 0.55); font: 500 12px/1 var(--body); }
+.nav-signup kbd { background: #2C2C2C; color: rgba(255, 255, 255, 0.82); }
+.nav-panel kbd { display: none; }
+@media (max-width: 960px) { .nav-actions kbd, .nav-actions .nav-login { display: none; } .nav-signup { padding: 0 14px; } }
 .nav-dd-menu { background: #161616; border-color: var(--line-strong); border-radius: 12px; box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.8); }
 .nav-links .dd-group a { border-radius: 8px; color: var(--text); }
 .nav-links .dd-group a:hover, .nav-links .dd-group a[aria-current="page"] { background: rgba(255, 255, 255, 0.05); }
