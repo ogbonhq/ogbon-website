@@ -105,6 +105,23 @@ document.addEventListener("keydown", (e) => {
   if (dd) { setDd(dd, false); dd.querySelector(".nav-dd-btn").focus(); }
 });
 
+// Find, prove, remediate (Home): pointing at or focusing a column lights its word in the head and dims the other columns.
+document.querySelectorAll(".og-three").forEach((grid) => {
+  const section = grid.closest("section");
+  const tiles = [...grid.querySelectorAll(".og-tile")];
+  const set = (tile) => {
+    tiles.forEach((t) => t.classList.toggle("is-active", t === tile));
+    if (tile) section.dataset.active = String(tiles.indexOf(tile) + 1);
+    else delete section.dataset.active;
+  };
+  tiles.forEach((tile) => {
+    tile.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") set(tile); });
+    tile.addEventListener("focus", () => set(tile));
+    tile.addEventListener("blur", () => set(null));
+  });
+  grid.addEventListener("pointerleave", () => set(null));
+});
+
 // Section links under the top bar (Home): the one for the section in view is underlined.
 const subnav = document.querySelector("[data-subnav]");
 if (subnav) {
