@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
 import pixel  # noqa: E402
-CSS_V = "20261208-7"
+CSS_V = "20261208-8"
 JS_V = "20261208-6"
 OG_V = "16"
 SITE = "https://ogbon.com"
@@ -2306,7 +2306,9 @@ def highlight(doc):
     def chip(m):
         tie = f' data-hl="{m.group(2)}"' if m.group(2) else ""
         return f'<mark class="hl"{tie}>{m.group(1)}</mark>'
-    return HL.sub(chip, doc)
+    doc = HL.sub(chip, doc)
+    # A chip that ends its line keeps the word before it, so it never sits alone on the last line.
+    return re.sub(r' (<mark class="hl"[^>]*>(?:(?!</mark>).)*</mark>)(?=</span>|</h2>)', r"&nbsp;\1", doc)
 
 
 def keep_last_words(doc):

@@ -909,16 +909,8 @@ body.modal-open { overflow: hidden; }
 .mw-btn { padding: 7px 12px; border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 600; }
 .mw-btn.ghost { background: transparent; color: rgba(255, 255, 255, 0.9); border: 1px solid rgba(255, 255, 255, 0.25); }
 .mw-note { font-size: 12.5px; color: rgba(255, 255, 255, 0.55); }
-.model-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(56px, 7vw, 88px); border-top: 1px solid rgba(255, 255, 255, 0.16); }
-.model-facts li { display: flex; flex-direction: column; gap: 4px; padding: 28px 24px 0 0; }
-.model-facts li + li { padding-left: 24px; border-left: 1px solid rgba(255, 255, 255, 0.12); }
-.model-facts b { font: 400 clamp(28px, 3vw, 40px)/1.1 var(--head); letter-spacing: -0.03em; color: #fff; }
-.model-facts li:last-child b { color: var(--lilac); }
-.model-facts span { font-size: 14px; color: rgba(255, 255, 255, 0.7); }
 @media (max-width: 960px) {
   .model { grid-template-columns: 1fr; }
-  .model-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
-  .model-facts li:nth-child(3) { border-left: 0; padding-left: 0; }
 }
 
 /* Home hero visual: the clip with stepped pixel corners (from the wordmark), a lilac block offset behind it,
@@ -1310,10 +1302,6 @@ main:has(> .frame:last-child) + .footer, main:has(> .band:last-child) + .footer 
 .sw-tag.info, .sw-tag.data { background: rgba(68, 137, 255, 0.14); }
 .model-win { background: #0E0E0E; border-color: var(--line-strong); border-radius: 12px; box-shadow: none; }
 .model-art { padding: 0; }
-.model-facts { border-top-color: var(--line); }
-.model-facts li + li { border-left-color: var(--line); }
-.model-facts b, .model-facts li:last-child b { color: var(--text); font-weight: 400; }
-.model-facts span { color: var(--muted); }
 .mw-ask { background: var(--blue); }
 
 /* Home hero visual: no lilac block behind the clip; ogbon-1's message on a dark card */
