@@ -481,38 +481,40 @@ if (hv && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   }, 4200);
 }
 
-// Dot matrix behind the heroes and the final call to action, after devin.ai/security: columns of small square
-// dots in Ogbon blue that brighten and fade as light runs down them. Drawn once, without motion, for visitors who
-// prefer less motion; paused while off screen or in a background tab.
-document.querySelectorAll("[data-dots]").forEach((host) => {
+// Pixel scan behind the heroes and the calls to action: square pixels, mostly on the right where they stay clear of
+// the text, and a scan line that sweeps down, lights each pixel as it passes and leaves a few marked amber, like a
+// finding. Drawn once, without motion, for visitors who prefer less motion; paused while off screen or hidden.
+document.querySelectorAll("[data-scan]").forEach((host) => {
   const canvas = document.createElement("canvas");
-  canvas.className = "dots";
+  canvas.className = "scan";
   canvas.setAttribute("aria-hidden", "true");
   host.prepend(canvas);
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const GAP = 9;
-  const SIZE = 2;
-  let w = 0, h = 0, cols = 0, rows = 0, seeds = [], visible = true, raf = 0, last = 0;
+  const PITCH = 14, SIZE = 4, PERIOD = 7000;
+  let w = 0, h = 0, cells = [], visible = true, raf = 0, last = 0;
+  const hash = (x, y) => { const v = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return v - Math.floor(v); };
   const draw = (t) => {
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = "#4489FF";
-    const s = t / 1000;
-    for (let c = 0; c < cols; c++) {
-      const [phase, speed, bias] = seeds[c];
-      const col = Math.sin(s * speed + phase) * 0.55 + Math.sin(c * 0.09 - s * 0.3) * 0.45 + bias - 0.2;
-      if (col <= 0.04) continue;
-      const head = ((s * speed * 0.09 + phase / 6.28) % 1.3) - 0.15;
-      for (let r = 0; r < rows; r++) {
-        const y = r / rows;
-        const d = (y - head) * 3.4;
-        const streak = Math.exp(-d * d);
-        const a = Math.min(1, col) * (0.14 + 0.86 * streak) * 0.85;
-        if (a < 0.035) continue;
-        ctx.globalAlpha = a;
-        ctx.fillRect(c * GAP, r * GAP, SIZE, SIZE);
+    const p = (t % PERIOD) / PERIOD;
+    const line = p * (h + 160) - 80;
+    for (const c of cells) {
+      const d = c.y - line;
+      let a = c.base, amber = false;
+      if (d > -14 && d < 14) a += 0.7 * (1 - Math.abs(d) / 14);
+      else if (d < 0) {
+        a += 0.28 * Math.exp(d / 110);
+        if (c.find) { amber = true; a = 0.35 + 0.55 * Math.exp(d / 420); }
       }
+      ctx.globalAlpha = Math.min(1, a);
+      ctx.fillStyle = amber ? "#F0B54A" : "#4489FF";
+      ctx.fillRect(c.x, c.y, SIZE, SIZE);
+    }
+    if (line > 0 && line < h) {
+      ctx.globalAlpha = 0.16;
+      ctx.fillStyle = "#4489FF";
+      ctx.fillRect(0, Math.round(line) + 1, w, 1);
     }
     ctx.globalAlpha = 1;
   };
@@ -523,10 +525,18 @@ document.querySelectorAll("[data-dots]").forEach((host) => {
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    cols = Math.ceil(w / GAP);
-    rows = Math.ceil(h / GAP);
-    seeds = Array.from({ length: cols }, () => [Math.random() * 6.28, 0.3 + Math.random() * 0.6, Math.random() * 0.3]);
-    draw(still ? 4000 : performance.now());
+    cells = [];
+    const narrow = w < 720;
+    for (let gy = 0; gy * PITCH < h; gy++) {
+      for (let gx = 0; gx * PITCH < w; gx++) {
+        const fx = (gx * PITCH) / w;
+        const side = narrow ? 0.55 : Math.max(0, Math.min(1, (fx - 0.3) / 0.5));
+        const blob = 0.5 + 0.25 * Math.sin(gx * 0.23 + 1.7) * Math.sin(gy * 0.31 + 0.4) + 0.25 * Math.sin((gx + gy) * 0.11);
+        if (hash(gx, gy) > 0.04 + 0.5 * side * blob) continue;
+        cells.push({ x: gx * PITCH, y: gy * PITCH, base: 0.08 + 0.1 * hash(gy, gx), find: hash(gx + 7, gy + 3) < 0.025 });
+      }
+    }
+    draw(still ? PERIOD * 0.62 : performance.now());
   };
   const tick = (t) => {
     raf = 0;
@@ -543,30 +553,18 @@ document.querySelectorAll("[data-dots]").forEach((host) => {
   start();
 });
 
-// Home, live testing panel: when it scrolls into view the endpoint coverage fills and the attack chain lights up
-// one step at a time. Visitors who prefer less motion see the finished state.
-const engage = document.querySelector("[data-engage]");
-if (engage && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
-  const steps = [...engage.querySelectorAll(".dv-chain li")];
-  const bar = engage.querySelector("[data-cover-bar]");
-  const label = engage.querySelector("[data-cover]");
-  engage.classList.add("is-pending");
-  bar.style.width = "0%";
-  label.textContent = "0% tested";
-  const io = new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting) return;
-    io.disconnect();
-    requestAnimationFrame(() => { bar.style.width = "100%"; });
-    const t0 = performance.now();
-    const count = (t) => {
-      const p = Math.min(1, (t - t0) / 2400);
-      label.textContent = `${Math.round(p * 100)}% tested`;
-      if (p < 1) requestAnimationFrame(count);
-    };
-    requestAnimationFrame(count);
-    steps.forEach((li, i) => setTimeout(() => li.classList.add("on"), 700 + i * 520));
-  }, { threshold: 0.4 });
-  io.observe(engage);
-} else if (engage) {
-  engage.querySelectorAll(".dv-chain li").forEach((li) => li.classList.add("on"));
+// Home figures that fill in when they scroll into view: the findings waffle, the tested endpoints and the attack
+// path, each square or step after the one before (CSS staggers them with --d). Visitors who prefer less motion,
+// and browsers without IntersectionObserver, see the finished figure.
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+  document.querySelectorAll("[data-reveal]").forEach((el) => {
+    el.classList.add("is-pending");
+    const io = new IntersectionObserver(([e]) => {
+      // A figure already scrolled past (a jump link) shows finished, not empty.
+      if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
+      io.disconnect();
+      requestAnimationFrame(() => el.classList.remove("is-pending"));
+    }, { threshold: 0.35 });
+    io.observe(el);
+  });
 }

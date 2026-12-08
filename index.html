@@ -43,7 +43,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="/assets/fonts/duplicate-sans/DuplicateSans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=20261208-1">
+  <link rel="stylesheet" href="/styles.css?v=20261208-2">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -122,7 +122,7 @@
               <a href="/incident"><b>Incident&nbsp;response</b><span>A responder on the line within an&nbsp;hour</span></a>
               <a href="/cbn" class="r-africa"><b>CBN&nbsp;compliance</b><span>Maps to the 2024 framework for&nbsp;banks</span></a>
             </div>
-            <a class="dd-feature" href="/report"><b>Free security&nbsp;report</b><span>See what attackers can see about your company, and what it could cost&nbsp;you.</span><em>Get your&nbsp;report <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#arrow"/></svg></em></a>
+            <a class="dd-feature" href="/report"><b>Free security&nbsp;report</b><span>See what attackers can see about your company, and what it could cost&nbsp;you.</span><em>Get your&nbsp;report <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#arrow"/></svg></em></a>
             </div>
           </div>
           <div class="nav-dd">
@@ -157,7 +157,7 @@
   </header>
 
   <main id="main">
-    <section class="hero" data-dots aria-labelledby="hero-title">
+    <section class="hero" data-scan aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-main">
           <h1 id="hero-title">Cybersecurity with insurance&nbsp;built&nbsp;in</h1>
@@ -188,14 +188,12 @@
       </div>
     </section>
 
-    <section class="dv-promo-wrap" id="who-we-help" aria-label="Free security report">
-      <div class="wrap">
-        <a class="dv-promo" href="/report">
-          <span class="dv-promo-art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 5" shape-rendering="crispEdges" fill="currentColor" class="logo-svg" aria-hidden="true"><rect x="8" y="0" width="1" height="1"/><rect x="0" y="1" width="3" height="1"/><rect x="4" y="1" width="3" height="1"/><rect x="8" y="1" width="2" height="1"/><rect x="12" y="1" width="3" height="1"/><rect x="16" y="1" width="2" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="14" y="2" width="1" height="1"/><rect x="16" y="2" width="1" height="1"/><rect x="18" y="2" width="1" height="1"/><rect x="0" y="3" width="3" height="1"/><rect x="5" y="3" width="2" height="1"/><rect x="8" y="3" width="3" height="1"/><rect x="12" y="3" width="3" height="1"/><rect x="16" y="3" width="1" height="1"/><rect x="18" y="3" width="1" height="1"/><rect x="20" y="3" width="1" height="1"/><rect x="4" y="4" width="2" height="1"/></svg></span>
-          <span class="dv-promo-text"><small>Free security&nbsp;report</small><b>See what attackers can see about your&nbsp;company</b><span>Your exposed systems, your biggest risks and what they could cost you, at&nbsp;no&nbsp;cost.</span></span>
-          <span class="dv-promo-go">Get&nbsp;started <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#arrow"/></svg></span>
-        </a>
-        <p class="dv-who">Built for companies that hold money or data in <span class="r-africa">the US, the UK and&nbsp;across&nbsp;Africa</span><span class="r-global">the US and&nbsp;the&nbsp;UK</span>: banks and fintech, payments and lending, insurance, government, healthcare, telecoms&nbsp;and&nbsp;energy.</p>
+    <section class="og-built" id="who-we-help" aria-labelledby="built-title">
+      <div class="wrap og-built-row">
+        <p class="og-built-label" id="built-title">Built for companies that hold money or data in <span class="r-africa">the US, the UK and&nbsp;across&nbsp;Africa</span><span class="r-global">the US and&nbsp;the&nbsp;UK</span></p>
+        <ul class="og-built-list">
+          <li>Banks and&nbsp;fintech</li><li>Payments and&nbsp;lending</li><li>Insurance</li><li>Government</li><li>Healthcare</li><li>Telecoms</li><li>Energy</li>
+        </ul>
       </div>
     </section>
 
@@ -205,20 +203,25 @@
           <h2 class="dv-h2" id="triage-title"><span>Most security tools hand you a list of&nbsp;alerts</span> Ogbon proves which ones matter, and&nbsp;fixes&nbsp;them</h2>
           <p class="dv-sub">We test your products and networks the way an attacker would, dismiss what can't be exploited, and open a pull request for each finding&nbsp;worth&nbsp;remediating.</p>
         </div>
-        <figure class="dv-panel dv-triage">
-          <div class="dv-stats">
-            <p><b>2,140</b><span>findings&nbsp;checked</span></p>
-            <p><b>71%</b><span>dismissed as&nbsp;noise</span></p>
-            <p><b>86%</b><span>of the rest&nbsp;remediated</span></p>
+        <figure class="og-ledger" data-reveal>
+          <div class="og-ledger-main">
+            <p class="og-k">Findings in the last 90&nbsp;days</p>
+            <p class="og-big">2,140</p>
+            <svg class="og-waffle" viewBox="0 0 374 52" width="374" height="52" shape-rendering="crispEdges" role="img" aria-label="Example: 2,140 findings, 533 remediated, 87 in review, 1,520 dismissed"><rect class="ok" x="0" y="0" width="10" height="10" style="--d:0"/><rect class="ok" x="14" y="0" width="10" height="10" style="--d:1"/><rect class="ok" x="28" y="0" width="10" height="10" style="--d:2"/><rect class="ok" x="42" y="0" width="10" height="10" style="--d:3"/><rect class="ok" x="56" y="0" width="10" height="10" style="--d:4"/><rect class="ok" x="70" y="0" width="10" height="10" style="--d:5"/><rect class="ok" x="84" y="0" width="10" height="10" style="--d:6"/><rect class="ok" x="98" y="0" width="10" height="10" style="--d:7"/><rect class="ok" x="112" y="0" width="10" height="10" style="--d:8"/><rect class="ok" x="126" y="0" width="10" height="10" style="--d:9"/><rect class="ok" x="140" y="0" width="10" height="10" style="--d:10"/><rect class="ok" x="154" y="0" width="10" height="10" style="--d:11"/><rect class="ok" x="168" y="0" width="10" height="10" style="--d:12"/><rect class="ok" x="182" y="0" width="10" height="10" style="--d:13"/><rect class="ok" x="196" y="0" width="10" height="10" style="--d:14"/><rect class="ok" x="210" y="0" width="10" height="10" style="--d:15"/><rect class="ok" x="224" y="0" width="10" height="10" style="--d:16"/><rect class="ok" x="238" y="0" width="10" height="10" style="--d:17"/><rect class="ok" x="252" y="0" width="10" height="10" style="--d:18"/><rect class="ok" x="266" y="0" width="10" height="10" style="--d:19"/><rect class="ok" x="280" y="0" width="10" height="10" style="--d:20"/><rect class="ok" x="294" y="0" width="10" height="10" style="--d:21"/><rect class="ok" x="308" y="0" width="10" height="10" style="--d:22"/><rect class="ok" x="322" y="0" width="10" height="10" style="--d:23"/><rect class="ok" x="336" y="0" width="10" height="10" style="--d:24"/><rect class="ok" x="350" y="0" width="10" height="10" style="--d:25"/><rect class="ok" x="364" y="0" width="10" height="10" style="--d:26"/><rect class="blue" x="0" y="14" width="10" height="10" style="--d:27"/><rect class="blue" x="14" y="14" width="10" height="10" style="--d:28"/><rect class="blue" x="28" y="14" width="10" height="10" style="--d:29"/><rect class="blue" x="42" y="14" width="10" height="10" style="--d:30"/><rect class="" x="56" y="14" width="10" height="10" style="--d:31"/><rect class="" x="70" y="14" width="10" height="10" style="--d:32"/><rect class="" x="84" y="14" width="10" height="10" style="--d:33"/><rect class="" x="98" y="14" width="10" height="10" style="--d:34"/><rect class="" x="112" y="14" width="10" height="10" style="--d:35"/><rect class="" x="126" y="14" width="10" height="10" style="--d:36"/><rect class="" x="140" y="14" width="10" height="10" style="--d:37"/><rect class="" x="154" y="14" width="10" height="10" style="--d:38"/><rect class="" x="168" y="14" width="10" height="10" style="--d:39"/><rect class="" x="182" y="14" width="10" height="10" style="--d:40"/><rect class="" x="196" y="14" width="10" height="10" style="--d:41"/><rect class="" x="210" y="14" width="10" height="10" style="--d:42"/><rect class="" x="224" y="14" width="10" height="10" style="--d:43"/><rect class="" x="238" y="14" width="10" height="10" style="--d:44"/><rect class="" x="252" y="14" width="10" height="10" style="--d:45"/><rect class="" x="266" y="14" width="10" height="10" style="--d:46"/><rect class="" x="280" y="14" width="10" height="10" style="--d:47"/><rect class="" x="294" y="14" width="10" height="10" style="--d:48"/><rect class="" x="308" y="14" width="10" height="10" style="--d:49"/><rect class="" x="322" y="14" width="10" height="10" style="--d:50"/><rect class="" x="336" y="14" width="10" height="10" style="--d:51"/><rect class="" x="350" y="14" width="10" height="10" style="--d:52"/><rect class="" x="364" y="14" width="10" height="10" style="--d:53"/><rect class="" x="0" y="28" width="10" height="10" style="--d:54"/><rect class="" x="14" y="28" width="10" height="10" style="--d:55"/><rect class="" x="28" y="28" width="10" height="10" style="--d:56"/><rect class="" x="42" y="28" width="10" height="10" style="--d:57"/><rect class="" x="56" y="28" width="10" height="10" style="--d:58"/><rect class="" x="70" y="28" width="10" height="10" style="--d:59"/><rect class="" x="84" y="28" width="10" height="10" style="--d:60"/><rect class="" x="98" y="28" width="10" height="10" style="--d:61"/><rect class="" x="112" y="28" width="10" height="10" style="--d:62"/><rect class="" x="126" y="28" width="10" height="10" style="--d:63"/><rect class="" x="140" y="28" width="10" height="10" style="--d:64"/><rect class="" x="154" y="28" width="10" height="10" style="--d:65"/><rect class="" x="168" y="28" width="10" height="10" style="--d:66"/><rect class="" x="182" y="28" width="10" height="10" style="--d:67"/><rect class="" x="196" y="28" width="10" height="10" style="--d:68"/><rect class="" x="210" y="28" width="10" height="10" style="--d:69"/><rect class="" x="224" y="28" width="10" height="10" style="--d:70"/><rect class="" x="238" y="28" width="10" height="10" style="--d:71"/><rect class="" x="252" y="28" width="10" height="10" style="--d:72"/><rect class="" x="266" y="28" width="10" height="10" style="--d:73"/><rect class="" x="280" y="28" width="10" height="10" style="--d:74"/><rect class="" x="294" y="28" width="10" height="10" style="--d:75"/><rect class="" x="308" y="28" width="10" height="10" style="--d:76"/><rect class="" x="322" y="28" width="10" height="10" style="--d:77"/><rect class="" x="336" y="28" width="10" height="10" style="--d:78"/><rect class="" x="350" y="28" width="10" height="10" style="--d:79"/><rect class="" x="364" y="28" width="10" height="10" style="--d:80"/><rect class="" x="0" y="42" width="10" height="10" style="--d:81"/><rect class="" x="14" y="42" width="10" height="10" style="--d:82"/><rect class="" x="28" y="42" width="10" height="10" style="--d:83"/><rect class="" x="42" y="42" width="10" height="10" style="--d:84"/><rect class="" x="56" y="42" width="10" height="10" style="--d:85"/><rect class="" x="70" y="42" width="10" height="10" style="--d:86"/><rect class="" x="84" y="42" width="10" height="10" style="--d:87"/><rect class="" x="98" y="42" width="10" height="10" style="--d:88"/><rect class="" x="112" y="42" width="10" height="10" style="--d:89"/><rect class="" x="126" y="42" width="10" height="10" style="--d:90"/><rect class="" x="140" y="42" width="10" height="10" style="--d:91"/><rect class="" x="154" y="42" width="10" height="10" style="--d:92"/><rect class="" x="168" y="42" width="10" height="10" style="--d:93"/><rect class="" x="182" y="42" width="10" height="10" style="--d:94"/><rect class="" x="196" y="42" width="10" height="10" style="--d:95"/><rect class="" x="210" y="42" width="10" height="10" style="--d:96"/><rect class="" x="224" y="42" width="10" height="10" style="--d:97"/><rect class="" x="238" y="42" width="10" height="10" style="--d:98"/><rect class="" x="252" y="42" width="10" height="10" style="--d:99"/><rect class="" x="266" y="42" width="10" height="10" style="--d:100"/><rect class="" x="280" y="42" width="10" height="10" style="--d:101"/><rect class="" x="294" y="42" width="10" height="10" style="--d:102"/><rect class="" x="308" y="42" width="10" height="10" style="--d:103"/><rect class="" x="322" y="42" width="10" height="10" style="--d:104"/><rect class="" x="336" y="42" width="10" height="10" style="--d:105"/><rect class="" x="350" y="42" width="10" height="10" style="--d:106"/></svg>
+            <ul class="og-legend">
+              <li><i class="ok"></i><b>533</b>remediated&nbsp;and&nbsp;retested</li>
+              <li><i class="blue"></i><b>87</b>in review with&nbsp;your&nbsp;team</li>
+              <li><i></i><b>1,520</b>dismissed: not exploitable&nbsp;or&nbsp;duplicates</li>
+            </ul>
           </div>
-          <div class="dv-sankey">
-            <div class="dv-sankey-in">
-              <svg class="dv-sankey-svg" viewBox="0 0 1000 377" role="img" aria-label="Example: 2,140 findings, 71% dismissed as noise, 86% of the rest remediated"><text class="h" x="184" y="16" text-anchor="end">Found by</text><text class="h" x="511" y="16">Triage</text><text class="h" x="808" y="16">Outcome</text><path d="M202 46.0C348.5 46.0 348.5 46.0 495 46.0L495 81.1C348.5 81.1 348.5 81.1 202 81.1Z" fill="rgba(68,137,255,0.32)"/><path d="M202 81.1C348.5 81.1 348.5 171.7 495 171.7L495 263.5C348.5 263.5 348.5 172.9 202 172.9Z" fill="rgba(255,255,255,0.07)"/><path d="M202 186.9C348.5 186.9 348.5 81.1 495 81.1L495 112.1C348.5 112.1 348.5 218.0 202 218.0Z" fill="rgba(68,137,255,0.32)"/><path d="M202 218.0C348.5 218.0 348.5 263.5 495 263.5L495 314.8C348.5 314.8 348.5 269.2 202 269.2Z" fill="rgba(255,255,255,0.07)"/><path d="M202 283.2C348.5 283.2 348.5 112.1 495 112.1L495 124.3C348.5 124.3 348.5 295.4 202 295.4Z" fill="rgba(68,137,255,0.32)"/><path d="M202 295.4C348.5 295.4 348.5 314.8 495 314.8L495 345.9C348.5 345.9 348.5 326.4 202 326.4Z" fill="rgba(255,255,255,0.07)"/><path d="M202 340.4C348.5 340.4 348.5 124.3 495 124.3L495 129.7C348.5 129.7 348.5 345.8 202 345.8Z" fill="rgba(68,137,255,0.32)"/><path d="M202 345.8C348.5 345.8 348.5 345.9 495 345.9L495 376.9C348.5 376.9 348.5 376.9 202 376.9Z" fill="rgba(255,255,255,0.07)"/><path d="M501 46.0C645.5 46.0 645.5 46.0 790 46.0L790 118.0C645.5 118.0 645.5 118.0 501 118.0Z" fill="rgba(76,211,138,0.3)"/><path d="M501 118.0C645.5 118.0 645.5 132.0 790 132.0L790 143.7C645.5 143.7 645.5 129.7 501 129.7Z" fill="rgba(68,137,255,0.3)"/><path d="M501 171.7C645.5 171.7 645.5 157.7 790 157.7L790 276.5C645.5 276.5 645.5 290.5 501 290.5Z" fill="rgba(255,255,255,0.06)"/><path d="M501 290.5C645.5 290.5 645.5 290.5 790 290.5L790 376.9C645.5 376.9 645.5 376.9 501 376.9Z" fill="rgba(255,255,255,0.06)"/><rect x="196" y="46.0" width="6" height="126.9" fill="#F0B54A"/><rect x="196" y="186.9" width="6" height="82.4" fill="#F0B54A"/><rect x="196" y="283.2" width="6" height="43.2" fill="#F0B54A"/><rect x="196" y="340.4" width="6" height="36.5" fill="#F0B54A"/><rect x="495" y="46.0" width="6" height="83.7" fill="#4489FF"/><rect x="495" y="171.7" width="6" height="205.2" fill="#6B6B6B"/><rect x="790" y="46.0" width="6" height="72.0" fill="#4CD38A"/><rect x="790" y="132.0" width="6" height="11.7" fill="#4489FF"/><rect x="790" y="157.7" width="6" height="118.8" fill="#6B6B6B"/><rect x="790" y="290.5" width="6" height="86.4" fill="#6B6B6B"/><text x="184" y="113.5" text-anchor="end">Attack surface <tspan class="n">940</tspan></text><text x="184" y="232.1" text-anchor="end">AI pentests <tspan class="n">610</tspan></text><text x="184" y="308.9" text-anchor="end">Active offense <tspan class="n">320</tspan></text><text x="184" y="362.7" text-anchor="end">Your scanners <tspan class="n">270</tspan></text><text x="511" y="60.0">To remediate <tspan class="n">620</tspan></text><text x="511" y="185.7">Dismissed <tspan class="n">1,520</tspan></text><text x="808" y="86.0">Pull request merged <tspan class="n">533</tspan></text><text x="808" y="141.8">In review <tspan class="n">87</tspan></text><text x="808" y="221.1">Not exploitable <tspan class="n">880</tspan></text><text x="808" y="337.7">Duplicate <tspan class="n">640</tspan></text></svg>
-              <p class="dv-trace" aria-hidden="true"><i></i>Checking whether an attacker can reach&nbsp;this&nbsp;endpoint</p>
-            </div>
+          <div class="og-ledger-money">
+            <p class="og-k">Money at&nbsp;risk</p>
+            <p class="og-money"><span>Before</span><b><span class="money" data-usd="2.4e+06">$2.4m</span></b></p>
+            <p class="og-money ok"><span>After&nbsp;remediation</span><b><span class="money" data-usd="310000">$310k</span></b></p>
+            <p class="og-note">Each finding is priced by the money or data an attacker could take&nbsp;with&nbsp;it.</p>
           </div>
         </figure>
-        <p class="dv-caption">Example data. Counts are&nbsp;illustrative.</p>
+        <p class="dv-caption">Example data. Each square is&nbsp;20&nbsp;findings.</p>
       </div>
     </section>
 
@@ -227,53 +230,34 @@
         <div class="dv-head">
           <h2 class="dv-h2" id="platform-title"><span>Find, prove and&nbsp;remediate</span> in&nbsp;one&nbsp;platform</h2>
         </div>
-        <div class="dv-three">
-          <article class="dv-card">
-            <div class="dv-card-art dv-art-a" aria-hidden="true">
-              <div class="dv-mini">
-                <p class="dv-mini-top"><b>Attack&nbsp;surface</b><span>214&nbsp;assets</span></p>
-                <ul class="dv-mini-list">
-                  <li><span class="sw-tag info">New</span><span><b>staging-api.yourcompany.com</b><small>Found 2 hours&nbsp;ago</small></span></li>
-                  <li><span class="sw-tag crit">Critical</span><span><b>Postgres port 5432&nbsp;open</b><small>18.133.92.7</small></span></li>
-                  <li><span class="sw-tag med">High</span><span><b>AWS key in a public&nbsp;repository</b><small>github.com/yourcompany</small></span></li>
-                </ul>
-              </div>
+        <div class="og-three">
+          <a class="og-tile" href="/attack-surface">
+            <div class="card-art"><svg viewBox="0 0 240 140" shape-rendering="crispEdges" aria-hidden="true"><rect x="18" y="37" width="36" height="6" fill="#320A37"/><rect x="60" y="37" width="36" height="6" fill="#320A37"/><rect x="102" y="37" width="36" height="6" fill="#320A37"/><rect x="18" y="43" width="6" height="6" fill="#320A37"/><rect x="24" y="43" width="24" height="6" fill="#FFFFFF"/><rect x="48" y="43" width="6" height="6" fill="#320A37"/><rect x="60" y="43" width="6" height="6" fill="#320A37"/><rect x="66" y="43" width="24" height="6" fill="#FFFFFF"/><rect x="90" y="43" width="6" height="6" fill="#320A37"/><rect x="102" y="43" width="6" height="6" fill="#320A37"/><rect x="108" y="43" width="24" height="6" fill="#FFFFFF"/><rect x="132" y="43" width="6" height="6" fill="#320A37"/><rect x="18" y="49" width="6" height="6" fill="#320A37"/><rect x="24" y="49" width="24" height="6" fill="#EFECF1"/><rect x="48" y="49" width="6" height="6" fill="#320A37"/><rect x="60" y="49" width="6" height="6" fill="#320A37"/><rect x="66" y="49" width="24" height="6" fill="#EFECF1"/><rect x="90" y="49" width="6" height="6" fill="#320A37"/><rect x="102" y="49" width="6" height="6" fill="#320A37"/><rect x="108" y="49" width="24" height="6" fill="#EFECF1"/><rect x="132" y="49" width="6" height="6" fill="#320A37"/><rect x="18" y="55" width="36" height="6" fill="#320A37"/><rect x="60" y="55" width="36" height="6" fill="#320A37"/><rect x="102" y="55" width="36" height="6" fill="#320A37"/><rect x="18" y="67" width="36" height="6" fill="#320A37"/><rect x="60" y="67" width="36" height="6" fill="#320A37"/><rect x="102" y="67" width="36" height="6" fill="#320A37"/><rect x="18" y="73" width="6" height="6" fill="#320A37"/><rect x="24" y="73" width="24" height="6" fill="#FFFFFF"/><rect x="48" y="73" width="6" height="6" fill="#320A37"/><rect x="60" y="73" width="6" height="6" fill="#320A37"/><rect x="66" y="73" width="24" height="6" fill="#FFFFFF"/><rect x="90" y="73" width="6" height="6" fill="#320A37"/><rect x="102" y="73" width="6" height="6" fill="#320A37"/><rect x="108" y="73" width="24" height="6" fill="#FFFFFF"/><rect x="132" y="73" width="6" height="6" fill="#320A37"/><rect x="18" y="79" width="6" height="6" fill="#320A37"/><rect x="24" y="79" width="24" height="6" fill="#EFECF1"/><rect x="48" y="79" width="6" height="6" fill="#320A37"/><rect x="60" y="79" width="6" height="6" fill="#320A37"/><rect x="66" y="79" width="24" height="6" fill="#EFECF1"/><rect x="90" y="79" width="6" height="6" fill="#320A37"/><rect x="102" y="79" width="6" height="6" fill="#320A37"/><rect x="108" y="79" width="24" height="6" fill="#EFECF1"/><rect x="132" y="79" width="6" height="6" fill="#320A37"/><rect x="18" y="85" width="36" height="6" fill="#320A37"/><rect x="60" y="85" width="36" height="6" fill="#320A37"/><rect x="102" y="85" width="36" height="6" fill="#320A37"/><rect x="144" y="85" width="6" height="6" fill="#9C88A0"/><rect x="156" y="85" width="6" height="6" fill="#9C88A0"/><rect x="168" y="85" width="6" height="6" fill="#9C88A0"/><g class="fade"><rect x="180" y="73" width="42" height="6" fill="#5A95F2"/><rect x="180" y="79" width="42" height="6" fill="#1362DD"/><rect x="180" y="85" width="42" height="6" fill="#1362DD"/><rect x="180" y="91" width="42" height="6" fill="#1362DD"/><rect x="180" y="97" width="42" height="6" fill="#0E4CB0"/></g></svg></div>
+            <div class="og-tile-text">
+              <p class="og-k">Find</p>
+              <h3>Every exposure, ranked by the money&nbsp;at&nbsp;risk</h3>
+              <p>Ogbon maps your web and mobile apps, APIs, cloud and internal systems every day, and ranks each exposure by the money and data it puts&nbsp;at&nbsp;risk.</p>
+              <span class="link">Attack surface&nbsp;management <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#arrow"/></svg></span>
             </div>
-            <h3>Find every exposure, ranked by the money&nbsp;at&nbsp;risk</h3>
-            <p>Ogbon maps your web and mobile apps, APIs, cloud and internal systems every day, and ranks each exposure by the money and data it puts&nbsp;at&nbsp;risk.</p>
-            <a class="link" href="/attack-surface">Attack surface&nbsp;management <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#arrow"/></svg></a>
-          </article>
-          <article class="dv-card">
-            <div class="dv-card-art dv-art-b" aria-hidden="true">
-              <div class="dv-mini">
-                <p class="dv-mini-top"><b>AI&nbsp;pentest</b><span>app.yourcompany.com</span></p>
-                <ul class="dv-mini-steps">
-                  <li><span>Validate</span>Exploit reproduced by our security&nbsp;team</li>
-                  <li><span>Rank</span>Critical: 48,210 customer orders&nbsp;readable</li>
-                  <li><span>Assign</span>Remediation sent to&nbsp;ogbon-1</li>
-                </ul>
-              </div>
+          </a>
+          <a class="og-tile" href="/pentesting">
+            <div class="card-art"><svg viewBox="0 0 240 140" shape-rendering="crispEdges" aria-hidden="true"><rect x="12" y="49" width="6" height="6" fill="#9C88A0"/><rect x="24" y="49" width="6" height="6" fill="#9C88A0"/><rect x="36" y="49" width="6" height="6" fill="#9C88A0"/><rect x="48" y="49" width="6" height="6" fill="#9C88A0"/><rect x="60" y="49" width="6" height="6" fill="#9C88A0"/><rect x="72" y="49" width="6" height="6" fill="#9C88A0"/><rect x="84" y="49" width="6" height="6" fill="#9C88A0"/><rect x="96" y="49" width="6" height="6" fill="#9C88A0"/><rect x="108" y="49" width="6" height="6" fill="#9C88A0"/><rect x="120" y="49" width="6" height="6" fill="#9C88A0"/><rect x="132" y="49" width="6" height="6" fill="#9C88A0"/><rect x="144" y="49" width="6" height="6" fill="#9C88A0"/><rect x="156" y="49" width="6" height="6" fill="#9C88A0"/><rect x="168" y="49" width="6" height="6" fill="#9C88A0"/><rect x="180" y="49" width="6" height="6" fill="#9C88A0"/><rect x="192" y="49" width="6" height="6" fill="#9C88A0"/><rect x="204" y="49" width="6" height="6" fill="#9C88A0"/><rect x="216" y="49" width="6" height="6" fill="#9C88A0"/><rect x="228" y="49" width="6" height="6" fill="#9C88A0"/><rect x="96" y="67" width="48" height="6" fill="#320A37"/><rect x="156" y="67" width="48" height="6" fill="#320A37"/><rect x="96" y="73" width="6" height="6" fill="#320A37"/><rect x="102" y="73" width="36" height="6" fill="#EFECF1"/><rect x="138" y="73" width="6" height="6" fill="#320A37"/><rect x="156" y="73" width="6" height="6" fill="#320A37"/><rect x="162" y="73" width="36" height="6" fill="#EFECF1"/><rect x="198" y="73" width="6" height="6" fill="#320A37"/><rect x="96" y="79" width="48" height="6" fill="#320A37"/><rect x="156" y="79" width="48" height="6" fill="#320A37"/><rect x="36" y="85" width="48" height="6" fill="#320A37"/><rect x="96" y="85" width="48" height="6" fill="#320A37"/><rect x="156" y="85" width="48" height="6" fill="#320A37"/><rect x="36" y="91" width="6" height="6" fill="#320A37"/><rect x="42" y="91" width="36" height="6" fill="#EFECF1"/><rect x="78" y="91" width="6" height="6" fill="#320A37"/><rect x="96" y="91" width="6" height="6" fill="#320A37"/><rect x="102" y="91" width="36" height="6" fill="#EFECF1"/><rect x="138" y="91" width="6" height="6" fill="#320A37"/><rect x="156" y="91" width="6" height="6" fill="#320A37"/><rect x="162" y="91" width="36" height="6" fill="#EFECF1"/><rect x="198" y="91" width="6" height="6" fill="#320A37"/><rect x="36" y="97" width="48" height="6" fill="#320A37"/><rect x="96" y="97" width="48" height="6" fill="#320A37"/><rect x="156" y="97" width="48" height="6" fill="#320A37"/><rect x="36" y="103" width="48" height="6" fill="#320A37"/><rect x="96" y="103" width="48" height="6" fill="#320A37"/><rect x="156" y="103" width="48" height="6" fill="#320A37"/><rect x="36" y="109" width="6" height="6" fill="#320A37"/><rect x="42" y="109" width="36" height="6" fill="#EFECF1"/><rect x="78" y="109" width="6" height="6" fill="#320A37"/><rect x="96" y="109" width="6" height="6" fill="#320A37"/><rect x="102" y="109" width="36" height="6" fill="#EFECF1"/><rect x="138" y="109" width="6" height="6" fill="#320A37"/><rect x="156" y="109" width="6" height="6" fill="#320A37"/><rect x="162" y="109" width="36" height="6" fill="#EFECF1"/><rect x="198" y="109" width="6" height="6" fill="#320A37"/><rect x="36" y="115" width="48" height="6" fill="#320A37"/><rect x="96" y="115" width="48" height="6" fill="#320A37"/><rect x="156" y="115" width="48" height="6" fill="#320A37"/><g class="float"><rect x="156" y="19" width="48" height="6" fill="#5A95F2"/><rect x="156" y="25" width="48" height="6" fill="#1362DD"/><rect x="156" y="31" width="48" height="6" fill="#1362DD"/><rect x="156" y="37" width="48" height="6" fill="#0E4CB0"/></g></svg></div>
+            <div class="og-tile-text">
+              <p class="og-k">Prove</p>
+              <h3>What an attacker can exploit, with no&nbsp;false&nbsp;alarms</h3>
+              <p>AI agents pentest your apps and APIs the way an attacker would. Our security team proves every finding before it&nbsp;reaches&nbsp;you.</p>
+              <span class="link">AI&nbsp;pentesting <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#arrow"/></svg></span>
             </div>
-            <h3>Prove what an attacker can exploit, with no&nbsp;false&nbsp;alarms</h3>
-            <p>AI agents pentest your apps and APIs the way an attacker would. Our security team proves every finding before it&nbsp;reaches&nbsp;you.</p>
-            <a class="link" href="/pentesting">AI&nbsp;pentesting <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#arrow"/></svg></a>
-          </article>
-          <article class="dv-card">
-            <div class="dv-card-art dv-art-c" aria-hidden="true">
-              <div class="dv-mini">
-                <p class="dv-mini-top"><b>Pull request&nbsp;#482</b><span class="ok">Retest&nbsp;passed</span></p>
-                <div class="dv-mini-diff mono">
-                  <p class="del">-&nbsp;res.json(order);</p>
-                  <p class="add">+ if (order.customerId !==&nbsp;req.user.id)</p>
-                  <p class="add">+   return&nbsp;res.status(404).end();</p>
-                </div>
-                <p class="dv-mini-foot"><span>ogbon-1</span>Worked for 4 min · 12 tests&nbsp;passed</p>
-              </div>
+          </a>
+          <a class="og-tile" href="/ogbon-1">
+            <div class="card-art"><svg viewBox="0 0 320 180" shape-rendering="crispEdges" aria-hidden="true"><rect x="72" y="82" width="176" height="8" fill="#320A37"/><rect x="72" y="90" width="8" height="8" fill="#320A37"/><rect x="80" y="90" width="160" height="8" fill="#FFFFFF"/><rect x="240" y="90" width="8" height="8" fill="#320A37"/><rect x="72" y="98" width="8" height="8" fill="#320A37"/><rect x="80" y="98" width="160" height="8" fill="#EFECF1"/><rect x="240" y="98" width="8" height="8" fill="#320A37"/><rect x="72" y="106" width="176" height="8" fill="#320A37"/><rect x="72" y="122" width="176" height="8" fill="#320A37"/><rect x="72" y="130" width="8" height="8" fill="#320A37"/><rect x="80" y="130" width="160" height="8" fill="#FFFFFF"/><rect x="240" y="130" width="8" height="8" fill="#320A37"/><rect x="72" y="138" width="8" height="8" fill="#320A37"/><rect x="80" y="138" width="160" height="8" fill="#EFECF1"/><rect x="240" y="138" width="8" height="8" fill="#320A37"/><rect x="72" y="146" width="176" height="8" fill="#320A37"/><g class="float"><rect x="72" y="34" width="176" height="8" fill="#5A95F2"/><rect x="72" y="42" width="176" height="8" fill="#1362DD"/><rect x="72" y="50" width="176" height="8" fill="#1362DD"/><rect x="72" y="58" width="176" height="8" fill="#0E4CB0"/></g></svg></div>
+            <div class="og-tile-text">
+              <p class="og-k">Remediate</p>
+              <h3>The root cause, written&nbsp;by&nbsp;ogbon-1</h3>
+              <p>ogbon-1 writes each remediation as a pull request or a configuration change. Your team reviews it, and we retest once&nbsp;it&nbsp;ships.</p>
+              <span class="link">ogbon-1 <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#arrow"/></svg></span>
             </div>
-            <h3>Remediate the root cause&nbsp;with&nbsp;ogbon-1</h3>
-            <p>ogbon-1 writes each remediation as a pull request or a configuration change. Your team reviews it, and we retest once&nbsp;it&nbsp;ships.</p>
-            <a class="link" href="/ogbon-1">ogbon-1 <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#arrow"/></svg></a>
-          </article>
+          </a>
         </div>
       </div>
     </section>
@@ -284,38 +268,31 @@
           <h2 class="dv-h2" id="live-title"><span>A yearly pentest is out of date after your next&nbsp;release</span> Ogbon tests your live systems&nbsp;every&nbsp;day</h2>
           <p class="dv-sub">AI pentesting points ogbon-1 at the domains and networks you approve. It maps your attack surface, tests every endpoint, chains what it finds, and our security team proves each finding before it&nbsp;reaches&nbsp;you.</p>
         </div>
-        <ol class="dv-steps">
-          <li><b>Map</b><p>ogbon-1 maps every host, port and service on the domains&nbsp;you&nbsp;approve.</p></li>
-          <li><b>Test</b><p>Each endpoint is tested live. Only what can be reproduced&nbsp;is&nbsp;kept.</p></li>
-          <li><b>Prove</b><p>Our security team validates each finding with a proof&nbsp;of&nbsp;concept.</p></li>
-          <li><b>Chain</b><p>Single findings are linked into the path an attacker&nbsp;would&nbsp;take.</p></li>
-          <li><b>Remediate</b><p>You get a report, and ogbon-1 opens a pull request for&nbsp;each&nbsp;finding.</p></li>
-        </ol>
-        <figure class="dv-panel dv-engage" data-engage>
-          <div class="dv-log mono" aria-hidden="true">
-            <p><span class="k">map</span><span>yourcompany.com</span><span class="r">38 hosts, 212&nbsp;endpoints</span></p>
-            <p><span class="k">test</span><span>GET&nbsp;/v1/accounts/:id</span><span class="r bad">returns any&nbsp;account</span></p>
-            <p><span class="k">test</span><span>POST&nbsp;/v1/transfers</span><span class="r bad">trusts the app's&nbsp;limit</span></p>
-            <p><span class="k">prove</span><span>transfer replayed&nbsp;twice</span><span class="r">confirmed by our&nbsp;team</span></p>
-            <p><span class="k">chain</span><span>4 findings, 1&nbsp;path</span><span class="r"><span class="money" data-usd="210000" data-fmt="full">$210,000</span> at&nbsp;risk</span></p>
-            <p><span class="k">fix</span><span>pull request&nbsp;#519</span><span class="r ok">retest&nbsp;passed</span></p>
-          </div>
-          <div class="dv-side">
-            <div class="dv-cover">
-              <p><span>Endpoint&nbsp;coverage</span><b data-cover>100%&nbsp;tested</b></p>
-              <div class="dv-cover-bar"><i data-cover-bar></i></div>
-              <small>212 endpoints · 4 with&nbsp;findings</small>
+        <div class="og-run">
+          <ol class="og-steps">
+            <li><span class="og-num">01</span><div><b>Map</b><p>ogbon-1 maps every host, port and service on the domains&nbsp;you&nbsp;approve.</p></div></li>
+            <li><span class="og-num">02</span><div><b>Test</b><p>Each endpoint is tested live. Only what can be reproduced&nbsp;is&nbsp;kept.</p></div></li>
+            <li><span class="og-num">03</span><div><b>Prove</b><p>Our security team validates each finding with a proof&nbsp;of&nbsp;concept.</p></div></li>
+            <li><span class="og-num">04</span><div><b>Chain</b><p>Single findings are linked into the path an attacker&nbsp;would&nbsp;take.</p></div></li>
+            <li><span class="og-num">05</span><div><b>Remediate</b><p>ogbon-1 opens a pull request for each finding, and we retest it once&nbsp;it&nbsp;ships.</p></div></li>
+          </ol>
+          <figure class="og-case" data-reveal>
+            <div class="og-case-top"><b>yourcompany.com</b><span>Example&nbsp;engagement</span></div>
+            <div class="og-case-body">
+              <p class="og-case-label"><span>Endpoints&nbsp;tested</span><b>212 of&nbsp;212</b></p>
+              <svg class="og-endpoints" viewBox="0 0 294 85" width="294" height="85" shape-rendering="crispEdges" role="img" aria-label="Example: 212 endpoints tested, 4 with findings"><rect class="" x="0" y="0" width="8" height="8" style="--d:0"/><rect class="" x="11" y="0" width="8" height="8" style="--d:1"/><rect class="" x="22" y="0" width="8" height="8" style="--d:2"/><rect class="" x="33" y="0" width="8" height="8" style="--d:3"/><rect class="" x="44" y="0" width="8" height="8" style="--d:4"/><rect class="" x="55" y="0" width="8" height="8" style="--d:5"/><rect class="" x="66" y="0" width="8" height="8" style="--d:6"/><rect class="" x="77" y="0" width="8" height="8" style="--d:7"/><rect class="" x="88" y="0" width="8" height="8" style="--d:8"/><rect class="" x="99" y="0" width="8" height="8" style="--d:9"/><rect class="" x="110" y="0" width="8" height="8" style="--d:10"/><rect class="" x="121" y="0" width="8" height="8" style="--d:11"/><rect class="" x="132" y="0" width="8" height="8" style="--d:12"/><rect class="" x="143" y="0" width="8" height="8" style="--d:13"/><rect class="" x="154" y="0" width="8" height="8" style="--d:14"/><rect class="" x="165" y="0" width="8" height="8" style="--d:15"/><rect class="" x="176" y="0" width="8" height="8" style="--d:16"/><rect class="" x="187" y="0" width="8" height="8" style="--d:17"/><rect class="" x="198" y="0" width="8" height="8" style="--d:18"/><rect class="" x="209" y="0" width="8" height="8" style="--d:19"/><rect class="" x="220" y="0" width="8" height="8" style="--d:20"/><rect class="" x="231" y="0" width="8" height="8" style="--d:21"/><rect class="" x="242" y="0" width="8" height="8" style="--d:22"/><rect class="" x="253" y="0" width="8" height="8" style="--d:23"/><rect class="" x="264" y="0" width="8" height="8" style="--d:24"/><rect class="" x="275" y="0" width="8" height="8" style="--d:25"/><rect class="" x="286" y="0" width="8" height="8" style="--d:26"/><rect class="" x="0" y="11" width="8" height="8" style="--d:27"/><rect class="" x="11" y="11" width="8" height="8" style="--d:28"/><rect class="" x="22" y="11" width="8" height="8" style="--d:29"/><rect class="" x="33" y="11" width="8" height="8" style="--d:30"/><rect class="" x="44" y="11" width="8" height="8" style="--d:31"/><rect class="" x="55" y="11" width="8" height="8" style="--d:32"/><rect class="" x="66" y="11" width="8" height="8" style="--d:33"/><rect class="" x="77" y="11" width="8" height="8" style="--d:34"/><rect class="" x="88" y="11" width="8" height="8" style="--d:35"/><rect class="" x="99" y="11" width="8" height="8" style="--d:36"/><rect class="warn" x="110" y="11" width="8" height="8" style="--d:37"/><rect class="" x="121" y="11" width="8" height="8" style="--d:38"/><rect class="" x="132" y="11" width="8" height="8" style="--d:39"/><rect class="" x="143" y="11" width="8" height="8" style="--d:40"/><rect class="" x="154" y="11" width="8" height="8" style="--d:41"/><rect class="" x="165" y="11" width="8" height="8" style="--d:42"/><rect class="" x="176" y="11" width="8" height="8" style="--d:43"/><rect class="" x="187" y="11" width="8" height="8" style="--d:44"/><rect class="" x="198" y="11" width="8" height="8" style="--d:45"/><rect class="" x="209" y="11" width="8" height="8" style="--d:46"/><rect class="" x="220" y="11" width="8" height="8" style="--d:47"/><rect class="" x="231" y="11" width="8" height="8" style="--d:48"/><rect class="" x="242" y="11" width="8" height="8" style="--d:49"/><rect class="" x="253" y="11" width="8" height="8" style="--d:50"/><rect class="" x="264" y="11" width="8" height="8" style="--d:51"/><rect class="" x="275" y="11" width="8" height="8" style="--d:52"/><rect class="" x="286" y="11" width="8" height="8" style="--d:53"/><rect class="" x="0" y="22" width="8" height="8" style="--d:54"/><rect class="" x="11" y="22" width="8" height="8" style="--d:55"/><rect class="" x="22" y="22" width="8" height="8" style="--d:56"/><rect class="" x="33" y="22" width="8" height="8" style="--d:57"/><rect class="" x="44" y="22" width="8" height="8" style="--d:58"/><rect class="" x="55" y="22" width="8" height="8" style="--d:59"/><rect class="" x="66" y="22" width="8" height="8" style="--d:60"/><rect class="" x="77" y="22" width="8" height="8" style="--d:61"/><rect class="" x="88" y="22" width="8" height="8" style="--d:62"/><rect class="" x="99" y="22" width="8" height="8" style="--d:63"/><rect class="" x="110" y="22" width="8" height="8" style="--d:64"/><rect class="" x="121" y="22" width="8" height="8" style="--d:65"/><rect class="" x="132" y="22" width="8" height="8" style="--d:66"/><rect class="" x="143" y="22" width="8" height="8" style="--d:67"/><rect class="" x="154" y="22" width="8" height="8" style="--d:68"/><rect class="" x="165" y="22" width="8" height="8" style="--d:69"/><rect class="" x="176" y="22" width="8" height="8" style="--d:70"/><rect class="" x="187" y="22" width="8" height="8" style="--d:71"/><rect class="" x="198" y="22" width="8" height="8" style="--d:72"/><rect class="" x="209" y="22" width="8" height="8" style="--d:73"/><rect class="" x="220" y="22" width="8" height="8" style="--d:74"/><rect class="" x="231" y="22" width="8" height="8" style="--d:75"/><rect class="" x="242" y="22" width="8" height="8" style="--d:76"/><rect class="" x="253" y="22" width="8" height="8" style="--d:77"/><rect class="" x="264" y="22" width="8" height="8" style="--d:78"/><rect class="" x="275" y="22" width="8" height="8" style="--d:79"/><rect class="" x="286" y="22" width="8" height="8" style="--d:80"/><rect class="" x="0" y="33" width="8" height="8" style="--d:81"/><rect class="" x="11" y="33" width="8" height="8" style="--d:82"/><rect class="" x="22" y="33" width="8" height="8" style="--d:83"/><rect class="" x="33" y="33" width="8" height="8" style="--d:84"/><rect class="" x="44" y="33" width="8" height="8" style="--d:85"/><rect class="" x="55" y="33" width="8" height="8" style="--d:86"/><rect class="" x="66" y="33" width="8" height="8" style="--d:87"/><rect class="warn" x="77" y="33" width="8" height="8" style="--d:88"/><rect class="" x="88" y="33" width="8" height="8" style="--d:89"/><rect class="" x="99" y="33" width="8" height="8" style="--d:90"/><rect class="" x="110" y="33" width="8" height="8" style="--d:91"/><rect class="" x="121" y="33" width="8" height="8" style="--d:92"/><rect class="" x="132" y="33" width="8" height="8" style="--d:93"/><rect class="" x="143" y="33" width="8" height="8" style="--d:94"/><rect class="" x="154" y="33" width="8" height="8" style="--d:95"/><rect class="" x="165" y="33" width="8" height="8" style="--d:96"/><rect class="" x="176" y="33" width="8" height="8" style="--d:97"/><rect class="" x="187" y="33" width="8" height="8" style="--d:98"/><rect class="" x="198" y="33" width="8" height="8" style="--d:99"/><rect class="" x="209" y="33" width="8" height="8" style="--d:100"/><rect class="" x="220" y="33" width="8" height="8" style="--d:101"/><rect class="" x="231" y="33" width="8" height="8" style="--d:102"/><rect class="" x="242" y="33" width="8" height="8" style="--d:103"/><rect class="" x="253" y="33" width="8" height="8" style="--d:104"/><rect class="" x="264" y="33" width="8" height="8" style="--d:105"/><rect class="" x="275" y="33" width="8" height="8" style="--d:106"/><rect class="" x="286" y="33" width="8" height="8" style="--d:107"/><rect class="" x="0" y="44" width="8" height="8" style="--d:108"/><rect class="" x="11" y="44" width="8" height="8" style="--d:109"/><rect class="" x="22" y="44" width="8" height="8" style="--d:110"/><rect class="" x="33" y="44" width="8" height="8" style="--d:111"/><rect class="" x="44" y="44" width="8" height="8" style="--d:112"/><rect class="" x="55" y="44" width="8" height="8" style="--d:113"/><rect class="" x="66" y="44" width="8" height="8" style="--d:114"/><rect class="" x="77" y="44" width="8" height="8" style="--d:115"/><rect class="" x="88" y="44" width="8" height="8" style="--d:116"/><rect class="" x="99" y="44" width="8" height="8" style="--d:117"/><rect class="" x="110" y="44" width="8" height="8" style="--d:118"/><rect class="" x="121" y="44" width="8" height="8" style="--d:119"/><rect class="" x="132" y="44" width="8" height="8" style="--d:120"/><rect class="" x="143" y="44" width="8" height="8" style="--d:121"/><rect class="" x="154" y="44" width="8" height="8" style="--d:122"/><rect class="" x="165" y="44" width="8" height="8" style="--d:123"/><rect class="" x="176" y="44" width="8" height="8" style="--d:124"/><rect class="" x="187" y="44" width="8" height="8" style="--d:125"/><rect class="" x="198" y="44" width="8" height="8" style="--d:126"/><rect class="" x="209" y="44" width="8" height="8" style="--d:127"/><rect class="" x="220" y="44" width="8" height="8" style="--d:128"/><rect class="" x="231" y="44" width="8" height="8" style="--d:129"/><rect class="" x="242" y="44" width="8" height="8" style="--d:130"/><rect class="" x="253" y="44" width="8" height="8" style="--d:131"/><rect class="" x="264" y="44" width="8" height="8" style="--d:132"/><rect class="" x="275" y="44" width="8" height="8" style="--d:133"/><rect class="" x="286" y="44" width="8" height="8" style="--d:134"/><rect class="" x="0" y="55" width="8" height="8" style="--d:135"/><rect class="" x="11" y="55" width="8" height="8" style="--d:136"/><rect class="" x="22" y="55" width="8" height="8" style="--d:137"/><rect class="" x="33" y="55" width="8" height="8" style="--d:138"/><rect class="" x="44" y="55" width="8" height="8" style="--d:139"/><rect class="" x="55" y="55" width="8" height="8" style="--d:140"/><rect class="warn" x="66" y="55" width="8" height="8" style="--d:141"/><rect class="" x="77" y="55" width="8" height="8" style="--d:142"/><rect class="" x="88" y="55" width="8" height="8" style="--d:143"/><rect class="" x="99" y="55" width="8" height="8" style="--d:144"/><rect class="" x="110" y="55" width="8" height="8" style="--d:145"/><rect class="" x="121" y="55" width="8" height="8" style="--d:146"/><rect class="" x="132" y="55" width="8" height="8" style="--d:147"/><rect class="" x="143" y="55" width="8" height="8" style="--d:148"/><rect class="" x="154" y="55" width="8" height="8" style="--d:149"/><rect class="" x="165" y="55" width="8" height="8" style="--d:150"/><rect class="" x="176" y="55" width="8" height="8" style="--d:151"/><rect class="" x="187" y="55" width="8" height="8" style="--d:152"/><rect class="" x="198" y="55" width="8" height="8" style="--d:153"/><rect class="" x="209" y="55" width="8" height="8" style="--d:154"/><rect class="" x="220" y="55" width="8" height="8" style="--d:155"/><rect class="" x="231" y="55" width="8" height="8" style="--d:156"/><rect class="" x="242" y="55" width="8" height="8" style="--d:157"/><rect class="" x="253" y="55" width="8" height="8" style="--d:158"/><rect class="" x="264" y="55" width="8" height="8" style="--d:159"/><rect class="" x="275" y="55" width="8" height="8" style="--d:160"/><rect class="" x="286" y="55" width="8" height="8" style="--d:161"/><rect class="" x="0" y="66" width="8" height="8" style="--d:162"/><rect class="" x="11" y="66" width="8" height="8" style="--d:163"/><rect class="" x="22" y="66" width="8" height="8" style="--d:164"/><rect class="" x="33" y="66" width="8" height="8" style="--d:165"/><rect class="" x="44" y="66" width="8" height="8" style="--d:166"/><rect class="" x="55" y="66" width="8" height="8" style="--d:167"/><rect class="" x="66" y="66" width="8" height="8" style="--d:168"/><rect class="" x="77" y="66" width="8" height="8" style="--d:169"/><rect class="" x="88" y="66" width="8" height="8" style="--d:170"/><rect class="" x="99" y="66" width="8" height="8" style="--d:171"/><rect class="" x="110" y="66" width="8" height="8" style="--d:172"/><rect class="" x="121" y="66" width="8" height="8" style="--d:173"/><rect class="" x="132" y="66" width="8" height="8" style="--d:174"/><rect class="" x="143" y="66" width="8" height="8" style="--d:175"/><rect class="" x="154" y="66" width="8" height="8" style="--d:176"/><rect class="" x="165" y="66" width="8" height="8" style="--d:177"/><rect class="" x="176" y="66" width="8" height="8" style="--d:178"/><rect class="" x="187" y="66" width="8" height="8" style="--d:179"/><rect class="" x="198" y="66" width="8" height="8" style="--d:180"/><rect class="" x="209" y="66" width="8" height="8" style="--d:181"/><rect class="" x="220" y="66" width="8" height="8" style="--d:182"/><rect class="" x="231" y="66" width="8" height="8" style="--d:183"/><rect class="" x="242" y="66" width="8" height="8" style="--d:184"/><rect class="" x="253" y="66" width="8" height="8" style="--d:185"/><rect class="" x="264" y="66" width="8" height="8" style="--d:186"/><rect class="" x="275" y="66" width="8" height="8" style="--d:187"/><rect class="" x="286" y="66" width="8" height="8" style="--d:188"/><rect class="" x="0" y="77" width="8" height="8" style="--d:189"/><rect class="warn" x="11" y="77" width="8" height="8" style="--d:190"/><rect class="" x="22" y="77" width="8" height="8" style="--d:191"/><rect class="" x="33" y="77" width="8" height="8" style="--d:192"/><rect class="" x="44" y="77" width="8" height="8" style="--d:193"/><rect class="" x="55" y="77" width="8" height="8" style="--d:194"/><rect class="" x="66" y="77" width="8" height="8" style="--d:195"/><rect class="" x="77" y="77" width="8" height="8" style="--d:196"/><rect class="" x="88" y="77" width="8" height="8" style="--d:197"/><rect class="" x="99" y="77" width="8" height="8" style="--d:198"/><rect class="" x="110" y="77" width="8" height="8" style="--d:199"/><rect class="" x="121" y="77" width="8" height="8" style="--d:200"/><rect class="" x="132" y="77" width="8" height="8" style="--d:201"/><rect class="" x="143" y="77" width="8" height="8" style="--d:202"/><rect class="" x="154" y="77" width="8" height="8" style="--d:203"/><rect class="" x="165" y="77" width="8" height="8" style="--d:204"/><rect class="" x="176" y="77" width="8" height="8" style="--d:205"/><rect class="" x="187" y="77" width="8" height="8" style="--d:206"/><rect class="" x="198" y="77" width="8" height="8" style="--d:207"/><rect class="" x="209" y="77" width="8" height="8" style="--d:208"/><rect class="" x="220" y="77" width="8" height="8" style="--d:209"/><rect class="" x="231" y="77" width="8" height="8" style="--d:210"/><rect class="" x="242" y="77" width="8" height="8" style="--d:211"/></svg>
+              <p class="og-case-label og-case-label-path"><span>Attack&nbsp;path</span><b>4&nbsp;findings</b></p>
+              <ol class="og-path">
+                <li style="--d:0"><i></i><div><b>staging-api.yourcompany.com is&nbsp;public</b><small>Found while&nbsp;mapping</small></div></li>
+                <li style="--d:1"><i></i><div><b>An old app version accepts any session&nbsp;token</b><small>Reproduced&nbsp;twice</small></div></li>
+                <li style="--d:2"><i></i><div><b>Transfers trust the limit sent by the&nbsp;app</b><small>Proved by our&nbsp;team</small></div></li>
+                <li style="--d:3"><i></i><div><b>Second approval skipped on large&nbsp;transfers</b><small>Linked into one&nbsp;path</small></div></li>
+                <li class="end" style="--d:4"><i></i><div><b><span class="money" data-usd="210000" data-fmt="full">$210,000</span> could leave customer&nbsp;wallets</b><small>Money at&nbsp;risk</small></div></li>
+              </ol>
             </div>
-            <p class="dv-side-head">Attack&nbsp;chain</p>
-            <ol class="dv-chain">
-              <li><i></i><span>staging-api.yourcompany.com is&nbsp;public</span></li>
-              <li><i></i><span>An old app version accepts any session&nbsp;token</span></li>
-              <li><i></i><span>Transfers trust the limit sent by the&nbsp;app</span></li>
-              <li><i></i><span>Second approval skipped on large&nbsp;transfers</span></li>
-              <li class="end"><i></i><span><span class="money" data-usd="210000" data-fmt="full">$210,000</span> could leave customer&nbsp;wallets</span></li>
-            </ol>
-          </div>
-        </figure>
+            <div class="og-case-foot"><span>Pull request #519 by&nbsp;ogbon-1</span><span class="ok">Retest&nbsp;passed</span></div>
+          </figure>
+        </div>
         <p class="dv-caption">Example engagement. Testing starts only on the scope&nbsp;you&nbsp;approve.</p>
       </div>
     </section>
@@ -325,41 +302,44 @@
         <div class="dv-head">
           <h2 class="dv-h2" id="threats-title"><span>A new attack method is&nbsp;published</span> We test your systems for it&nbsp;within&nbsp;days</h2>
           <p class="dv-sub">Active offense checks your products and networks for each new exploit, shows where you're affected, and opens a pull request for&nbsp;each&nbsp;finding.</p>
-          <a class="link" href="/active-offense">How active offense&nbsp;works <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#arrow"/></svg></a>
+          <a class="link" href="/active-offense">How active offense&nbsp;works <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#arrow"/></svg></a>
         </div>
-        <figure class="dv-panel dv-threats">
-          <div class="dv-th-top">
-            <b>Threats</b>
-            <p class="dv-th-tabs"><span class="on">Active&nbsp;3</span><span>Remediated&nbsp;31</span><span>Not affected&nbsp;112</span></p>
-          </div>
-          <div class="dv-th-scroll">
-            <table>
-              <thead><tr><th>Threat</th><th>Status</th><th>Findings</th><th>Added</th></tr></thead>
-              <tbody>
-                <tr><td><b>Remote code execution in an open-source web&nbsp;server</b><small>Affects servers that take untrusted web&nbsp;traffic</small></td><td><span class="dv-pill test"><i></i>Testing</span></td><td>2</td><td>Today</td></tr>
-                <tr><td><b>Login bypass in a widely used API&nbsp;gateway</b><small>Affects gateways with the admin route&nbsp;exposed</small></td><td><span class="dv-pill bad">Affected</span></td><td>1</td><td>Yesterday</td></tr>
-                <tr><td><b>SQL injection in a reporting&nbsp;dashboard</b><small>Affects installs where any user can call the&nbsp;API</small></td><td><span class="dv-pill">Not&nbsp;affected</span></td><td>0</td><td>3 days&nbsp;ago</td></tr>
-                <tr><td><b>Token leak in a mobile payments&nbsp;SDK</b><small>Affects apps on versions before&nbsp;4.2</small></td><td><span class="dv-pill ok">Remediated</span></td><td>3</td><td>5 days&nbsp;ago</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </figure>
+        <ol class="og-feed">
+          <li><time>Today</time><div class="og-feed-card"><div><b>Remote code execution in an <span class="nb">open-source</span> web&nbsp;server</b><small>Affects servers that take untrusted web&nbsp;traffic</small></div><span class="og-res test"><i></i>Testing your&nbsp;systems</span></div></li>
+          <li><time>Yesterday</time><div class="og-feed-card"><div><b>Login bypass in a widely used API&nbsp;gateway</b><small>Affects gateways with the admin route&nbsp;exposed</small></div><span class="og-res bad"><i></i>1 system affected, pull request&nbsp;opened</span></div></li>
+          <li><time>3 days ago</time><div class="og-feed-card"><div><b>SQL injection in a reporting&nbsp;dashboard</b><small>Affects installs where any user can call the&nbsp;API</small></div><span class="og-res "><i></i>Not&nbsp;affected</span></div></li>
+          <li><time>5 days ago</time><div class="og-feed-card"><div><b>Token leak in a mobile payments&nbsp;SDK</b><small>Affects apps on versions before&nbsp;4.2</small></div><span class="og-res ok"><i></i>Remediated, 3 fixes&nbsp;merged</span></div></li>
+        </ol>
         <p class="dv-caption">Example&nbsp;data.</p>
       </div>
     </section>
 
     <section class="dv-section" id="insurance" aria-labelledby="insurance-title">
-      <div class="wrap dv-stat">
-        <p class="dv-stat-num" aria-hidden="true">12<span>months</span></p>
-        <div class="dv-stat-text">
-          <h2 id="insurance-title"><span class="sr-only">12&nbsp;months </span>of platform fees back if an attacker&nbsp;gets&nbsp;through</h2>
-          <p>Add insurance and we also pay for the loss, up to your limit: stolen money, ransomware recovery, data breach costs and income lost while&nbsp;you're&nbsp;down.</p>
-          <div class="dv-stat-links">
-            <a class="link" href="/cover">How the refund and insurance&nbsp;work <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#arrow"/></svg></a>
-            <a class="link" data-email="Sales: insurance quote" href="#contact">Get a&nbsp;quote <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#arrow"/></svg></a>
-          </div>
-          <p class="backed r-africa"><span class="backed-label">Insurance in Africa backed&nbsp;by</span><a href="https://casava.com/" target="_blank" rel="noopener" aria-label="Casava (opens in a new tab)"><img src="/assets/partners/casava.png" alt="Casava" width="112" height="27"></a></p>
+      <div class="wrap">
+        <div class="dv-head">
+          <h2 class="dv-h2" id="insurance-title"><span>If an attacker still gets&nbsp;through</span> we refund your fees or pay for&nbsp;the&nbsp;loss</h2>
         </div>
+        <div class="og-protect">
+          <article class="og-protect-card">
+            <div class="card-art card-art-sm"><svg viewBox="0 0 320 180" shape-rendering="crispEdges" aria-hidden="true"><rect x="88" y="18" width="144" height="8" fill="#C8C8FF"/><rect x="88" y="26" width="8" height="8" fill="#C8C8FF"/><rect x="224" y="26" width="8" height="8" fill="#C8C8FF"/><rect x="88" y="34" width="8" height="8" fill="#C8C8FF"/><rect x="224" y="34" width="8" height="8" fill="#C8C8FF"/><rect x="88" y="42" width="8" height="8" fill="#C8C8FF"/><rect x="112" y="42" width="96" height="8" fill="#5A95F2"/><rect x="224" y="42" width="8" height="8" fill="#C8C8FF"/><rect x="88" y="50" width="8" height="8" fill="#C8C8FF"/><rect x="112" y="50" width="96" height="8" fill="#1362DD"/><rect x="224" y="50" width="8" height="8" fill="#C8C8FF"/><rect x="88" y="58" width="8" height="8" fill="#C8C8FF"/><rect x="112" y="58" width="72" height="8" fill="#1362DD"/><rect x="184" y="58" width="8" height="8" fill="#FFFFFF"/><rect x="192" y="58" width="16" height="8" fill="#1362DD"/><rect x="224" y="58" width="8" height="8" fill="#C8C8FF"/><rect x="88" y="66" width="8" height="8" fill="#C8C8FF"/><rect x="112" y="66" width="64" height="8" fill="#1362DD"/><rect x="176" y="66" width="16" height="8" fill="#FFFFFF"/><rect x="192" y="66" width="16" height="8" fill="#1362DD"/><rect x="224" y="66" width="8" height="8" fill="#C8C8FF"/><rect x="88" y="74" width="8" height="8" fill="#C8C8FF"/><rect x="112" y="74" width="56" height="8" fill="#1362DD"/><rect x="168" y="74" width="16" height="8" fill="#FFFFFF"/><rect x="184" y="74" width="24" height="8" fill="#1362DD"/><rect x="224" y="74" width="8" height="8" fill="#C8C8FF"/><rect x="88" y="82" width="8" height="8" fill="#C8C8FF"/><rect x="112" y="82" width="16" height="8" fill="#1362DD"/><rect x="128" y="82" width="8" height="8" fill="#FFFFFF"/><rect x="136" y="82" width="24" height="8" fill="#1362DD"/><rect x="160" y="82" width="16" height="8" fill="#FFFFFF"/><rect x="176" y="82" width="32" height="8" fill="#1362DD"/><rect x="224" y="82" width="8" height="8" fill="#C8C8FF"/><rect x="96" y="90" width="8" height="8" fill="#C8C8FF"/><rect x="112" y="90" width="16" height="8" fill="#1362DD"/><rect x="128" y="90" width="16" height="8" fill="#FFFFFF"/><rect x="144" y="90" width="8" height="8" fill="#1362DD"/><rect x="152" y="90" width="16" height="8" fill="#FFFFFF"/><rect x="168" y="90" width="40" height="8" fill="#1362DD"/><rect x="216" y="90" width="8" height="8" fill="#C8C8FF"/><rect x="104" y="98" width="8" height="8" fill="#C8C8FF"/><rect x="120" y="98" width="16" height="8" fill="#1362DD"/><rect x="136" y="98" width="24" height="8" fill="#FFFFFF"/><rect x="160" y="98" width="40" height="8" fill="#1362DD"/><rect x="208" y="98" width="8" height="8" fill="#C8C8FF"/><rect x="112" y="106" width="8" height="8" fill="#C8C8FF"/><rect x="128" y="106" width="16" height="8" fill="#1362DD"/><rect x="144" y="106" width="8" height="8" fill="#FFFFFF"/><rect x="152" y="106" width="40" height="8" fill="#1362DD"/><rect x="200" y="106" width="8" height="8" fill="#C8C8FF"/><rect x="120" y="114" width="8" height="8" fill="#C8C8FF"/><rect x="136" y="114" width="48" height="8" fill="#1362DD"/><rect x="192" y="114" width="8" height="8" fill="#C8C8FF"/><rect x="128" y="122" width="8" height="8" fill="#C8C8FF"/><rect x="144" y="122" width="32" height="8" fill="#1362DD"/><rect x="184" y="122" width="8" height="8" fill="#C8C8FF"/><rect x="136" y="130" width="8" height="8" fill="#C8C8FF"/><rect x="152" y="130" width="16" height="8" fill="#1362DD"/><rect x="176" y="130" width="8" height="8" fill="#C8C8FF"/><rect x="144" y="138" width="8" height="8" fill="#C8C8FF"/><rect x="168" y="138" width="8" height="8" fill="#C8C8FF"/><rect x="152" y="146" width="16" height="8" fill="#C8C8FF"/></svg></div>
+            <div class="og-protect-text">
+              <p class="og-k">Refund guarantee ·&nbsp;included</p>
+              <h3>12 months of platform&nbsp;fees&nbsp;back</h3>
+              <p>If an attacker gets through while you're on Ogbon, we refund the platform fees you paid in the 12 months before&nbsp;the&nbsp;attack.</p>
+              <a class="link" href="/cover">How the refund&nbsp;works <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#arrow"/></svg></a>
+            </div>
+          </article>
+          <article class="og-protect-card">
+            <div class="card-art card-art-sm"><svg viewBox="0 0 320 180" shape-rendering="crispEdges" aria-hidden="true"><rect x="144" y="26" width="40" height="8" fill="#9C88A0"/><rect x="128" y="34" width="16" height="8" fill="#9C88A0"/><rect x="184" y="34" width="16" height="8" fill="#9C88A0"/><rect x="120" y="42" width="8" height="8" fill="#9C88A0"/><rect x="200" y="42" width="8" height="8" fill="#9C88A0"/><rect x="112" y="50" width="8" height="8" fill="#9C88A0"/><rect x="208" y="50" width="8" height="8" fill="#9C88A0"/><rect x="104" y="58" width="8" height="8" fill="#9C88A0"/><rect x="216" y="58" width="8" height="8" fill="#9C88A0"/><rect x="104" y="66" width="8" height="8" fill="#9C88A0"/><rect x="216" y="66" width="8" height="8" fill="#9C88A0"/><rect x="96" y="74" width="8" height="8" fill="#9C88A0"/><rect x="152" y="74" width="24" height="8" fill="#1362DD"/><rect x="224" y="74" width="8" height="8" fill="#9C88A0"/><rect x="96" y="82" width="8" height="8" fill="#9C88A0"/><rect x="144" y="82" width="40" height="8" fill="#1362DD"/><rect x="224" y="82" width="8" height="8" fill="#9C88A0"/><rect x="96" y="90" width="8" height="8" fill="#9C88A0"/><rect x="144" y="90" width="40" height="8" fill="#1362DD"/><rect x="224" y="90" width="8" height="8" fill="#9C88A0"/><rect x="96" y="98" width="8" height="8" fill="#9C88A0"/><rect x="144" y="98" width="40" height="8" fill="#1362DD"/><rect x="224" y="98" width="8" height="8" fill="#9C88A0"/><rect x="96" y="106" width="8" height="8" fill="#9C88A0"/><rect x="152" y="106" width="24" height="8" fill="#1362DD"/><rect x="224" y="106" width="8" height="8" fill="#9C88A0"/><rect x="96" y="114" width="16" height="8" fill="#9C88A0"/><rect x="216" y="114" width="8" height="8" fill="#9C88A0"/><rect x="80" y="122" width="8" height="8" fill="#9C88A0"/><rect x="104" y="122" width="8" height="8" fill="#9C88A0"/><rect x="216" y="122" width="8" height="8" fill="#9C88A0"/><rect x="64" y="130" width="8" height="8" fill="#9C88A0"/><rect x="112" y="130" width="8" height="8" fill="#9C88A0"/><rect x="208" y="130" width="8" height="8" fill="#9C88A0"/><rect x="16" y="138" width="24" height="8" fill="#320A37"/><rect x="48" y="138" width="8" height="8" fill="#9C88A0"/><rect x="120" y="138" width="8" height="8" fill="#9C88A0"/><rect x="200" y="138" width="8" height="8" fill="#9C88A0"/><rect x="16" y="146" width="8" height="8" fill="#320A37"/><rect x="24" y="146" width="8" height="8" fill="#FFFFFF"/><rect x="32" y="146" width="8" height="8" fill="#320A37"/><rect x="128" y="146" width="16" height="8" fill="#9C88A0"/><rect x="184" y="146" width="16" height="8" fill="#9C88A0"/><rect x="16" y="154" width="24" height="8" fill="#320A37"/><rect x="144" y="154" width="40" height="8" fill="#9C88A0"/><g class="fade"><rect x="144" y="50" width="40" height="8" fill="#1362DD"/><rect x="136" y="58" width="8" height="8" fill="#1362DD"/><rect x="184" y="58" width="8" height="8" fill="#1362DD"/><rect x="128" y="66" width="8" height="8" fill="#1362DD"/><rect x="192" y="66" width="8" height="8" fill="#1362DD"/><rect x="120" y="74" width="8" height="8" fill="#1362DD"/><rect x="200" y="74" width="8" height="8" fill="#1362DD"/><rect x="120" y="82" width="8" height="8" fill="#1362DD"/><rect x="200" y="82" width="8" height="8" fill="#1362DD"/><rect x="120" y="90" width="8" height="8" fill="#1362DD"/><rect x="200" y="90" width="8" height="8" fill="#1362DD"/><rect x="120" y="98" width="8" height="8" fill="#1362DD"/><rect x="200" y="98" width="8" height="8" fill="#1362DD"/><rect x="120" y="106" width="8" height="8" fill="#1362DD"/><rect x="200" y="106" width="8" height="8" fill="#1362DD"/><rect x="128" y="114" width="8" height="8" fill="#1362DD"/><rect x="192" y="114" width="8" height="8" fill="#1362DD"/><rect x="136" y="122" width="8" height="8" fill="#1362DD"/><rect x="184" y="122" width="8" height="8" fill="#1362DD"/><rect x="144" y="130" width="40" height="8" fill="#1362DD"/></g></svg></div>
+            <div class="og-protect-text">
+              <p class="og-k">Insurance ·&nbsp;add-on</p>
+              <h3>We pay for the loss, up to&nbsp;your&nbsp;limit</h3>
+              <p>Stolen money, ransomware recovery, data breach costs and income lost while you're down. Priced by quote from your size, industry and&nbsp;security&nbsp;score.</p>
+              <a class="link" data-email="Sales: insurance quote" href="#contact">Get an insurance&nbsp;quote <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#arrow"/></svg></a>
+            </div>
+          </article>
+        </div>
+        <p class="backed r-africa"><span class="backed-label">Insurance in Africa backed&nbsp;by</span><a href="https://casava.com/" target="_blank" rel="noopener" aria-label="Casava (opens in a new tab)"><img src="/assets/partners/casava.png" alt="Casava" width="112" height="27"></a></p>
       </div>
     </section>
 
@@ -371,7 +351,7 @@
             <p class="dv-sub">ogbon-1 is our own 30B security model, trained on what our team learned inside more than 100 banks. It writes each remediation for your engineers to approve, and we retest once&nbsp;it&nbsp;ships.</p>
             <div class="model-ctas">
               <a class="btn btn-primary" href="/ogbon-1">Meet&nbsp;ogbon-1</a>
-              <a class="link" href="https://my.ogbon.com"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#apple"/></svg>Download for&nbsp;Mac <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#arrow"/></svg></a>
+              <a class="link" href="https://my.ogbon.com"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#apple"/></svg>Download for&nbsp;Mac <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#arrow"/></svg></a>
             </div>
           </div>
           <div class="model-art" aria-hidden="true">
@@ -413,36 +393,36 @@
           <h3 class="prod-head">Security</h3>
           <div class="prod-grid">
             <a class="prod" href="/pentesting">
-              <span class="badge"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#key"/></svg></span>
-              <span class="prod-go"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#arrow"/></svg></span>
+              <span class="badge"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#key"/></svg></span>
+              <span class="prod-go"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#arrow"/></svg></span>
               <b>AI&nbsp;pentesting</b>
               <p>AI agents attack your web and mobile apps and APIs. Our security team proves every&nbsp;finding.</p>
               <span class="prod-price"><span class="money" data-usd="1000" data-fmt="full">$1,000</span> per root domain or asset, one&nbsp;time</span>
             </a>
             <a class="prod" href="/attack-surface">
-              <span class="badge"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#globe"/></svg></span>
-              <span class="prod-go"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#arrow"/></svg></span>
+              <span class="badge"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#globe"/></svg></span>
+              <span class="prod-go"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#arrow"/></svg></span>
               <b>Attack surface&nbsp;management</b>
               <p>Every internet-facing asset discovered and scanned each day, with an alert when a new one&nbsp;appears.</p>
               <span class="prod-price"><span class="money" data-usd="500" data-fmt="full">$500</span> per asset a&nbsp;month</span>
             </a>
             <a class="prod" href="/cctv">
-              <span class="badge"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#monitor"/></svg></span>
-              <span class="prod-go"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#arrow"/></svg></span>
+              <span class="badge"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#monitor"/></svg></span>
+              <span class="prod-go"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#arrow"/></svg></span>
               <b>CCTV for&nbsp;cyberattacks</b>
               <p>A recording of your systems and every pentest, kept where attackers can't change&nbsp;it.</p>
               <span class="prod-price"><span class="money" data-usd="500" data-fmt="full">$500</span> a&nbsp;month</span>
             </a>
             <a class="prod" href="/ogbon-1">
-              <span class="badge"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#code"/></svg></span>
-              <span class="prod-go"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#arrow"/></svg></span>
+              <span class="badge"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#code"/></svg></span>
+              <span class="prod-go"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#arrow"/></svg></span>
               <b>ogbon-1</b>
               <p>Our 30B security model writes each remediation as a pull request or a configuration&nbsp;change.</p>
               <span class="prod-price"><span class="money" data-usd="50" data-fmt="full">$50</span> per device a&nbsp;month</span>
             </a>
             <a class="prod" href="/pricing">
-              <span class="badge"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#chat"/></svg></span>
-              <span class="prod-go"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#arrow"/></svg></span>
+              <span class="badge"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#chat"/></svg></span>
+              <span class="prod-go"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#arrow"/></svg></span>
               <b>Security&nbsp;drills</b>
               <p>Phishing drills by email, SMS, WhatsApp, phone calls and deepfakes, with training for anyone who&nbsp;clicks.</p>
               <span class="prod-price"><span class="money" data-usd="50" data-fmt="full">$50</span> per person a&nbsp;month</span>
@@ -453,29 +433,29 @@
           <h3 class="prod-head">Insurance</h3>
           <div class="prod-grid">
             <a class="prod" href="/cover#refund">
-              <span class="badge"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#shield"/></svg></span>
-              <span class="prod-go"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#arrow"/></svg></span>
+              <span class="badge"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#shield"/></svg></span>
+              <span class="prod-go"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#arrow"/></svg></span>
               <b>Refund&nbsp;guarantee</b>
               <p>If an attacker gets through, we refund the platform fees you paid in the 12 months&nbsp;before.</p>
               <span class="prod-price">Included with every&nbsp;product</span>
             </a>
             <a class="prod" href="/cover">
-              <span class="badge"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#money"/></svg></span>
-              <span class="prod-go"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#arrow"/></svg></span>
+              <span class="badge"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#money"/></svg></span>
+              <span class="prod-go"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#arrow"/></svg></span>
               <b>Insurance</b>
               <p>Pays for stolen money, ransomware recovery, data breach costs and lost income, up to your&nbsp;limit.</p>
               <span class="prod-price">Priced by&nbsp;quote</span>
             </a>
             <a class="prod" href="/incident">
-              <span class="badge"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#phone"/></svg></span>
-              <span class="prod-go"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#arrow"/></svg></span>
+              <span class="badge"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#phone"/></svg></span>
+              <span class="prod-go"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#arrow"/></svg></span>
               <b>Incident&nbsp;response</b>
               <p>Report an incident and a responder calls you back within an hour, day or&nbsp;night.</p>
               <span class="prod-price">Included with every&nbsp;product</span>
             </a>
           </div>
         </div>
-        <p class="prod-more"><a class="link" href="/pricing">See&nbsp;pricing <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#arrow"/></svg></a></p>
+        <p class="prod-more"><a class="link" href="/pricing">See&nbsp;pricing <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#arrow"/></svg></a></p>
       </div>
     </section>
 
@@ -497,7 +477,7 @@
           <li><svg class="dv-tool-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.625 8.127q-.55 0-1.025-.205-.475-.205-.832-.563-.358-.357-.563-.832Q18 6.053 18 5.502q0-.54.205-1.02t.563-.837q.357-.358.832-.563.474-.205 1.025-.205.54 0 1.02.205t.837.563q.358.357.563.837.205.48.205 1.02 0 .55-.205 1.025-.205.475-.563.832-.357.358-.837.563-.48.205-1.02.205zm0-3.75q-.469 0-.797.328-.328.328-.328.797 0 .469.328.797.328.328.797.328.469 0 .797-.328.328-.328.328-.797 0-.469-.328-.797-.328-.328-.797-.328zM24 10.002v5.578q0 .774-.293 1.46-.293.685-.803 1.194-.51.51-1.195.803-.686.293-1.459.293-.445 0-.908-.105-.463-.106-.85-.329-.293.95-.855 1.729-.563.78-1.319 1.336-.756.557-1.67.861-.914.305-1.898.305-1.148 0-2.162-.398-1.014-.399-1.805-1.102-.79-.703-1.312-1.664t-.674-2.086h-5.8q-.411 0-.704-.293T0 16.881V6.873q0-.41.293-.703t.703-.293h8.59q-.34-.715-.34-1.5 0-.727.275-1.365.276-.639.75-1.114.475-.474 1.114-.75.638-.275 1.365-.275t1.365.275q.639.276 1.114.75.474.475.75 1.114.275.638.275 1.365t-.275 1.365q-.276.639-.75 1.113-.475.475-1.114.75-.638.276-1.365.276-.188 0-.375-.024-.188-.023-.375-.058v1.078h10.875q.469 0 .797.328.328.328.328.797zM12.75 2.373q-.41 0-.78.158-.368.158-.638.434-.27.275-.428.639-.158.363-.158.773 0 .41.158.78.159.368.428.638.27.27.639.428.369.158.779.158.41 0 .773-.158.364-.159.64-.428.274-.27.433-.639.158-.369.158-.779 0-.41-.158-.773-.159-.364-.434-.64-.275-.275-.639-.433-.363-.158-.773-.158zM6.937 9.814h2.25V7.94H2.814v1.875h2.25v6h1.875zm10.313 7.313v-6.75H12v6.504q0 .41-.293.703t-.703.293H8.309q.152.809.556 1.5.405.691.985 1.19.58.497 1.318.779.738.281 1.582.281.926 0 1.746-.352.82-.351 1.436-.966.615-.616.966-1.43.352-.815.352-1.752zm5.25-1.547v-5.203h-3.75v6.855q.305.305.691.452.387.146.809.146.469 0 .879-.176.41-.175.715-.48.304-.305.48-.715t.176-.879Z"/></svg><span>Microsoft&nbsp;Teams</span></li>
           <li><svg class="dv-tool-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>WhatsApp</span></li>
           <li><svg class="dv-tool-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 5.5h18v13H3z M3.6 6.2 12 12.8l8.4-6.6"/></svg><span>Email</span></li>
-          <li><svg class="dv-tool-logo" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#code"/></svg><span>Ogbon&nbsp;API</span></li>
+          <li><svg class="dv-tool-logo" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#code"/></svg><span>Ogbon&nbsp;API</span></li>
         </ul>
         <p class="dv-caption">Product names and logos are trademarks of their owners. Brand icons from&nbsp;Simple&nbsp;Icons.</p>
       </div>
@@ -505,19 +485,19 @@
 
     <section class="dv-section" aria-labelledby="gov-title">
       <div class="wrap">
-        <div class="dv-gov-head">
-          <h2 class="dv-h2" id="gov-title">Security and&nbsp;governance</h2>
-          <span class="r-africa"><a class="link" href="/cbn">See the CBN framework&nbsp;map <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#arrow"/></svg></a></span><span class="r-global"><a class="link" href="/privacy">Read our privacy&nbsp;policy <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#arrow"/></svg></a></span>
+        <div class="dv-head">
+          <h2 class="dv-h2" id="gov-title"><span>Security and&nbsp;governance</span> How we treat your systems&nbsp;and&nbsp;data</h2>
+          <span class="r-africa"><a class="link" href="/cbn">See the CBN framework&nbsp;map <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#arrow"/></svg></a></span><span class="r-global"><a class="link" href="/privacy">Read our privacy&nbsp;policy <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#arrow"/></svg></a></span>
         </div>
-        <ul class="dv-gov">
-          <li>Read-only access to the systems you&nbsp;connect</li>
-          <li>We never train our models on customer&nbsp;code</li>
-          <li>ogbon-1 can run on your own servers, on one&nbsp;GPU</li>
-          <li>We don't read emails, chats or&nbsp;documents</li>
-          <li>Active tests only on systems you've verified with&nbsp;us</li>
-          <li>Every pentest recorded where attackers can't change&nbsp;it</li>
-          <li>Disconnect at any&nbsp;time</li>
-          <li>Audit evidence for SOC 2, ISO 27001, PCI DSS and <span class="r-africa">GDPR, the NDPA and the CBN&nbsp;framework</span><span class="r-global">GDPR and&nbsp;UK&nbsp;GDPR</span></li>
+        <ul class="og-gov">
+          <li><span class="og-gov-icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#lock"/></svg></span><p>Read-only access to the systems you&nbsp;connect</p></li>
+          <li><span class="og-gov-icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#code"/></svg></span><p>We never train our models on customer&nbsp;code</p></li>
+          <li><span class="og-gov-icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#monitor"/></svg></span><p>ogbon-1 can run on your own servers, on one&nbsp;GPU</p></li>
+          <li><span class="og-gov-icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#chat"/></svg></span><p>We don't read emails, chats or&nbsp;documents</p></li>
+          <li><span class="og-gov-icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#check"/></svg></span><p>Active tests only on systems you've verified with&nbsp;us</p></li>
+          <li><span class="og-gov-icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#file"/></svg></span><p>Every pentest recorded where attackers can't change&nbsp;it</p></li>
+          <li><span class="og-gov-icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#plug"/></svg></span><p>Disconnect at any&nbsp;time</p></li>
+          <li><span class="og-gov-icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#shield"/></svg></span><p>Audit evidence for SOC 2, ISO 27001, PCI DSS and <span class="r-africa">GDPR, the NDPA and the CBN&nbsp;framework</span><span class="r-global">GDPR and&nbsp;UK&nbsp;GDPR</span></p></li>
         </ul>
       </div>
     </section>
@@ -527,75 +507,75 @@
         <h2 class="dv-h2" id="faq-title">Questions</h2>
         <div class="faq">
           <details>
-            <summary>Is Ogbon an insurance&nbsp;company?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#plus"/></svg></summary>
+            <summary>Is Ogbon an insurance&nbsp;company?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#plus"/></svg></summary>
             <p>No. Ogbon is a cybersecurity company with insurance built in. If an attacker gets through, we refund the platform fees you paid in the 12 months before. If you add insurance, we also pay for the loss, up to your limit, and manage your claim with you from start to&nbsp;finish.</p>
           </details>
           <details>
-            <summary>What is the refund&nbsp;guarantee?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#plus"/></svg></summary>
+            <summary>What is the refund&nbsp;guarantee?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#plus"/></svg></summary>
             <p>It comes with every product. If an attacker gets through while you're on Ogbon, we refund the platform fees you paid in the 12 months before the attack. It starts once Ogbon is installed across all your systems, you've remediated what we found and your security score reaches 80 out of 100. It stays on while your score stays&nbsp;there.</p>
           </details>
           <details>
-            <summary>Do I need insurance as&nbsp;well?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#plus"/></svg></summary>
+            <summary>Do I need insurance as&nbsp;well?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#plus"/></svg></summary>
             <p>It depends on what an attack could cost you. The refund gives back what you paid us. Insurance pays for stolen money, data breach costs and fines where the law allows, and getting back to work. Your free security report shows what an attack could cost, so you can&nbsp;decide.</p>
           </details>
           <details>
-            <summary>Is Ogbon's insurance an insurance&nbsp;policy?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#plus"/></svg></summary>
+            <summary>Is Ogbon's insurance an insurance&nbsp;policy?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#plus"/></svg></summary>
             <p><span class="r-africa">No. It's a warranty from Ogbon, backed by Casava, an insurer licensed by NAICOM in Nigeria. You'll get the full warranty terms before you&nbsp;sign.</span><span class="r-global">No. It's a warranty from Ogbon. In the US and UK it will be backed by insurers licensed in each country. You'll get the full warranty terms before you&nbsp;sign.</span></p>
           </details>
           <details>
-            <summary>Which countries does Ogbon work&nbsp;in?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#plus"/></svg></summary>
+            <summary>Which countries does Ogbon work&nbsp;in?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#plus"/></svg></summary>
             <p><span class="r-africa">The US, the UK and across Africa. Security work, ogbon-1 and incident response are the same everywhere. Insurance for customers in Africa is backed by&nbsp;Casava.</span><span class="r-global">The US and the UK. Security work, ogbon-1, incident response and the refund guarantee start straight away. Insurance will be backed by insurers licensed in each country. Contact sales for start&nbsp;dates.</span></p>
           </details>
           <details>
-            <summary>Do you install anything on our&nbsp;laptops?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#plus"/></svg></summary>
+            <summary>Do you install anything on our&nbsp;laptops?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#plus"/></svg></summary>
             <p>Only if you turn on endpoint protection for laptops and servers. Everything else connects read-only to your web and mobile apps, APIs, cloud and internal&nbsp;systems.</p>
           </details>
           <details>
-            <summary>What data can Ogbon&nbsp;see?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#plus"/></svg></summary>
+            <summary>What data can Ogbon&nbsp;see?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#plus"/></svg></summary>
             <p>Configuration and access settings from the cloud accounts and systems you connect, and the code repositories you choose. We don't read emails, chats or documents. Access is read-only and you can disconnect at any&nbsp;time.</p>
           </details>
           <details>
-            <summary>What is CCTV for&nbsp;cyberattacks?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#plus"/></svg></summary>
+            <summary>What is CCTV for&nbsp;cyberattacks?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#plus"/></svg></summary>
             <p>Ogbon records what happens across your systems and every pentest we run, and keeps the recording where an attacker can't change it. If something goes wrong, you and our responders can replay exactly what happened, step by&nbsp;step.</p>
           </details>
           <details>
-            <summary>How long does setup&nbsp;take?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#plus"/></svg></summary>
+            <summary>How long does setup&nbsp;take?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#plus"/></svg></summary>
             <p>Connecting your systems takes about an hour of your IT team's time. Your refund guarantee and insurance start once you've remediated what we found and your security score reaches 80 out of 100. How long that takes depends on how much there is to&nbsp;fix.</p>
           </details>
           <details>
-            <summary>What is&nbsp;ogbon-1?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#plus"/></svg></summary>
+            <summary>What is&nbsp;ogbon-1?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#plus"/></svg></summary>
             <p>ogbon-1 is Ogbon's own 30B security model. It finds and fixes security problems across your code, cloud and systems. Your engineering and IT teams use it through Ogbon Harness or the Ogbon API, and it's included in every&nbsp;plan.</p>
           </details>
           <details>
-            <summary>Can we keep our code on our own&nbsp;servers?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#plus"/></svg></summary>
+            <summary>Can we keep our code on our own&nbsp;servers?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#plus"/></svg></summary>
             <p>Yes. ogbon-1 runs on a single GPU, so you can host it yourself and your code never leaves your network. We never use customer code to train our&nbsp;models.</p>
           </details>
           <details>
-            <summary>Do you cover money stolen through hacked accounts or leaked API&nbsp;keys?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#plus"/></svg></summary>
+            <summary>Do you cover money stolen through hacked accounts or leaked API&nbsp;keys?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#plus"/></svg></summary>
             <p>Yes, if you add insurance, up to your&nbsp;limit.</p>
           </details>
           <details>
-            <summary>What if we can't remediate something in&nbsp;time?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#plus"/></svg></summary>
+            <summary>What if we can't remediate something in&nbsp;time?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#plus"/></svg></summary>
             <p>Tell us before the due date and we'll agree a new date or another remediation plan. Your refund guarantee and insurance are only affected if a critical issue is left open past its due date without telling&nbsp;us.</p>
           </details>
           <details>
-            <summary>Which currencies do you work&nbsp;in?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#plus"/></svg></summary>
+            <summary>Which currencies do you work&nbsp;in?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#plus"/></svg></summary>
             <p><span class="r-africa">US dollars, pounds sterling and naira. Your prices, insurance limits and reports are set in the currency you&nbsp;choose.</span><span class="r-global">US dollars and pounds sterling. Your prices, insurance limits and reports are set in the currency you&nbsp;choose.</span></p>
           </details>
           <details>
-            <summary>How quickly are claims&nbsp;paid?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#plus"/></svg></summary>
+            <summary>How quickly are claims&nbsp;paid?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#plus"/></svg></summary>
             <p>With insurance, small, clear claims are paid the same day: incident response costs, and confirmed losses up to <span class="money" data-usd="5000" data-ngn="500000" data-fmt="full">$5,000</span>. For larger claims we decide within 15 working days of getting all documents, and pay within 5 working days of approval. People decide every claim, and a person explains any refusal in&nbsp;writing.</p>
           </details>
           <details>
-            <summary>What is the security&nbsp;giveback?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#plus"/></svg></summary>
+            <summary>What is the security&nbsp;giveback?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#plus"/></svg></summary>
             <p>If you have insurance and the part of your price that pays for it isn't used for claims during the year, we give 10% of it back as extra pentests, fixes or a discount at renewal. We earn more when you stay safe, so we have no reason to refuse a fair&nbsp;claim.</p>
           </details>
           <details>
-            <summary>Does Ogbon help with&nbsp;compliance?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#plus"/></svg></summary>
+            <summary>Does Ogbon help with&nbsp;compliance?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#plus"/></svg></summary>
             <p><span class="r-africa">Yes. Ogbon includes audit evidence mapped to SOC 2, ISO 27001, PCI DSS, GDPR and UK GDPR, the Nigeria Data Protection Act and the CBN risk-based cybersecurity&nbsp;framework.</span><span class="r-global">Yes. Ogbon includes audit evidence mapped to SOC 2, ISO 27001, PCI DSS, GDPR and UK&nbsp;GDPR.</span></p>
           </details>
           <details>
-            <summary>Can we&nbsp;cancel?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-1#plus"/></svg></summary>
+            <summary>Can we&nbsp;cancel?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261208-2#plus"/></svg></summary>
             <p>Yes, at the end of any billing period. We don't refund cover you haven't&nbsp;used.</p>
           </details>
         </div>
@@ -603,7 +583,7 @@
     </section>
 
     <div class="frame">
-      <section class="cta" data-dots aria-labelledby="cta-title">
+      <section class="cta" data-scan aria-labelledby="cta-title">
         <div class="wrap">
           <h2 class="dv-h2" id="cta-title"><span>See what an attacker can see about your&nbsp;company</span> Start with a free security&nbsp;report</h2>
           <p>Enter your company domain and we'll show what an attacker can see from the outside, your biggest risks, and what they could cost&nbsp;you.</p>
@@ -682,6 +662,6 @@
     </div>
   </footer>
 
-  <script src="/script.js?v=20261208-1" defer></script>
+  <script src="/script.js?v=20261208-2" defer></script>
 </body>
 </html>

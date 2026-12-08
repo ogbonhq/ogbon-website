@@ -11,8 +11,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
 import pixel  # noqa: E402
-CSS_V = "20261208-1"
-JS_V = "20261208-1"
+CSS_V = "20261208-2"
+JS_V = "20261208-2"
 OG_V = "16"
 SITE = "https://ogbon.com"
 TAGLINE = "Cybersecurity with insurance built in."
@@ -231,8 +231,8 @@ KICKERS = {
 
 
 def page(slug, title, desc, body, robots="index, follow", ld=""):
-    # Every page hero sits over the blue dot matrix, like the home hero.
-    body = body.replace('<section class="page-hero', '<section data-dots class="page-hero', 1)
+    # Every page hero sits over the pixel scan pattern, like the home hero.
+    body = body.replace('<section class="page-hero', '<section data-scan class="page-hero', 1)
     if slug in KICKERS:
         body = body.replace('<h1 id="page-title">', f'<p class="kicker">{KICKERS[slug]}</p>\n          <h1 id="page-title">', 1)
     url = SITE + ("/" if slug == "index.html" else "/" + slug.removesuffix(".html"))
@@ -308,7 +308,7 @@ def cta(dim="See what an attacker can see about your company", head="Start with 
         text="Enter your company domain and we'll show what an attacker can see from the outside, your biggest risks, and what they could cost you."):
     return f"""
     <div class="frame">
-      <section class="cta" data-dots aria-labelledby="cta-title">
+      <section class="cta" data-scan aria-labelledby="cta-title">
         <div class="wrap">
           <h2 class="dv-h2" id="cta-title"><span>{dim}</span> {head}</h2>
           <p>{text}</p>
@@ -326,7 +326,7 @@ def cta_demo(dim, text, email, head="Book a 30-minute demo", label="Get a demo",
     second = '<a class="btn btn-ghost-light" href="/report">Get free security report</a>' if report else ""
     return f"""
     <div class="frame">
-      <section class="cta" data-dots aria-labelledby="cta-title">
+      <section class="cta" data-scan aria-labelledby="cta-title">
         <div class="wrap">
           <h2 class="dv-h2" id="cta-title"><span>{dim}</span> {head}</h2>
           <p>{text}</p>
@@ -496,181 +496,116 @@ def dv_head(id_, dim, bright, text="", extra=""):
         </div>"""
 
 
-def triage_svg():
-    """Findings flowing from where they were found, through triage, to what happened to them (example data)."""
-    k, top, x_src, x_mid, x_out, bar = 0.135, 46, 196, 495, 790, 6
-    src = [("Attack surface", 940, 260), ("AI pentests", 610, 230), ("Active offense", 320, 90), ("Your scanners", 270, 40)]
-    mid = [("To remediate", 620), ("Dismissed", 1520)]
-    out = [("Pull request merged", 533, 0, "#4CD38A"), ("In review", 87, 0, "#4489FF"), ("Not exploitable", 880, 1, "#6B6B6B"), ("Duplicate", 640, 1, "#6B6B6B")]
-    span = 2140 * k
-
-    def stack(sizes, height):
-        gap = (height - sum(sizes)) / (len(sizes) - 1)
-        ys, y = [], top
-        for sz in sizes:
-            ys.append(y)
-            y += sz + gap
-        return ys
-
-    H = span + 42
-    sy = stack([n * k for _, n, _ in src], H)
-    my = stack([n * k for _, n in mid], H)
-    oy = stack([n * k for _, n, _, _ in out], H)
-
-    def band(x1, a0, a1, x2, b0, b1, fill):
-        xm = (x1 + x2) / 2
-        return (f'<path d="M{x1} {a0:.1f}C{xm} {a0:.1f} {xm} {b0:.1f} {x2} {b0:.1f}L{x2} {b1:.1f}'
-                f'C{xm} {b1:.1f} {xm} {a1:.1f} {x1} {a1:.1f}Z" fill="{fill}"/>')
-
-    paths, fix_y, dis_y = [], my[0], my[1]
-    for (name, n, fix), y in zip(src, sy):
-        f, d = fix * k, (n - fix) * k
-        paths.append(band(x_src + bar, y, y + f, x_mid, fix_y, fix_y + f, "rgba(68,137,255,0.32)"))
-        paths.append(band(x_src + bar, y + f, y + f + d, x_mid, dis_y, dis_y + d, "rgba(255,255,255,0.07)"))
-        fix_y += f
-        dis_y += d
-    m_off = [my[0], my[1]]
-    for (name, n, parent, colour), y in zip(out, oy):
-        h = n * k
-        fill = "rgba(76,211,138,0.3)" if colour == "#4CD38A" else ("rgba(68,137,255,0.3)" if parent == 0 else "rgba(255,255,255,0.06)")
-        paths.append(band(x_mid + bar, m_off[parent], m_off[parent] + h, x_out, y, y + h, fill))
-        m_off[parent] += h
-
-    nodes, labels = [], []
-    for (name, n, _), y in zip(src, sy):
-        nodes.append(f'<rect x="{x_src}" y="{y:.1f}" width="{bar}" height="{n * k:.1f}" fill="#F0B54A"/>')
-        labels.append(f'<text x="{x_src - 12}" y="{y + n * k / 2 + 4:.1f}" text-anchor="end">{name} <tspan class="n">{n:,}</tspan></text>')
-    for (name, n), y, colour in zip(mid, my, ("#4489FF", "#6B6B6B")):
-        nodes.append(f'<rect x="{x_mid}" y="{y:.1f}" width="{bar}" height="{n * k:.1f}" fill="{colour}"/>')
-        labels.append(f'<text x="{x_mid + bar + 10}" y="{y + 14:.1f}">{name} <tspan class="n">{n:,}</tspan></text>')
-    for (name, n, _, colour), y in zip(out, oy):
-        nodes.append(f'<rect x="{x_out}" y="{y:.1f}" width="{bar}" height="{n * k:.1f}" fill="{colour}"/>')
-        labels.append(f'<text x="{x_out + bar + 12}" y="{y + n * k / 2 + 4:.1f}">{name} <tspan class="n">{n:,}</tspan></text>')
-    heads = (f'<text class="h" x="{x_src - 12}" y="16" text-anchor="end">Found by</text>'
-             f'<text class="h" x="{x_mid + bar + 10}" y="16">Triage</text>'
-             f'<text class="h" x="{x_out + bar + 12}" y="16">Outcome</text>')
-    return (f'<svg class="dv-sankey-svg" viewBox="0 0 1000 {H + top:.0f}" role="img" aria-label="Example: 2,140 findings, 71% dismissed as noise, 86% of the rest remediated">'
-            + heads + "".join(paths) + "".join(nodes) + "".join(labels) + "</svg>")
+def pixels(groups, cols, size, gap, cls, label):
+    """A grid of square pixels, filled in order: groups = [(count, class)]. Each square gets --d for a staggered reveal."""
+    rects, i = [], 0
+    for n, c in groups:
+        for _ in range(n):
+            x, y = (i % cols) * (size + gap), (i // cols) * (size + gap)
+            rects.append(f'<rect class="{c}" x="{x}" y="{y}" width="{size}" height="{size}" style="--d:{i}"/>')
+            i += 1
+    rows = (i + cols - 1) // cols
+    w, h = cols * (size + gap) - gap, rows * (size + gap) - gap
+    return (f'<svg class="{cls}" viewBox="0 0 {w} {h}" width="{w}" height="{h}" shape-rendering="crispEdges" role="img" aria-label="{label}">'
+            + "".join(rects) + "</svg>")
 
 
-TRIAGE = f"""        <figure class="dv-panel dv-triage">
-          <div class="dv-stats">
-            <p><b>2,140</b><span>findings checked</span></p>
-            <p><b>71%</b><span>dismissed as noise</span></p>
-            <p><b>86%</b><span>of the rest remediated</span></p>
+# Findings in one engagement, one square for every 20: remediated, in review, dismissed (example data).
+LEDGER = f"""        <figure class="og-ledger" data-reveal>
+          <div class="og-ledger-main">
+            <p class="og-k">Findings in the last 90 days</p>
+            <p class="og-big">2,140</p>
+            {pixels([(27, "ok"), (4, "blue"), (76, "")], 27, 10, 4, "og-waffle", "Example: 2,140 findings, 533 remediated, 87 in review, 1,520 dismissed")}
+            <ul class="og-legend">
+              <li><i class="ok"></i><b>533</b>remediated and&nbsp;retested</li>
+              <li><i class="blue"></i><b>87</b>in review with your&nbsp;team</li>
+              <li><i></i><b>1,520</b>dismissed: not exploitable or&nbsp;duplicates</li>
+            </ul>
           </div>
-          <div class="dv-sankey">
-            <div class="dv-sankey-in">
-              {triage_svg()}
-              <p class="dv-trace" aria-hidden="true"><i></i>Checking whether an attacker can reach this&nbsp;endpoint</p>
-            </div>
+          <div class="og-ledger-money">
+            <p class="og-k">Money at risk</p>
+            <p class="og-money"><span>Before</span><b>{money(2_400_000)}</b></p>
+            <p class="og-money ok"><span>After remediation</span><b>{money(310_000)}</b></p>
+            <p class="og-note">Each finding is priced by the money or data an attacker could take with&nbsp;it.</p>
           </div>
         </figure>
-        <p class="dv-caption">Example data. Counts are illustrative.</p>"""
+        <p class="dv-caption">Example data. Each square is 20&nbsp;findings.</p>"""
 
-THREE = f"""        <div class="dv-three">
-          <article class="dv-card">
-            <div class="dv-card-art dv-art-a" aria-hidden="true">
-              <div class="dv-mini">
-                <p class="dv-mini-top"><b>Attack surface</b><span>214 assets</span></p>
-                <ul class="dv-mini-list">
-                  <li><span class="sw-tag info">New</span><span><b>staging-api.yourcompany.com</b><small>Found 2 hours ago</small></span></li>
-                  <li><span class="sw-tag crit">Critical</span><span><b>Postgres port 5432 open</b><small>18.133.92.7</small></span></li>
-                  <li><span class="sw-tag med">High</span><span><b>AWS key in a public repository</b><small>github.com/yourcompany</small></span></li>
-                </ul>
-              </div>
+THREE = f"""        <div class="og-three">
+          <a class="og-tile" href="/attack-surface">
+            {art("forgotten")}
+            <div class="og-tile-text">
+              <p class="og-k">Find</p>
+              <h3>Every exposure, ranked by the money at&nbsp;risk</h3>
+              <p>Ogbon maps your web and mobile apps, APIs, cloud and internal systems every day, and ranks each exposure by the money and data it puts at&nbsp;risk.</p>
+              <span class="link">Attack surface management {icon("arrow")}</span>
             </div>
-            <h3>Find every exposure, ranked by the money at&nbsp;risk</h3>
-            <p>Ogbon maps your web and mobile apps, APIs, cloud and internal systems every day, and ranks each exposure by the money and data it puts at&nbsp;risk.</p>
-            <a class="link" href="/attack-surface">Attack surface management {icon("arrow")}</a>
-          </article>
-          <article class="dv-card">
-            <div class="dv-card-art dv-art-b" aria-hidden="true">
-              <div class="dv-mini">
-                <p class="dv-mini-top"><b>AI pentest</b><span>app.yourcompany.com</span></p>
-                <ul class="dv-mini-steps">
-                  <li><span>Validate</span>Exploit reproduced by our security team</li>
-                  <li><span>Rank</span>Critical: 48,210 customer orders readable</li>
-                  <li><span>Assign</span>Remediation sent to ogbon-1</li>
-                </ul>
-              </div>
+          </a>
+          <a class="og-tile" href="/pentesting">
+            {art("logic")}
+            <div class="og-tile-text">
+              <p class="og-k">Prove</p>
+              <h3>What an attacker can exploit, with no false&nbsp;alarms</h3>
+              <p>AI agents pentest your apps and APIs the way an attacker would. Our security team proves every finding before it reaches&nbsp;you.</p>
+              <span class="link">AI pentesting {icon("arrow")}</span>
             </div>
-            <h3>Prove what an attacker can exploit, with no false&nbsp;alarms</h3>
-            <p>AI agents pentest your apps and APIs the way an attacker would. Our security team proves every finding before it reaches&nbsp;you.</p>
-            <a class="link" href="/pentesting">AI pentesting {icon("arrow")}</a>
-          </article>
-          <article class="dv-card">
-            <div class="dv-card-art dv-art-c" aria-hidden="true">
-              <div class="dv-mini">
-                <p class="dv-mini-top"><b>Pull request #482</b><span class="ok">Retest passed</span></p>
-                <div class="dv-mini-diff mono">
-                  <p class="del">- res.json(order);</p>
-                  <p class="add">+ if (order.customerId !== req.user.id)</p>
-                  <p class="add">+   return res.status(404).end();</p>
-                </div>
-                <p class="dv-mini-foot"><span>ogbon-1</span>Worked for 4 min · 12 tests passed</p>
-              </div>
+          </a>
+          <a class="og-tile" href="/ogbon-1">
+            {art("fixlist")}
+            <div class="og-tile-text">
+              <p class="og-k">Remediate</p>
+              <h3>The root cause, written by&nbsp;ogbon-1</h3>
+              <p>ogbon-1 writes each remediation as a pull request or a configuration change. Your team reviews it, and we retest once it&nbsp;ships.</p>
+              <span class="link">ogbon-1 {icon("arrow")}</span>
             </div>
-            <h3>Remediate the root cause with&nbsp;ogbon-1</h3>
-            <p>ogbon-1 writes each remediation as a pull request or a configuration change. Your team reviews it, and we retest once it&nbsp;ships.</p>
-            <a class="link" href="/ogbon-1">ogbon-1 {icon("arrow")}</a>
-          </article>
+          </a>
         </div>"""
 
-DV_STEPS = [
+OG_STEPS = [
     ("Map", "ogbon-1 maps every host, port and service on the domains you&nbsp;approve."),
     ("Test", "Each endpoint is tested live. Only what can be reproduced is&nbsp;kept."),
     ("Prove", "Our security team validates each finding with a proof of&nbsp;concept."),
     ("Chain", "Single findings are linked into the path an attacker would&nbsp;take."),
-    ("Remediate", "You get a report, and ogbon-1 opens a pull request for each&nbsp;finding."),
+    ("Remediate", "ogbon-1 opens a pull request for each finding, and we retest it once it&nbsp;ships."),
 ]
-dv_steps_html = "\n".join(f'          <li><b>{h}</b><p>{p}</p></li>' for h, p in DV_STEPS)
+og_steps_html = "\n".join(f'            <li><span class="og-num">{i:02d}</span><div><b>{h}</b><p>{t}</p></div></li>' for i, (h, t) in enumerate(OG_STEPS, 1))
+CHAIN = [
+    ("staging-api.yourcompany.com is public", "Found while mapping"),
+    ("An old app version accepts any session token", "Reproduced twice"),
+    ("Transfers trust the limit sent by the app", "Proved by our team"),
+    ("Second approval skipped on large transfers", "Linked into one path"),
+]
+chain_html = "\n".join(f'                <li style="--d:{i}"><i></i><div><b>{a}</b><small>{b}</small></div></li>' for i, (a, b) in enumerate(CHAIN))
 
-ENGAGE = f"""        <figure class="dv-panel dv-engage" data-engage>
-          <div class="dv-log mono" aria-hidden="true">
-            <p><span class="k">map</span><span>yourcompany.com</span><span class="r">38 hosts, 212 endpoints</span></p>
-            <p><span class="k">test</span><span>GET /v1/accounts/:id</span><span class="r bad">returns any account</span></p>
-            <p><span class="k">test</span><span>POST /v1/transfers</span><span class="r bad">trusts the app's limit</span></p>
-            <p><span class="k">prove</span><span>transfer replayed twice</span><span class="r">confirmed by our team</span></p>
-            <p><span class="k">chain</span><span>4 findings, 1 path</span><span class="r">{money(210_000, True)} at risk</span></p>
-            <p><span class="k">fix</span><span>pull request #519</span><span class="r ok">retest passed</span></p>
-          </div>
-          <div class="dv-side">
-            <div class="dv-cover">
-              <p><span>Endpoint coverage</span><b data-cover>100% tested</b></p>
-              <div class="dv-cover-bar"><i data-cover-bar></i></div>
-              <small>212 endpoints · 4 with findings</small>
+CASE = f"""        <div class="og-run">
+          <ol class="og-steps">
+{og_steps_html}
+          </ol>
+          <figure class="og-case" data-reveal>
+            <div class="og-case-top"><b>yourcompany.com</b><span>Example engagement</span></div>
+            <div class="og-case-body">
+              <p class="og-case-label"><span>Endpoints tested</span><b>212 of 212</b></p>
+              {pixels([(37, ""), (1, "warn"), (50, ""), (1, "warn"), (52, ""), (1, "warn"), (48, ""), (1, "warn"), (21, "")], 27, 8, 3, "og-endpoints", "Example: 212 endpoints tested, 4 with findings")}
+              <p class="og-case-label og-case-label-path"><span>Attack path</span><b>4 findings</b></p>
+              <ol class="og-path">
+{chain_html}
+                <li class="end" style="--d:4"><i></i><div><b>{money(210_000, True)} could leave customer wallets</b><small>Money at risk</small></div></li>
+              </ol>
             </div>
-            <p class="dv-side-head">Attack chain</p>
-            <ol class="dv-chain">
-              <li><i></i><span>staging-api.yourcompany.com is public</span></li>
-              <li><i></i><span>An old app version accepts any session token</span></li>
-              <li><i></i><span>Transfers trust the limit sent by the app</span></li>
-              <li><i></i><span>Second approval skipped on large transfers</span></li>
-              <li class="end"><i></i><span>{money(210_000, True)} could leave customer wallets</span></li>
-            </ol>
-          </div>
-        </figure>
+            <div class="og-case-foot"><span>Pull request #519 by ogbon-1</span><span class="ok">Retest passed</span></div>
+          </figure>
+        </div>
         <p class="dv-caption">Example engagement. Testing starts only on the scope you&nbsp;approve.</p>"""
 
-THREATS = """        <figure class="dv-panel dv-threats">
-          <div class="dv-th-top">
-            <b>Threats</b>
-            <p class="dv-th-tabs"><span class="on">Active 3</span><span>Remediated 31</span><span>Not affected 112</span></p>
-          </div>
-          <div class="dv-th-scroll">
-            <table>
-              <thead><tr><th>Threat</th><th>Status</th><th>Findings</th><th>Added</th></tr></thead>
-              <tbody>
-                <tr><td><b>Remote code execution in an open-source web server</b><small>Affects servers that take untrusted web traffic</small></td><td><span class="dv-pill test"><i></i>Testing</span></td><td>2</td><td>Today</td></tr>
-                <tr><td><b>Login bypass in a widely used API gateway</b><small>Affects gateways with the admin route exposed</small></td><td><span class="dv-pill bad">Affected</span></td><td>1</td><td>Yesterday</td></tr>
-                <tr><td><b>SQL injection in a reporting dashboard</b><small>Affects installs where any user can call the API</small></td><td><span class="dv-pill">Not affected</span></td><td>0</td><td>3 days ago</td></tr>
-                <tr><td><b>Token leak in a mobile payments SDK</b><small>Affects apps on versions before 4.2</small></td><td><span class="dv-pill ok">Remediated</span></td><td>3</td><td>5 days ago</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </figure>
-        <p class="dv-caption">Example data.</p>"""
+FEED = [
+    ("Today", "Remote code execution in an <span class=\"nb\">open-source</span> web server", "Affects servers that take untrusted web traffic", "test", "Testing your systems"),
+    ("Yesterday", "Login bypass in a widely used API gateway", "Affects gateways with the admin route exposed", "bad", "1 system affected, pull request opened"),
+    ("3 days ago", "SQL injection in a reporting dashboard", "Affects installs where any user can call the API", "", "Not affected"),
+    ("5 days ago", "Token leak in a mobile payments SDK", "Affects apps on versions before 4.2", "ok", "Remediated, 3 fixes merged"),
+]
+THREATS = "        <ol class=\"og-feed\">\n" + "\n".join(
+    f'          <li><time>{d}</time><div class="og-feed-card"><div><b>{t}</b><small>{a}</small></div><span class="og-res {c}"><i></i>{r}</span></div></li>'
+    for d, t, a, c, r in FEED) + "\n        </ol>\n        <p class=\"dv-caption\">Example data.</p>"
 
 # Brand marks from Simple Icons (CC0), one path each, drawn in currentColor. The trademarks belong to their owners.
 TOOLS = [("GitHub", "github"), ("GitLab", "gitlab"), ("Bitbucket", "bitbucket"), ("AWS", "aws"), ("Google Cloud", "google-cloud"),
@@ -696,9 +631,10 @@ GOVERNANCE = [
     "Disconnect at any time",
     "Audit evidence for SOC 2, ISO 27001, PCI DSS and " + region("GDPR, the NDPA and the CBN framework", "GDPR and UK&nbsp;GDPR"),
 ]
-gov_html = "\n".join(f"          <li>{g}</li>" for g in GOVERNANCE)
+GOV_ICONS = ["lock", "code", "monitor", "chat", "check", "file", "plug", "shield"]
+gov_html = "\n".join(f'          <li><span class="og-gov-icon">{icon(i)}</span><p>{g}</p></li>' for g, i in zip(GOVERNANCE, GOV_ICONS))
 
-home = f"""    <section class="hero" data-dots aria-labelledby="hero-title">
+home = f"""    <section class="hero" data-scan aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-main">
           <h1 id="hero-title">Cybersecurity with insurance built&nbsp;in</h1>
@@ -713,14 +649,12 @@ home = f"""    <section class="hero" data-dots aria-labelledby="hero-title">
       </div>
     </section>
 
-    <section class="dv-promo-wrap" id="who-we-help" aria-label="Free security report">
-      <div class="wrap">
-        <a class="dv-promo" href="/report">
-          <span class="dv-promo-art" aria-hidden="true">{LOGO}</span>
-          <span class="dv-promo-text"><small>Free security report</small><b>See what attackers can see about your company</b><span>Your exposed systems, your biggest risks and what they could cost you, at no&nbsp;cost.</span></span>
-          <span class="dv-promo-go">Get started {icon("arrow")}</span>
-        </a>
-        <p class="dv-who">Built for companies that hold money or data in {region("the US, the UK and across&nbsp;Africa", "the US and the&nbsp;UK")}: banks and fintech, payments and lending, insurance, government, healthcare, telecoms and&nbsp;energy.</p>
+    <section class="og-built" id="who-we-help" aria-labelledby="built-title">
+      <div class="wrap og-built-row">
+        <p class="og-built-label" id="built-title">Built for companies that hold money or data in {region("the US, the UK and across&nbsp;Africa", "the US and the&nbsp;UK")}</p>
+        <ul class="og-built-list">
+          <li>Banks and fintech</li><li>Payments and lending</li><li>Insurance</li><li>Government</li><li>Healthcare</li><li>Telecoms</li><li>Energy</li>
+        </ul>
       </div>
     </section>
 
@@ -728,7 +662,7 @@ home = f"""    <section class="hero" data-dots aria-labelledby="hero-title">
       <div class="wrap">
 {dv_head("triage-title", "Most security tools hand you a list of alerts", "Ogbon proves which ones matter, and fixes&nbsp;them",
          "We test your products and networks the way an attacker would, dismiss what can't be exploited, and open a pull request for each finding worth&nbsp;remediating.")}
-{TRIAGE}
+{LEDGER}
       </div>
     </section>
 
@@ -743,10 +677,7 @@ home = f"""    <section class="hero" data-dots aria-labelledby="hero-title">
       <div class="wrap">
 {dv_head("live-title", "A yearly pentest is out of date after your next release", "Ogbon tests your live systems every&nbsp;day",
          "AI pentesting points ogbon-1 at the domains and networks you approve. It maps your attack surface, tests every endpoint, chains what it finds, and our security team proves each finding before it reaches&nbsp;you.")}
-        <ol class="dv-steps">
-{dv_steps_html}
-        </ol>
-{ENGAGE}
+{CASE}
       </div>
     </section>
 
@@ -760,17 +691,29 @@ home = f"""    <section class="hero" data-dots aria-labelledby="hero-title">
     </section>
 
     <section class="dv-section" id="insurance" aria-labelledby="insurance-title">
-      <div class="wrap dv-stat">
-        <p class="dv-stat-num" aria-hidden="true">12<span>months</span></p>
-        <div class="dv-stat-text">
-          <h2 id="insurance-title"><span class="sr-only">12 months </span>of platform fees back if an attacker gets&nbsp;through</h2>
-          <p>Add insurance and we also pay for the loss, up to your limit: stolen money, ransomware recovery, data breach costs and income lost while you're&nbsp;down.</p>
-          <div class="dv-stat-links">
-            <a class="link" href="/cover">How the refund and insurance work {icon("arrow")}</a>
-            <a class="link" data-email="Sales: insurance quote" href="#contact">Get a quote {icon("arrow")}</a>
-          </div>
-          {BACKED.format(cls="")}
+      <div class="wrap">
+{dv_head("insurance-title", "If an attacker still gets through", "we refund your fees or pay for the&nbsp;loss")}
+        <div class="og-protect">
+          <article class="og-protect-card">
+            {art("cover", "sm")}
+            <div class="og-protect-text">
+              <p class="og-k">Refund guarantee · included</p>
+              <h3>12 months of platform fees&nbsp;back</h3>
+              <p>If an attacker gets through while you're on Ogbon, we refund the platform fees you paid in the 12 months before the&nbsp;attack.</p>
+              <a class="link" href="/cover">How the refund works {icon("arrow")}</a>
+            </div>
+          </article>
+          <article class="og-protect-card">
+            {art("response", "sm")}
+            <div class="og-protect-text">
+              <p class="og-k">Insurance · add-on</p>
+              <h3>We pay for the loss, up to your&nbsp;limit</h3>
+              <p>Stolen money, ransomware recovery, data breach costs and income lost while you're down. Priced by quote from your size, industry and security&nbsp;score.</p>
+              <a class="link" data-email="Sales: insurance quote" href="#contact">Get an insurance quote {icon("arrow")}</a>
+            </div>
+          </article>
         </div>
+        {BACKED.format(cls="")}
       </div>
     </section>
 
@@ -797,11 +740,8 @@ home = f"""    <section class="hero" data-dots aria-labelledby="hero-title">
 
     <section class="dv-section" aria-labelledby="gov-title">
       <div class="wrap">
-        <div class="dv-gov-head">
-          <h2 class="dv-h2" id="gov-title">Security and governance</h2>
-          {region(f'<a class="link" href="/cbn">See the CBN framework map {icon("arrow")}</a>', f'<a class="link" href="/privacy">Read our privacy policy {icon("arrow")}</a>')}
-        </div>
-        <ul class="dv-gov">
+{dv_head("gov-title", "Security and governance", "How we treat your systems and&nbsp;data", extra=chr(10) + "          " + region(f'<a class="link" href="/cbn">See the CBN framework map {icon("arrow")}</a>', f'<a class="link" href="/privacy">Read our privacy policy {icon("arrow")}</a>'))}
+        <ul class="og-gov">
 {gov_html}
         </ul>
       </div>
