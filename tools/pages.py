@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
 import pixel  # noqa: E402
-CSS_V = "20261208-8"
+CSS_V = "20261208-9"
 JS_V = "20261208-6"
 OG_V = "16"
 SITE = "https://ogbon.com"
@@ -84,7 +84,6 @@ MENUS = {
     "Why Ogbon": {
         "groups": [(None, [
             ("/how-it-works", "How it works", "From your first scan to a verified remediation"),
-            ("/#who-we-help", "Who we help", "Companies that hold money or data"),
             ("/cover#claims", "Claims", "Small, clear claims paid the same day"),
         ])],
     },
@@ -646,15 +645,6 @@ home = f"""    <section class="hero" data-scan aria-labelledby="hero-title">
           {BACKED.format(cls="")}
         </div>
 {HERO_VISUAL}
-      </div>
-    </section>
-
-    <section class="og-built" id="who-we-help" aria-labelledby="built-title">
-      <div class="wrap og-built-row">
-        <p class="og-built-label" id="built-title">Built for companies that hold money or&nbsp;data{region(" across&nbsp;Africa", "")}</p>
-        <ul class="og-built-list">
-          <li>Banks and fintech</li><li>Payments and lending</li><li>Insurance</li><li>Government</li><li>Healthcare</li><li>Telecoms</li><li>Energy</li>
-        </ul>
       </div>
     </section>
 
