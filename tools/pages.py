@@ -11,8 +11,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
 import pixel  # noqa: E402
-CSS_V = "20261208-2"
-JS_V = "20261208-2"
+CSS_V = "20261208-3"
+JS_V = "20261208-3"
 OG_V = "16"
 SITE = "https://ogbon.com"
 TAGLINE = "Cybersecurity with insurance built in."
