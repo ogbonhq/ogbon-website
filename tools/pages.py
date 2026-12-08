@@ -2230,7 +2230,7 @@ cbn = f"""    <div class="frame">
 {cta_demo("See your findings against each [[CBN&nbsp;clause]]", "We'll map your attack surface and show what we find, clause by&nbsp;clause.", "Book a demo: CBN framework")}
 """
 PAGES = [
-    ("index.html", "Ogbon | Modern Cybersecurity Platform",
+    ("index.html", "Modern Cybersecurity Platform | Ogbon",
      "Continuous security testing for fintechs and banks, with a breach warranty up to $10M. Ogbon finds what's exploitable 24/7 and ships the fix.",
      home, "index, follow", home_ld),
     ("report.html", "Free cybersecurity report for your company · Ogbon",
