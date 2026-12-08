@@ -651,7 +651,7 @@ home = f"""    <section class="hero" data-scan aria-labelledby="hero-title">
 
     <section class="og-built" id="who-we-help" aria-labelledby="built-title">
       <div class="wrap og-built-row">
-        <p class="og-built-label" id="built-title">Built for companies that hold money or data in {region("the US, the UK and across&nbsp;Africa", "the US and the&nbsp;UK")}</p>
+        <p class="og-built-label" id="built-title">Built for companies that hold money or&nbsp;data{region(" across&nbsp;Africa", "")}</p>
         <ul class="og-built-list">
           <li>Banks and fintech</li><li>Payments and lending</li><li>Insurance</li><li>Government</li><li>Healthcare</li><li>Telecoms</li><li>Energy</li>
         </ul>
