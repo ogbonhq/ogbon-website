@@ -11,8 +11,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
 import pixel  # noqa: E402
-CSS_V = "20261209-21"
-JS_V = "20261209-5"
+CSS_V = "20261210-5"
+JS_V = "20261210-3"
 OG_V = "19"
 SITE = "https://ogbon.com"
 TAGLINE = "Safety infrastructure in the agentic era."
@@ -59,10 +59,10 @@ def money(usd, full=False, ngn=None):
 
 
 # Links are absolute so the 404 page works at any depth.
-NAV = [("/vulnerability-discovery", "Vulnerability discovery"), ("/agent-protection", "Agent protection")]
+NAV = [("/vulnerability-discovery", "Vulnerability discovery"), ("/agent-protection", "Agent protection"), ("/pricing", "Pricing")]
 FOOTER = [
     ("Products", [("/vulnerability-discovery", "Vulnerability discovery"), ("/agent-protection", "Agent protection"),
-                  ("/report", "Free security report"), ("/incident", "Under attack?")]),
+                  ("/pricing", "Pricing"), ("/report", "Free security report"), ("/incident", "Under attack?")]),
     ("Company", [("/about", "About"), ("/blog", "Blog"), ("mailto:secure@ogbon.com", "Contact")]),
     ("Legal", [("/privacy", "Privacy"), ("/terms", "Terms")]),
 ]
@@ -127,7 +127,7 @@ def footer():
 # The small mono label above each page's headline.
 KICKERS = {
     "report.html": "Free security report", "report-results.html": "Your security report", "incident.html": "Incident response",
-    "privacy.html": "Legal", "terms.html": "Legal", "about.html": "About us", "404.html": "Error 404", "blog.html": "Resources",
+    "privacy.html": "Legal", "terms.html": "Legal", "about.html": "About us", "pricing.html": "Pricing", "404.html": "Error 404", "blog.html": "Resources",
 }
 
 
@@ -942,6 +942,268 @@ new_agents = product_page({
 })
 
 
+# ---------------------------------------------------------------- Pricing
+# One set of plans covers both products, the way the dashboard gives every account both. Pro is a flat monthly fee
+# that includes one asset and 20,000 user sessions; extra assets and sessions are billed on top. Change prices
+# here: the cards, the calculator, the table, the FAQ and the page description all read from PRICE.
+PRICE = {"pro": 1_000, "asset": 300, "session": 0.03, "pro_sessions": 20_000, "free_sessions": 1_000}
+SIGNUP = "https://my.ogbon.com/signup"
+
+
+def plan_list(items):
+    out = []
+    for x in items:
+        no = x.startswith("-")
+        mark = "<i></i>" if no else icon("check")
+        out.append(f'<li{" class=\"no\"" if no else ""}>{mark}<span>{x.lstrip("- ")}</span></li>')
+    return '<ul class="pr-list">' + "".join(out) + "</ul>"
+
+
+def plan_group(ic, head, items):
+    lead = f"{icon(ic)}" if ic else ""
+    return f'<div class="pr-group"><p class="pr-ghead">{lead}{head}</p>{plan_list(items)}</div>'
+
+
+PLANS = [
+    {"name": "Free", "for": "For trying Ogbon on your own apps and&nbsp;traffic.", "price": money(0, True), "unit": "a month",
+     "note": f"1 asset and {PRICE['free_sessions']:,} user sessions a month. No card&nbsp;needed.",
+     "cta": f'<a class="btn btn-outline pr-cta" href="{SIGNUP}">Start for free</a>',
+     "groups": [("key", "Vulnerability discovery", ["1 asset", "Runs every week, on what's exposed to the internet", "Findings from our AI agents",
+                                                    "- Findings proven by our security team", "- Remediation by <span class=\"nb\">ogbon-1</span>"]),
+                ("shield", "Agent protection", [f"{PRICE['free_sessions']:,} user sessions a month", "AI agent, bot and device detection",
+                                                "Allow, challenge or block on every request", "- Session replay"]),
+                ("chat", "Alerts and support", ["Alerts by email", "Docs and email support"])]},
+    {"name": "Pro", "pro": True, "for": "For teams with apps and APIs in&nbsp;production.", "price": money(PRICE["pro"], True), "unit": "a month",
+     "note": f"1 asset and {PRICE['pro_sessions']:,} user sessions included, then you pay for what you&nbsp;add.",
+     "cta": f'<a class="btn btn-primary pr-cta" href="{SIGNUP}?plan=pro">Start with Pro {icon("arrow")}</a>',
+     "groups": [("key", "Vulnerability discovery", [f"1 asset, then {money(PRICE['asset'], True)} a month for each extra one",
+                                                    "Runs every day, including inside logged-in apps and APIs", "Every finding proven by our security team",
+                                                    "Remediation pull requests by <span class=\"nb\">ogbon-1</span>, retested once they ship", "Runs again on every release"]),
+                ("shield", "Agent protection", [f"{PRICE['pro_sessions']:,} user sessions a month, then ${PRICE['session']:.2f} each",
+                                                "Network, IP and behaviour signals", "Session replay and rules you control"]),
+                ("chat", "Alerts and support", ["Alerts in Slack, Teams, WhatsApp, SMS and email", "A phone call when there's an emergency",
+                                                "Email and Slack support"])]},
+    {"name": "Enterprise", "for": "For banks, large platforms and custom&nbsp;needs.", "price": "Custom", "unit": "",
+     "note": "Volume pricing on your assets and traffic, with a monthly or annual&nbsp;contract.",
+     "cta": '<a class="btn btn-outline pr-cta" data-email="Sales: Enterprise pricing" href="#contact">Contact sales</a>',
+     "groups": [(None, "Everything in Pro, plus", ["Every asset you own", "Volume pricing on user sessions", "<span class=\"nb\">ogbon-1</span> on your own servers",
+                                                   "A named security adviser", "SSO and audit logs", "Custom data retention",
+                                                   "Security questionnaires and vendor onboarding", "Custom SLAs"])]},
+]
+
+
+def plan_card(p):
+    tag = '<span class="pr-tag">Recommended</span>' if p.get("pro") else ""
+    unit = f'<span>{p["unit"]}</span>' if p["unit"] else ""
+    groups = "".join(plan_group(*g) for g in p["groups"])
+    return f"""          <article class="pr-plan{' is-pro' if p.get('pro') else ''}" aria-labelledby="plan-{p['name'].lower()}">
+            {tag}<h3 class="pr-name" id="plan-{p['name'].lower()}">{p['name']}</h3>
+            <p class="pr-for">{p['for']}</p>
+            <p class="pr-price"><b>{p['price']}</b>{unit}</p>
+            <p class="pr-note">{p['note']}</p>
+            {p['cta']}
+            {groups}
+          </article>"""
+
+
+# The calculator's sliders move over fixed stops; the labelled ticks are a few of them.
+CALC_ASSETS = [1, 2, 3, 4, 5, 6, 8, 10, 15, 20]
+CALC_SESSIONS = [100, 1_000, 5_000, 10_000, 20_000, 50_000, 100_000, 250_000, 500_000, 1_000_000]
+
+
+def calc_slider(id_, label, stops, start, ticks, unit, help_):
+    n = len(stops) - 1
+    tick_html = "".join(f'<span style="--t:{i / n:.4f}">{t}</span>' for i, t in ticks)
+    return f"""            <div class="pr-slider">
+              <label for="{id_}"><span>{label}</span><output for="{id_}" id="{id_}-out"></output></label>
+              <input id="{id_}" type="range" min="0" max="{n}" step="1" value="{start}" data-stops="{json.dumps(stops)}" data-unit="{unit}" style="--p:{start / n * 100:.2f}%">
+              <div class="pr-ticks" aria-hidden="true">{tick_html}</div>
+              <p class="pr-help">{help_}</p>
+            </div>"""
+
+
+calc_html = f"""        <div class="pr-calc" data-calc data-base="{PRICE['pro']}" data-asset="{PRICE['asset']}" data-session="{PRICE['session']}" data-incl="{PRICE['pro_sessions']}" data-free="{PRICE['free_sessions']}">
+          <div class="pr-sliders">
+{calc_slider("calc-assets", "Assets for vulnerability discovery", CALC_ASSETS, 0, [(0, "1"), (4, "5"), (7, "10"), (9, "20+")], "asset",
+             "An asset is one web app, mobile app, API or cloud&nbsp;account.")}
+{calc_slider("calc-sessions", "User sessions a month for agent protection", CALC_SESSIONS, 4, [(0, "100"), (1, "1k"), (3, "10k"), (6, "100k"), (9, "1M+")], "session",
+             "We count each user session once, however many requests it makes. It ends after 30 minutes without activity, or after 24&nbsp;hours.")}
+          </div>
+          <div class="pr-result">
+            <dl class="pr-out">
+              <div><dt>Recommended plan</dt><dd data-out="plan">Pro</dd></div>
+              <div><dt>Base plan</dt><dd data-out="base">{money(PRICE['pro'], True)}</dd></div>
+              <div><dt>Extra assets</dt><dd data-out="assets">$0</dd></div>
+              <div><dt>Extra user sessions</dt><dd data-out="sessions">$0</dd></div>
+              <div class="pr-total"><dt>Estimated monthly total</dt><dd data-out="total" aria-live="polite">{money(PRICE['pro'], True)}</dd></div>
+            </dl>
+            <p class="pr-calc-note" data-out="note" hidden></p>
+            <p class="pr-fine">Prices in US dollars for every country, before&nbsp;tax.</p>
+          </div>
+        </div>"""
+
+Y, N = True, False
+COMPARE = [
+    ("Plan", None, [
+        ("Monthly price", money(0, True), money(PRICE["pro"], True), "Custom"),
+        ("Assets included", "1", "1", "Every one you own"),
+        ("Extra assets", "Not available", f"{money(PRICE['asset'], True)} a month each", "Volume pricing"),
+        ("User sessions included", f"{PRICE['free_sessions']:,} a month", f"{PRICE['pro_sessions']:,} a month", "Custom"),
+        ("Extra user sessions", "Hard limit", f"${PRICE['session']:.2f} each", "Volume pricing"),
+    ]),
+    ("Vulnerability discovery", "key", [
+        ("Map of everything exposed to the internet", Y, Y, Y),
+        ("How often it runs", "Every week", "Every day", "Every day"),
+        ("Inside logged-in apps and APIs", N, Y, Y),
+        ("Findings proven by our security team", N, Y, Y),
+        ("Attack paths ranked by the money at risk", N, Y, Y),
+        ("Remediation pull requests by <span class=\"nb\">ogbon-1</span>", N, Y, Y),
+        ("Retest after every fix", N, Y, Y),
+        ("Runs again on every release", N, Y, Y),
+        ("Reports for SOC 2, ISO 27001 and PCI DSS", N, Y, Y),
+        ("<span class=\"nb\">ogbon-1</span> on your own servers", N, N, Y),
+    ]),
+    ("Agent protection", "shield", [
+        ("AI agent, bot and device detection", Y, Y, Y),
+        ("Allow, challenge or block on every request", Y, Y, Y),
+        ("Website, Android, iOS and API", Y, Y, Y),
+        ("Network and IP intelligence", N, Y, Y),
+        ("Behaviour signals", N, Y, Y),
+        ("Session replay", N, Y, Y),
+        ("Rules you control", N, Y, Y),
+        ("History kept", "7 days", "90 days", "Custom"),
+    ]),
+    ("Alerts and support", "chat", [
+        ("Alerts by email", Y, Y, Y),
+        ("Alerts in Slack, Teams, WhatsApp and SMS", N, Y, Y),
+        ("PagerDuty and webhooks", N, Y, Y),
+        ("A phone call when there's an emergency", N, Y, Y),
+        ("Help if you're under attack", Y, Y, Y),
+        ("Support", "Docs and email", "Email and Slack", "A named security adviser"),
+        ("SSO and audit logs", N, N, Y),
+        ("Security questionnaires and vendor onboarding", N, N, Y),
+        ("Custom SLAs", N, N, Y),
+    ]),
+]
+
+
+def compare_cell(v, pro=False):
+    cls = ' class="is-pro"' if pro else ""
+    if v is True:
+        return f'<td{cls}><span class="yes">{icon("check")}<span class="sr-only">Included</span></span></td>'
+    if v is False:
+        return f'<td{cls}><span class="no" aria-label="Not included">&ndash;</span></td>'
+    return f"<td{cls}>{v}</td>"
+
+
+def compare_html():
+    head = "".join(f'<th scope="col"{" class=\"is-pro\"" if p.get("pro") else ""}>{p["name"]}<small>{p["price"]}{" " + p["unit"] if p["unit"] else ""}</small></th>' for p in PLANS)
+    body = ""
+    for group, ic, rows in COMPARE:
+        lead = icon(ic) if ic else ""
+        body += f'<tr class="pr-row-group"><th scope="rowgroup" colspan="4"><span>{lead}{group}</span></th></tr>'
+        for label, *cells in rows:
+            body += f'<tr><th scope="row">{label}</th>' + "".join(compare_cell(c, i == 1) for i, c in enumerate(cells)) + "</tr>"
+    return f"""        <div class="pr-table-wrap">
+          <table class="pr-table">
+            <caption class="sr-only">What each plan includes</caption>
+            <thead><tr><th scope="col"><span class="sr-only">Feature</span></th>{head}</tr></thead>
+            <tbody>{body}</tbody>
+          </table>
+        </div>"""
+
+
+PRICING_FAQ = [
+    ("What counts as a user session?",
+     "A user session is one visitor on one device. We count it once, the first time Ogbon checks it, however many requests it makes after that. "
+     "It ends after 30 minutes without activity, or 24 hours after it started. Page views and your own use of the dashboard don't count."),
+    ("What counts as an asset?",
+     "An asset is one web app, mobile app, API or cloud account that vulnerability discovery covers. For example, your website, your Android app "
+     "and your public API are three assets."),
+    ("What happens when I reach the Free limit?",
+     f"Agent protection checks the first {PRICE['free_sessions']:,} user sessions each month. After that, new sessions go through without a check until the 1st of "
+     "the next month, or until you upgrade to Pro. Your app keeps working, and we never charge the Free plan for going over."),
+    ("How do extra user sessions work on Pro?",
+     f"Pro includes {PRICE['pro_sessions']:,} user sessions a month. Each extra session costs ${PRICE['session']:.2f} and is added to your next invoice. "
+     "We never stop checking your traffic in the middle of the month, and the dashboard shows what you've used so far."),
+    ("Do test keys count toward my usage?",
+     "No. Sessions checked with a test key are free and never count toward your plan."),
+    ("Can I change or cancel my plan at any time?",
+     "Yes. Upgrades start straight away and are prorated. You can change your plan or cancel from Settings in the dashboard, and you keep "
+     "your plan until the end of the month you've paid for."),
+    ("Which currency do you bill in?",
+     "US dollars, in every country. Prices on this page are before tax."),
+    ("How is the Free plan different from the free security report?",
+     'The <a class="link" href="/report">free security report</a> is a one-off look at what an attacker can see about your company from the outside, with no account. '
+     "The Free plan runs vulnerability discovery on one asset every week and adds agent protection for your app."),
+    ("Can I get help if I'm under attack?",
+     'Yes, on every plan, including Free. <a class="link" href="/incident">Contact us</a> even if you\'re not sure it\'s an attack, and a responder '
+     "calls you back within an hour, 24 hours a day."),
+]
+faq_html = "\n".join(f"""          <details>
+            <summary>{q}{icon("plus")}</summary>
+            <p>{a}</p>
+          </details>""" for q, a in PRICING_FAQ)
+
+
+def _plain(s):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s).replace("&nbsp;", " "))).strip()
+
+
+pricing_ld = '\n  <script type="application/ld+json">' + json.dumps({
+    "@context": "https://schema.org", "@type": "FAQPage",
+    "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": _plain(a)}} for q, a in PRICING_FAQ],
+}, ensure_ascii=False) + "</script>"
+
+pricing = f"""    <div class="frame">
+      <section class="page-hero" aria-labelledby="page-title">
+        <div class="wrap">
+          <h1 id="page-title">Start free with both&nbsp;products</h1>
+          <p>No card needed. Then pay per asset for vulnerability <br class="br-wide">discovery, and per user session for agent&nbsp;protection.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="pr-sec" aria-label="Plans">
+      <div class="wrap">
+        <div class="pr-plans">
+{chr(10).join(plan_card(p) for p in PLANS)}
+        </div>
+      </div>
+    </section>
+
+    <section class="px-section" id="estimate" aria-labelledby="calc-title">
+      <div class="wrap">
+        <div class="px-head">
+          <h2 class="dv-h2" id="calc-title"><span>What would Ogbon cost?</span> Estimate your [[monthly&nbsp;bill]]</h2>
+          <p class="dv-sub">Move the sliders to the assets you want in vulnerability discovery <br class="br-wide">and the user sessions you want checked by agent&nbsp;protection.</p>
+        </div>
+{calc_html}
+      </div>
+    </section>
+
+    <section class="px-section" id="compare" aria-labelledby="compare-title">
+      <div class="wrap">
+        <div class="px-head">
+          <h2 class="dv-h2" id="compare-title"><span>Compare plans</span> Everything in [[each&nbsp;plan]]</h2>
+        </div>
+{compare_html()}
+      </div>
+    </section>
+
+    <section class="px-section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="px-head">
+          <h2 class="dv-h2" id="faq-title"><span>Pricing questions</span> What you'll [[pay&nbsp;for]]</h2>
+        </div>
+        <div class="faq">
+{faq_html}
+        </div>
+      </div>
+    </section>
+{NEW_CTA}"""
+
+
 PAGES = [
     ("index.html", "Safety infrastructure in the agentic era | Ogbon",
      "Ogbon gives companies continuous intelligence to protect their business from swarm attacks and the malicious AI agents and devices abusing it.",
@@ -952,6 +1214,9 @@ PAGES = [
     ("agent-protection.html", "AI agent and bot protection without CAPTCHAs · Ogbon",
      "Ogbon detects and blocks AI agents, bots and tampered devices at signup, login, payment and on your API, with no CAPTCHAs for your customers.",
      new_agents, "index, follow", product_ld("agent-protection", "Agent protection", "Bot and AI agent protection", "Ogbon detects and blocks AI agents, bots and tampered devices at signup, login, payment and on your API, with no CAPTCHAs for your customers.")),
+    ("pricing.html", f"Pricing: start free, Pro from ${PRICE['pro']:,} a month · Ogbon",
+     f"Start free with 1 asset and {PRICE['free_sessions']:,} user sessions a month. Pro is ${PRICE['pro']:,} a month for daily vulnerability discovery and agent protection.",
+     pricing, "index, follow", pricing_ld),
     ("report.html", "Free cybersecurity report for your company · Ogbon",
      "Find out what attackers can see about your company from the outside, and what it could cost you. It takes under 10 minutes and nothing gets installed.",
      report, "index, follow", ""),

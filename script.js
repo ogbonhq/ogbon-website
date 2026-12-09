@@ -595,3 +595,50 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "Intersect
     io.observe(el);
   });
 }
+
+// Pricing calculator: two sliders over fixed stops. The estimate uses the Pro prices in the data attributes;
+// usage that fits the Free plan shows Free, and very large usage points to Enterprise.
+document.querySelectorAll("[data-calc]").forEach((calc) => {
+  const d = calc.dataset;
+  const base = +d.base, perAsset = +d.asset, perSession = +d.session, included = +d.incl, freeSessions = +d.free;
+  const usd = (v) => "$" + v.toLocaleString("en-US", { maximumFractionDigits: 0 });
+  const [assetR, sesR] = calc.querySelectorAll('input[type="range"]');
+  const stop = (r) => JSON.parse(r.dataset.stops)[+r.value];
+  const atMax = (r) => +r.value === +r.max;
+  const out = (k) => calc.querySelector(`[data-out="${k}"]`);
+  const label = (r) => {
+    const v = stop(r), plus = atMax(r) ? "+" : "";
+    return r.dataset.unit === "asset"
+      ? `${v}${plus} asset${v === 1 && !plus ? "" : "s"}`
+      : `${v.toLocaleString("en-US")}${plus} user sessions`;
+  };
+  const update = () => {
+    [assetR, sesR].forEach((r) => {
+      r.style.setProperty("--p", `${(r.value / r.max) * 100}%`);
+      r.setAttribute("aria-valuetext", label(r));
+      document.getElementById(`${r.id}-out`).textContent = label(r);
+    });
+    const assets = stop(assetR), sessions = stop(sesR);
+    const free = assets === 1 && sessions <= freeSessions;
+    const extraAssets = Math.max(0, assets - 1), extraSessions = Math.max(0, sessions - included);
+    const total = free ? 0 : base + extraAssets * perAsset + extraSessions * perSession;
+    out("plan").textContent = free ? "Free" : "Pro";
+    out("base").textContent = usd(free ? 0 : base);
+    out("assets").textContent = usd(free ? 0 : extraAssets * perAsset);
+    out("sessions").textContent = usd(free ? 0 : extraSessions * perSession);
+    out("total").textContent = usd(total);
+    const note = out("note");
+    if (free) {
+      note.textContent = "The Free plan covers this. Move to Pro when you want every finding proven by our security team.";
+    } else if (atMax(assetR) || atMax(sesR) || total >= 5000) {
+      note.innerHTML = 'At this size, Enterprise pricing usually works out lower. <a href="#contact" data-sales>Talk to sales</a>.';
+      note.querySelector("[data-sales]").href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Sales: Enterprise pricing")}`;
+    } else {
+      note.textContent = "";
+    }
+    note.hidden = !note.textContent;
+  };
+  assetR.addEventListener("input", update);
+  sesR.addEventListener("input", update);
+  update();
+});

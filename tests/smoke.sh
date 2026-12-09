@@ -33,7 +33,7 @@ WEEK='^cache-control: public, max-age=604800$'
 SECURITY=('^strict-transport-security: max-age=31536000' '^x-content-type-options: nosniff$'
           '^referrer-policy: strict-origin-when-cross-origin$' '^x-frame-options: SAMEORIGIN$')
 
-for p in / /index.html /vulnerability-discovery /agent-protection /report /privacy /terms /blog /blog/forgotten-subdomains /blog/public-storage-buckets /incident /about; do
+for p in / /index.html /vulnerability-discovery /agent-protection /pricing /report /privacy /terms /blog /blog/forgotten-subdomains /blog/public-storage-buckets /incident /about; do
   expect "$p" 200 "${PAGE[@]}" "${SECURITY[@]}"
 done
 for p in /styles.css?v=1 /script.js?v=1 /favicon.ico /favicon.svg /apple-touch-icon.png; do
@@ -49,10 +49,10 @@ fi
 expect /sitemap.xml 200 '^content-type: (text|application)/xml' '^cache-control: no-cache$'
 expect /site.webmanifest 200 '^content-type: application/manifest\+json' '^cache-control: no-cache$'
 
-for p in vulnerability-discovery agent-protection report blog blog/forgotten-subdomains incident about privacy terms; do
+for p in vulnerability-discovery agent-protection pricing report blog blog/forgotten-subdomains incident about privacy terms; do
   expect "/$p.html" 301 "^location: (https://[^/]+)?/$p\$"
 done
-for p in /team.html /team /careers.html /compare.html /compare /research.html /research /cover /cover-terms.html /pricing /cbn /cctv \
+for p in /team.html /team /careers.html /compare.html /compare /research.html /research /cover /cover-terms.html /cbn /cctv \
          /newsroom /newsroom/cctv-for-cyberattacks /blog/six-basics-for-cover; do
   expect "$p" 301 '^location: (https://[^/]+)?/$'
 done
