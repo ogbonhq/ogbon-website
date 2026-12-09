@@ -1,7 +1,7 @@
 {
   "name": "Ogbon",
   "short_name": "Ogbon",
-  "description": "Cyber cover with security built in, for digital businesses.",
+  "description": "Vulnerability discovery and AI agent protection for businesses.",
   "start_url": "/",
   "scope": "/",
   "display": "browser",

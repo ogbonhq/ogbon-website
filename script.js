@@ -510,7 +510,8 @@ if (hv && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 
 // Pixel scan behind the heroes and the calls to action: square pixels, mostly on the right where they stay clear of
 // the text, and a scan that sweeps down (no drawn line), lights each pixel as it passes and leaves a few marked amber, like a
-// finding. Drawn once, without motion, for visitors who prefer less motion; paused while off screen or hidden.
+// finding. data-scan="centre" (the home hero, whose text is centred) mirrors the pixels to both sides instead.
+// Drawn once, without motion, for visitors who prefer less motion; paused while off screen or hidden.
 document.querySelectorAll("[data-scan]").forEach((host) => {
   const canvas = document.createElement("canvas");
   canvas.className = "scan";
@@ -519,6 +520,7 @@ document.querySelectorAll("[data-scan]").forEach((host) => {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const centred = host.dataset.scan === "centre";
   const PITCH = 14, SIZE = 4, PERIOD = 7000;
   let w = 0, h = 0, cells = [], visible = true, raf = 0, last = 0;
   const hash = (x, y) => { const v = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return v - Math.floor(v); };
@@ -552,7 +554,8 @@ document.querySelectorAll("[data-scan]").forEach((host) => {
     for (let gy = 0; gy * PITCH < h; gy++) {
       for (let gx = 0; gx * PITCH < w; gx++) {
         const fx = (gx * PITCH) / w;
-        const side = narrow ? 0.55 : Math.max(0, Math.min(1, (fx - 0.3) / 0.5));
+        const edge = centred ? (Math.abs(fx - 0.5) - 0.05) / 0.25 : (fx - 0.3) / 0.5;
+        const side = narrow ? 0.55 : Math.max(0, Math.min(1, edge));
         const blob = 0.5 + 0.25 * Math.sin(gx * 0.23 + 1.7) * Math.sin(gy * 0.31 + 0.4) + 0.25 * Math.sin((gx + gy) * 0.11);
         if (hash(gx, gy) > 0.04 + 0.5 * side * blob) continue;
         cells.push({ x: gx * PITCH, y: gy * PITCH, base: 0.08 + 0.1 * hash(gy, gx), find: hash(gx + 7, gy + 3) < 0.025 });

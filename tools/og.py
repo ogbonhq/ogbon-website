@@ -6,15 +6,17 @@ import pathlib, re, subprocess, urllib.parse
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 SKIP = {"report-results.html"}  # personal, not indexed; it uses the home image
+# The illustration under the headline: the shield by default, the web app / API / cloud scan where it fits better.
+ART = {"vulnerability-discovery.html": "checks", "report.html": "checks"}
 out = ROOT / "assets" / "og"
 out.mkdir(parents=True, exist_ok=True)
 
-for page in sorted([*ROOT.glob("*.html"), *ROOT.glob("blog/*.html"), *ROOT.glob("newsroom/*.html")]):
+for page in sorted([*ROOT.glob("*.html"), *ROOT.glob("blog/*.html")]):
     if page.name in SKIP:
         continue
     m = re.search(r"<h1[^>]*>(.*?)</h1>", page.read_text(), re.S)
-    h1 = re.sub(r"\s+", " ", m.group(1)).strip() if m else "Cybersecurity with <span>insurance built in</span>"
-    url = (ROOT / "tools/social/social.html").as_uri() + "?a=page-og&h=" + urllib.parse.quote(h1)
+    h1 = re.sub(r"\s+", " ", m.group(1)).strip() if m else "Safety infrastructure in the agentic era"
+    url = (ROOT / "tools/social/social.html").as_uri() + "?a=page-og&h=" + urllib.parse.quote(h1) + (f"&art={ART[page.name]}" if page.name in ART else "")
     rel = page.relative_to(ROOT).with_suffix(".png")
     target = out / rel
     target.parent.mkdir(parents=True, exist_ok=True)

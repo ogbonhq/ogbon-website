@@ -2,59 +2,27 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ogbon.com/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://ogbon.com/vulnerability-discovery</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://ogbon.com/agent-protection</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://ogbon.com/report</loc>
     <lastmod>2026-12-04</lastmod>
   </url>
   <url>
-    <loc>https://ogbon.com/how-it-works</loc>
-    <lastmod>2026-12-04</lastmod>
-  </url>
-  <url>
-    <loc>https://ogbon.com/ogbon-1</loc>
-    <lastmod>2026-12-04</lastmod>
-  </url>
-  <url>
-    <loc>https://ogbon.com/cover-terms</loc>
-    <lastmod>2026-12-04</lastmod>
-  </url>
-  <url>
-    <loc>https://ogbon.com/pentesting</loc>
-    <lastmod>2026-12-04</lastmod>
-  </url>
-  <url>
-    <loc>https://ogbon.com/attack-surface</loc>
-    <lastmod>2026-12-06</lastmod>
-  </url>
-  <url>
-    <loc>https://ogbon.com/active-offense</loc>
-    <lastmod>2026-12-06</lastmod>
-  </url>
-  <url>
-    <loc>https://ogbon.com/cbn</loc>
-    <lastmod>2026-12-04</lastmod>
-  </url>
-  <url>
-    <loc>https://ogbon.com/cctv</loc>
-    <lastmod>2026-11-29</lastmod>
-  </url>
-  <url>
-    <loc>https://ogbon.com/cover</loc>
-    <lastmod>2026-12-04</lastmod>
-  </url>
-  <url>
-    <loc>https://ogbon.com/pricing</loc>
-    <lastmod>2026-12-04</lastmod>
-  </url>
-  <url>
     <loc>https://ogbon.com/incident</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://ogbon.com/about</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://ogbon.com/privacy</loc>
@@ -69,23 +37,11 @@
     <lastmod>2026-11-29</lastmod>
   </url>
   <url>
-    <loc>https://ogbon.com/newsroom</loc>
-    <lastmod>2026-11-29</lastmod>
-  </url>
-  <url>
     <loc>https://ogbon.com/blog/forgotten-subdomains</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://ogbon.com/blog/public-storage-buckets</loc>
-    <lastmod>2026-11-29</lastmod>
-  </url>
-  <url>
-    <loc>https://ogbon.com/blog/six-basics-for-cover</loc>
-    <lastmod>2026-11-29</lastmod>
-  </url>
-  <url>
-    <loc>https://ogbon.com/newsroom/cctv-for-cyberattacks</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
 </urlset>

@@ -33,7 +33,7 @@ WEEK='^cache-control: public, max-age=604800$'
 SECURITY=('^strict-transport-security: max-age=31536000' '^x-content-type-options: nosniff$'
           '^referrer-policy: strict-origin-when-cross-origin$' '^x-frame-options: SAMEORIGIN$')
 
-for p in / /index.html /report /how-it-works /ogbon-1 /privacy /terms /cover /cover-terms /pentesting /attack-surface /active-offense /cbn /cctv /blog /newsroom /blog/forgotten-subdomains /newsroom/cctv-for-cyberattacks /pricing /incident /about; do
+for p in / /index.html /vulnerability-discovery /agent-protection /report /privacy /terms /blog /blog/forgotten-subdomains /blog/public-storage-buckets /incident /about; do
   expect "$p" 200 "${PAGE[@]}" "${SECURITY[@]}"
 done
 for p in /styles.css?v=1 /script.js?v=1 /favicon.ico /favicon.svg /apple-touch-icon.png; do
@@ -49,11 +49,15 @@ fi
 expect /sitemap.xml 200 '^content-type: (text|application)/xml' '^cache-control: no-cache$'
 expect /site.webmanifest 200 '^content-type: application/manifest\+json' '^cache-control: no-cache$'
 
-for p in report how-it-works ogbon-1 cover cover-terms pentesting attack-surface active-offense cbn cctv blog newsroom blog/forgotten-subdomains pricing incident about privacy terms; do
+for p in vulnerability-discovery agent-protection report blog blog/forgotten-subdomains incident about privacy terms; do
   expect "/$p.html" 301 "^location: (https://[^/]+)?/$p\$"
 done
-for p in /team.html /team /careers.html /compare.html /compare /research.html /research; do
+for p in /team.html /team /careers.html /compare.html /compare /research.html /research /cover /cover-terms.html /pricing /cbn /cctv \
+         /newsroom /newsroom/cctv-for-cyberattacks /blog/six-basics-for-cover; do
   expect "$p" 301 '^location: (https://[^/]+)?/$'
+done
+for p in /pentesting /pentesting.html /attack-surface /active-offense /how-it-works /ogbon-1; do
+  expect "$p" 301 '^location: (https://[^/]+)?/vulnerability-discovery$'
 done
 expect /nope 404 '^content-type: text/html' '^cache-control: no-cache$'
 grep -q 'Page not found' <(curl -s $SMOKE_CURL_ARGS "$BASE/nope") || { echo "FAIL /nope: not the 404 page"; fail=1; }
@@ -64,7 +68,7 @@ done
 
 if [ "$REMOTE" = 0 ]; then
   CURL_ARGS=(-H 'Host: www.ogbon.com')
-  expect '/pricing.html?x=1' 301 '^location: https://ogbon\.com/pricing\.html\?x=1$'
+  expect '/about.html?x=1' 301 '^location: https://ogbon\.com/about\.html\?x=1$'
   CURL_ARGS=(-H 'Accept-Encoding: gzip')
   expect /styles.css 200 '^content-encoding: gzip$'
   CURL_ARGS=()
