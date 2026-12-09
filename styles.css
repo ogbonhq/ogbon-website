@@ -1549,7 +1549,7 @@ main:has(> .frame:last-child) + .footer, main:has(> .band:last-child) + .footer 
 .px-sig-head .icon { width: 20px; height: 20px; color: var(--blue); }
 .px-signals ul { display: grid; margin: 18px 0 0; padding: 0; list-style: none; }
 .px-signals li { padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
-.px-section + .fx-tiles { margin-top: clamp(96px, 10vw, 150px); }
+.px-section + .fx-tiles, .section + .fx-tiles { margin-top: clamp(96px, 10vw, 150px); }
 .px-uses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 56px; max-width: 980px; margin: 0 auto; padding: 0; list-style: none; }
 .px-uses li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 14px; }
 .px-uses .icon { width: 20px; height: 20px; margin-top: 2px; color: var(--muted); }

@@ -11,8 +11,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
 import pixel  # noqa: E402
-CSS_V = "20261209-20"
-JS_V = "20261209-4"
+CSS_V = "20261209-21"
+JS_V = "20261209-5"
 OG_V = "19"
 SITE = "https://ogbon.com"
 TAGLINE = "Safety infrastructure in the agentic era."
@@ -211,24 +211,6 @@ def page(slug, title, desc, body, robots="index, follow", ld=""):
 """
 
 
-def cta(dim="See what an [[attacker can see]] about your company", head="Start with a [[free security report]]",
-        text="Enter your company domain and we'll show what an attacker can see from the outside, your biggest risks, and what they could cost you."):
-    return f"""
-    <div class="frame">
-      <section class="cta" data-scan aria-labelledby="cta-title">
-        <div class="wrap">
-          <h2 class="dv-h2" id="cta-title"><span>{dim}</span> {head}</h2>
-          <p>{text}</p>
-          <form class="cta-form" action="/report" method="get">
-            <label class="sr-only" for="cta-domain">Company domain</label>
-            <input id="cta-domain" name="domain" type="text" inputmode="url" autocomplete="url" placeholder="yourcompany.com" required>
-            <button class="btn btn-light" type="submit">Get my report</button>
-          </form>
-        </div>
-      </section>
-    </div>"""
-
-
 def cta_demo(dim, text, email, head="Book a [[30-minute demo]]", label="Get a demo", report=True):
     second = '<a class="btn btn-ghost-light" href="/report">Get free security report</a>' if report else ""
     return f"""
@@ -241,6 +223,27 @@ def cta_demo(dim, text, email, head="Book a [[30-minute demo]]", label="Get a de
         </div>
       </section>
     </div>"""
+
+
+# The closing block on every page: a demo tile and the free report tile.
+NEW_CTA = f"""
+    <section class="fx-tiles fx-tiles-sm" aria-label="Get started">
+      <article class="fx-tile" aria-labelledby="demo-title">
+        <h2 id="demo-title">See Ogbon on your own&nbsp;systems</h2>
+        <p class="fx-text">Book 30 minutes with our security team to walk through both products on your apps and&nbsp;APIs.</p>
+        <a class="btn btn-outline btn-sm" data-email="Sales: demo" href="#contact">Book a demo {icon("arrow")}</a>
+      </article>
+      <article class="fx-tile" aria-labelledby="report-title">
+        <h2 id="report-title">Start with a free security&nbsp;report</h2>
+        <p class="fx-text">Enter your domain and we'll show what an attacker can see from the&nbsp;outside.</p>
+        <form class="fx-form" action="/report" method="get">
+          <label class="sr-only" for="fx-domain">Company domain</label>
+          <input id="fx-domain" name="domain" type="text" inputmode="url" autocomplete="url" placeholder="yourcompany.com" required>
+          <button class="btn btn-primary" type="submit">Get my report</button>
+        </form>
+      </article>
+    </section>
+"""
 
 
 # ---------------------------------------------------------------- Section heads and the example engagement
@@ -536,12 +539,9 @@ about = f"""    <div class="frame">
             </div>
           </li>
         </ol>
-        <div class="facts r-africa">
-          <article class="card"><span class="badge badge-lilac">{icon("chat")}</span><h2 style="margin-top:18px">Contact</h2><p><a class="link" href="mailto:secure@ogbon.com">secure@ogbon.com</a><span class="r-africa"><br><a href="tel:+2347107144122">+234 710 714 4122</a></span><br>14B Grace Anjous Street, Lekki Phase 1, Lekki, Lagos&nbsp;State</p></article>
-        </div>
       </div>
     </section>
-{cta()}
+{NEW_CTA}
 """
 
 
@@ -617,24 +617,6 @@ def fx_rows(rows):
     return "\n".join(f'              <li><div><b>{t}</b><small>{d}</small></div><span class="fx-tag {c}">{tag}</span></li>' for c, tag, t, d in rows)
 
 
-NEW_CTA = f"""
-    <section class="fx-tiles fx-tiles-sm" aria-label="Get started">
-      <article class="fx-tile" aria-labelledby="demo-title">
-        <h2 id="demo-title">See Ogbon on your own&nbsp;systems</h2>
-        <p class="fx-text">Book 30 minutes with our security team to walk through both products on your apps and&nbsp;APIs.</p>
-        <a class="btn btn-outline btn-sm" data-email="Sales: demo" href="#contact">Book a demo {icon("arrow")}</a>
-      </article>
-      <article class="fx-tile" aria-labelledby="report-title">
-        <h2 id="report-title">Start with a free security&nbsp;report</h2>
-        <p class="fx-text">Enter your domain and we'll show what an attacker can see from the&nbsp;outside.</p>
-        <form class="fx-form" action="/report" method="get">
-          <label class="sr-only" for="fx-domain">Company domain</label>
-          <input id="fx-domain" name="domain" type="text" inputmode="url" autocomplete="url" placeholder="yourcompany.com" required>
-          <button class="btn btn-primary" type="submit">Get my report</button>
-        </form>
-      </article>
-    </section>
-"""
 
 home = f"""    <section class="fx-hero" data-scan="centre" aria-labelledby="hero-title">
       <div class="wrap">
@@ -797,7 +779,7 @@ def product_page(p):
           </article>""" for wide, vis, h, t in p["features"])
     uses = "\n".join(f"          <li>{icon(ic)}<div><b>{h}</b><p>{t}</p></div></li>" for ic, h, t in p["uses"])
     return f"""    <div class="px-hero-wrap">
-      <section class="px-hero" aria-labelledby="page-title">
+      <section class="px-hero" data-scan="even" aria-labelledby="page-title">
         <div class="px-hero-text">
           <p class="fx-label">{icon(p["icon"])}{p["name"]}</p>
           <h1 id="page-title">{p["h1"]}</h1>
@@ -1057,7 +1039,7 @@ def article(x, base, back, more):
       </div>
     </article>
 {related}
-{cta()}
+{NEW_CTA}
 """
 
 blog = f"""    <div class="frame">
@@ -1076,7 +1058,7 @@ blog = f"""    <div class="frame">
         </div>
       </div>
     </section>
-{cta()}
+{NEW_CTA}
 """
 
 PAGES += [
