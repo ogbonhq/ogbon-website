@@ -11,6 +11,7 @@ size() {
   case "$1" in
     avatar-mark|avatar-wordmark|square) echo 1080,1080 ;;
     x-header) echo 1500,500 ;;
+    youtube-banner) echo 2560,1440 ;;
     linkedin-banner) echo 1584,396 ;;
     linkedin-cover) echo 1128,191 ;;
     story) echo 1080,1920 ;;
@@ -19,7 +20,7 @@ size() {
   esac
 }
 
-ASSETS="${*:-avatar-mark avatar-wordmark x-header linkedin-banner linkedin-cover square story dashboard-og}"
+ASSETS="${*:-avatar-mark avatar-wordmark x-header youtube-banner linkedin-banner linkedin-cover square story dashboard-og}"
 for a in $ASSETS; do
   "$CHROME" --headless=new --disable-gpu --allow-file-access-from-files --hide-scrollbars --force-device-scale-factor=2 \
     --window-size="$(size "$a")" --virtual-time-budget=8000 \
