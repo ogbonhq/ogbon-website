@@ -962,7 +962,7 @@ new_agents = product_page({
 
 PAGES = [
     ("index.html", "Safety infrastructure in the agentic era | Ogbon",
-     "Ogbon finds the vulnerabilities in your apps and APIs every day, and detects and blocks the malicious AI agents and devices abusing your business.",
+     "Ogbon gives companies continuous intelligence to protect their business from cyberattacks and the malicious AI agents and devices abusing it.",
      home, "index, follow", home_ld),
     ("vulnerability-discovery.html", "Vulnerability discovery for apps and APIs · Ogbon",
      "Ogbon finds the vulnerabilities in your web and mobile apps, APIs and cloud every day. Our security team proves every finding, and ogbon-1 writes the fix.",
