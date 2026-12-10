@@ -241,8 +241,11 @@ const layer = (style, html) => { const d = document.createElement("div"); d.clas
     `<div style="display:flex;flex-direction:column;gap:26px;max-width:640px">${wordmark(120, "#fff")}<h1 style="font-size:60px">Safety infrastructure<br>in the agentic era</h1><p class="sub" style="font-size:25px;text-wrap:balance">Continuous security intelligence to defend against autonomous AI attacks, coordinated threats and malicious&nbsp;devices.</p></div>` + card("width:360px;height:300px;padding:20px;flex:none", COVER)),
 
   // Link preview for my.ogbon.com (Open Graph / Twitter card): copied to ogbon-dashboard/public/og.png.
-  "dashboard-og": () => layer("align-items:center;justify-content:space-between;gap:48px;padding:0 72px",
-    `<div style="display:flex;flex-direction:column;gap:26px;max-width:620px">${wordmark(120, "#fff")}<h1 style="font-size:58px">Get a free scan<br>of <span>your company</span></h1><p class="sub" style="font-size:26px;text-wrap:balance">See what attackers can reach and what it could&nbsp;cost&nbsp;you.</p></div>` + card("width:380px;height:300px;padding:20px;flex:none", COVER)),
+  "dashboard-og": () => {
+    layer("align-items:center;padding:0 0 0 72px",
+      `<div style="display:flex;flex-direction:column;gap:26px;max-width:520px">${wordmark(120, "#fff")}<h1 style="font-size:58px">Start free with<br><span>both products</span></h1><p class="sub" style="font-size:25px;text-wrap:balance">Vulnerability discovery and agent protection in one dashboard. No card&nbsp;needed.</p></div>`);
+    document.body.insertAdjacentHTML("beforeend", scene(690, 118, 0.74));
+  },
 
   // Stories: keep text clear of the top and bottom 250px where the app draws its UI.
   "story": () => {
