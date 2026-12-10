@@ -12,9 +12,12 @@ sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
 import pixel  # noqa: E402
 CSS_V = "20261210-6"
-JS_V = "20261210-4"
+JS_V = "20261211-1"
 OG_V = "19"
 SITE = "https://ogbon.com"
+PROTECT_CDN = "https://cdn.ogbon.com/protect.js"
+# Live Ogbon Agent Protection public key (ogb_pub_live_...) from https://my.ogbon.com/agent/keys.
+PROTECT_PUBLIC_KEY = "ogb_pub_live_pGgV8HYJewAwECUV"
 TAGLINE = "Safety infrastructure in the agentic era."
 
 LOGO = (ROOT / "tools/partials/logo.svg").read_text().strip()
@@ -185,6 +188,7 @@ def page(slug, title, desc, body, robots="index, follow", ld=""):
   <meta name="twitter:image" content="{og}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.ogbon.com" crossorigin>
   <link rel="preload" href="/assets/fonts/duplicate-sans/DuplicateSans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
   <link rel="stylesheet" href="/styles.css?v={CSS_V}">{ld}
@@ -199,6 +203,7 @@ def page(slug, title, desc, body, robots="index, follow", ld=""):
 
 {footer()}
 
+  <script src="{PROTECT_CDN}"{f' data-public-key="{PROTECT_PUBLIC_KEY}"' if PROTECT_PUBLIC_KEY else ""} defer crossorigin="anonymous"></script>
   <script src="/script.js?v={JS_V}" defer></script>
 </body>
 </html>
@@ -1259,7 +1264,8 @@ import datetime
 import posts as P
 
 def long_date(d):
-    return datetime.date.fromisoformat(d).strftime("%-d %B %Y")
+    dt = datetime.date.fromisoformat(d)
+    return f"{dt.day} {dt.strftime('%B %Y')}"
 
 def post_cards(items, base):
     return "\n".join(f"""          <a class="card card-illus post-card" href="/{base}/{x['slug']}">{art(x['art'], 'sm')}<p class="post-date">{long_date(x['date'])}</p><h3>{x['title']}</h3><p>{x['description']}</p><span class="link">Read {icon("arrow")}</span></a>""" for x in items)
@@ -1332,5 +1338,5 @@ for slug, title, desc, body, robots, ld in PAGES:
     out = keep_last_words(highlight(page(slug, title, desc, body, robots, ld)))
     assert "—" not in out, f"em dash in {slug}"
     assert "[[" not in out, f"unclosed highlight in {slug}"
-    (ROOT / slug).write_text(out)
+    (ROOT / slug).write_text(out, encoding="utf-8")
     print("wrote", slug)

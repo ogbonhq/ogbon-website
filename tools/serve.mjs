@@ -10,7 +10,7 @@ const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": 
 
 createServer(async (req, res) => {
   let path = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)).replace(/^(\.\.[/\\])+/, "");
-  if (path.endsWith("/")) path += "index.html";
+  if (path.endsWith("/") || path.endsWith("\\")) path += "index.html";
   try {
     // Clean URLs, as nginx serves them: /pricing -> pricing.html.
     if (!extname(path)) path += ".html";
