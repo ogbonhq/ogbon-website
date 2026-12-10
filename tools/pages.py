@@ -71,11 +71,6 @@ LEGAL_SERVICES = (
     "weakness or stop every attack. Findings and verdicts reflect what we could see at the time of each check, and are "
     "not a guarantee. We only run active tests on systems whose owner has verified them with us."
 )
-LEGAL_COMPANY = region(
-    "© 2026 Ogbon Technology Solutions, a business name registered with the Corporate Affairs Commission in Nigeria "
-    "(BN 10040150). 14B Grace Anjous Street, Lekki Phase 1, Lekki, Lagos State.",
-    "© 2026 Ogbon Inc.",
-) + " Other company names and logos on this site belong to their&nbsp;owners."
 def nav(current):
     here = "/" + current.removesuffix(".html")
 
@@ -118,7 +113,6 @@ def footer():
     <div class="wrap">
       <div class="fx-legal">
         <p>{LEGAL_SERVICES}</p>
-        <p>{LEGAL_COMPANY}</p>
       </div>
     </div>
   </footer>"""
@@ -535,7 +529,7 @@ about = f"""    <div class="frame">
               <h2 class="h2">So we built the protection we <span>wished&nbsp;existed</span></h2>
               <p>Attackers now use AI too. AI agents test apps and APIs around the clock, and fraudsters run thousands of them at once to open fake accounts, guess codes and take over customer accounts. A yearly security test and a CAPTCHA no longer keep up.</p>
               <p>Ogbon gives companies continuous intelligence™ to protect their business from swarm attacks and the malicious AI agents and devices abusing it. <a class="link" href="/vulnerability-discovery">Vulnerability discovery</a> finds what attackers can exploit in your apps and APIs every day. <a class="link" href="/agent-protection">Agent protection</a> detects and blocks the malicious AI agents and devices abusing your&nbsp;business.</p>
-              <p>Ogbon started in Lagos and works with businesses in {region("the US, the UK and across Africa", "the US and the UK")}. Ogbon means wisdom in&nbsp;Yoruba.</p>
+              <p>Ogbon means wisdom in&nbsp;Yoruba.</p>
             </div>
           </li>
         </ol>
