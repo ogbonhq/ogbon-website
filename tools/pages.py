@@ -528,7 +528,7 @@ about = f"""    <div class="frame">
               <p class="eyebrow">Why Ogbon</p>
               <h2 class="h2">So we built the protection we <span>wished&nbsp;existed</span></h2>
               <p>Attackers now use AI too. AI agents test apps and APIs around the clock, and fraudsters run thousands of them at once to open fake accounts, guess codes and take over customer accounts. A yearly security test and a CAPTCHA no longer keep up.</p>
-              <p>Ogbon gives companies continuous intelligence™ to protect their business from swarm attacks and the malicious AI agents and devices abusing it. <a class="link" href="/vulnerability-discovery">Vulnerability discovery</a> finds what attackers can exploit in your apps and APIs every day. <a class="link" href="/agent-protection">Agent protection</a> detects and blocks the malicious AI agents and devices abusing your&nbsp;business.</p>
+              <p>Ogbon gives businesses continuous security intelligence to defend against autonomous AI attacks, coordinated threats and malicious devices. <a class="link" href="/vulnerability-discovery">Vulnerability discovery</a> finds what attackers can exploit in your apps and APIs every day. <a class="link" href="/agent-protection">Agent protection</a> detects and blocks the malicious AI agents and devices abusing your&nbsp;business.</p>
               <p>Ogbon means wisdom in&nbsp;Yoruba.</p>
             </div>
           </li>
@@ -615,7 +615,7 @@ def fx_rows(rows):
 home = f"""    <section class="fx-hero" data-scan="centre" aria-labelledby="hero-title">
       <div class="wrap">
         <h1 id="hero-title">Safety infrastructure in the agentic&nbsp;era</h1>
-        <p>Ogbon gives companies continuous intelligence™ to protect their business <br class="br-wide">from swarm attacks and the malicious AI agents and devices abusing&nbsp;it.</p>
+        <p>Ogbon gives businesses continuous security intelligence to defend against <br class="br-wide">autonomous AI attacks, coordinated threats and malicious&nbsp;devices.</p>
       </div>
     </section>
 
@@ -675,7 +675,7 @@ home_ld = f"""
         "contactPoint": {{ "@type": "ContactPoint", "contactType": "incident response", "email": "secure@ogbon.com", "areaServed": ["US", "GB", "Africa"], "availableLanguage": "en" }},
         "logo": "{SITE}/assets/icons/icon-512.png",
         "slogan": "{TAGLINE}",
-        "description": "Ogbon gives companies continuous intelligence to protect their business from swarm attacks and the malicious AI agents and devices abusing it.",
+        "description": "Ogbon gives businesses continuous security intelligence to defend against autonomous AI attacks, coordinated threats and malicious devices.",
         "email": "secure@ogbon.com",
         "address": {{ "@type": "PostalAddress", "streetAddress": "14B Grace Anjous Street, Lekki Phase 1", "addressLocality": "Lekki", "addressRegion": "Lagos State", "addressCountry": "NG" }}
       }}
@@ -1200,7 +1200,7 @@ pricing = f"""    <div class="frame">
 
 PAGES = [
     ("index.html", "Safety infrastructure in the agentic era | Ogbon",
-     "Ogbon gives companies continuous intelligence to protect their business from swarm attacks and the malicious AI agents and devices abusing it.",
+     "Ogbon gives businesses continuous security intelligence to defend against autonomous AI attacks, coordinated threats and malicious devices.",
      home, "index, follow", home_ld),
     ("vulnerability-discovery.html", "Vulnerability discovery for apps and APIs · Ogbon",
      "Ogbon finds the vulnerabilities in your web and mobile apps, APIs and cloud every day. Our security team proves every finding, and ogbon-1 writes the fix.",
@@ -1218,7 +1218,7 @@ PAGES = [
      "Under attack? Contact Ogbon now, even if you're not sure it's an attack. A responder calls you back within an hour, 24 hours a day, 7 days a week.",
      incident, "index, follow", ""),
     ("about.html", "About Ogbon · Safety infrastructure in the agentic era",
-     "Ogbon protects businesses from swarm attacks and the malicious AI agents and devices abusing them. Built in Lagos by the team behind Mono.",
+     "Ogbon gives businesses continuous security intelligence to defend against autonomous AI attacks, coordinated threats and malicious devices. Built in Lagos by the team behind Mono.",
      about, "index, follow", ""),
     ("privacy.html", "Privacy policy · Ogbon",
      "How Ogbon collects, uses and protects personal data, and your rights under data protection law, including the NDPA, UK GDPR and GDPR.",
