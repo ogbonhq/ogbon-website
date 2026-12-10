@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
 import pixel  # noqa: E402
 CSS_V = "20261210-5"
-JS_V = "20261210-3"
+JS_V = "20261210-4"
 OG_V = "19"
 SITE = "https://ogbon.com"
 TAGLINE = "Safety infrastructure in the agentic era."
@@ -87,8 +87,8 @@ def nav(current):
           <a class="nav-incident" href="/incident"{inc}>{pixel.NAV_ICONS["alert"]}Under attack?</a>
       </nav>
       <div class="nav-actions">
-        <a class="nav-login" href="https://my.ogbon.com/login" data-key="l" aria-keyshortcuts="L">Login<kbd aria-hidden="true">L</kbd></a>
-        <a class="nav-signup" href="https://my.ogbon.com/signup" data-key="s" aria-keyshortcuts="S">Sign up<kbd aria-hidden="true">S</kbd></a>
+        <a class="nav-login" href="https://my.ogbon.com/login" target="_blank" rel="noopener" data-key="l" aria-keyshortcuts="L">Login<kbd aria-hidden="true">L</kbd></a>
+        <a class="nav-signup" href="https://my.ogbon.com/signup" target="_blank" rel="noopener" data-key="s" aria-keyshortcuts="S">Sign up<kbd aria-hidden="true">S</kbd></a>
         <button class="nav-menu" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Menu"><span></span><span></span></button>
       </div>
     </div>
@@ -961,7 +961,7 @@ def plan_group(ic, head, items):
 PLANS = [
     {"name": "Free", "for": "For trying Ogbon on your own apps and&nbsp;traffic.", "price": money(0, True), "unit": "a month",
      "note": f"1 asset and {PRICE['free_sessions']:,} user sessions a month. No card&nbsp;needed.",
-     "cta": f'<a class="btn btn-outline pr-cta" href="{SIGNUP}">Start for free</a>',
+     "cta": f'<a class="btn btn-outline pr-cta" href="{SIGNUP}" target="_blank" rel="noopener">Start for free</a>',
      "groups": [("key", "Vulnerability discovery", ["1 asset", "Runs every week, on what's exposed to the internet", "Findings from our AI agents",
                                                     "- Findings proven by our security team", "- Remediation by <span class=\"nb\">ogbon-1</span>"]),
                 ("shield", "Agent protection", [f"{PRICE['free_sessions']:,} user sessions a month", "AI agent, bot and device detection",
@@ -969,7 +969,7 @@ PLANS = [
                 ("chat", "Alerts and support", ["Alerts by email", "Docs and email support"])]},
     {"name": "Pro", "pro": True, "for": "For teams with apps and APIs in&nbsp;production.", "price": money(PRICE["pro"], True), "unit": "a month",
      "note": f"1 asset and {PRICE['pro_sessions']:,} user sessions included, then you pay for what you&nbsp;add.",
-     "cta": f'<a class="btn btn-primary pr-cta" href="{SIGNUP}?plan=pro">Start with Pro {icon("arrow")}</a>',
+     "cta": f'<a class="btn btn-primary pr-cta" href="{SIGNUP}?plan=pro" target="_blank" rel="noopener">Start with Pro {icon("arrow")}</a>',
      "groups": [("key", "Vulnerability discovery", [f"1 asset, then {money(PRICE['asset'], True)} a month for each extra one",
                                                     "Runs every day, including inside logged-in apps and APIs", "Every finding proven by our security team",
                                                     "Remediation pull requests by <span class=\"nb\">ogbon-1</span>, retested once they ship", "Runs again on every release"]),

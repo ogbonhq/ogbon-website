@@ -42,14 +42,14 @@ panel.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(fals
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) { setMenu(false); menuBtn.focus(); } });
 window.matchMedia("(min-width: 961px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
 
-// Keyboard shortcuts from the top bar: L opens Login, S opens Sign up. Not while typing or with a dialog open.
+// Keyboard shortcuts from the top bar: L opens Login, S opens Sign up, each in a new tab. Not while typing or with a dialog open.
 const keyLinks = [...nav.querySelectorAll(".nav-actions [data-key]")];
 document.addEventListener("keydown", (e) => {
   if (e.defaultPrevented || e.repeat || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
   const t = e.target;
   if (t.isContentEditable || (t.closest && t.closest("input, textarea, select")) || document.querySelector("dialog[open]")) return;
   const link = keyLinks.find((a) => a.dataset.key === e.key.toLowerCase());
-  if (link) { e.preventDefault(); window.location.href = link.href; }
+  if (link) { e.preventDefault(); window.open(link.href, "_blank", "noopener"); }
 });
 
 // The domain typed into a "Start with a free security report" box carries over to the report form.
