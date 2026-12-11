@@ -642,3 +642,226 @@ document.querySelectorAll("[data-calc]").forEach((calc) => {
   sesR.addEventListener("input", update);
   update();
 });
+
+// Live demo (/demo). "Your visit" is read from this browser: automation flags, graphics, screen, time zone, and how
+// the pointer, scroll and keys move. Network and cross-account signals need Ogbon's servers, so they show as checked
+// there until the page calls POST /v1/protect/verdicts. The other tabs are fixed examples of other kinds of visits.
+document.querySelectorAll("[data-demo]").forEach((root) => {
+  const $ = (k) => root.ownerDocument.querySelector(`[data-k="${k}"]`);
+  const CLASSES = ["person", "ai_agent", "verified_agent", "bot"];
+  const NAMES = { person: "Person", ai_agent: "AI agent", verified_agent: "Verified AI agent", bot: "Bot" };
+  const TONE = { allow: "ok", challenge: "warn", block: "bad" };
+  const rand = (n) => Array.from(crypto.getRandomValues(new Uint8Array(n)), (b) => "abcdefghijklmnopqrstuvwxyz0123456789"[b % 36]).join("");
+  const session = `ses_${rand(12)}`;
+  let device = "";
+  try { device = localStorage.getItem("ogbon-demo-device") || `dev_${rand(12)}`; localStorage.setItem("ogbon-demo-device", device); } catch (e) { device = `dev_${rand(12)}`; }
+  let visits = 1;
+  try { visits = Number(localStorage.getItem("ogbon-demo-visits") || 0) + 1; localStorage.setItem("ogbon-demo-visits", visits); } catch (e) {}
+
+  // Device and browser, read once.
+  const t0 = performance.now();
+  const ua = navigator.userAgent;
+  const headless = /HeadlessChrome|PhantomJS|Electron/.test(ua);
+  const webdriver = navigator.webdriver === true;
+  let gpu = "";
+  try {
+    const gl = document.createElement("canvas").getContext("webgl");
+    const ext = gl && gl.getExtension("WEBGL_debug_renderer_info");
+    gpu = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl ? gl.getParameter(gl.RENDERER) : "";
+  } catch (e) {}
+  const softGpu = /SwiftShader|llvmpipe|softpipe|Mesa OffScreen/i.test(gpu);
+  const browser = (() => {
+    const os = /Android/.test(ua) ? "Android" : /iPhone|iPad/.test(ua) ? "iOS" : /Mac OS X/.test(ua) ? "macOS" : /Windows/.test(ua) ? "Windows" : /Linux/.test(ua) ? "Linux" : "";
+    const m = ua.match(/(HeadlessChrome|Edg|OPR|Firefox|Chrome|Version)\/(\d+)/);
+    const name = !m ? "Unknown browser" : m[1] === "Edg" ? "Edge" : m[1] === "OPR" ? "Opera" : m[1] === "Version" ? "Safari" : m[1];
+    return `${name}${m ? " " + m[2] : ""}${os ? " on " + os : ""}`;
+  })();
+  // "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)" -> "Apple M2";
+  // "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)" -> "NVIDIA GeForce RTX 3060".
+  const gpuShort = (() => {
+    if (!gpu) return "Not available";
+    const angle = gpu.match(/^ANGLE \([^,]*, ([^,]*)/);
+    const name = (angle ? angle[1] : gpu).replace(/^.*Renderer: /, "").replace(/ \(0x[0-9A-F]+\)/gi, "").replace(/ (Direct3D|OpenGL|Metal|vs_).*$/i, "").trim();
+    return name.length > 30 ? name.slice(0, 29) + "…" : name;
+  })();
+  const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "Unknown").replace(/_/g, " ");
+  const checkMs = Math.max(1, Math.round(performance.now() - t0));
+
+  // Behaviour, live.
+  const b = { moves: 0, jumps: 0, path: 0, touch: 0, scrolls: 0, keys: 0, gaps: [], lastKey: 0, untrusted: 0, first: 0, last: null };
+  const start = performance.now();
+  const touchOnly = matchMedia("(pointer: coarse)").matches;
+  const nudge = touchOnly ? "Scroll the page" : "Move your mouse or scroll the page";
+  const seen = () => { if (!b.first) b.first = performance.now() - start; };
+  addEventListener("pointermove", (e) => {
+    if (!e.isTrusted) { b.untrusted++; return; }
+    seen();
+    if (e.pointerType === "touch") b.touch++;
+    if (b.last) {
+      const d = Math.hypot(e.clientX - b.last[0], e.clientY - b.last[1]);
+      b.path += d;
+      if (d > 150) b.jumps++;
+    }
+    b.last = [e.clientX, e.clientY];
+    b.moves++;
+    soon();
+  }, { passive: true });
+  addEventListener("scroll", () => { seen(); b.scrolls++; soon(); }, { passive: true });
+  addEventListener("keydown", (e) => {
+    if (!e.isTrusted) { b.untrusted++; return; }
+    seen();
+    const now = performance.now();
+    if (b.lastKey) b.gaps.push(now - b.lastKey);
+    b.lastKey = now; b.keys++; soon();
+  });
+  addEventListener("click", (e) => { if (!e.isTrusted) b.untrusted++; }, true);
+
+  const you = () => {
+    // A window with no size alone is only unusual (embedded and in-app browsers report it too).
+    const noWindow = window.outerWidth === 0 && window.outerHeight === 0;
+    const automated = webdriver || headless;
+    const human = b.moves - b.jumps > 25 || b.touch > 5 || b.scrolls > 6;
+    const jumpy = b.moves > 0 && b.moves < 6 && b.jumps > 0;
+    const sd = (() => {
+      if (b.gaps.length < 4) return null;
+      const m = b.gaps.reduce((a, x) => a + x, 0) / b.gaps.length;
+      return Math.sqrt(b.gaps.reduce((a, x) => a + (x - m) ** 2, 0) / b.gaps.length);
+    })();
+    let scores, why;
+    if (automated || b.untrusted > 3) {
+      const reasons = [webdriver && "the automation flag is set", headless && "the browser is headless", b.untrusted > 3 && "events are coming from a script"].filter(Boolean);
+      scores = { bot: 0.81, ai_agent: 0.16, person: 0.02, verified_agent: 0.01 };
+      why = `This browser is driven by software: ${reasons.join(", ")}.`;
+    } else if (jumpy || (softGpu && !human)) {
+      scores = { ai_agent: 0.71, person: 0.2, bot: 0.06, verified_agent: 0.03 };
+      why = jumpy ? "The cursor jumps straight to where it is going, the way AI agents move it." : "A software graphics card and no movement yet, which is how cloud browsers used by AI agents look.";
+    } else if (human) {
+      const p = Math.min(0.99, 0.9 + (b.moves + b.touch * 4 + b.scrolls * 3) / 4000);
+      scores = { person: p, ai_agent: (1 - p) * 0.6, bot: (1 - p) * 0.3, verified_agent: (1 - p) * 0.1 };
+      why = "A real browser with nothing automated in it, moved by a hand, not a script.";
+    } else {
+      scores = { person: 0.78, ai_agent: 0.15, bot: 0.05, verified_agent: 0.02 };
+      why = `A real browser with nothing automated in it. ${nudge} and the confidence goes up.`;
+    }
+    const who = CLASSES.reduce((a, k) => (scores[k] > scores[a] ? k : a), "person");
+    const verdict = who === "bot" ? "block" : who === "ai_agent" ? "challenge" : "allow";
+    const ptr = b.touch ? `Touch · ${b.touch} moves` : b.moves ? `${b.moves} move${b.moves === 1 ? "" : "s"}${b.jumps > b.moves / 3 ? " · jumps" : " · smooth"}` : "None yet";
+    return {
+      label: "Your visit", live: true, who, verdict, why, scores, ms: `${checkMs} ms`, session, device,
+      hint: `${nudge}. The behaviour signals update as you do.`,
+      rule: null,
+      signals: {
+        device: [
+          ["automation_flag", "Automation flag", webdriver ? "Set" : "Not set", webdriver ? "bad" : "ok"],
+          ["browser", "Browser", headless ? "Headless Chrome" : browser, headless ? "bad" : "ok"],
+          ["graphics", "Graphics", softGpu ? "Software renderer" : gpuShort, softGpu ? "warn" : "ok"],
+          ["screen", "Screen", noWindow ? "No window" : `${screen.width} × ${screen.height}`, noWindow ? "warn" : "ok"],
+          ["time_zone", "Time zone", tz, "ok"],
+        ],
+        seen: [
+          ["visits", "This browser", visits === 1 ? "First visit" : `Visit ${visits}`, "ok"],
+          ["device_accounts", "Other accounts", "On our servers", "api"],
+          ["network", "Network", "On our servers", "api"],
+          ["agent_signature", "Agent signature", "On our servers", "api"],
+        ],
+        behaviour: [
+          ["pointer", "Pointer", ptr, b.moves || b.touch ? (b.jumps > b.moves / 3 ? "warn" : "ok") : "warn"],
+          ["scroll", "Scrolling", b.scrolls ? `${b.scrolls} scroll${b.scrolls === 1 ? "" : "s"}` : "None yet", b.scrolls ? "ok" : "warn"],
+          ["typing", "Typing", b.keys ? (sd === null ? `${b.keys} keys` : `${b.keys} keys · ${sd > 25 ? "uneven, like a person" : "even, like a script"}`) : "None yet", b.keys ? (sd !== null && sd <= 25 ? "warn" : "ok") : "warn"],
+          ["first_move", "First movement", b.first ? `${(b.first / 1000).toFixed(1)} s` : "Waiting", b.first ? "ok" : "warn"],
+        ],
+      },
+    };
+  };
+
+  const EXAMPLES = {
+    ai_agent: {
+      label: "Example: AI agent", who: "ai_agent", verdict: "challenge", ms: "41 ms", session: "ses_4kq81bz0wm2c", device: "dev_9w2hd7q1lx0e",
+      why: "A real Chrome browser, but the cursor jumps straight to each button and the form was filled in 1.8 seconds.",
+      scores: { ai_agent: 0.88, person: 0.06, verified_agent: 0.03, bot: 0.03 },
+      rule: { id: "rule_unknown_agents", name: "Challenge unknown AI agents" },
+      signals: {
+        device: [["automation_flag", "Automation flag", "Not set", "ok"], ["browser", "Browser", "Chrome 131 on Linux", "ok"], ["graphics", "Graphics", "Software renderer", "warn"], ["screen", "Screen", "1280 × 720", "warn"], ["time_zone", "Time zone", "UTC", "warn"]],
+        seen: [["visits", "This browser", "First visit", "ok"], ["device_accounts", "Other accounts", "12 today", "bad"], ["network", "Network", "Datacenter · AWS", "warn"], ["agent_signature", "Agent signature", "None", "warn"]],
+        behaviour: [["pointer", "Pointer", "9 moves · jumps", "bad"], ["scroll", "Scrolling", "None", "warn"], ["typing", "Typing", "Pasted, no keys", "warn"], ["first_move", "First movement", "0.3 s", "warn"]],
+      },
+    },
+    bot: {
+      label: "Example: bot", who: "bot", verdict: "block", ms: "18 ms", session: "ses_p0x7c2n5aq9r", device: "dev_3mz8k1v6tt2y",
+      why: "Headless Chrome with the automation flag set, from a datacenter network that opened 40 accounts in the last hour.",
+      scores: { bot: 0.96, ai_agent: 0.03, person: 0.01, verified_agent: 0 },
+      rule: { id: "rule_bots", name: "Block bots" },
+      signals: {
+        device: [["automation_flag", "Automation flag", "Set", "bad"], ["browser", "Browser", "Headless Chrome", "bad"], ["graphics", "Graphics", "SwiftShader", "bad"], ["screen", "Screen", "No window", "bad"], ["time_zone", "Time zone", "UTC", "warn"]],
+        seen: [["visits", "This browser", "Visit 214", "bad"], ["device_accounts", "Other accounts", "40 in 1 hour", "bad"], ["network", "Network", "Datacenter · Hetzner", "bad"], ["agent_signature", "Agent signature", "None", "warn"]],
+        behaviour: [["pointer", "Pointer", "None", "bad"], ["scroll", "Scrolling", "None", "bad"], ["typing", "Typing", "Form filled in 0.4 s", "bad"], ["first_move", "First movement", "Never", "bad"]],
+      },
+    },
+    verified_agent: {
+      label: "Example: verified AI agent", who: "verified_agent", verdict: "allow", ms: "36 ms", session: "ses_v7n2q8d4ke1s", device: "dev_6hc0r3p9wb5u",
+      why: "An AI agent that signs its requests, acting for a customer who has used this account for two years.",
+      scores: { verified_agent: 0.94, ai_agent: 0.04, person: 0.02, bot: 0 },
+      rule: { id: "rule_verified_agents", name: "Allow verified AI agents" },
+      signals: {
+        device: [["automation_flag", "Automation flag", "Not set", "ok"], ["browser", "Browser", "Chrome 131 on Linux", "ok"], ["graphics", "Graphics", "Software renderer", "warn"], ["screen", "Screen", "1280 × 800", "ok"], ["time_zone", "Time zone", "Africa/Lagos", "ok"]],
+        seen: [["visits", "This browser", "Visit 3", "ok"], ["device_accounts", "Other accounts", "1, for 2 years", "ok"], ["network", "Network", "Agent's published range", "ok"], ["agent_signature", "Agent signature", "Valid", "ok"]],
+        behaviour: [["pointer", "Pointer", "14 moves · jumps", "warn"], ["scroll", "Scrolling", "4 scrolls", "ok"], ["typing", "Typing", "Even, like a script", "warn"], ["first_move", "First movement", "0.6 s", "ok"]],
+      },
+    },
+  };
+  Object.values(EXAMPLES).forEach((x) => { x.hint = "An example of what Ogbon returns for this kind of visit. Pick Your visit to see your own."; });
+
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const json = (v) => {
+    const levels = Object.values(v.signals).flat().filter((r) => r[3] !== "api").map((r) => `    { <span class="k">"key"</span>: <span class="s">"${r[0]}"</span>, <span class="k">"level"</span>: <span class="${r[3]}">"${r[3]}"</span> }`);
+    const rule = v.rule ? `{ <span class="k">"id"</span>: <span class="s">"${v.rule.id}"</span>, <span class="k">"name"</span>: <span class="s">"${esc(v.rule.name)}"</span> }` : "null";
+    return `{
+  <span class="k">"verdict"</span>: <span class="${TONE[v.verdict]}">"${v.verdict}"</span>,
+  <span class="k">"who"</span>: <span class="s">"${v.who}"</span>,
+  <span class="k">"session_id"</span>: <span class="s">"${v.session}"</span>,
+  <span class="k">"device_id"</span>: <span class="s">"${v.device}"</span>,
+  <span class="k">"rule"</span>: ${rule},
+  <span class="k">"signals"</span>: [
+${levels.join(",\n")}
+  ]
+}`;
+  };
+
+  let tab = "you";
+  const render = () => {
+    const v = tab === "you" ? you() : EXAMPLES[tab];
+    const tone = TONE[v.verdict];
+    $("label").textContent = v.label;
+    root.querySelector(".dm-live").classList.toggle("off", !v.live);
+    const who = $("who");
+    who.textContent = NAMES[v.who];
+    who.className = `dm-who ${tone === "ok" ? "" : tone}`;
+    $("why").textContent = v.why;
+    const vd = $("verdict");
+    vd.textContent = v.verdict[0].toUpperCase() + v.verdict.slice(1);
+    vd.className = `fx-tag ${tone}`;
+    $("confidence").textContent = `${Math.round(v.scores[v.who] * 100)}%`;
+    $("ms").textContent = v.ms;
+    $("session").textContent = v.session;
+    $("hint").textContent = v.hint;
+    root.querySelectorAll(".dm-bars li").forEach((li) => {
+      const k = li.dataset.cls, p = Math.round((v.scores[k] || 0) * 100);
+      li.querySelector("b").style.width = `${p}%`;
+      li.querySelector("output").textContent = `${p}%`;
+      li.className = k === v.who ? `top ${tone}` : "";
+    });
+    root.querySelectorAll("[data-group]").forEach((g) => {
+      g.querySelector("ul").innerHTML = v.signals[g.dataset.group].map(([, name, value, level]) => `<li class="${level}"><i class="sr-only">${{ ok: "Normal", warn: "Unusual", bad: "Suspicious", api: "Checked by Ogbon" }[level]}: </i>${esc(name)}<span>${esc(value)}</span></li>`).join("");
+    });
+    const pre = $("json");
+    if (pre) pre.innerHTML = json(v);
+  };
+  let timer = 0;
+  function soon() { if (tab === "you" && !timer) timer = setTimeout(() => { timer = 0; render(); }, 250); }
+  root.querySelectorAll("[data-demo-tab]").forEach((btn) => btn.addEventListener("click", () => {
+    tab = btn.dataset.demoTab;
+    root.querySelectorAll("[data-demo-tab]").forEach((x) => x.setAttribute("aria-selected", String(x === btn)));
+    render();
+  }));
+  render();
+});

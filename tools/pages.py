@@ -11,8 +11,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
 import pixel  # noqa: E402
-CSS_V = "20261210-6"
-JS_V = "20261210-4"
+CSS_V = "20261211-1"
+JS_V = "20261211-1"
 OG_V = "19"
 SITE = "https://ogbon.com"
 TAGLINE = "Safety infrastructure in the agentic era."
@@ -121,7 +121,7 @@ def footer():
 # The small mono label above each page's headline.
 KICKERS = {
     "report.html": "Free security report", "report-results.html": "Your security report", "incident.html": "Incident response",
-    "privacy.html": "Legal", "terms.html": "Legal", "about.html": "About us", "pricing.html": "Pricing", "404.html": "Error 404", "blog.html": "Resources",
+    "privacy.html": "Legal", "terms.html": "Legal", "about.html": "About us", "pricing.html": "Pricing", "demo.html": "Live demo", "404.html": "Error 404", "blog.html": "Resources",
 }
 
 
@@ -936,6 +936,113 @@ new_agents = product_page({
 })
 
 
+
+# ---------------------------------------------------------------- Live demo
+# /demo classifies the visit to the page itself: person, AI agent, verified AI agent or bot, with the signals
+# behind the verdict. script.js fills "Your visit" from the browser it runs in (device and behaviour signals);
+# the network rows and the verdict itself come from POST /v1/protect/verdicts once the page calls the real API.
+# The other tabs are fixed examples of what Ogbon returns for other kinds of visits.
+DEMO_CLASSES = [("person", "Person"), ("ai_agent", "AI agent"), ("verified_agent", "Verified AI agent"), ("bot", "Bot")]
+DEMO_GROUPS = [("device", "Device and browser", "Is the browser or phone what it claims to be?"),
+               ("seen", "Seen before", "Has this device or network been seen on other accounts?"),
+               ("behaviour", "Behaviour", "Does it move, scroll and type like a person?")]
+
+demo_tabs = "".join(
+    f'<button type="button" role="tab" data-demo-tab="{k}" aria-selected="{str(k == "you").lower()}">{t}</button>'
+    for k, t in [("you", "Your visit"), ("ai_agent", "AI agent"), ("bot", "Bot"), ("verified_agent", "Verified AI agent")])
+demo_bars = "\n".join(
+    f'              <li data-cls="{k}"><span>{t}</span><i><b></b></i><output>0%</output></li>' for k, t in DEMO_CLASSES)
+demo_groups = "\n".join(f"""          <div class="dm-group" data-group="{k}">
+            <p class="dm-group-head"><b>{t}</b><small>{q}</small></p>
+            <ul></ul>
+          </div>""" for k, t, q in DEMO_GROUPS)
+
+demo_try = [
+    ("chat", "Send an AI agent", "Ask ChatGPT agent, Claude or any browser agent to open this page and read you the verdict.",
+     '<div class="dm-prompt">Go to ogbon.com/demo and tell me what verdict Ogbon gives you.</div>', "warn", "Challenge · AI agent"),
+    ("code", "Open it in a headless browser", "Load the page with Playwright or Puppeteer and take a screenshot of the verdict.",
+     px_code([(" ", "const b = await chromium.launch();"), (" ", "const p = await b.newPage();"),
+              (" ", 'await p.goto("https://ogbon.com/demo");'), (" ", 'await p.screenshot({ path: "v.png" });')]), "bad", "Block · Bot"),
+    ("phone", "Try it on an emulator", "Open the page in an Android emulator or on a rooted phone and watch the device signals.",
+     px_chips(["Emulator", "Rooted", "Location spoofed"], on=("Emulator",)), "bad", "Block · Bot"),
+]
+demo_try_html = "\n".join(f"""          <article class="dm-try">
+            <p class="dm-try-head">{icon(ic)}{t}</p>
+            <p class="dm-try-text">{d}</p>
+            <div class="dm-try-vis">{vis}</div>
+            <p class="dm-try-out">Expected verdict <span class="fx-tag {c}">{tag}</span></p>
+          </article>""" for ic, t, d, vis, c, tag in demo_try)
+
+demo = f"""    <div class="frame">
+      <section class="page-hero dm-hero" aria-labelledby="page-title">
+        <div class="wrap">
+          <h1 id="page-title">Are you a person, a bot or an [[AI&nbsp;agent]]?</h1>
+          <p>Ogbon is checking your visit to this page right now. <br class="br-wide">This is the verdict your app would get, and&nbsp;why.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="dm-sec" data-demo aria-label="Ogbon's verdict on this visit">
+      <div class="wrap">
+        <div class="dm-tabs" role="tablist" aria-label="Choose a visit">{demo_tabs}</div>
+        <div class="dm-panel">
+          <div class="dm-verdict">
+            <p class="dm-label"><span class="dm-live"></span><span data-k="label">Your visit</span></p>
+            <p class="dm-who" data-k="who">Person</p>
+            <p class="dm-why" data-k="why">Checking your browser&hellip;</p>
+            <dl class="dm-meta">
+              <div><dt>Verdict</dt><dd><span class="fx-tag ok" data-k="verdict">Allow</span></dd></div>
+              <div><dt>Confidence</dt><dd data-k="confidence">&mdash;</dd></div>
+              <div><dt>Checked in</dt><dd data-k="ms">&mdash;</dd></div>
+              <div><dt>Session</dt><dd data-k="session">&mdash;</dd></div>
+            </dl>
+          </div>
+          <div class="dm-scores">
+            <p class="dm-label">How sure Ogbon is</p>
+            <ul class="dm-bars">
+{demo_bars}
+            </ul>
+            <p class="dm-hint" data-k="hint">Move your mouse or scroll the page. The behaviour signals update as you&nbsp;do.</p>
+          </div>
+        </div>
+        <div class="dm-groups">
+{demo_groups}
+        </div>
+      </div>
+    </section>
+
+    <section class="px-section" aria-labelledby="try-title">
+      <div class="wrap">
+        <div class="px-head">
+          <h2 class="dv-h2" id="try-title"><span>Now send something that</span> [[isn't a&nbsp;person]]</h2>
+          <p class="dv-sub">Point an AI agent, a headless browser or an emulator <br class="br-wide">at this page and see how the verdict&nbsp;changes.</p>
+        </div>
+        <div class="dm-tries">
+{demo_try_html}
+        </div>
+      </div>
+    </section>
+
+    <section class="px-section" aria-labelledby="api-title">
+      <div class="wrap dm-api">
+        <div>
+          <h2 class="dv-h2" id="api-title"><span>The same verdict,</span> [[in your&nbsp;app]]</h2>
+          <p class="dv-sub">Add the Ogbon SDK to your signup, login and payment pages. Your server asks Ogbon for a verdict before it creates the account, logs the person in or moves the&nbsp;money.</p>
+          <ol class="dm-steps">
+            <li><b>Start the SDK</b><span>One line on your website, Android or iOS&nbsp;app.</span></li>
+            <li><b>Send the token with the form</b><span>The SDK gives you a token for each&nbsp;action.</span></li>
+            <li><b>Ask for a verdict</b><span>Allow, challenge or block, in under 100&nbsp;ms.</span></li>
+          </ol>
+          <div class="hero-actions" style="margin-top:28px"><a class="btn btn-primary" href="https://my.ogbon.com/signup" target="_blank" rel="noopener">Start free</a><a class="btn btn-outline" href="/agent-protection">About agent protection</a></div>
+        </div>
+        <div class="dm-code">
+          <div class="dm-code-top"><b>POST /v1/protect/verdicts</b><span>Response</span></div>
+          <pre data-k="json"></pre>
+        </div>
+      </div>
+    </section>
+{NEW_CTA}"""
+
 # ---------------------------------------------------------------- Pricing
 # One set of plans covers both products, the way the dashboard gives every account both. Pro is a flat monthly fee
 # that includes one asset and 20,000 user sessions; extra assets and sessions are billed on top. Change prices
@@ -1208,6 +1315,9 @@ PAGES = [
     ("agent-protection.html", "AI agent and bot protection without CAPTCHAs · Ogbon",
      "Ogbon detects and blocks AI agents, bots and tampered devices at signup, login, payment and on your API, with no CAPTCHAs for your customers.",
      new_agents, "index, follow", product_ld("agent-protection", "Agent protection", "Bot and AI agent protection", "Ogbon detects and blocks AI agents, bots and tampered devices at signup, login, payment and on your API, with no CAPTCHAs for your customers.")),
+    ("demo.html", "Live demo: is this visit a person, a bot or an AI agent? · Ogbon",
+     "See Ogbon classify your own visit as a person, a bot or an AI agent, with the device and behaviour signals behind the verdict. Then send an AI agent and compare.",
+     demo, "index, follow", ""),
     ("pricing.html", f"Pricing: start free, Pro from ${PRICE['pro']:,} a month · Ogbon",
      f"Start free with 1 asset and {PRICE['free_sessions']:,} user sessions a month. Pro is ${PRICE['pro']:,} a month for daily vulnerability discovery and agent protection.",
      pricing, "index, follow", pricing_ld),
