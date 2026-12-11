@@ -52,6 +52,39 @@ document.addEventListener("keydown", (e) => {
   if (link) { e.preventDefault(); window.open(link.href, "_blank", "noopener"); }
 });
 
+// Ogbon Agent Protection (https://cdn.ogbon.com/protect.js):
+// Auto-initializes when data-public-key is present on the CDN script tag (or via ?ogbon_key= on localhost for testing).
+const initOgbonProtect = () => {
+  const sdk = window.OgbonProtect;
+  if (!sdk) return null;
+  const existing = sdk.current && sdk.current();
+  if (existing) return existing;
+  const tag = document.querySelector('script[src*="cdn.ogbon.com/protect"]');
+  let publicKey = tag ? (tag.getAttribute("data-public-key") || "").trim() : "";
+  let endpoint = tag ? (tag.getAttribute("data-endpoint") || "").trim() : "";
+  if (location.hostname === "localhost" || location.hostname === "127.0.0.1") {
+    const q = new URLSearchParams(location.search);
+    if (q.get("ogbon_key")) publicKey = q.get("ogbon_key").trim();
+    if (q.get("ogbon_api")) endpoint = q.get("ogbon_api").trim();
+  }
+  if (!publicKey || !publicKey.startsWith("ogb_pub_")) return null;
+  try {
+    return sdk.start(endpoint ? { publicKey, endpoint } : { publicKey });
+  } catch {
+    return null;
+  }
+};
+
+const protectClient = initOgbonProtect();
+if (protectClient) {
+  // Zero-config passive session check after brief dwell so real visits & bots are scored without friction.
+  const runPassiveCheck = () => {
+    protectClient.check().catch(() => {});
+  };
+  if (document.readyState === "complete") setTimeout(runPassiveCheck, 1200);
+  else window.addEventListener("load", () => setTimeout(runPassiveCheck, 1200), { once: true });
+}
+
 // The domain typed into a "Start with a free security report" box carries over to the report form.
 const domainField = document.querySelector("#report-form [name=domain]");
 const domain = new URLSearchParams(location.search).get("domain");
@@ -68,7 +101,23 @@ if (reportForm) {
     button.disabled = true;
     button.textContent = "Sending...";
     try {
-      const res = await fetch(reportForm.action, { method: "POST", body: new FormData(reportForm), headers: { Accept: "application/json" } });
+      const formData = new FormData(reportForm);
+      if (protectClient) {
+        try {
+          const domVal = (reportForm.querySelector("[name=domain]")?.value || "").trim();
+          const check = await protectClient.check("report_request", { detail: domVal || location.pathname });
+          if (check && check.verdict === "block") {
+            throw new Error("blocked");
+          }
+          if (check && check.token) {
+            formData.set("ogbon_token", check.token);
+          }
+        } catch (err) {
+          if (err && err.message === "blocked") throw err;
+          // Fail open on transient network errors so genuine prospects are never blocked.
+        }
+      }
+      const res = await fetch(reportForm.action, { method: "POST", body: formData, headers: { Accept: "application/json" } });
       if (!res.ok) throw new Error(String(res.status));
       const email = reportForm.querySelector("[name=email]").value;
       const done = document.createElement("div");
