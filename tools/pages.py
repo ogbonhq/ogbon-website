@@ -149,6 +149,8 @@ def page(slug, title, desc, body, robots="index, follow", ld=""):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Crisp live chat -->
+  <script type="text/javascript">window.$crisp=[];window.CRISP_WEBSITE_ID="758ce512-6f88-41a9-97cd-cb298a0e6ee4";(function(){{d=document;s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);}})();</script>
   <!-- Google Tag Manager -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KXWLL6LV"></script>
   <script>
@@ -203,7 +205,7 @@ def page(slug, title, desc, body, robots="index, follow", ld=""):
 
 {footer()}
 
-  <script src="{PROTECT_CDN}"{f' data-public-key="{PROTECT_PUBLIC_KEY}"' if PROTECT_PUBLIC_KEY else ""} defer crossorigin="anonymous"></script>
+  <script src="{PROTECT_CDN}"{f' data-public-key="{PROTECT_PUBLIC_KEY}"' if PROTECT_PUBLIC_KEY else ""} data-above-chat="true" defer crossorigin="anonymous"></script>
   <script src="/script.js?v={JS_V}" defer></script>
 </body>
 </html>
