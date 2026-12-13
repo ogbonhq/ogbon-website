@@ -17,6 +17,7 @@
   </script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KXWLL6LV"></script>
   <script>
+    try { var th = localStorage.getItem("ogbon-theme"); if (th === "system") th = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; if (th === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}
     try { var rg = new URLSearchParams(location.search).get("region") || localStorage.getItem("ogbon-region"); if (rg !== "africa" && rg !== "global") rg = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").indexOf("Africa/") === 0 ? "africa" : "global"; document.documentElement.dataset.region = rg; } catch (e) {}
   </script>
   <title>Live demo: is this visit a person, a bot or an AI agent? · Ogbon</title>
@@ -24,7 +25,8 @@
   <meta name="robots" content="index, follow">
   <meta name="google-site-verification" content="TMQezal_UH2JRRQMls634qto7pwaackCmYipcE6Nakg">
   <link rel="canonical" href="https://ogbon.com/demo">
-  <meta name="theme-color" content="#141414">
+  <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#141414" media="(prefers-color-scheme: light)">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -55,7 +57,7 @@
   <link rel="preconnect" href="https://cdn.ogbon.com" crossorigin>
   <link rel="preload" href="/assets/fonts/duplicate-sans/DuplicateSans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=20261213-4">
+  <link rel="stylesheet" href="/styles.css?v=20261213-5">
 </head>
 <body>
   <a class="skip" href="#main">Skip to&nbsp;content</a>
@@ -139,19 +141,19 @@
         </div>
         <div class="dm-tries">
           <article class="dm-try">
-            <p class="dm-try-head"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261213-4#chat"/></svg>Send an AI&nbsp;agent</p>
+            <p class="dm-try-head"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261213-5#chat"/></svg>Send an AI&nbsp;agent</p>
             <p class="dm-try-text">Ask ChatGPT agent, Claude or any browser agent to open this page and read you the&nbsp;verdict.</p>
             <div class="dm-try-vis"><div class="dm-prompt">Go to ogbon.com/demo and tell me what verdict Ogbon gives you.</div></div>
             <p class="dm-try-out">Expected verdict <span class="fx-tag warn">Challenge · AI&nbsp;agent</span></p>
           </article>
           <article class="dm-try">
-            <p class="dm-try-head"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261213-4#code"/></svg>Open it in a headless&nbsp;browser</p>
+            <p class="dm-try-head"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261213-5#code"/></svg>Open it in a headless&nbsp;browser</p>
             <p class="dm-try-text">Load the page with Playwright or Puppeteer and take a screenshot of the&nbsp;verdict.</p>
             <div class="dm-try-vis"><pre class="px-code"><span>  const b = await&nbsp;chromium.launch();</span><span>  const p = await&nbsp;b.newPage();</span><span>  await&nbsp;p.goto(&quot;https://ogbon.com/demo&quot;);</span><span>  await p.screenshot({ path: &quot;v.png&quot;&nbsp;});</span></pre></div>
             <p class="dm-try-out">Expected verdict <span class="fx-tag bad">Block ·&nbsp;Bot</span></p>
           </article>
           <article class="dm-try">
-            <p class="dm-try-head"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261213-4#phone"/></svg>Try it on an&nbsp;emulator</p>
+            <p class="dm-try-head"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261213-5#phone"/></svg>Try it on an&nbsp;emulator</p>
             <p class="dm-try-text">Open the page in an Android emulator or on a rooted phone and watch the device&nbsp;signals.</p>
             <div class="dm-try-vis"><div class="px-chips"><span class="on">Emulator</span><span>Rooted</span><span>Location&nbsp;spoofed</span></div></div>
             <p class="dm-try-out">Expected verdict <span class="fx-tag bad">Block ·&nbsp;Bot</span></p>
@@ -183,7 +185,7 @@
       <article class="fx-tile" aria-labelledby="demo-title">
         <h2 id="demo-title">See Ogbon on your&nbsp;own&nbsp;systems</h2>
         <p class="fx-text">Book 30 minutes with our security team to walk through Ogbon on your own apps, APIs&nbsp;and&nbsp;laptops.</p>
-        <a class="btn btn-outline btn-sm" data-email="Sales: demo" href="#contact">Book a&nbsp;demo <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261213-4#arrow"/></svg></a>
+        <a class="btn btn-outline btn-sm" data-email="Sales: demo" href="#contact">Book a&nbsp;demo <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261213-5#arrow"/></svg></a>
       </article>
       <article class="fx-tile" aria-labelledby="report-title">
         <h2 id="report-title">Start with a free&nbsp;security&nbsp;report</h2>
@@ -208,6 +210,11 @@
           <li><a href="https://github.com/ogbonhq" target="_blank" rel="noopener noreferrer" aria-label="Ogbon on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
           <li><a href="https://www.instagram.com/ogbonhq" target="_blank" rel="noopener noreferrer" aria-label="Ogbon on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a></li>
         </ul>
+        <div class="theme-switch" role="group" aria-label="Theme">
+          <button type="button" data-theme-set="system" aria-label="Use system theme" title="System"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M5.5 14h5M8 11.5V14"/></svg></button>
+          <button type="button" data-theme-set="light" aria-label="Use light theme" title="Light"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3.05 3.05l1.13 1.13M11.82 11.82l1.13 1.13M3.05 12.95l1.13-1.13M11.82 4.18l1.13-1.13"/></svg></button>
+          <button type="button" data-theme-set="dark" aria-label="Use dark theme" title="Dark"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1z"/></svg></button>
+        </div>
       </div>
         <nav class="fx-foot-col" aria-label="Products">
           <h2>Products</h2>
@@ -230,6 +237,6 @@
   </footer>
 
   <script src="https://cdn.ogbon.com/protect.js" data-public-key="ogb_pub_live_Z56YekcFoG9CxE3c" data-above-chat="true" defer crossorigin="anonymous"></script>
-  <script src="/script.js?v=20261213-2" defer></script>
+  <script src="/script.js?v=20261213-3" defer></script>
 </body>
 </html>

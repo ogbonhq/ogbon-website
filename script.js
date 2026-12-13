@@ -997,3 +997,25 @@ document.querySelectorAll(".fx-tiles-3").forEach((row) => {
   dialog.addEventListener("close", () => { video.pause(); card.focus(); });
   document.body.append(card, dialog);
 })();
+
+// Theme switcher in the footer: System, Light or Dark, saved as ogbon-theme. The head script applies the
+// saved choice before first paint; with no choice the site is dark. System follows the OS live.
+(() => {
+  const KEY = "ogbon-theme";
+  const root = document.documentElement;
+  const media = window.matchMedia("(prefers-color-scheme: light)");
+  const metas = document.querySelectorAll('meta[name="theme-color"]');
+  const read = () => { try { return localStorage.getItem(KEY) || "dark"; } catch (e) { return "dark"; } };
+  const apply = (choice) => {
+    const light = choice === "light" || (choice === "system" && media.matches);
+    if (light) root.dataset.theme = "light"; else delete root.dataset.theme;
+    metas.forEach((m) => m.setAttribute("content", light ? "#FFFFFF" : "#141414"));
+    document.querySelectorAll("[data-theme-set]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeSet === choice)));
+  };
+  document.querySelectorAll("[data-theme-set]").forEach((b) => b.addEventListener("click", () => {
+    try { localStorage.setItem(KEY, b.dataset.themeSet); } catch (e) { /* private mode: this page only */ }
+    apply(b.dataset.themeSet);
+  }));
+  media.addEventListener("change", () => { if (read() === "system") apply("system"); });
+  apply(read());
+})();

@@ -11,8 +11,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
 import pixel  # noqa: E402
-CSS_V = "20261213-4"
-JS_V = "20261213-2"
+CSS_V = "20261213-5"
+JS_V = "20261213-3"
 OG_V = "20"
 SITE = "https://ogbon.com"
 PROTECT_CDN = "https://cdn.ogbon.com/protect.js"
@@ -98,6 +98,14 @@ def nav(current):
   </header>"""
 
 
+# System, Light and Dark; script.js wires the buttons and saves the choice as ogbon-theme.
+THEME_SWITCH = """<div class="theme-switch" role="group" aria-label="Theme">
+          <button type="button" data-theme-set="system" aria-label="Use system theme" title="System"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M5.5 14h5M8 11.5V14"/></svg></button>
+          <button type="button" data-theme-set="light" aria-label="Use light theme" title="Light"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3.05 3.05l1.13 1.13M11.82 11.82l1.13 1.13M3.05 12.95l1.13-1.13M11.82 4.18l1.13-1.13"/></svg></button>
+          <button type="button" data-theme-set="dark" aria-label="Use dark theme" title="Dark"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1z"/></svg></button>
+        </div>"""
+
+
 def footer():
     navs = "\n".join(
         f"""        <nav class="fx-foot-col" aria-label="{t}">
@@ -110,6 +118,7 @@ def footer():
         <a class="nav-logo" href="/" aria-label="Ogbon home">{LOGO}</a>
         <p>Vulnerability discovery and AI agent&nbsp;protection.</p>
         {SOCIAL}
+        {THEME_SWITCH}
       </div>
 {navs}
     </div>
@@ -166,6 +175,7 @@ def page(slug, title, desc, body, robots="index, follow", ld=""):
   </script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KXWLL6LV"></script>
   <script>
+    try {{ var th = localStorage.getItem("ogbon-theme"); if (th === "system") th = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; if (th === "light") document.documentElement.dataset.theme = "light"; }} catch (e) {{}}
     try {{ var rg = new URLSearchParams(location.search).get("region") || localStorage.getItem("ogbon-region"); if (rg !== "africa" && rg !== "global") rg = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").indexOf("Africa/") === 0 ? "africa" : "global"; document.documentElement.dataset.region = rg; }} catch (e) {{}}
   </script>
   <title>{t}</title>
@@ -173,7 +183,8 @@ def page(slug, title, desc, body, robots="index, follow", ld=""):
   <meta name="robots" content="{robots}">
   <meta name="google-site-verification" content="TMQezal_UH2JRRQMls634qto7pwaackCmYipcE6Nakg">
   <link rel="canonical" href="{url}">
-  <meta name="theme-color" content="#141414">
+  <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#141414" media="(prefers-color-scheme: light)">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
