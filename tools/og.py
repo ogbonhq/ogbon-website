@@ -16,8 +16,9 @@ out = ROOT / "assets" / "og"
 out.mkdir(parents=True, exist_ok=True)
 videos = []
 
-for page in sorted([*ROOT.glob("*.html"), *ROOT.glob("blog/*.html")]):
-    if page.name in SKIP:
+ONLY = [a for a in sys.argv[1:] if not a.startswith("--")]  # e.g. compare/foil.html: render just these pages
+for page in sorted([*ROOT.glob("*.html"), *ROOT.glob("blog/*.html"), *ROOT.glob("compare/*.html")]):
+    if page.name in SKIP or (ONLY and str(page.relative_to(ROOT)) not in ONLY):
         continue
     m = re.search(r"<h1[^>]*>(.*?)</h1>", page.read_text(), re.S)
     h1 = re.sub(r"\s+", " ", m.group(1)).strip() if m else "Safety infrastructure in the agentic era"

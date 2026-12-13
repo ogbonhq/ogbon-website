@@ -1503,7 +1503,7 @@ main:has(> .frame:last-child) + .footer, main:has(> .band:last-child) + .footer 
 .fx-form input::placeholder { color: var(--faint); }
 .fx-form input:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
 .fx-footer { margin-top: clamp(96px, 10vw, 144px); padding-bottom: 40px; }
-.fx-foot { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 40px; align-items: start; }
+.fx-foot { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr)); gap: 40px; align-items: start; }
 .fx-foot-brand p { margin-top: 16px; font-size: 14px; color: var(--muted); }
 .fx-foot-col h2 { font: 500 13.5px/1.4 var(--body); letter-spacing: 0; color: var(--text); }
 .fx-foot-col ul { display: grid; gap: 10px; margin-top: 14px; padding: 0; list-style: none; }
@@ -1513,7 +1513,7 @@ main:has(> .frame:last-child) + .footer, main:has(> .band:last-child) + .footer 
 .fx-legal p + p { margin-top: 10px; }
 @media (max-width: 960px) {
   .fx-tiles { grid-template-columns: 1fr; }
-  .fx-foot { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fx-foot { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .fx-foot-brand { grid-column: 1 / -1; }
 }
 @media (max-width: 560px) {
@@ -1773,6 +1773,25 @@ main:has(> .frame:last-child) + .footer, main:has(> .band:last-child) + .footer 
 #faq .faq summary .icon { flex: none; width: 18px; height: 18px; }
 #faq .faq details p { font-size: 15.5px; line-height: 1.6; }
 
+/* Comparisons (/compare and /compare/<company>): which one fits, then Ogbon and the company side by side. */
+.cmp-first { padding-top: clamp(48px, 5vw, 72px); }
+.cmp-kind { font: 500 11.5px/1.3 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
+.cmp-fit .card h3, .cmp-card h3 { margin-top: 10px; font-size: 22px; line-height: 1.25; }
+.cmp-fit .card p:last-child { margin-top: 10px; font-size: 16px; line-height: 1.6; }
+.cmp-us { border-color: rgba(68, 137, 255, 0.4); }
+.cmp-card { display: flex; flex-direction: column; color: inherit; transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease); }
+.cmp-card:hover { border-color: var(--blue); box-shadow: 0 16px 40px -24px rgba(0, 0, 0, 0.5); }
+.cmp-card .link { margin-top: auto; padding-top: 18px; }
+.cmp-cards > .cmp-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.cmp-table { min-width: 620px; }
+.cmp-table tbody th { width: 46%; }
+.cmp-table td { width: 27%; }
+.cmp-note { max-width: 760px; margin: 22px auto 0; text-align: center; font-size: 13.5px; line-height: 1.6; color: var(--faint); text-wrap: pretty; }
+.cmp-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 900px; margin: 0 auto; }
+.cmp-chip { padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 14px; color: var(--muted); background: var(--surface); transition: color 0.2s var(--ease), border-color 0.2s var(--ease); }
+.cmp-chip:hover { color: var(--text); border-color: var(--blue); }
+@media (max-width: 640px) { .cmp-fit, .cmp-cards { grid-template-columns: 1fr; } }
+
 /* Phones: the table scrolls sideways with the feature names pinned on the left. */
 @media (max-width: 720px) {
   .pr-table { min-width: 600px; font-size: 14px; }
@@ -1780,6 +1799,16 @@ main:has(> .frame:last-child) + .footer, main:has(> .band:last-child) + .footer 
   .pr-table thead th { font-size: 18px; }
   .pr-table thead th:first-child, .pr-table tbody th[scope="row"] { position: sticky; left: 0; z-index: 1; width: 150px; min-width: 150px; background: var(--raised); box-shadow: 1px 0 0 var(--line); }
   .pr-table .pr-row-group th span { position: sticky; left: 14px; }
+}
+/* A comparison has only two companies, so on phones it fits the screen instead of scrolling. */
+@media (max-width: 720px) {
+  .pr-table.cmp-table { min-width: 0; table-layout: fixed; }
+  .pr-table.cmp-table th, .pr-table.cmp-table td { padding: 12px 10px; font-size: 14px; text-wrap: pretty; }
+  .pr-table.cmp-table thead th:first-child, .pr-table.cmp-table tbody th[scope="row"] { position: static; width: 44%; min-width: 0; box-shadow: none; }
+  .pr-table.cmp-table td, .pr-table.cmp-table thead th:not(:first-child) { width: 28%; }
+  .pr-table.cmp-table thead th small { display: none; }
+  .pr-table.cmp-table .pr-row-group th span { position: static; }
+  .pr-table.cmp-table .pr-row-group th { font-size: 11.5px; }
 }
 @media (max-width: 1040px) {
   .pr-plans { grid-template-columns: minmax(0, 560px); justify-content: center; }

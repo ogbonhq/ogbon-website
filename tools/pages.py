@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
 import pixel  # noqa: E402
-CSS_V = "20261213-7"
+CSS_V = "20261213-10"
 JS_V = "20261213-4"
 OG_V = "20"
 SITE = "https://ogbon.com"
@@ -69,6 +69,8 @@ FOOTER = [
     ("Company", [("/about", "About"), ("/blog", "Blog"), ("mailto:secure@ogbon.com", "Contact")]),
     ("Legal", [("/privacy", "Privacy"), ("/terms", "Terms"), ("#cookies", "Cookie settings")]),
 ]
+import compare as CMP  # noqa: E402
+FOOTER.insert(2, ("Compare", [(f"/compare/{c['slug']}", f"Ogbon vs {c.get('short', c['name'])}") for c in CMP.COMPANIES] + [("/compare", "All comparisons")]))
 LEGAL_SERVICES = (
     "Ogbon's testing and detection help you find weaknesses and block abuse, but no security service can find every "
     "weakness or stop every attack. Findings and verdicts reflect what we could see at the time of each check, and are "
@@ -133,7 +135,7 @@ def footer():
 # The small mono label above each page's headline.
 KICKERS = {
     "report.html": "Free security report", "report-results.html": "Your security report", "incident.html": "Incident response",
-    "privacy.html": "Legal", "terms.html": "Legal", "about.html": "About us", "pricing.html": "Pricing", "demo.html": "Live demo", "404.html": "Error 404", "blog.html": "Resources",
+    "privacy.html": "Legal", "terms.html": "Legal", "about.html": "About us", "pricing.html": "Pricing", "demo.html": "Live demo", "404.html": "Error 404", "blog.html": "Resources", "compare.html": "Compare",
 }
 
 
@@ -1561,6 +1563,113 @@ PAGES += [
 ]
 PAGES += [(f"blog/{x['slug']}.html", f"{x['title']} · Ogbon", x["description"], article(x, "blog", "Blog", P.BLOG), "index, follow", article_ld(x, "blog", "BlogPosting")) for x in P.BLOG]
 (ROOT / "blog").mkdir(exist_ok=True)
+
+# ---------------------------------------------------------------- Comparisons (content in tools/compare.py)
+def cmp_cell(v, ours=False):
+    cls = ' class="is-pro"' if ours else ""
+    if v is True:
+        return f'<td{cls}><span class="yes">{icon("check")}<span class="sr-only">Yes</span></span></td>'
+    if v is False:
+        return f'<td{cls}><span class="no" aria-label="Not on their website">&ndash;</span></td>'
+    # <wbr> keeps the last two words of a value free to wrap apart: the columns are narrow on phones.
+    return f"<td{cls}>{v}<wbr></td>"
+
+
+OGBON_CELLS = {k: True for _, _, rows in CMP.ROWS for k, _ in rows}
+OGBON_CELLS["free"] = f"Yes, 1 asset and {PRICE['free_sessions']:,} user sessions a month"
+
+
+def cmp_table(c):
+    body = ""
+    for group, ic, rows in CMP.ROWS:
+        body += f'<tr class="pr-row-group"><th scope="rowgroup" colspan="3"><span>{icon(ic)}{group}</span></th></tr>'
+        for key, label in rows:
+            body += f'<tr><th scope="row">{label}</th>{cmp_cell(OGBON_CELLS[key], True)}{cmp_cell(c["cells"][key])}</tr>'
+    return f"""        <div class="pr-table-wrap cmp-table-wrap">
+          <table class="pr-table cmp-table">
+            <caption class="sr-only">Ogbon and {c['name']} compared</caption>
+            <thead><tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col" class="is-pro">Ogbon<small>Vulnerability discovery, agent protection and Ogbon&nbsp;OS</small></th><th scope="col">{c['name']}<small>{c['kind']}</small></th></tr></thead>
+            <tbody>{body}</tbody>
+          </table>
+        </div>
+        <p class="cmp-note">Checked against each company's own website on {CMP.CHECKED}. A dash means we couldn't find it there. Spotted something out of date? Email <a class="link" href="mailto:secure@ogbon.com">secure@ogbon.com</a> and we'll fix it. Company names are trademarks of their&nbsp;owners.</p>"""
+
+
+def cmp_cards(items):
+    return "\n".join(f"""          <a class="card cmp-card" href="/compare/{c['slug']}"><p class="cmp-kind">{c['kind']}</p><h3>Ogbon vs {c['name']}</h3><p>{c['intro']}.</p><span class="link">Compare {icon("arrow")}</span></a>""" for c in items)
+
+
+def cmp_page(c):
+    others = " ".join(f'<a class="cmp-chip" href="/compare/{o["slug"]}">Ogbon vs {o["name"]}</a>' for o in CMP.COMPANIES if o is not c)
+    return f"""    <div class="frame">
+      <section class="page-hero" aria-labelledby="page-title">
+        <div class="wrap">
+          <h1 id="page-title">Ogbon vs <span>{c['name']}</span></h1>
+          <p>{c['intro']}. <br class="br-wide">See how it compares with Ogbon, feature by&nbsp;feature.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="px-section cmp-first" aria-labelledby="fit-title">
+      <div class="wrap">
+        <h2 class="sr-only" id="fit-title">Which one fits</h2>
+        <div class="cards cmp-fit">
+          <article class="card"><p class="cmp-kind">{c['name']}</p><h3>Choose {c['name']} if</h3><p>{c['them'][0].upper() + c['them'][1:]}</p></article>
+          <article class="card cmp-us"><p class="cmp-kind">Ogbon</p><h3>Choose Ogbon if</h3><p>{CMP.US[c['us']][0].upper() + CMP.US[c['us']][1:]}</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="px-section" aria-labelledby="table-title">
+      <div class="wrap">
+        <div class="px-head">
+          <h2 class="dv-h2" id="table-title"><span>Ogbon and {c['name']}</span> Side by side, [[feature&nbsp;by&nbsp;feature]]</h2>
+        </div>
+{cmp_table(c)}
+      </div>
+    </section>
+
+    <section class="px-section" aria-labelledby="others-title">
+      <div class="wrap">
+        <div class="px-head">
+          <h2 class="dv-h2" id="others-title"><span>More comparisons</span> Ogbon and [[other&nbsp;companies]]</h2>
+        </div>
+        <nav class="cmp-chips" aria-labelledby="others-title">{others} <a class="cmp-chip" href="/compare">All comparisons</a></nav>
+      </div>
+    </section>
+{NEW_CTA}"""
+
+
+compare_index = f"""    <div class="frame">
+      <section class="page-hero" aria-labelledby="page-title">
+        <div class="wrap">
+          <h1 id="page-title">How Ogbon <span>compares</span></h1>
+          <p>Ogbon next to the companies people often weigh it against, <br class="br-wide">from bot protection to pentesting and laptop&nbsp;security.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="px-section cmp-first" aria-label="Comparisons">
+      <div class="wrap">
+        <div class="cards cmp-cards">
+{cmp_cards(CMP.COMPANIES)}
+        </div>
+        <p class="cmp-note">Checked against each company's own website on {CMP.CHECKED}. Company names are trademarks of their&nbsp;owners.</p>
+      </div>
+    </section>
+{NEW_CTA}"""
+
+for c in CMP.COMPANIES:
+    KICKERS[f"compare/{c['slug']}.html"] = "Compare"
+PAGES += [
+    ("compare.html", "Ogbon vs other security companies · Ogbon",
+     "How Ogbon compares with Foil, Aikido, Group-IB, Cloudflare, DataDome, HUMAN Security, Kasada, Akamai, CrowdStrike, HackerOne and Detectify.",
+     compare_index, "index, follow", ""),
+]
+PAGES += [(f"compare/{c['slug']}.html", f"Ogbon vs {c['name']}: features compared · Ogbon",
+           f"{c['intro']}. Compare {c['name']} and Ogbon on vulnerability discovery, bot and AI agent protection, laptop security and free plans.",
+           cmp_page(c), "index, follow", "") for c in CMP.COMPANIES]
+(ROOT / "compare").mkdir(exist_ok=True)
 
 for slug, title, desc, body, robots, ld in PAGES:
     out = keep_last_words(highlight(page(slug, title, desc, body, robots, ld)))
