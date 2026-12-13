@@ -11,8 +11,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
 import pixel  # noqa: E402
-CSS_V = "20261213-2"
-JS_V = "20261213-1"
+CSS_V = "20261213-4"
+JS_V = "20261213-2"
 OG_V = "20"
 SITE = "https://ogbon.com"
 PROTECT_CDN = "https://cdn.ogbon.com/protect.js"
@@ -67,7 +67,7 @@ FOOTER = [
     ("Products", [("/vulnerability-discovery", "Vulnerability discovery"), ("/agent-protection", "Agent protection"), ("/ogbon-os", "Ogbon OS"),
                   ("/pricing", "Pricing"), ("/report", "Free security report"), ("/incident", "Under attack?")]),
     ("Company", [("/about", "About"), ("/blog", "Blog"), ("mailto:secure@ogbon.com", "Contact")]),
-    ("Legal", [("/privacy", "Privacy"), ("/terms", "Terms")]),
+    ("Legal", [("/privacy", "Privacy"), ("/terms", "Terms"), ("#cookies", "Cookie settings")]),
 ]
 LEGAL_SERVICES = (
     "Ogbon's testing and detection help you find weaknesses and block abuse, but no security service can find every "
@@ -154,14 +154,17 @@ def page(slug, title, desc, body, robots="index, follow", ld=""):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Crisp live chat -->
   <script type="text/javascript">window.$crisp=[];window.CRISP_WEBSITE_ID="758ce512-6f88-41a9-97cd-cb298a0e6ee4";(function(){{d=document;s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);}})();</script>
-  <!-- Google Tag Manager -->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KXWLL6LV"></script>
+  <!-- Google Tag Manager, with Google consent mode: analytics and ads storage stay off until the visitor accepts
+       in the cookie banner (script.js), which saves the choice as ogbon-consent and updates consent. -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){{dataLayer.push(arguments);}}
+    gtag('consent', 'default', {{ analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 }});
+    try {{ if (localStorage.getItem('ogbon-consent') === 'granted') gtag('consent', 'update', {{ analytics_storage: 'granted' }}); }} catch (e) {{}}
     gtag('js', new Date());
     dataLayer.push({{'gtm.start': new Date().getTime(), event: 'gtm.js'}});
   </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KXWLL6LV"></script>
   <script>
     try {{ var rg = new URLSearchParams(location.search).get("region") || localStorage.getItem("ogbon-region"); if (rg !== "africa" && rg !== "global") rg = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").indexOf("Africa/") === 0 ? "africa" : "global"; document.documentElement.dataset.region = rg; }} catch (e) {{}}
   </script>

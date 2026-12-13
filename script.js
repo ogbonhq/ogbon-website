@@ -928,3 +928,72 @@ document.querySelectorAll(".fx-tiles-3").forEach((row) => {
     t.addEventListener("click", () => open(t));
   });
 });
+
+// Cookie consent, bottom left until the visitor chooses. Google Analytics (through Tag Manager) only stores cookies
+// after Accept: the page head starts Google consent mode with analytics denied and replays a saved Accept. The choice
+// is kept as ogbon-consent ("granted" or "denied"); Cookie settings in the footer opens the banner again.
+(() => {
+  const KEY = "ogbon-consent";
+  const saved = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+  let box = null;
+  const close = () => { box?.remove(); box = null; document.body.classList.remove("cookie-open"); };
+  const choose = (value) => {
+    try { localStorage.setItem(KEY, value); } catch (e) { /* private mode: ask again next visit */ }
+    if (typeof window.gtag === "function") window.gtag("consent", "update", { analytics_storage: value });
+    close();
+  };
+  const open = () => {
+    if (box) return;
+    box = document.createElement("section");
+    box.className = "cookie";
+    box.setAttribute("role", "region");
+    box.setAttribute("aria-label", "Cookie consent");
+    box.innerHTML =
+      '<h2>Cookie consent</h2>' +
+      '<p>We use essential cookies to run this site. With your permission, we also use analytics cookies to see how people use it. ' +
+      'You can decline them, or change your choice anytime in Cookie settings. See our <a href="/privacy">Privacy policy</a>.</p>' +
+      '<div class="cookie-actions"><button type="button" class="cookie-btn cookie-accept">Accept</button>' +
+      '<button type="button" class="cookie-btn cookie-decline">Decline</button></div>';
+    box.querySelector(".cookie-accept").addEventListener("click", () => choose("granted"));
+    box.querySelector(".cookie-decline").addEventListener("click", () => choose("denied"));
+    document.body.appendChild(box);
+    document.body.classList.add("cookie-open");
+  };
+  document.querySelectorAll('a[href="#cookies"]').forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault();
+    open();
+    box?.querySelector(".cookie-accept")?.focus();
+  }));
+  if (!saved()) open();
+})();
+
+// The Ogbon film: a card bottom right (left of the chat button) with the film's cover and Play film. It opens the
+// film with sound in a dialog; closing it, by the button, Escape or a click outside, stops the film.
+(() => {
+  const SRC = "/assets/film/ogbon-film.mp4";
+  const card = document.createElement("button");
+  card.type = "button";
+  card.className = "film-card";
+  card.setAttribute("aria-label", "Play the Ogbon film, 38 seconds");
+  card.innerHTML =
+    '<img src="/assets/film/ogbon-film-card.jpg" alt="" width="560" height="315" loading="lazy" decoding="async">' +
+    '<span class="film-play" aria-hidden="true"><svg viewBox="0 0 10 12" width="10" height="12" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h2v12H0zM2 1h2v10H2zM4 2h2v8H4zM6 3h2v6H6zM8 4h2v4H8z"/></svg>Play film</span>';
+  const dialog = document.createElement("dialog");
+  dialog.className = "film-dialog";
+  dialog.setAttribute("aria-label", "Ogbon film");
+  dialog.innerHTML =
+    '<button type="button" class="film-close" aria-label="Close the film"><svg viewBox="0 0 14 14" width="14" height="14"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="2"/></svg></button>' +
+    '<video controls playsinline preload="none" poster="/assets/film/ogbon-film-poster.jpg"></video>';
+  const video = dialog.querySelector("video");
+  const shut = () => { video.pause(); if (dialog.open) dialog.close(); };
+  card.addEventListener("click", () => {
+    if (!video.getAttribute("src")) video.src = SRC;
+    dialog.showModal();
+    video.currentTime = 0;
+    video.play().catch(() => { /* the controls are there if autoplay with sound is refused */ });
+  });
+  dialog.querySelector(".film-close").addEventListener("click", shut);
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) shut(); });
+  dialog.addEventListener("close", () => { video.pause(); card.focus(); });
+  document.body.append(card, dialog);
+})();

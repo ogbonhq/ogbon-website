@@ -5,14 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Crisp live chat -->
   <script type="text/javascript">window.$crisp=[];window.CRISP_WEBSITE_ID="758ce512-6f88-41a9-97cd-cb298a0e6ee4";(function(){d=document;s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})();</script>
-  <!-- Google Tag Manager -->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KXWLL6LV"></script>
+  <!-- Google Tag Manager, with Google consent mode: analytics and ads storage stay off until the visitor accepts
+       in the cookie banner (script.js), which saves the choice as ogbon-consent and updates consent. -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 });
+    try { if (localStorage.getItem('ogbon-consent') === 'granted') gtag('consent', 'update', { analytics_storage: 'granted' }); } catch (e) {}
     gtag('js', new Date());
     dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
   </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KXWLL6LV"></script>
   <script>
     try { var rg = new URLSearchParams(location.search).get("region") || localStorage.getItem("ogbon-region"); if (rg !== "africa" && rg !== "global") rg = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").indexOf("Africa/") === 0 ? "africa" : "global"; document.documentElement.dataset.region = rg; } catch (e) {}
   </script>
@@ -52,7 +55,7 @@
   <link rel="preconnect" href="https://cdn.ogbon.com" crossorigin>
   <link rel="preload" href="/assets/fonts/duplicate-sans/DuplicateSans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=20261213-2">
+  <link rel="stylesheet" href="/styles.css?v=20261213-4">
 </head>
 <body>
   <a class="skip" href="#main">Skip to&nbsp;content</a>
@@ -116,7 +119,7 @@
           <p>When your company uses&nbsp;Ogbon:</p>
           <ul><li>Names, work emails and phone numbers of the people who use your&nbsp;account.</li><li>Billing&nbsp;details.</li><li>Configuration, access settings and login rules from the systems you connect, and the code repositories you choose to&nbsp;connect.</li><li>Activity records from the systems you connect, such as logins, admin actions and API calls, and recordings of the pentests we run on your systems (CCTV for&nbsp;cyberattacks).</li><li>What you tell us about an incident or a&nbsp;claim.</li></ul>
           <p>When you contact us by email, phone or WhatsApp, we keep what you send&nbsp;us.</p>
-          <p>When you visit ogbon.com, our server records your IP address, browser and the pages you ask for. We use Google Analytics, through Google Tag Manager, to count visits and see how people use the site. It sets analytics cookies in your browser and sends Google your IP address and the pages you visit. We don't use advertising cookies. Our fonts load from Google Fonts, which receives your IP&nbsp;address.</p>
+          <p>When you visit ogbon.com, our server records your IP address, browser and the pages you ask for. We use Google Analytics, through Google Tag Manager, to count visits and see how people use the site. It sets analytics cookies in your browser and sends Google your IP address and the pages you visit, but only if you accept analytics cookies in our cookie banner. You can change your choice at any time in Cookie settings at the bottom of every page. We don't use advertising cookies. Our fonts load from Google Fonts, which receives your IP&nbsp;address.</p>
           <p>We don't read emails, chats or documents in your&nbsp;systems.</p>
         </section>
         <section id="s3" aria-labelledby="s3-h">
@@ -186,7 +189,7 @@
         </nav>
         <nav class="fx-foot-col" aria-label="Legal">
           <h2>Legal</h2>
-          <ul><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul>
+          <ul><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="#cookies">Cookie&nbsp;settings</a></li></ul>
         </nav>
     </div>
     <div class="wrap">
@@ -197,6 +200,6 @@
   </footer>
 
   <script src="https://cdn.ogbon.com/protect.js" data-public-key="ogb_pub_live_Z56YekcFoG9CxE3c" data-above-chat="true" defer crossorigin="anonymous"></script>
-  <script src="/script.js?v=20261213-1" defer></script>
+  <script src="/script.js?v=20261213-2" defer></script>
 </body>
 </html>
