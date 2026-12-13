@@ -11,8 +11,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
 import pixel  # noqa: E402
-CSS_V = "20261211-1"
-JS_V = "20261211-2"
+CSS_V = "20261213-2"
+JS_V = "20261213-1"
 OG_V = "19"
 SITE = "https://ogbon.com"
 PROTECT_CDN = "https://cdn.ogbon.com/protect.js"
@@ -62,9 +62,9 @@ def money(usd, full=False, ngn=None):
 
 
 # Links are absolute so the 404 page works at any depth.
-NAV = [("/vulnerability-discovery", "Vulnerability discovery"), ("/agent-protection", "Agent protection"), ("/pricing", "Pricing")]
+NAV = [("/vulnerability-discovery", "Vulnerability discovery"), ("/agent-protection", "Agent protection"), ("/ogbon-os", "Ogbon OS"), ("/pricing", "Pricing")]
 FOOTER = [
-    ("Products", [("/vulnerability-discovery", "Vulnerability discovery"), ("/agent-protection", "Agent protection"),
+    ("Products", [("/vulnerability-discovery", "Vulnerability discovery"), ("/agent-protection", "Agent protection"), ("/ogbon-os", "Ogbon OS"),
                   ("/pricing", "Pricing"), ("/report", "Free security report"), ("/incident", "Under attack?")]),
     ("Company", [("/about", "About"), ("/blog", "Blog"), ("mailto:secure@ogbon.com", "Contact")]),
     ("Legal", [("/privacy", "Privacy"), ("/terms", "Terms")]),
@@ -229,7 +229,7 @@ NEW_CTA = f"""
     <section class="fx-tiles fx-tiles-sm" aria-label="Get started">
       <article class="fx-tile" aria-labelledby="demo-title">
         <h2 id="demo-title">See Ogbon on your own&nbsp;systems</h2>
-        <p class="fx-text">Book 30 minutes with our security team to walk through both products on your apps and&nbsp;APIs.</p>
+        <p class="fx-text">Book 30 minutes with our security team to walk through Ogbon on your own apps, APIs and&nbsp;laptops.</p>
         <a class="btn btn-outline btn-sm" data-email="Sales: demo" href="#contact">Book a demo {icon("arrow")}</a>
       </article>
       <article class="fx-tile" aria-labelledby="report-title">
@@ -610,6 +610,13 @@ AGENT_ROWS = [
     ("bad", "Blocked", "API request", "Request flood from accounts opened today"),
     ("ok", "Allowed", "Transfer", "Known iPhone · 2 years on this account"),
 ]
+OS_ROWS = [
+    ("bad", "Blocked", "Phishing login page", "login-microsoft-verify.com · Finance laptop"),
+    ("bad", "Blocked", "AWS key leaving the device", "npm install script · Engineer's MacBook"),
+    ("ok", "Isolated", "Untrusted pull request", "Ran in Safe run · deleted on exit"),
+    ("bad", "Blocked", "Malware callback", "Unknown program · Windows laptop"),
+    ("warn", "Denied", "Admin dashboard", "macOS 2 updates behind · access paused"),
+]
 
 
 def fx_rows(rows):
@@ -624,8 +631,8 @@ home = f"""    <section class="fx-hero" data-scan="centre" aria-labelledby="hero
       </div>
     </section>
 
-    <section class="fx-tiles" aria-label="Ogbon products">
-      <article class="fx-tile fx-tile-blue" id="vulnerabilities" aria-labelledby="vuln-title">
+    <section class="fx-tiles fx-tiles-3" aria-label="Ogbon products">
+      <article class="fx-tile fx-tile-blue is-open" id="vulnerabilities" aria-labelledby="vuln-title">
         <p class="fx-label">{icon("key")}Vulnerability discovery</p>
         <h2 id="vuln-title">Find what attackers can exploit in your apps and APIs, every&nbsp;day</h2>
         <a class="btn btn-outline btn-sm" href="/vulnerability-discovery">Explore vulnerability discovery {icon("arrow")}</a>
@@ -647,6 +654,19 @@ home = f"""    <section class="fx-hero" data-scan="centre" aria-labelledby="hero
             <div class="fx-card-top"><b>Live sessions</b><span>Last 5 minutes</span></div>
             <ul class="fx-rows">
 {fx_rows(AGENT_ROWS)}
+            </ul>
+          </div>
+        </div>
+      </article>
+      <article class="fx-tile" id="os" aria-labelledby="os-title">
+        <p class="fx-label">{icon("monitor")}Ogbon OS</p>
+        <h2 id="os-title">Stop malware, phishing and rogue AI agents on every team&nbsp;laptop</h2>
+        <a class="btn btn-outline btn-sm" href="/ogbon-os">Explore Ogbon OS {icon("arrow")}</a>
+        <div class="fx-visual" aria-hidden="true">
+          <div class="fx-card">
+            <div class="fx-card-top"><b>Team laptops</b><span>Last hour</span></div>
+            <ul class="fx-rows">
+{fx_rows(OS_ROWS)}
             </ul>
           </div>
         </div>
@@ -937,6 +957,69 @@ new_agents = product_page({
         ("file", "KYC fraud", "Emulators, spoofed locations and one device behind many BVNs during identity checks."),
         ("phone", "Loan and payment fraud", "Loan applications and payments from devices that don't match the account's history."),
         ("chat", "AI agents acting for customers", "Let your customers' trusted AI agents in, and keep automated abuse out."),
+    ],
+})
+
+
+OS_STEPS = [
+    ("monitor", "Install", ["One app for macOS, Windows and Linux", "Pushed with Jamf, Intune or Kandji, or installed by hand", "Engineer and Staff profiles set by your Entra ID or Okta groups", "Each laptop checks in every 60 seconds"]),
+    ("shield", "Protect", ["Phishing and malware sites blocked", "Malware callbacks blocked", "Keys and tokens stopped on their way out", "Untrusted code run in Safe run"]),
+    ("list", "Control", ["Rules by team, set to block or monitor", "Internal apps open only on healthy laptops", "Every block logged with the program behind it", "All of it in your Ogbon dashboard"]),
+]
+os_steps_html = '        <div class="px-signals" id="steps">\n' + "\n".join(
+    f'          <div><p class="px-sig-head">{icon(ic)}{h}</p><ul>{"".join(f"<li>{x}</li>" for x in items)}</ul></div>' for ic, h, items in OS_STEPS
+) + "\n        </div>"
+
+new_os = product_page({
+    "icon": "monitor", "name": "Ogbon OS",
+    "h1": "Stop malware, phishing and rogue AI agents on [[every team&nbsp;laptop]]",
+    "sub": "Ogbon OS runs on every Mac, Windows and Linux laptop. It blocks phishing and malware, stops keys leaving the device, and runs untrusted code and AI agents away from your keys.",
+    "actions": '<a class="btn btn-primary" data-email="Sales: Ogbon OS demo" href="#contact">Book a demo</a><a class="btn btn-outline" href="#how">See how it works</a>',
+    "bubble": ("Blocked just now", "An npm package tried to send ~/.aws/credentials to a server in another country."),
+    "visual": fx_card("Team laptops", "Last hour", OS_ROWS + [
+        ("ok", "Isolated", "MCP server from GitHub", "Ran in Safe run · no access to keys"),
+        ("ok", "Allowed", "Payments staging", "Patched Mac · Ogbon OS running")]),
+    "what_title": "What is Ogbon OS?",
+    "what": [
+        "Your team's laptops hold the keys to your business: cloud credentials, source code, customer data and admin logins. Engineers install packages, run AI agents and test pull requests on the same machine. Staff open links and attachments all day. One bad package or one phishing link is enough to leak them.",
+        "Ogbon OS is one app for every Mac, Windows and Linux laptop. It <b>blocks phishing, malware and malware callbacks on the device</b>, <b>stops keys and tokens from leaving it</b>, and <b>runs untrusted code, packages and AI agents in Safe run</b>, a throwaway virtual machine that can't see your keys or your office network. Internal apps <b>open only on healthy, patched laptops</b>.",
+        '<a class="link" data-email="Sales: Ogbon OS" href="#contact">Talk to our team</a> about rolling it out to your company.',
+    ],
+    "feat_head": "<span>Every laptop protected,</span> [[even&nbsp;offline]]",
+    "features": [
+        (True, px_rows([("bad", "Blocked", "login-microsoft-verify.com", "Phishing page · opened from an email"),
+                        ("bad", "Blocked", "185.220.101.4:443", "Malware callback · every 30 seconds"),
+                        ("ok", "Allowed", "github.com", "Known site")]),
+         "Block phishing and malware on the device", "Phishing pages, malware downloads and malware calling home are blocked on the laptop itself, before anything leaves it. Rules keep working when the laptop is offline."),
+        (False, px_log([(False, "read  ~/.aws/credentials"), (False, "read  .env"), (True, "POST  paste-bin.example  blocked")]),
+         "Stop keys leaving the device", "AWS keys, GitHub tokens and .env files are caught on their way out, whichever program sends them."),
+        (False, px_chips(["~/.ssh", "~/.aws", "~/.kube", "Keychain", "Browser cookies", "Office network"]),
+         "Run untrusted code in Safe run", "Pull requests, packages, MCP servers and AI agents run in a throwaway virtual machine with no access to keys, cookies or your office network. It's deleted when they finish."),
+        (False, px_tiles([("macOS", "apple"), ("Windows", "windows"), ("Linux", "code")], logos=False),
+         "One app for Mac, Windows and Linux", "Install it yourself or push it with Jamf, Intune or Kandji. Profiles apply from your Entra ID or Okta groups."),
+        (False, px_rows([("ok", "Allow", "Payments admin", "Patched Mac · Ogbon OS running"),
+                         ("bad", "Deny", "Production repository", "Ogbon OS paused"),
+                         ("bad", "Deny", "Staging environment", "Windows 2 updates behind")]),
+         "Only healthy laptops reach internal apps", "Admin tools, repositories, CI and environments open only for the right team on a patched laptop with Ogbon OS running."),
+        (True, px_rows([("bad", "Block", "Keys and .env files sent off the laptop", "Every laptop"),
+                        ("ok", "Safe run", "Pull requests from outside contributors", "Engineer profile"),
+                        ("warn", "Monitor", "Downloads from new domains", "Staff profile")]),
+         "Rules for engineers and staff", "Engineers get Safe run for code, packages and AI agents. Staff get stricter link and download rules. Each rule can block or only monitor, by team or department."),
+        (False, px_code([("-", "DB_PASSWORD=Lagos2026!"), ("+", "DB_PASSWORD=[removed on this laptop]")]),
+         "ogbon-1 without leaking secrets", "When ogbon-1 writes a fix, secrets are removed on the engineer's laptop before any code leaves it."),
+    ],
+    "how_head": "<span>From one install to</span> [[a protected&nbsp;team]]",
+    "how": os_steps_html,
+    "uses_head": "<span>The threats Ogbon OS</span> [[stops on every&nbsp;laptop]]",
+    "uses": [
+        ("code", "Malicious packages", "npm, PyPI and other packages that steal keys while they install."),
+        ("chat", "AI agents and MCP servers", "Coding agents and MCP servers that can read files and run commands."),
+        ("globe", "Phishing", "Fake login pages for Microsoft, Google and your own tools."),
+        ("key", "Leaked keys and tokens", "Cloud keys, GitHub tokens and .env files sent off the laptop."),
+        ("x", "Malware", "Downloads, and malware already on a laptop calling home."),
+        ("file", "Untrusted pull requests", "Code from outside contributors, tested away from your keys."),
+        ("lock", "Unpatched laptops", "Laptops behind on updates lose access to internal apps until they're patched."),
+        ("check", "Audits", "A record of every laptop, block and access decision for SOC 2 and ISO 27001."),
     ],
 })
 
@@ -1320,6 +1403,9 @@ PAGES = [
     ("agent-protection.html", "AI agent and bot protection without CAPTCHAs · Ogbon",
      "Ogbon detects and blocks AI agents, bots and tampered devices at signup, login, payment and on your API, with no CAPTCHAs for your customers.",
      new_agents, "index, follow", product_ld("agent-protection", "Agent protection", "Bot and AI agent protection", "Ogbon detects and blocks AI agents, bots and tampered devices at signup, login, payment and on your API, with no CAPTCHAs for your customers.")),
+    ("ogbon-os.html", "Ogbon OS: endpoint security for Mac, Windows and Linux · Ogbon",
+     "Ogbon OS blocks phishing, malware and leaked keys on every team laptop, and runs untrusted code and AI agents in a throwaway sandbox away from your keys.",
+     new_os, "index, follow", product_ld("ogbon-os", "Ogbon OS", "Endpoint security", "Ogbon OS blocks phishing, malware and leaked keys on every team laptop, and runs untrusted code and AI agents in a throwaway sandbox away from your keys.")),
     ("demo.html", "Live demo: is this visit a person, a bot or an AI agent? · Ogbon",
      "See Ogbon classify your own visit as a person, a bot or an AI agent, with the device and behaviour signals behind the verdict. Then send an AI agent and compare.",
      demo, "index, follow", ""),

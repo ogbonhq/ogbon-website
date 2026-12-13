@@ -914,3 +914,17 @@ ${levels.join(",\n")}
   }));
   render();
 });
+
+// Home product pillars: hovering, focusing or tapping a tile opens it and folds the others. A short wait
+// on hover keeps a mouse passing over a pillar from opening it.
+document.querySelectorAll(".fx-tiles-3").forEach((row) => {
+  const tiles = [...row.querySelectorAll(".fx-tile")];
+  const open = (t) => tiles.forEach((x) => x.classList.toggle("is-open", x === t));
+  tiles.forEach((t) => {
+    let wait = 0;
+    t.addEventListener("mouseenter", () => { wait = setTimeout(() => open(t), 70); });
+    t.addEventListener("mouseleave", () => clearTimeout(wait));
+    t.addEventListener("focusin", () => open(t));
+    t.addEventListener("click", () => open(t));
+  });
+});
