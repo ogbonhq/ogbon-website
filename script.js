@@ -999,13 +999,13 @@ document.querySelectorAll(".fx-tiles-3").forEach((row) => {
 })();
 
 // Theme switcher in the footer: System, Light or Dark, saved as ogbon-theme. The head script applies the
-// saved choice before first paint; with no choice the site is dark. System follows the OS live.
+// saved choice before first paint; with no choice the site is light. System follows the OS live.
 (() => {
   const KEY = "ogbon-theme";
   const root = document.documentElement;
   const media = window.matchMedia("(prefers-color-scheme: light)");
   const metas = document.querySelectorAll('meta[name="theme-color"]');
-  const read = () => { try { return localStorage.getItem(KEY) || "dark"; } catch (e) { return "dark"; } };
+  const read = () => { try { return localStorage.getItem(KEY) || "light"; } catch (e) { return "light"; } };
   const apply = (choice) => {
     const light = choice === "light" || (choice === "system" && media.matches);
     if (light) root.dataset.theme = "light"; else delete root.dataset.theme;

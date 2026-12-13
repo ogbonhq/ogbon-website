@@ -11,8 +11,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
 import pixel  # noqa: E402
-CSS_V = "20261213-5"
-JS_V = "20261213-3"
+CSS_V = "20261213-6"
+JS_V = "20261213-4"
 OG_V = "20"
 SITE = "https://ogbon.com"
 PROTECT_CDN = "https://cdn.ogbon.com/protect.js"
@@ -175,7 +175,7 @@ def page(slug, title, desc, body, robots="index, follow", ld=""):
   </script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KXWLL6LV"></script>
   <script>
-    try {{ var th = localStorage.getItem("ogbon-theme"); if (th === "system") th = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; if (th === "light") document.documentElement.dataset.theme = "light"; }} catch (e) {{}}
+    try {{ var th = localStorage.getItem("ogbon-theme") || "light"; if (th === "system") th = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; if (th === "light") document.documentElement.dataset.theme = "light"; }} catch (e) {{}}
     try {{ var rg = new URLSearchParams(location.search).get("region") || localStorage.getItem("ogbon-region"); if (rg !== "africa" && rg !== "global") rg = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").indexOf("Africa/") === 0 ? "africa" : "global"; document.documentElement.dataset.region = rg; }} catch (e) {{}}
   </script>
   <title>{t}</title>
@@ -183,8 +183,8 @@ def page(slug, title, desc, body, robots="index, follow", ld=""):
   <meta name="robots" content="{robots}">
   <meta name="google-site-verification" content="TMQezal_UH2JRRQMls634qto7pwaackCmYipcE6Nakg">
   <link rel="canonical" href="{url}">
-  <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#141414" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">

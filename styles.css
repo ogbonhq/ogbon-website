@@ -1908,7 +1908,7 @@ main:has(> .frame:last-child) + .footer, main:has(> .band:last-child) + .footer 
 /* =====================================================================================================
    Light theme. html[data-theme="light"] is set before first paint by the head script in tools/pages.py
    from the visitor's choice (ogbon-theme: light, dark or system) in the footer switcher; with no
-   choice the site stays dark. Everything above reads these tokens, so this block only swaps values.
+   choice the site is light. Everything above reads these tokens, so this block only swaps values.
    ===================================================================================================== */
 :root[data-theme="light"] {
   --bg: #FFFFFF;
