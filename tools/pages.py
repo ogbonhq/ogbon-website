@@ -65,7 +65,7 @@ def money(usd, full=False, ngn=None):
 NAV = [("/vulnerability-discovery", "Vulnerability discovery"), ("/agent-protection", "Agent protection"), ("/ogbon-os", "Ogbon OS"), ("/pricing", "Pricing")]
 FOOTER = [
     ("Products", [("/vulnerability-discovery", "Vulnerability discovery"), ("/agent-protection", "Agent protection"), ("/ogbon-os", "Ogbon OS"),
-                  ("/pricing", "Pricing"), ("/report", "Free security report"), ("/incident", "Under attack?")]),
+                  ("/pricing", "Pricing"), ("https://my.ogbon.com/signup", "Free security report"), ("/incident", "Under attack?")]),
     ("Company", [("/about", "About"), ("/blog", "Blog"), ("mailto:secure@ogbon.com", "Contact")]),
     ("Legal", [("/privacy", "Privacy"), ("/terms", "Terms"), ("#cookies", "Cookie settings")]),
 ]
@@ -110,7 +110,7 @@ def footer():
     navs = "\n".join(
         f"""        <nav class="fx-foot-col" aria-label="{t}">
           <h2>{t}</h2>
-          <ul>{"".join(f'<li><a href="{h}">{l}</a></li>' for h, l in items)}</ul>
+          <ul>{"".join(f'<li><a href="{h}"{' target="_blank" rel="noopener"' if h.startswith("https://") else ""}>{l}</a></li>' for h, l in items)}</ul>
         </nav>""" for t, items in FOOTER)
     return f"""  <footer class="fx-footer">
     <div class="wrap fx-foot">
@@ -235,7 +235,7 @@ def page(slug, title, desc, body, robots="index, follow", ld=""):
 
 
 def cta_demo(dim, text, email, head="Book a [[30-minute demo]]", label="Get a demo", report=True):
-    second = '<a class="btn btn-ghost-light" href="/report">Get free security report</a>' if report else ""
+    second = '<a class="btn btn-ghost-light" href="https://my.ogbon.com/signup" target="_blank" rel="noopener">Get free security report</a>' if report else ""
     return f"""
     <div class="frame">
       <section class="cta" data-scan aria-labelledby="cta-title">
@@ -259,9 +259,9 @@ NEW_CTA = f"""
       <article class="fx-tile" aria-labelledby="report-title">
         <h2 id="report-title">Start with a free security&nbsp;report</h2>
         <p class="fx-text">Enter your domain and we'll show what an attacker can see from the&nbsp;outside.</p>
-        <form class="fx-form" action="/report" method="get">
+        <form class="fx-form" action="https://my.ogbon.com/signup" method="get" target="_blank">
           <label class="sr-only" for="fx-domain">Company domain</label>
-          <input id="fx-domain" name="domain" type="text" inputmode="url" autocomplete="url" placeholder="yourcompany.com" required>
+          <input id="fx-domain" type="text" inputmode="url" autocomplete="url" placeholder="yourcompany.com" required>
           <button class="btn btn-primary" type="submit">Get my report</button>
         </form>
       </article>
@@ -880,7 +880,7 @@ new_vulns = product_page({
     "icon": "key", "name": "Vulnerability discovery",
     "h1": "Find what attackers can exploit in your apps and APIs, [[every&nbsp;day]]",
     "sub": "A swarm of AI agents tests your web and mobile apps, APIs and cloud the way an attacker would. Our security team proves every finding, and ogbon-1 writes the fix.",
-    "actions": '<a class="btn btn-primary" href="/report">Get a free security report</a><a class="btn btn-outline" data-email="Sales: vulnerability discovery" href="#contact">Talk to sales</a>',
+    "actions": '<a class="btn btn-primary" href="https://my.ogbon.com/signup" target="_blank" rel="noopener">Get a free security report</a><a class="btn btn-outline" data-email="Sales: vulnerability discovery" href="#contact">Talk to sales</a>',
     "bubble": ("ogbon-1", "Opened pull request #519 for the transfer limit. Retest passed."),
     "visual": fx_card("yourcompany.com", "Testing every day", VULN_ROWS + [
         ("warn", "High", "Password reset link never expires", "auth.yourcompany.com · proved by our team"),
@@ -889,7 +889,7 @@ new_vulns = product_page({
     "what": [
         "Most companies test their security once or twice a year. A week later, a new release has changed what attackers can reach, and attackers test your apps and APIs every day.",
         "Ogbon tests them every day too. It <b>maps every domain, app, API and cloud service you approve</b>, and a swarm of AI agents attacks each one the way a real attacker would. Our security team <b>proves every finding</b>, and ogbon-1 <b>writes the remediation as a pull request</b>. We retest once it ships.",
-        '<a class="link" href="/report">Start with a free security report</a> to see what an attacker can see from the outside.',
+        '<a class="link" href="https://my.ogbon.com/signup" target="_blank" rel="noopener">Start with a free security report</a> to see what an attacker can see from the outside.',
     ],
     "feat_head": "<span>Security testing that keeps up with</span> [[every&nbsp;release]]",
     "features": [
@@ -1355,7 +1355,7 @@ PRICING_FAQ = [
     ("Which currency do you bill in?",
      "US dollars, in every country. Prices on this page are before tax."),
     ("How is the Free plan different from the free security report?",
-     'The <a class="link" href="/report">free security report</a> is a one-off look at what an attacker can see about your company from the outside, with no account. '
+     'The <a class="link" href="https://my.ogbon.com/signup" target="_blank" rel="noopener">free security report</a> is a one-off look at what an attacker can see about your company from the outside, with no account. '
      "The Free plan runs vulnerability discovery on one asset every week and adds agent protection for your app."),
     ("Can I get help if I'm under attack?",
      'Yes, on every plan, including Free. <a class="link" href="/incident">Contact us</a> even if you\'re not sure it\'s an attack, and a responder '
