@@ -17,7 +17,7 @@ OG_V = "20"
 SITE = "https://ogbon.com"
 PROTECT_CDN = "https://cdn.ogbon.com/protect.js"
 # Live Ogbon Agent Protection public key (ogb_pub_live_...) from https://my.ogbon.com/agent/keys.
-PROTECT_PUBLIC_KEY = "ogb_pub_live_pGgV8HYJewAwECUV"
+PROTECT_PUBLIC_KEY = "ogb_pub_live_Z56YekcFoG9CxE3c"
 TAGLINE = "Safety infrastructure in the agentic era."
 
 LOGO = (ROOT / "tools/partials/logo.svg").read_text().strip()
