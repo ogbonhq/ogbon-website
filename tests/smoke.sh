@@ -40,6 +40,8 @@ for p in /styles.css?v=1 /script.js?v=1 /favicon.ico /favicon.svg /apple-touch-i
   expect "$p" 200 "$WEEK"
 done
 while read -r f; do expect "/$f" 200 "$WEEK"; done < <(find assets -type f ! -name '.*' | sort)
+# The link-preview videos (og:video) must go out as video/mp4 or iMessage won't play them.
+expect /assets/og/index.mp4 200 '^content-type: video/mp4' "$WEEK"
 # Through Cloudflare robots.txt gets the zone's Browser Cache TTL (4 h) instead of no-cache.
 if [ "$REMOTE" = 0 ]; then
   expect /robots.txt 200 '^content-type: text/plain' '^cache-control: no-cache$'

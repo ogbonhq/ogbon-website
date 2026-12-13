@@ -13,7 +13,7 @@ import legal  # noqa: E402
 import pixel  # noqa: E402
 CSS_V = "20261213-2"
 JS_V = "20261213-1"
-OG_V = "19"
+OG_V = "20"
 SITE = "https://ogbon.com"
 PROTECT_CDN = "https://cdn.ogbon.com/protect.js"
 # Live Ogbon Agent Protection public key (ogb_pub_live_...) from https://my.ogbon.com/agent/keys.
@@ -135,7 +135,10 @@ def page(slug, title, desc, body, robots="index, follow", ld=""):
         body = body.replace('<h1 id="page-title">', f'<p class="kicker">{KICKERS[slug]}</p>\n          <h1 id="page-title">', 1)
     url = SITE + ("/" if slug == "index.html" else "/" + slug.removesuffix(".html"))
     # One preview image per page, from its own headline (tools/og.py). Report results are personal: home image.
-    og = f"{SITE}/assets/og/{'index' if slug == 'report-results.html' else slug.removesuffix('.html')}.png?v={OG_V}"
+    og_base = f"{SITE}/assets/og/{'index' if slug == 'report-results.html' else slug.removesuffix('.html')}"
+    og = f"{og_base}.png?v={OG_V}"
+    # The same card as a looping video with the dot matrix moving (tools/og-video.mjs); iMessage plays it inline.
+    og_video = f"{og_base}.mp4?v={OG_V}"
     t = html.escape(title, quote=True)
     # The share image shows the logo and the page's own headline, so its alt text says that.
     h1 = re.search(r"<h1[^>]*>(.*?)</h1>", body, re.S)
@@ -182,6 +185,11 @@ def page(slug, title, desc, body, robots="index, follow", ld=""):
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="{alt}">
+  <meta property="og:video" content="{og_video}">
+  <meta property="og:video:secure_url" content="{og_video}">
+  <meta property="og:video:type" content="video/mp4">
+  <meta property="og:video:width" content="2400">
+  <meta property="og:video:height" content="1260">
   <meta name="twitter:image:alt" content="{alt}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@ogbonhq">

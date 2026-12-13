@@ -162,15 +162,21 @@ const BLUE = !["site-og", "page-og", "dashboard-og"].includes(A);
 if (BLUE) document.body.classList.add("blue");
 document.documentElement.style.width = document.body.style.width = W + "px";
 document.documentElement.style.height = document.body.style.height = H + "px";
-// The site's dot matrix (script.js), as one still frame: columns of 2px blue dots every 9px, each column's
-// brightness from two sine waves with a bright streak, fading out towards the bottom. Off for avatars.
-const dots = (fade = 0.85) => {
-  const c = document.createElement("canvas"); c.className = "dots";
+// The site's dot matrix (script.js): columns of 2px blue dots every 9px, each column's brightness from two sine
+// waves with a bright streak, fading out towards the bottom. Off for avatars. `phase` (0 to 1) moves every streak
+// down its column for the link-preview video (tools/og-video.mjs): each column runs 1 or 2 laps per loop and wraps
+// above the top, where the streak can't be seen, so the loop is seamless. Phase 0 is the still image.
+const dotCanvas = document.createElement("canvas"); dotCanvas.className = "dots";
+const dots = (fade = 0.85, phase = 0) => {
+  const c = dotCanvas;
   const dpr = window.devicePixelRatio || 1; c.width = W * dpr; c.height = H * dpr;
   const g = c.getContext("2d"); g.scale(dpr, dpr);
+  const lap = H * 1.3, top = H * 0.3;
   for (let x = 4, i = 0; x < W; x += 9, i++) {
     const col = 0.35 + 0.65 * Math.max(0, Math.sin(i * 0.37) * Math.sin(i * 0.11 + 1.3));
-    const head = (Math.sin(i * 1.7) * 0.5 + 0.5) * H;
+    const start = (Math.sin(i * 1.7) * 0.5 + 0.5) * H;
+    const laps = Math.sin(i * 12.9898) * 43758.5453 % 1 > 0.2 ? 1 : 2;
+    const head = ((((start + top) / lap + phase * laps) % 1) * lap) - top;
     for (let y = 4; y < H; y += 9) {
       const d = (y - head) / (H * 0.12), streak = Math.exp(-d * d);
       const fadeY = Math.max(0, 1 - y / (H * fade));
@@ -179,8 +185,9 @@ const dots = (fade = 0.85) => {
       g.fillStyle = `rgba(68, 137, 255, ${a.toFixed(3)})`; g.fillRect(x, y, 2, 2);
     }
   }
-  document.body.prepend(c);
+  if (!c.parentNode) document.body.prepend(c);
 };
+window.ogFrame = (phase) => dots(0.85, phase);
 const layer = (style, html) => { const d = document.createElement("div"); d.className = "layer"; d.style.cssText = style; d.innerHTML = html; document.body.appendChild(d); };
 
 ({
