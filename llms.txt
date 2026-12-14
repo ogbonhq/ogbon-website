@@ -1,0 +1,51 @@
+# Ogbon
+
+> Ogbon is safety infrastructure for the agentic era. Vulnerability discovery tests web and mobile apps, APIs and cloud every day with AI agents, and Ogbon's security team proves every finding. Agent protection detects and blocks malicious AI agents, bots and tampered devices at signup, login, payment and API requests, without CAPTCHAs. Ogbon OS protects team laptops from phishing, malware and leaked keys, and runs untrusted code and AI agents in a throwaway virtual machine.
+
+Ogbon Inc serves customers outside Africa; Ogbon Technology Solutions serves customers in Africa. Contact: secure@ogbon.com. Start free at https://my.ogbon.com/signup.
+
+## Products
+
+- [Vulnerability discovery for apps and APIs](https://ogbon.com/vulnerability-discovery): Ogbon finds the vulnerabilities in your web and mobile apps, APIs and cloud every day. Our security team proves every finding, and ogbon-1 writes the fix.
+- [AI agent and bot protection without CAPTCHAs](https://ogbon.com/agent-protection): Ogbon detects and blocks AI agents, bots and tampered devices at signup, login, payment and on your API, with no CAPTCHAs for your customers.
+- [Ogbon OS: endpoint security for Mac, Windows and Linux](https://ogbon.com/ogbon-os): Ogbon OS blocks phishing, malware and leaked keys on every team laptop, and runs untrusted code and AI agents in a throwaway sandbox away from your keys.
+- [Pricing: start free, Pro from $1,000 a month](https://ogbon.com/pricing): Start free with 1 asset and 1,000 user sessions a month. Pro is $1,000 a month for daily vulnerability discovery and agent protection.
+- [Live demo: is this visit a person, a bot or an AI agent?](https://ogbon.com/demo): See Ogbon classify your own visit as a person, a bot or an AI agent, with the device and behaviour signals behind the verdict. Then send an AI agent and compare.
+
+## Guides
+
+- [How to block Cairn, the AI framework attackers use to break in](https://ogbon.com/blog/how-to-block-cairn): Cairn is an open-source AI pentesting framework that threat actors use to find and exploit vulnerabilities on their own. Here's what it does and how to defend against it.
+- [How to let trusted AI agents in while blocking the rest](https://ogbon.com/blog/allow-trusted-ai-agents): Your customers now shop and book through ChatGPT, Claude and other AI agents. Here's how to verify which agents are real, using published IP ranges and Web Bot Auth.
+- [How to stop bots guessing one-time passwords and promo codes](https://ogbon.com/blog/stop-otp-and-promo-code-guessing): A six-digit code has a million possibilities, and AI agents will try them all. Here's how to set up OTPs, promo codes and gift cards so guessing doesn't pay.
+- [How to block OpenClaw bots and agent swarms](https://ogbon.com/blog/how-to-block-openclaw): OpenClaw agents are being run in swarms to scrape sites, open accounts and test stolen logins. Here's how they get past old bot checks and how to stop them.
+- [How to stop fake account signups from bots and AI agents](https://ogbon.com/blog/stop-fake-signups): Fake accounts drain free credits, trials and referral bonuses. Here's how to spot them at signup and stop them without adding friction for real customers.
+- [What a forgotten subdomain can cost you](https://ogbon.com/blog/forgotten-subdomains): An old DNS record pointing at a deleted service lets anyone serve pages on your domain. Here's how it happens, how to find yours and how to fix it.
+- [How to check if your storage buckets are public](https://ogbon.com/blog/public-storage-buckets): A public storage bucket can expose customer data to anyone who finds it. Here's how to check AWS, Google Cloud and Azure, and how to lock them down.
+- [How to block ARTEX attacks: a guide for defenders](https://ogbon.com/blog/how-to-block-artex): ARTEX is an AI attack framework that threat actors use to break into companies in hours. Here's what it does, what it looks like in your logs and how to defend against it.
+- [How to block malicious AI agents on your website and app](https://ogbon.com/blog/how-to-block-malicious-ai-agents): AI agents can sign up, log in and pay the way a person does. Here's how to find the malicious ones, block them and still let your customers' trusted agents in.
+- [How to tell an AI agent from a person on your website](https://ogbon.com/blog/tell-ai-agents-from-people): AI agents use real browsers, so they look like people. These are the device, behaviour, history and network signals that tell them apart.
+- [How to stop credential stuffing attacks](https://ogbon.com/blog/stop-credential-stuffing): Attackers test passwords leaked from other sites against your login, using AI agents and residential proxies. Here's how to detect credential stuffing and stop it.
+- [CAPTCHA alternatives: what to use now that AI agents solve CAPTCHAs](https://ogbon.com/blog/captcha-alternatives): AI models solve image and text CAPTCHAs, and solving services are cheap. Here's why CAPTCHAs stopped working and what protects signups and logins instead.
+- [How to stop AI coding agents and MCP servers leaking your keys](https://ogbon.com/blog/secure-ai-coding-agents): Coding agents, MCP servers and npm packages run with your access to keys, code and cloud. Here's how to let engineers use them without exposing your secrets.
+
+## Comparisons
+
+- [Ogbon vs other security companies](https://ogbon.com/compare): How Ogbon compares with Foil, Aikido, Group-IB, Cloudflare, DataDome, HUMAN Security, Kasada, Akamai, CrowdStrike, HackerOne and Detectify.
+- [Ogbon vs Foil: features compared](https://ogbon.com/compare/foil): Foil detects AI agents and malicious devices. Compare Foil and Ogbon on vulnerability discovery, bot and AI agent protection, laptop security and free plans.
+- [Ogbon vs Aikido: features compared](https://ogbon.com/compare/aikido): Aikido scans code, cloud and running apps. Compare Aikido and Ogbon on vulnerability discovery, bot and AI agent protection, laptop security and free plans.
+- [Ogbon vs Group-IB: features compared](https://ogbon.com/compare/group-ib): Group-IB covers threat intelligence and fraud. Compare Group-IB and Ogbon on vulnerability discovery, bot and AI agent protection, laptop security and free plans.
+- [Ogbon vs Cloudflare: features compared](https://ogbon.com/compare/cloudflare): Cloudflare's network includes bot management. Compare Cloudflare and Ogbon on vulnerability discovery, bot and AI agent protection, laptop security and free plans.
+- [Ogbon vs DataDome: features compared](https://ogbon.com/compare/datadome): DataDome blocks bots and governs AI agents. Compare DataDome and Ogbon on vulnerability discovery, bot and AI agent protection, laptop security and free plans.
+- [Ogbon vs HUMAN Security: features compared](https://ogbon.com/compare/human-security): HUMAN Security detects bots and AI agent fraud. Compare HUMAN Security and Ogbon on vulnerability discovery, bot and AI agent protection, laptop security and free plans.
+- [Ogbon vs Kasada: features compared](https://ogbon.com/compare/kasada): Kasada blocks bots and verifies AI agents. Compare Kasada and Ogbon on vulnerability discovery, bot and AI agent protection, laptop security and free plans.
+- [Ogbon vs Akamai: features compared](https://ogbon.com/compare/akamai): Akamai's Bot Manager blocks bots and AI agents. Compare Akamai and Ogbon on vulnerability discovery, bot and AI agent protection, laptop security and free plans.
+- [Ogbon vs CrowdStrike: features compared](https://ogbon.com/compare/crowdstrike): CrowdStrike Falcon protects laptops and servers. Compare CrowdStrike and Ogbon on vulnerability discovery, bot and AI agent protection, laptop security and free plans.
+- [Ogbon vs HackerOne: features compared](https://ogbon.com/compare/hackerone): HackerOne runs bug bounties and pentests. Compare HackerOne and Ogbon on vulnerability discovery, bot and AI agent protection, laptop security and free plans.
+- [Ogbon vs Detectify: features compared](https://ogbon.com/compare/detectify): Detectify scans your attack surface and web apps. Compare Detectify and Ogbon on vulnerability discovery, bot and AI agent protection, laptop security and free plans.
+
+## Company
+
+- [About Ogbon · Safety infrastructure in the agentic era](https://ogbon.com/about): Ogbon gives businesses continuous security intelligence to defend against autonomous AI attacks, coordinated threats and malicious devices. Built in Lagos by the team behind Mono.
+- [Under attack? 24/7 emergency help](https://ogbon.com/incident): Under attack? Contact Ogbon now, even if you're not sure it's an attack. A responder calls you back within an hour, 24 hours a day, 7 days a week.
+- [Privacy policy](https://ogbon.com/privacy): How Ogbon collects, uses and protects personal data, and your rights under data protection law, including the NDPA, UK GDPR and GDPR.
+- [Terms of service](https://ogbon.com/terms): The terms for using ogbon.com, the free security report and Ogbon's services.

@@ -33,7 +33,7 @@ WEEK='^cache-control: public, max-age=604800$'
 SECURITY=('^strict-transport-security: max-age=31536000' '^x-content-type-options: nosniff$'
           '^referrer-policy: strict-origin-when-cross-origin$' '^x-frame-options: SAMEORIGIN$')
 
-for p in / /index.html /vulnerability-discovery /agent-protection /ogbon-os /demo /pricing /privacy /terms /blog /blog/forgotten-subdomains /blog/public-storage-buckets /compare /compare/foil /compare/crowdstrike /incident /about; do
+for p in / /index.html /vulnerability-discovery /agent-protection /ogbon-os /demo /pricing /privacy /terms /blog /blog/forgotten-subdomains /blog/public-storage-buckets /blog/how-to-block-artex /compare /compare/foil /compare/crowdstrike /incident /about; do
   expect "$p" 200 "${PAGE[@]}" "${SECURITY[@]}"
 done
 for p in /styles.css?v=1 /script.js?v=1 /favicon.ico /favicon.svg /apple-touch-icon.png; do
@@ -48,6 +48,7 @@ if [ "$REMOTE" = 0 ]; then
 else
   expect /robots.txt 200 '^content-type: text/plain'
 fi
+expect /llms.txt 200 '^content-type: text/plain'
 expect /sitemap.xml 200 '^content-type: (text|application)/xml' '^cache-control: no-cache$'
 expect /site.webmanifest 200 '^content-type: application/manifest\+json' '^cache-control: no-cache$'
 

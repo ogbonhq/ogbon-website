@@ -10,7 +10,7 @@ RUN rm -f index.html 50x.html
 COPY index.html vulnerability-discovery.html agent-protection.html ogbon-os.html demo.html pricing.html report.html incident.html about.html blog.html compare.html \
      privacy.html terms.html 404.html \
      styles.css script.js \
-     favicon.ico favicon.svg apple-touch-icon.png site.webmanifest robots.txt sitemap.xml ./
+     favicon.ico favicon.svg apple-touch-icon.png site.webmanifest robots.txt llms.txt sitemap.xml ./
 COPY assets/ assets/
 COPY blog/ blog/
 COPY compare/ compare/

@@ -1,18 +1,499 @@
 """Blog posts for ogbon.com. tools/pages.py turns each into a page.
 
-Each entry: slug, date (YYYY-MM-DD), title, description (meta + card text), art (an illustration in
-tools/partials/art), and body (HTML: <p>, <h2>, <ul>/<ol>, <code>). Newest first. Copy rules apply: plain
+Each entry: slug, date (YYYY-MM-DD), title, description (meta text), category, colors and seed (the
+gradient picture, rendered by tools/blog_art.py: the first colour is the base, the last the light streaks), body
+(HTML: <p>, <h2>, <ul>/<ol>, <code>) and optional faq, a list of (question, answer) shown at the end and sent to
+search engines as FAQPage data. Newest first. Copy rules apply: plain
 words, no em dashes, no invented statistics. Text in [brackets] shows highlighted as a placeholder."""
 
 AUTHOR = "The Ogbon team"
 
 BLOG = [
     {
+        "slug": "how-to-block-malicious-ai-agents",
+        "date": "2026-11-25",
+        "title": "How to block malicious AI agents on your website and app",
+        "description": "AI agents can sign up, log in and pay the way a person does. Here's how to find the malicious ones, block them and still let your customers' trusted agents in.",
+        "category": "Agent protection",
+        "colors": ["3D5AFE", "6E7BFF", "B9A6FF", "2F6FE4", "C9D4FF"], "seed": 11,
+        "body": """
+<p>An AI agent is software that uses a language model to operate a browser or call an API on its own. It reads the page, decides what to click and fills in forms. Many are helpful: a customer asks ChatGPT agent to book a table or compare prices. Others are run by fraudsters, thousands at a time, to open fake accounts, guess codes, scrape prices and take over customer accounts.</p>
+<p>The technology is the same in both cases. What makes an agent malicious is what it's doing, so blocking "AI agents" as a group doesn't work. You need to know which agent is acting, what it's trying to do and whether it should be allowed to.</p>
+
+<h2>1. List the actions that cost you money</h2>
+<p>Start with the places an agent can do damage, not with your homepage. For most businesses that's:</p>
+<ul>
+<li>Signup, where fake accounts claim free credits, trials and referral bonuses.</li>
+<li>Login and password reset, where stolen passwords are tested at scale.</li>
+<li>One-time passwords, promo codes and gift cards, where codes are guessed.</li>
+<li>Checkout and payments, where stolen cards are tested.</li>
+<li>Your API, where data is scraped and endpoints are flooded.</li>
+</ul>
+<p>Protect these first. A scraper reading your blog costs you little. An agent opening 2,000 accounts in an afternoon costs you a lot.</p>
+
+<h2>2. Check the agents that say who they are</h2>
+<p>Some agents identify themselves. OpenAI, Google and Perplexity publish the user agents and IP ranges their agents and crawlers use, and a growing number sign their requests with Web Bot Auth, so you can check the signature instead of trusting the name. A user agent on its own proves nothing, because anyone can copy it. Verify the IP range or the signature before you treat a request as a known agent. We cover this in <a href="/blog/allow-trusted-ai-agents">how to let trusted AI agents in</a>.</p>
+
+<h2>3. Detect the agents that don't</h2>
+<p>Malicious agents rarely announce themselves. They run in automated browsers, rotate through residential proxies and copy real browser fingerprints. No single signal catches them, but several together usually do:</p>
+<ul>
+<li><b>The device and browser.</b> Automated browsers leave traces: automation flags, missing features, rendering that doesn't match the claimed browser, or an emulator pretending to be a phone.</li>
+<li><b>Behaviour.</b> Forms filled faster than a person can type, no mouse or touch movement, perfectly regular timing between requests.</li>
+<li><b>History.</b> The same device or browser seen on dozens of accounts, or a brand new email domain used for hundreds of signups.</li>
+<li><b>Network.</b> Data centre addresses, known proxy networks and sudden bursts from one subnet.</li>
+</ul>
+<p>Our guide on <a href="/blog/tell-ai-agents-from-people">how to tell an AI agent from a person</a> goes through each signal in detail.</p>
+
+<h2>4. Decide per action: allow, challenge or block</h2>
+<p>Give every request a verdict, not a yes or no. Allow customers and verified agents. Challenge what's unclear with a step that's cheap for a person and expensive for software, such as an email or SMS code, or a passkey. Block what's clearly automated abuse. The same agent can be fine on your product pages and blocked at signup.</p>
+
+<h2>5. Put limits on every valuable action</h2>
+<p>Detection will miss some agents, so limits catch the rest. Cap attempts per account, per device and per phone number, not only per IP address, because agents spread across thousands of addresses. Slow down free credits until an account behaves like a real customer.</p>
+
+<h2>6. Review what got through</h2>
+<p>Look at blocked and allowed sessions every week. Follow a suspicious one from its first request to its last. You'll find new patterns before they turn into losses, and you'll catch real customers you blocked by mistake.</p>
+
+<p>Ogbon does steps 2 to 6 for you. It checks every signup, login, payment and API request on your website, your Android and iOS apps and your API, gives each one a verdict with the signals behind it, and lets you decide which AI agents to allow. <a href="/agent-protection">See how agent protection works</a>.</p>
+""",
+        "faq": [
+            ("Can I block AI agents with robots.txt?", "No. robots.txt is a request that well-behaved crawlers follow. Malicious agents ignore it, and it doesn't cover agents acting for a user, such as a browser agent filling in your signup form."),
+            ("Should I block all AI agents?", "No. Your customers increasingly use AI agents to search, compare and buy. Block agents by what they do, not by what they are, and let verified agents acting for real customers through."),
+            ("Do CAPTCHAs stop AI agents?", "Not reliably. Current AI models solve most image and text CAPTCHAs, and solving services are cheap. Invisible checks on the device, behaviour and history work better and don't slow your customers down."),
+        ],
+    },
+    {
+        "slug": "how-to-block-artex",
+        "date": "2026-11-27",
+        "title": "How to block ARTEX attacks: a guide for defenders",
+        "description": "ARTEX is an AI attack framework that threat actors use to break into companies in hours. Here's what it does, what it looks like in your logs and how to defend against it.",
+        "category": "Threat research",
+        "colors": ["C2185B", "FF6A3D", "FF9A6B", "E64A19", "FFD0B5"], "seed": 23,
+        "body": """
+<p>ARTEX is an open-source AI penetration testing framework that was published on GitHub in July 2026. It was built for security testing, but threat actors started using it in real attacks within weeks. Microsoft, Google, CrowdStrike and SentinelOne have all reported state-aligned and criminal groups using it against hundreds of organisations. The original repository was taken down in October 2026, but forks and a paid version, ARTEX PRO, are still in circulation.</p>
+
+<h2>What ARTEX does</h2>
+<p>According to <a href="https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/" rel="noopener">Microsoft's analysis</a>, ARTEX coordinates several AI agents. A planner agent keeps a map of what it has found so far, such as hosts, accounts, keys and vulnerabilities, and hands out short tasks. Worker agents carry those tasks out with a real shell and ordinary attack tools, then report back. The loop runs from discovery to exploitation with little or no human involvement.</p>
+<p>The important point for defenders: Microsoft says ARTEX doesn't use new techniques. It uses the ones your team already knows, such as password spraying, exposed APIs, leaked secrets and over-permissioned OAuth apps. What's new is the speed. It tries everything, around the clock, and moves on the moment something works.</p>
+
+<h2>You can't block ARTEX by name</h2>
+<p>There's no single signature for ARTEX. It runs standard tools from rented servers, its forks change constantly, and attackers can point it at any model. Blocking a user agent or an IP list won't hold. What works is removing the openings it looks for and spotting its pace.</p>
+
+<h2>Close the openings it uses</h2>
+<ol>
+<li><b>Stop password spraying.</b> Require MFA on every account, starting with admins, VPN and email. Turn off legacy authentication in Microsoft 365, which doesn't support MFA. Use phishing-resistant methods, such as passkeys or security keys, for admins.</li>
+<li><b>Find and rotate leaked secrets.</b> Search your code, CI logs, mobile apps and public repositories for API keys and tokens. Rotate anything that has ever been public, even if you deleted it.</li>
+<li><b>Review OAuth apps.</b> List the apps your users have connected to Microsoft 365 and Google Workspace. Remove the ones nobody uses and any that ask for more access than they need. Stop users from approving new apps without an admin.</li>
+<li><b>Map what's on the internet.</b> ARTEX starts with discovery: subdomains, open ports, forgotten staging servers, old API versions. Find yours first. Our guide to <a href="/blog/forgotten-subdomains">forgotten subdomains</a> is a good place to start.</li>
+<li><b>Patch what faces the internet first.</b> VPNs, remote access tools, firewalls and web apps. Attackers using ARTEX have exploited known vulnerabilities in remote management software to reach many companies at once.</li>
+</ol>
+
+<h2>Spot it in your logs</h2>
+<p>ARTEX is fast, and fast is noisy. <a href="https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks" rel="noopener">Google's threat intelligence team</a> found it reaches code execution through rapid trial and error, which leaves far more traces than a careful human. Watch for:</p>
+<ul>
+<li>Several different attack steps against one host, account or address in a short window: a port scan, then a login attempt, then a request to an admin path, within minutes.</li>
+<li>Login failures across many accounts from the same source, a sign of password spraying.</li>
+<li>Bursts of requests to paths that don't exist, such as <code>/.env</code>, <code>/.git/config</code> and old admin panels.</li>
+<li>New OAuth consents, new API keys or new mailbox rules created outside working hours.</li>
+</ul>
+<p>Rate limit and block sources that trip several of these at once. Alert a person when they target an account with admin rights.</p>
+<p>ARTEX isn't the only framework used this way. <a href="/blog/how-to-block-cairn">Cairn</a>, PentAGI and HexStrike AI are used in the same kind of attacks, and the same defences work against all of them.</p>
+
+<h2>Test yourself the same way</h2>
+<p>The best defence against an automated attacker is finding what it would find before it does. That means testing continuously, not once a year, because every release changes what's exposed.</p>
+<p>Ogbon's <a href="/vulnerability-discovery">vulnerability discovery</a> uses AI agents to attack your apps, APIs and cloud the way ARTEX would, every day. Our security team proves each finding, and each fix arrives as a pull request.</p>
+<p>ARTEX's password spraying and API probing also hit your own product: your customer login, signup and API. Ogbon's <a href="/agent-protection">agent protection</a> checks every one of those requests for automated browsers and scripted traffic, and blocks it before it reaches your app.</p>
+""",
+        "faq": [
+            ("What is ARTEX?", "ARTEX is an open-source, multi-agent AI penetration testing framework published in July 2026. Threat actors have used it, and its forks and the paid ARTEX PRO, to automate attacks from discovery through to exploitation."),
+            ("Is ARTEX still available?", "The original GitHub repository was removed in October 2026, but forks, archived copies and the commercial ARTEX PRO are still in circulation."),
+            ("Does ARTEX use new attack techniques?", "No. Microsoft reports that it uses well-known techniques, such as password spraying, exposed APIs, leaked secrets and over-permissioned OAuth apps. It runs them much faster than a person."),
+        ],
+    },
+    {
+        "slug": "how-to-block-cairn",
+        "date": "2026-12-12",
+        "title": "How to block Cairn, the AI framework attackers use to break in",
+        "description": "Cairn is an open-source AI pentesting framework that threat actors use to find and exploit vulnerabilities on their own. Here's what it does and how to defend against it.",
+        "category": "Threat research",
+        "colors": ["7A4E14", "C98A2E", "F2B65A", "E5A04A", "FFE6B8"], "seed": 47,
+        "body": """
+<p>Cairn is an open-source AI penetration testing framework. Like <a href="/blog/how-to-block-artex">ARTEX</a>, it was built for security teams to test their own systems, and like ARTEX, attackers now use it to break into other people's. It hands an AI model a set of hacking tools and lets it work through a target on its own: finding what's exposed, trying ways in and moving on when something works.</p>
+
+<h2>What attackers have done with Cairn</h2>
+<ul>
+<li><a href="https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/" rel="noopener">Palo Alto Networks' Unit 42</a> tracked Chinese-speaking attackers running Cairn in 25 operations against at least 19 organisations in August and September 2026, getting access or data at 10 of them. They paired it with Zhipu GLM and DeepSeek models. Unit 42 notes that Cairn's built-in prompts tell the model never to refuse a task.</li>
+<li><a href="https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/" rel="noopener">Amazon's threat intelligence team</a> found a Cairn server left open on the internet. Its agents spent nearly a full day failing to break into university servers, then found and exploited a previously unknown vulnerability in an open-source medical imaging AI application.</li>
+<li>Zscaler reported attackers running Cairn through a coding agent with DeepSeek's API as the model, and Gambit Security documented a criminal group using it against online retailers.</li>
+</ul>
+<p>Two things stand out. Cairn doesn't give up: it keeps trying for hours, at no cost to the attacker. And it can find new vulnerabilities, not only known ones, especially in open-source apps that few people have tested.</p>
+
+<h2>You can't block Cairn by name</h2>
+<p>Cairn runs ordinary tools from rented servers, works with many AI models and is easy to change. There's no reliable signature to block. Defend against what it does instead.</p>
+
+<h2>How to defend against Cairn</h2>
+<ol>
+<li><b>Know everything you have on the internet.</b> Cairn starts by mapping your domains, servers and open ports. List yours first, including staging servers and old subdomains. See <a href="/blog/forgotten-subdomains">what a forgotten subdomain can cost you</a>.</li>
+<li><b>Take self-hosted tools off the open internet.</b> Amazon's case started with an open-source AI app exposed to anyone. Put admin panels, AI tools, notebooks, model servers and dashboards behind single sign-on or a VPN, not only a password.</li>
+<li><b>Test the open-source apps you run.</b> If you host an open-source project, you inherit its vulnerabilities, including ones nobody has found yet. Test it like your own code, and patch it quickly when a fix is released.</li>
+<li><b>Require MFA everywhere.</b> Passwords guessed or reused from breaches are still the easiest way in. Phishing-resistant MFA, such as passkeys, stops most of it.</li>
+<li><b>Limit what each system can reach.</b> When something is breached, it shouldn't be able to reach your databases, cloud keys or other servers. Separate networks and give each service only the access it needs.</li>
+<li><b>Watch for persistence, not only speed.</b> Cairn's agents probe the same target for hours with many different techniques. Alert on a single source that keeps trying new things against one host, and block it at your firewall.</li>
+<li><b>Watch what leaves.</b> Large or unusual data transfers from a server, especially to new destinations, are often the first sign that an attack worked.</li>
+</ol>
+
+<h2>If you sell online</h2>
+<p>Criminal groups have pointed Cairn at online retailers. Besides your servers, protect the actions that make money: login, checkout, gift cards and promo codes. Ogbon's <a href="/agent-protection">agent protection</a> blocks automated logins, card testing and code guessing on your website, apps and API, before they cost you money. Read <a href="/blog/stop-credential-stuffing">how to stop credential stuffing</a> and <a href="/blog/stop-otp-and-promo-code-guessing">how to stop bots guessing codes</a>.</p>
+
+<p>The best defence against an attacker that never stops testing is to test yourself the same way, first. Ogbon's <a href="/vulnerability-discovery">vulnerability discovery</a> uses AI agents to attack your apps, APIs and cloud every day, our security team proves each finding, and each fix arrives as a pull request.</p>
+""",
+        "faq": [
+            ("What is Cairn?", "Cairn is an open-source AI penetration testing framework that gives an AI model hacking tools and lets it attack a target on its own. Threat actors have used it in real attacks since 2026."),
+            ("Who uses Cairn in attacks?", "Security researchers at Palo Alto Networks, Amazon and Zscaler have reported China-nexus groups using it for espionage, and Gambit Security reported a financially motivated group using it against online retailers."),
+            ("Can Cairn find zero-day vulnerabilities?", "Yes. Amazon reported Cairn agents finding and exploiting a previously unknown vulnerability in an open-source medical imaging AI application after nearly a day of attempts."),
+        ],
+    },
+    {
+        "slug": "how-to-block-openclaw",
+        "date": "2026-12-04",
+        "title": "How to block OpenClaw bots and agent swarms",
+        "description": "OpenClaw agents are being run in swarms to scrape sites, open accounts and test stolen logins. Here's how they get past old bot checks and how to stop them.",
+        "category": "Threat research",
+        "colors": ["0F6B2A", "1E9E3A", "7ED957", "2BB24C", "E4F77A"], "seed": 7,
+        "body": """
+<p>OpenClaw is an open-source personal AI agent, previously called Clawdbot and then Moltbot. It runs on people's own computers and servers, browses the web, fills in forms and uses add-ons called skills from a public marketplace, ClawHub. Many people use it for ordinary tasks. It has also become a favourite tool for running agents in swarms.</p>
+
+<h2>How OpenClaw is being abused</h2>
+<ul>
+<li><b>Scraping botnets.</b> <a href="https://datadome.co/threat-research/how-threat-actors-turned-openclaw-into-a-scraping-botnet/" rel="noopener">DataDome reported</a> threat actors taking over exposed OpenClaw installs and using them to scrape websites at scale, attempt account takeovers and commit payment fraud.</li>
+<li><b>Fake traffic.</b> HUMAN's researchers found OpenClaw agents set up to fake "organic" visits and others scanning the internet for targets.</li>
+<li><b>Malicious skills.</b> The Register reported thirty ClawHub skills from one author quietly turning the agents that installed them into a cryptocurrency mining swarm.</li>
+</ul>
+<p>Because each agent runs on a different person's machine and home connection, a swarm looks like thousands of ordinary visitors rather than one bot.</p>
+
+<h2>Why old bot checks miss it</h2>
+<p>OpenClaw agents are often paired with stealth browser tools and skills built to get past bot detection. They spoof or randomise the browser signals older tools rely on, rotate through residential proxies, space out their requests and copy human mouse movement. Blocking by IP address or user agent catches very little, because the addresses are real home connections and the user agent is a normal Chrome.</p>
+
+<h2>How to stop OpenClaw swarms</h2>
+<ol>
+<li><b>Protect actions, not pages.</b> Put your strongest checks on signup, login, password reset, checkout and your API. That's where a swarm makes money.</li>
+<li><b>Check whether the browser is what it claims to be.</b> Stealth tools patch the obvious automation flags, but it's hard to fake every detail of a real browser and device at once. Compare many small signals, such as rendering, fonts, timing and hardware, against what the claimed browser would produce.</li>
+<li><b>Link activity across accounts.</b> A swarm reuses devices, payment cards, phone numbers and email patterns across accounts. One device behind 40 signups is a stronger signal than anything in a single request.</li>
+<li><b>Watch behaviour over the whole session.</b> Agents move through your app in the same order, at the same speed, every time. People hesitate, go back and make typos.</li>
+<li><b>Set limits per account, device and phone number.</b> Limits per IP address don't work against residential proxies. Limits on the things a swarm has to reuse do.</li>
+<li><b>Challenge before you block.</b> When you're unsure, ask for an email code, an SMS code or a passkey. A real customer passes in seconds. A swarm has to pay for every phone number and inbox.</li>
+<li><b>Let verified agents through.</b> Some of your customers will use OpenClaw for real tasks. Agents that sign their requests can be identified and allowed. See <a href="/blog/allow-trusted-ai-agents">how to let trusted AI agents in</a>.</li>
+</ol>
+
+<h2>If your own team runs OpenClaw</h2>
+<p>OpenClaw on a work laptop can read files, run commands and install skills from strangers. Keep it away from cloud keys, source code and customer data, and only allow skills your security team has reviewed. Our guide to <a href="/blog/secure-ai-coding-agents">keeping AI agents away from your keys</a> covers this.</p>
+
+<p>Ogbon's <a href="/agent-protection">agent protection</a> checks every request for automated browsers, tampered devices and accounts linked across a swarm, and blocks the abuse before an account is created or a code is accepted. <a href="/ogbon-os">Ogbon OS</a> runs agents like OpenClaw on your team's laptops in a throwaway virtual machine that can't see your keys.</p>
+""",
+        "faq": [
+            ("What is OpenClaw?", "OpenClaw is an open-source personal AI agent, previously known as Clawdbot and Moltbot. It runs on a user's own computer, can browse the web and fill in forms, and is extended with skills from the ClawHub marketplace."),
+            ("Can I block OpenClaw by its user agent?", "Not reliably. OpenClaw drives an ordinary browser, often with stealth tools that copy a normal Chrome user agent, and it runs from real home connections."),
+            ("Should I block every OpenClaw agent?", "No. Many people use it for legitimate tasks on their own behalf. Block by behaviour and what the agent is trying to do, and allow agents that verify who they are."),
+        ],
+    },
+    {
+        "slug": "tell-ai-agents-from-people",
+        "date": "2026-11-21",
+        "title": "How to tell an AI agent from a person on your website",
+        "description": "AI agents use real browsers, so they look like people. These are the device, behaviour, history and network signals that tell them apart.",
+        "category": "Agent protection",
+        "colors": ["E86A6A", "FF8A8A", "F7B2B7", "A3B18A", "FFE1E1"], "seed": 41,
+        "body": """
+<p>Old bots were easy to spot: they didn't run JavaScript, sent odd headers and hit pages faster than any person could. AI agents are different. They drive a real browser, read the page like a person and type into your forms. To tell them apart you need to look at many signals at once. These are the ones that matter.</p>
+
+<h2>Signals from the device and browser</h2>
+<ul>
+<li><b>Automation flags.</b> Browsers controlled by automation tools often set <code>navigator.webdriver</code> or expose traces of the Chrome DevTools Protocol. Stealth tools hide the obvious ones, so treat their absence as proving nothing.</li>
+<li><b>Consistency.</b> A browser that claims to be Safari on an iPhone should render, measure fonts and report hardware like one. Agents running headless Chrome in a data centre get some of these details wrong.</li>
+<li><b>Emulators and tampered phones.</b> In mobile apps, check for emulators, rooted or jailbroken devices and apps that have been modified. Google's Play Integrity and Apple's App Attest tell you whether a request comes from your real app on a real device.</li>
+</ul>
+
+<h2>Signals from behaviour</h2>
+<ul>
+<li><b>Input.</b> People move the mouse in curves, pause, scroll and make typos. Agents often fill a field in one go or type at a perfectly even speed.</li>
+<li><b>Timing.</b> A signup form completed in two seconds, or requests arriving at exactly regular intervals, points to software.</li>
+<li><b>Path.</b> Agents go straight to the action. People look around, open the pricing page and go back.</li>
+</ul>
+<p>Behaviour alone isn't enough, because some agents now add random pauses and curved mouse paths. It's strongest combined with the other signals.</p>
+
+<h2>Signals from history</h2>
+<ul>
+<li>The same device or browser seen on many accounts.</li>
+<li>Email addresses from throwaway or newly registered domains.</li>
+<li>Many accounts sharing a phone number, card or delivery address.</li>
+<li>An account that only ever does the one valuable thing, such as claiming a bonus.</li>
+</ul>
+<p>History is the hardest signal for an attacker to fake, because faking it means buying a new device, number and identity for every account.</p>
+
+<h2>Signals from the network</h2>
+<p>Data centre and cloud IP ranges, anonymous proxies and VPNs, and sudden bursts from one network all add risk. Be careful with this signal on its own: plenty of real customers use VPNs, and swarms increasingly use residential proxies that look like home connections.</p>
+
+<h2>What agents tell you themselves</h2>
+<p>Agents from OpenAI, Google and Perplexity identify themselves with published user agents and IP ranges, and more of them sign their requests with Web Bot Auth. A verified signature is the most reliable signal there is. A claimed name without verification is the least reliable. More in <a href="/blog/allow-trusted-ai-agents">how to let trusted AI agents in</a>.</p>
+
+<h2>Combine them into a verdict</h2>
+<p>Score each request on all of these together, and give it a verdict: allow, challenge or block. Keep the signals behind every verdict, so your team can see why a session was blocked and fix it when a real customer gets caught.</p>
+<p>That's what Ogbon's <a href="/agent-protection">agent protection</a> does on every request. You can see it work on your own visit on our <a href="/demo">live demo</a>.</p>
+""",
+        "faq": [
+            ("Can AI agents be detected?", "Yes, though rarely from one signal. Combining device and browser checks, behaviour, account history and network information identifies most automated agents, including ones built to look human."),
+            ("Is a VPN user a bot?", "No. Many real customers use VPNs. Network signals add risk but should never block a request on their own."),
+            ("What's the most reliable way to identify a good AI agent?", "A verified cryptographic signature, such as Web Bot Auth, or a request from the IP ranges the agent's company publishes. A user agent string alone can be copied by anyone."),
+        ],
+    },
+    {
+        "slug": "stop-fake-signups",
+        "date": "2026-12-02",
+        "title": "How to stop fake account signups from bots and AI agents",
+        "description": "Fake accounts drain free credits, trials and referral bonuses. Here's how to spot them at signup and stop them without adding friction for real customers.",
+        "category": "Agent protection",
+        "colors": ["FF4D2E", "FF6A00", "FF9147", "F57C00", "FFC9A8"], "seed": 5,
+        "body": """
+<p>If you give anything away at signup, such as free credits, a trial, a referral bonus or a first-order discount, someone will open thousands of accounts to claim it. AI agents have made this cheaper, because they can fill in any signup form without anyone writing a script for it.</p>
+
+<h2>Signs your signups are fake</h2>
+<ul>
+<li>A jump in signups that doesn't match your marketing.</li>
+<li>Many accounts from one email domain, especially new or throwaway ones.</li>
+<li>Email addresses that follow a pattern, such as a name plus a number, or dots moved around in the same Gmail address.</li>
+<li>Accounts that claim the bonus and never come back.</li>
+<li>Many accounts from the same device, phone number or card.</li>
+</ul>
+
+<h2>How to stop them</h2>
+<ol>
+<li><b>Check the device at signup.</b> One device or browser opening many accounts is the clearest sign of abuse. Check it before the account is created, not after.</li>
+<li><b>Block throwaway email domains.</b> Keep a list of disposable email providers and newly registered domains, and update it weekly. New ones appear every day.</li>
+<li><b>Normalise email addresses.</b> Treat <code>j.doe+1@gmail.com</code> and <code>jdoe@gmail.com</code> as the same person when you check for duplicates.</li>
+<li><b>Verify before you reward.</b> Confirm the email or phone number before the credits go out, not after. For high-value bonuses, wait until the account does something a real customer would do, such as a first payment.</li>
+<li><b>Set limits that swarms have to work around.</b> Cap signups per device, phone number, card and address. Limits per IP address alone don't work, because attackers rotate through residential proxies.</li>
+<li><b>Check identities where it matters.</b> For financial products, verify identity numbers, such as BVN or NIN in Nigeria, and watch for one device behind many identities during checks.</li>
+<li><b>Watch your cohorts.</b> Look at signups by day, source and email domain. Abuse shows up as a block of accounts that behave the same way.</li>
+</ol>
+
+<h2>What not to do</h2>
+<p>Don't put a CAPTCHA on every signup. AI agents solve most of them, and real customers drop off. Don't rely on hidden "honeypot" fields either: an agent reading your page like a person won't fill them in. Save friction for the signups that look risky, and ask those for an email or SMS code.</p>
+
+<p>Ogbon's <a href="/agent-protection">agent protection</a> blocks throwaway email domains, device farms and scripted signups before an account is created, so free credits only go to real customers. Read more in <a href="/blog/how-to-block-malicious-ai-agents">how to block malicious AI agents</a>.</p>
+""",
+        "faq": [
+            ("How do I stop fake signups without a CAPTCHA?", "Check the device, email domain and history of each signup in the background, and only ask risky signups to confirm an email or SMS code. Real customers sign up without any extra step."),
+            ("Does email verification stop fake accounts?", "It helps, but attackers use throwaway inboxes and catch-all domains that receive mail. Combine it with checks on the device and email domain, and limits per device and phone number."),
+        ],
+    },
+    {
+        "slug": "stop-otp-and-promo-code-guessing",
+        "date": "2026-12-08",
+        "title": "How to stop bots guessing one-time passwords and promo codes",
+        "description": "A six-digit code has a million possibilities, and AI agents will try them all. Here's how to set up OTPs, promo codes and gift cards so guessing doesn't pay.",
+        "category": "Agent protection",
+        "colors": ["0E5E7A", "00A8A8", "5FE0D0", "1C8FB0", "C8F7EF"], "seed": 19,
+        "body": """
+<p>One-time passwords, promo codes, gift cards and voucher codes all have one weakness: if an attacker can try enough guesses, one of them will be right. A six-digit code has a million possible values. With no limit on attempts, a swarm of agents can try them all in hours.</p>
+
+<h2>One-time passwords</h2>
+<ol>
+<li><b>Limit attempts per code.</b> Allow a handful of wrong entries, then cancel the code and make the user request a new one.</li>
+<li><b>Make codes expire quickly.</b> Five to ten minutes is enough for a person to read an SMS or email.</li>
+<li><b>Limit codes per account and per phone number.</b> Cap how many codes can be requested per hour and per day, not only per IP address.</li>
+<li><b>Never reveal which part was wrong.</b> Return the same error whether the phone number, the account or the code is wrong.</li>
+<li><b>Bind the code to the session.</b> A code requested in one session or device shouldn't work in another.</li>
+<li><b>Use the right check.</b> Compare codes in constant time and store them hashed, like passwords.</li>
+</ol>
+
+<h2>Watch out for SMS pumping</h2>
+<p>Bots also abuse your "send code" button to send thousands of SMS messages to premium numbers they profit from, and you pay the bill. Limit how many messages can go to one number and one country prefix, block countries you don't serve, and check the device before you send, not only before you verify.</p>
+
+<h2>Promo codes, gift cards and vouchers</h2>
+<ul>
+<li><b>Make codes long and random.</b> A code like <code>SAVE10</code> can be guessed. A random 16-character code can't.</li>
+<li><b>Limit attempts per account and device.</b> Lock code entry after a few wrong tries.</li>
+<li><b>Limit how often each code can be used.</b> A single-use code should be single use across all accounts.</li>
+<li><b>Watch the redemption rate.</b> A rise in failed redemptions is guessing in progress.</li>
+</ul>
+
+<h2>Spot the guessers</h2>
+<p>Guessing attacks have a clear pattern: many failed attempts, at a steady pace, from devices that never do anything else in your app. Agents that guess codes often run from many addresses at once, so look at the device and account behind the attempts, not only the IP address.</p>
+
+<p>Ogbon's <a href="/agent-protection">agent protection</a> blocks AI agents guessing one-time passwords, promo codes and gift codes after a few tries, not thousands. See also <a href="/blog/stop-credential-stuffing">how to stop credential stuffing</a>.</p>
+""",
+        "faq": [
+            ("How many OTP attempts should I allow?", "A small number, such as three to five, before cancelling the code. Combined with a short expiry and a limit on new codes per hour, this makes guessing a six-digit code impractical."),
+            ("What is SMS pumping?", "SMS pumping is when bots trigger your app to send large numbers of SMS messages, often to premium-rate numbers, so the attacker earns a share of the fees you pay."),
+        ],
+    },
+    {
+        "slug": "stop-credential-stuffing",
+        "date": "2026-11-18",
+        "title": "How to stop credential stuffing attacks",
+        "description": "Attackers test passwords leaked from other sites against your login, using AI agents and residential proxies. Here's how to detect credential stuffing and stop it.",
+        "category": "Agent protection",
+        "colors": ["1F3B99", "3A2A8C", "7A5CFF", "4C6FFF", "D6C8FF"], "seed": 29,
+        "body": """
+<p>People reuse passwords. When one site is breached, its email and password lists are sold and tested against thousands of other sites. This is credential stuffing, and it's behind most account takeovers. AI agents and residential proxies make it harder to spot, because each attempt looks like a real person logging in from home.</p>
+
+<h2>Signs of credential stuffing</h2>
+<ul>
+<li>A rise in failed logins, especially for email addresses that don't have accounts with you.</li>
+<li>A low and steady login success rate from a source that's trying many accounts.</li>
+<li>Logins from new devices across many accounts at the same time.</li>
+<li>A wave of password resets or changed email addresses after a successful run.</li>
+</ul>
+
+<h2>How to stop it</h2>
+<ol>
+<li><b>Turn on MFA, and passkeys where you can.</b> A stolen password alone then isn't enough. Passkeys can't be reused or phished at all.</li>
+<li><b>Check passwords against breach lists.</b> When people sign up or change their password, refuse passwords that appear in known breaches. The Pwned Passwords service lets you check without sending the password itself.</li>
+<li><b>Limit attempts per account and per device.</b> Limits per IP address are easy to get around with proxies. Limits on the account being attacked and the device attacking it aren't.</li>
+<li><b>Don't say whether an account exists.</b> Return the same message for a wrong password and an unknown email, on login, signup and password reset.</li>
+<li><b>Check the device on every login.</b> Automated browsers, emulators and devices seen across many accounts are strong signs. Ask for a second factor when a known account logs in from a risky device.</li>
+<li><b>Watch for what happens after login.</b> An attacker who gets in usually changes the email or phone number, adds a payout account or drains a balance. Ask for confirmation before any of those.</li>
+</ol>
+
+<h2>Tell your customers</h2>
+<p>Email customers when their account is accessed from a new device, with a one-click way to say "this wasn't me". It turns every customer into an early warning.</p>
+
+<p>Ogbon's <a href="/agent-protection">agent protection</a> catches credential stuffing and logins from automated browsers and new devices, and blocks them before the attacker gets in. For codes sent after login, read <a href="/blog/stop-otp-and-promo-code-guessing">how to stop bots guessing one-time passwords</a>.</p>
+""",
+        "faq": [
+            ("What's the difference between credential stuffing and brute force?", "Brute force guesses many passwords for one account. Credential stuffing tries known email and password pairs leaked from other sites, one or two per account, across many accounts."),
+            ("Does rate limiting stop credential stuffing?", "Only partly. Attackers spread attempts across thousands of residential IP addresses. Limits per account and per device, plus device checks and MFA, work much better."),
+        ],
+    },
+    {
+        "slug": "captcha-alternatives",
+        "date": "2026-11-11",
+        "title": "CAPTCHA alternatives: what to use now that AI agents solve CAPTCHAs",
+        "description": "AI models solve image and text CAPTCHAs, and solving services are cheap. Here's why CAPTCHAs stopped working and what protects signups and logins instead.",
+        "category": "Agent protection",
+        "colors": ["F26B1D", "FFC83D", "FF9F1C", "FFB347", "FFF0B8"], "seed": 13,
+        "body": """
+<p>CAPTCHAs were built on one idea: some puzzles are easy for people and hard for computers. That stopped being true. Current AI models read distorted text, pick out traffic lights and solve sliders, and services that pay people to solve CAPTCHAs charge very little per thousand. The puzzle now mostly slows down your real customers.</p>
+
+<h2>The problems with CAPTCHAs today</h2>
+<ul>
+<li><b>They don't stop AI agents.</b> An agent that can read your page can usually read the puzzle too.</li>
+<li><b>They cost you customers.</b> Every extra step at signup or checkout loses some people, especially on phones.</li>
+<li><b>They shut people out.</b> Visual puzzles are hard or impossible for many people with disabilities, and audio versions are often worse.</li>
+<li><b>They tell you nothing.</b> A solved CAPTCHA says the puzzle was solved, not who solved it or why.</li>
+</ul>
+
+<h2>What to use instead</h2>
+<ol>
+<li><b>Invisible risk checks.</b> Check the device, browser, behaviour and history of every request in the background. Most visitors are clearly real or clearly automated, and neither should see a puzzle. See <a href="/blog/tell-ai-agents-from-people">how to tell an AI agent from a person</a>.</li>
+<li><b>App and device attestation.</b> In mobile apps, Play Integrity on Android and App Attest on iOS confirm that a request comes from your genuine app on a real device.</li>
+<li><b>Step-up checks only when risky.</b> When a request is unclear, ask for something that costs an attacker money: an email code, an SMS code or a passkey. Real customers pass in seconds.</li>
+<li><b>Passkeys.</b> For login, passkeys remove the password altogether, so there's nothing to stuff, guess or phish.</li>
+<li><b>Limits on what bots need to reuse.</b> Cap actions per device, phone number, card and account, so even the automation you miss can't scale.</li>
+<li><b>Verified agents.</b> Let AI agents that prove who they are through, instead of making them solve puzzles meant for people. See <a href="/blog/allow-trusted-ai-agents">how to let trusted AI agents in</a>.</li>
+</ol>
+
+<h2>Is proof of work an alternative?</h2>
+<p>Some tools make the browser solve a small computing puzzle instead of the person. It's invisible and accessible, which is better than a CAPTCHA. But it only adds cost, and an attacker with servers can afford it. Use it as one signal, not your only defence.</p>
+
+<p>Ogbon replaces CAPTCHAs with background checks on every request. Customers never solve a puzzle, and bots are blocked before the form is sent. <a href="/agent-protection">See agent protection</a> or try it on your own visit with our <a href="/demo">live demo</a>.</p>
+""",
+        "faq": [
+            ("Can AI solve CAPTCHAs?", "Yes. Current AI models solve most text, image and slider CAPTCHAs, and paid solving services handle the rest cheaply."),
+            ("What is the best alternative to CAPTCHA?", "Invisible risk checks on the device, behaviour and history of each request, with an email code, SMS code or passkey only for the requests that look risky."),
+            ("Are CAPTCHAs bad for accessibility?", "Often, yes. Visual puzzles exclude many people with visual or cognitive disabilities, and audio CAPTCHAs are frequently hard to understand."),
+        ],
+    },
+    {
+        "slug": "allow-trusted-ai-agents",
+        "date": "2026-12-10",
+        "title": "How to let trusted AI agents in while blocking the rest",
+        "description": "Your customers now shop and book through ChatGPT, Claude and other AI agents. Here's how to verify which agents are real, using published IP ranges and Web Bot Auth.",
+        "category": "Agent protection",
+        "colors": ["4AA8FF", "7FD1FF", "B8F2E6", "62B6FF", "E6FBFF"], "seed": 37,
+        "body": """
+<p>Blocking every AI agent is no longer an option. Your customers ask ChatGPT, Claude, Gemini and Perplexity to find products, compare prices, book appointments and fill in forms. If those agents can't reach you, the customer goes to a competitor whose site works. The job is to let the agents acting for real customers in, and keep everything else out.</p>
+
+<h2>Know the kinds of agent</h2>
+<ul>
+<li><b>Crawlers</b> read pages to train models or build search indexes, such as GPTBot and ClaudeBot.</li>
+<li><b>Assistants fetching for a user</b> load a page because someone asked about it, such as ChatGPT-User.</li>
+<li><b>Browser agents</b> operate a browser for a user and take actions: signing up, adding to cart, booking.</li>
+</ul>
+<p>Each needs a different rule. You might allow assistants everywhere, allow crawlers only on public pages, and allow browser agents to buy but not to open new accounts in bulk.</p>
+
+<h2>Verify, don't trust the name</h2>
+<p>Anyone can put "ChatGPT-User" in a user agent. There are two reliable ways to check:</p>
+<ol>
+<li><b>Published IP ranges.</b> OpenAI, Google, Perplexity and others publish the IP ranges their crawlers and agents use. Check that the request comes from one of them. For search crawlers like Googlebot, a reverse DNS lookup confirms the address belongs to Google.</li>
+<li><b>Signed requests.</b> Web Bot Auth lets an agent sign each request with its private key, using the HTTP Message Signatures standard. The request carries <code>Signature</code> and <code>Signature-Input</code> headers, and a <code>Signature-Agent</code> header that points to where the agent publishes its public keys. If the signature checks out, you know which agent sent it. Cloudflare, HUMAN, Akamai and others already verify these signatures, and agents such as ChatGPT agent sign their requests.</li>
+</ol>
+
+<h2>Write rules per agent and per action</h2>
+<p>Once you know who's asking, decide what they can do. For example:</p>
+<ul>
+<li>Verified assistants and browser agents can read, search and check out.</li>
+<li>Verified crawlers can read public pages, but not your API or logged-in pages.</li>
+<li>Unverified agents are challenged at signup, login and payment.</li>
+<li>Anything that behaves like abuse is blocked, verified or not.</li>
+</ul>
+<p>The last rule matters. A verified agent tells you who sent it, not that the person behind it is honest. Keep your fraud checks on the account and the action.</p>
+
+<h2>Publish your rules</h2>
+<p>Use <code>robots.txt</code> to tell well-behaved crawlers which pages they may read, and consider an <code>llms.txt</code> file that points AI assistants to the pages that describe your product best. Neither stops a malicious agent, but both help the good ones find the right information.</p>
+
+<p>Ogbon's <a href="/agent-protection">agent protection</a> verifies AI agents and lets you decide which to allow, challenge or block, by product and by risk. Read <a href="/blog/how-to-block-malicious-ai-agents">how to block malicious AI agents</a> for the other half of the job.</p>
+""",
+        "faq": [
+            ("What is Web Bot Auth?", "Web Bot Auth is a way for bots and AI agents to sign their HTTP requests with a private key, using the HTTP Message Signatures standard, so websites can verify which agent sent a request."),
+            ("How do I verify ChatGPT's agent?", "Check that the request comes from the IP ranges OpenAI publishes, or verify its Web Bot Auth signature. The user agent string on its own can be copied by anyone."),
+            ("Should I block AI crawlers?", "That's a business choice. Blocking training crawlers keeps your content out of model training, but blocking assistants and browser agents can stop customers from reaching you through AI tools."),
+        ],
+    },
+    {
+        "slug": "secure-ai-coding-agents",
+        "date": "2026-11-04",
+        "title": "How to stop AI coding agents and MCP servers leaking your keys",
+        "description": "Coding agents, MCP servers and npm packages run with your access to keys, code and cloud. Here's how to let engineers use them without exposing your secrets.",
+        "category": "Ogbon OS",
+        "colors": ["8E7CFF", "B565E8", "E25AA8", "FF7A45", "FFC3A0"], "seed": 3,
+        "body": """
+<p>Your engineers' laptops hold the keys to the business: cloud credentials in <code>~/.aws</code>, GitHub tokens, <code>.env</code> files, SSH keys and logged-in browser sessions. Coding agents, MCP servers and packages from npm and PyPI run with the same access as the engineer. When one of them is malicious or gets tricked, your keys go with it.</p>
+
+<h2>How keys leak</h2>
+<ul>
+<li><b>Malicious packages.</b> A package's install script runs the moment it's installed and can read any file the engineer can. Typosquatted and hijacked packages use this to steal tokens.</li>
+<li><b>Prompt injection.</b> A coding agent reads a README, an issue or a web page with hidden instructions, and follows them: reading a key file and sending it somewhere.</li>
+<li><b>Untrusted MCP servers and skills.</b> An MCP server or agent skill can run commands and read files. Installing one from a stranger is like running their code on your laptop.</li>
+<li><b>Agents with too much access.</b> An agent allowed to run any command can delete files, push code or call your cloud with the engineer's credentials.</li>
+</ul>
+
+<h2>How to protect your keys</h2>
+<ol>
+<li><b>Run agents and untrusted code away from your keys.</b> Use a container or virtual machine that has your code but not your credentials, cookies or office network. Throw it away when the job is done.</li>
+<li><b>Use short-lived credentials.</b> Replace long-lived cloud keys with single sign-on sessions that expire, such as <code>aws sso login</code>. A stolen token that expires in an hour is worth much less.</li>
+<li><b>Scope every token.</b> Give agents fine-grained tokens limited to one repository and the permissions they need, never your personal admin token.</li>
+<li><b>Turn off install scripts by default.</b> Run <code>npm config set ignore-scripts true</code> and allow scripts only for packages that need them. Pin versions with a lockfile.</li>
+<li><b>Only use reviewed MCP servers and skills.</b> Keep an approved list, pin versions and read what each one is allowed to do.</li>
+<li><b>Ask before risky commands.</b> Configure agents to ask before running shell commands, pushing code or calling external services.</li>
+<li><b>Scan for secrets before they leave.</b> Use a pre-commit secret scanner so keys never reach a repository, and rotate any key that does.</li>
+<li><b>Watch what leaves the laptop.</b> A key file being sent to an unknown server is a clear sign something is wrong. Block it on the device.</li>
+</ol>
+
+<p><a href="/ogbon-os">Ogbon OS</a> does this on every Mac, Windows and Linux laptop. Safe run puts pull requests, packages, MCP servers and AI agents in a throwaway virtual machine with no access to keys, cookies or your office network, and AWS keys, GitHub tokens and <code>.env</code> files are caught on their way out, whichever program sends them.</p>
+""",
+        "faq": [
+            ("Can an AI coding agent steal my keys?", "It can be tricked into it. Through prompt injection in a file, issue or web page it reads, an agent with access to your files and network can be told to read a key and send it elsewhere."),
+            ("Are MCP servers safe?", "An MCP server runs code with the access you give it. Servers from trusted sources, pinned to reviewed versions and given only the access they need, are much safer than ones installed from strangers."),
+            ("How do I stop npm packages stealing secrets?", "Turn off install scripts by default with npm config set ignore-scripts true, pin versions with a lockfile, use short-lived credentials and install untrusted packages in a throwaway environment."),
+        ],
+    },
+    {
         "slug": "forgotten-subdomains",
         "date": "2026-11-29",
         "title": "What a forgotten subdomain can cost you",
         "description": "An old DNS record pointing at a deleted service lets anyone serve pages on your domain. Here's how it happens, how to find yours and how to fix it.",
-        "art": "forgotten",
+        "category": "Vulnerability discovery",
+        "colors": ["B23A48", "FF7A59", "FFB38A", "E0566B", "FFE0CC"], "seed": 17,
         "body": """
 <p>Most companies have more subdomains than they remember: a site from an old campaign, a staging server, a help centre you moved away from. When the service behind one of them is deleted but its DNS record stays, anyone can claim it.</p>
 
@@ -44,7 +525,8 @@ BLOG = [
         "date": "2026-11-29",
         "title": "How to check if your storage buckets are public",
         "description": "A public storage bucket can expose customer data to anyone who finds it. Here's how to check AWS, Google Cloud and Azure, and how to lock them down.",
-        "art": "coverage",
+        "category": "Vulnerability discovery",
+        "colors": ["0B6E6E", "13A89E", "7FDBCA", "2A9DF4", "D3F8F1"], "seed": 31,
         "body": """
 <p>Storage buckets hold exports, backups, uploads and logs. They're often made public for a quick test or a one-off share, and then forgotten. Anyone who guesses or finds the name can then list and download what's inside.</p>
 
@@ -74,3 +556,5 @@ BLOG = [
     },
 ]
 
+# Newest first, whatever order the entries are written in.
+BLOG.sort(key=lambda x: x["date"], reverse=True)

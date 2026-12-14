@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
 import pixel  # noqa: E402
-CSS_V = "20261213-10"
+CSS_V = "20261214-2"
 JS_V = "20261213-4"
 OG_V = "20"
 SITE = "https://ogbon.com"
@@ -1497,25 +1497,73 @@ def long_date(d):
     dt = datetime.date.fromisoformat(d)
     return f"{dt.day} {dt.strftime('%B %Y')}"
 
+def short_date(d):
+    dt = datetime.date.fromisoformat(d)
+    return f"{dt.strftime('%b')} {dt.day}, {dt.year}"
+
+
 def post_cards(items, base):
-    return "\n".join(f"""          <a class="card card-illus post-card" href="/{base}/{x['slug']}">{art(x['art'], 'sm')}<p class="post-date">{long_date(x['date'])}</p><h3>{x['title']}</h3><p>{x['description']}</p><span class="link">Read {icon("arrow")}</span></a>""" for x in items)
+    """Each post as a row like OpenAI's news list: its square gradient picture, the title, then category and date."""
+    return "\n".join(f"""          <a class="post-row" href="/{base}/{x['slug']}"><img class="post-thumb" src="/assets/blog/{x['slug']}.webp?v={CSS_V}" alt="" width="800" height="800" loading="lazy" decoding="async"><div class="post-row-text"><h3>{x['title']}</h3><p class="post-meta"><span>{x['category']}</span> <time datetime="{x['date']}">{short_date(x['date'])}</time></p></div></a>""" for x in items)
+
+
+# The products at the end of every post: the post's own first, and agent protection always included.
+POST_PRODUCTS = {
+    "Agent protection": ("/agent-protection", "shield", "Agent protection",
+                         "Blocks bots, malicious AI agents and tampered devices at signup, login, payment and on your API, without&nbsp;CAPTCHAs."),
+    "Vulnerability discovery": ("/vulnerability-discovery", "key", "Vulnerability discovery",
+                                "AI agents test your apps, APIs and cloud every day. Our security team proves every finding, and fixes arrive as pull&nbsp;requests."),
+    "Ogbon OS": ("/ogbon-os", "monitor", "Ogbon OS",
+                 "Blocks phishing, malware and leaked keys on team laptops, and runs untrusted code and AI agents away from your&nbsp;keys."),
+}
+
+
+def products_html(x):
+    first = x["category"] if x["category"] in POST_PRODUCTS else "Agent protection"
+    order = [first] + [k for k in POST_PRODUCTS if k != first]
+    rows = "\n".join(f"""            <a class="post-product" href="{href}">{icon(ic)}<span><b>{name}</b><span>{text}</span></span>{icon("arrow")}</a>"""
+                     for href, ic, name, text in (POST_PRODUCTS[k] for k in order))
+    return f"""
+        <section class="post-products" aria-labelledby="products-title">
+          <h2 id="products-title">How Ogbon helps</h2>
+          <div class="post-product-list">
+{rows}
+          </div>
+          <p class="post-products-cta"><a class="btn btn-primary btn-sm" href="https://my.ogbon.com/signup" target="_blank" rel="noopener">Start free {icon("arrow")}</a> <a class="btn btn-outline btn-sm" data-email="Sales: demo" href="#contact">Book a demo</a></p>
+        </section>"""
+
+
+def faq_html(x):
+    if not x.get("faq"):
+        return ""
+    items = "\n".join(f"<h3>{q}</h3>\n<p>{a}</p>" for q, a in x["faq"])
+    return f"""
+        <section class="post-faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">Questions</h2>
+{items}
+        </section>"""
+
 
 def article_ld(x, base, kind):
     return "\n  <script type=\"application/ld+json\">" + json.dumps({
         "@context": "https://schema.org", "@type": kind, "headline": x["title"], "description": x["description"],
         "datePublished": x["date"], "dateModified": x["date"], "mainEntityOfPage": f"{SITE}/{base}/{x['slug']}",
-        "image": f"{SITE}/assets/og/{base}/{x['slug']}.png?v={OG_V}",
+        "image": [f"{SITE}/assets/blog/{x['slug']}-wide.webp", f"{SITE}/assets/og/{base}/{x['slug']}.png?v={OG_V}"],
+        "articleSection": x.get("category", ""),
         "author": {"@type": "Organization", "name": "Ogbon", "url": SITE},
         "publisher": {"@type": "Organization", "name": "Ogbon", "url": SITE, "logo": {"@type": "ImageObject", "url": f"{SITE}/apple-touch-icon.png"}},
-    }, ensure_ascii=False) + "</script>"
+    }, ensure_ascii=False) + "</script>" + ("" if not x.get("faq") else "\n  <script type=\"application/ld+json\">" + json.dumps({
+        "@context": "https://schema.org", "@type": "FAQPage",
+        "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in x["faq"]],
+    }, ensure_ascii=False) + "</script>")
 
 def article(x, base, back, more):
-    others = [o for o in more if o["slug"] != x["slug"]][:2]
+    others = [o for o in more if o["slug"] != x["slug"]][:4]
     related = f"""
     <section class="section section-tight" aria-labelledby="more-title">
       <div class="wrap">
         <div class="head head-left"><h2 class="h2" id="more-title">More from the <span>{back.lower()}</span></h2></div>
-        <div class="cards">
+        <div class="post-list">
 {post_cards(others, base)}
         </div>
       </div>
@@ -1524,13 +1572,13 @@ def article(x, base, back, more):
     return f"""    <article class="section post" aria-labelledby="page-title">
       <div class="wrap">
         <a class="link post-back" href="/{base}">{icon("arrow")} {back}</a>
-        <p class="post-date">{long_date(x['date'])}{who}</p>
+        <p class="post-date"><span class="post-cat">{x['category']}</span> {long_date(x['date'])}{who}</p>
         <h1 class="post-title" id="page-title">{x['title']}</h1>
         <p class="lead post-lead">{x['description']}</p>
-        <div class="post-art">{art(x['art'])}</div>
+        <img class="post-hero-img" src="/assets/blog/{x['slug']}-wide.webp?v={CSS_V}" alt="" width="1600" height="800" decoding="async" fetchpriority="high">
         <div class="post-body">
 {tbd(x['body'].strip())}
-        </div>
+        </div>{faq_html(x)}{products_html(x)}
       </div>
     </article>
 {related}
@@ -1548,7 +1596,7 @@ blog = f"""    <div class="frame">
 
     <section class="section">
       <div class="wrap">
-        <div class="cards cards-3 post-grid">
+        <div class="post-list">
 {post_cards(P.BLOG, "blog")}
         </div>
       </div>
@@ -1670,6 +1718,33 @@ PAGES += [(f"compare/{c['slug']}.html", f"Ogbon vs {c['name']}: features compare
            f"{c['intro']}. Compare {c['name']} and Ogbon on vulnerability discovery, bot and AI agent protection, laptop security and free plans.",
            cmp_page(c), "index, follow", "") for c in CMP.COMPANIES]
 (ROOT / "compare").mkdir(exist_ok=True)
+
+# /llms.txt (llmstxt.org): a plain list of the pages that describe Ogbon best, for AI assistants and agents.
+def llms_txt():
+    meta = {slug: (title.removesuffix(" · Ogbon"), desc) for slug, title, desc, _b, robots, _l in PAGES if robots.startswith("index")}
+
+    def line(slug):
+        title, desc = meta[slug]
+        return f"- [{title}]({SITE}/{slug.removesuffix('.html')}): {desc}"
+    groups = [
+        ("Products", ["vulnerability-discovery.html", "agent-protection.html", "ogbon-os.html", "pricing.html", "demo.html"]),
+        ("Guides", [f"blog/{x['slug']}.html" for x in P.BLOG]),
+        ("Comparisons", ["compare.html"] + [f"compare/{c['slug']}.html" for c in CMP.COMPANIES]),
+        ("Company", ["about.html", "incident.html", "privacy.html", "terms.html"]),
+    ]
+    body = "\n\n".join(f"## {name}\n\n" + "\n".join(line(s) for s in slugs) for name, slugs in groups)
+    return f"""# Ogbon
+
+> Ogbon is safety infrastructure for the agentic era. Vulnerability discovery tests web and mobile apps, APIs and cloud every day with AI agents, and Ogbon's security team proves every finding. Agent protection detects and blocks malicious AI agents, bots and tampered devices at signup, login, payment and API requests, without CAPTCHAs. Ogbon OS protects team laptops from phishing, malware and leaked keys, and runs untrusted code and AI agents in a throwaway virtual machine.
+
+Ogbon Inc serves customers outside Africa; Ogbon Technology Solutions serves customers in Africa. Contact: secure@ogbon.com. Start free at https://my.ogbon.com/signup.
+
+{body}
+"""
+
+
+(ROOT / "llms.txt").write_text(llms_txt(), encoding="utf-8")
+assert "—" not in llms_txt()
 
 for slug, title, desc, body, robots, ld in PAGES:
     out = keep_last_words(highlight(page(slug, title, desc, body, robots, ld)))
