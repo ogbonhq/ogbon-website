@@ -371,7 +371,7 @@ main:has(> .frame:last-child) + .footer, main:has(> .band:last-child) + .footer 
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1060px) {
-  .nav-links { gap: 20px; }
+  .nav-links { gap: 16px; }
   .cards-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 960px) {
@@ -1170,6 +1170,7 @@ a.link, .link { font-weight: 500; color: var(--text); }
 .nav-actions kbd { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 4px; background: var(--kbd); color: rgba(var(--fg-rgb), 0.55); font: 500 12px/1 var(--body); }
 .nav-signup kbd { background: rgba(var(--fg-rgb), 0.1); color: rgba(var(--fg-rgb), 0.82); }
 .nav-panel kbd { display: none; }
+@media (max-width: 1060px) { .nav-actions kbd { display: none; } }
 @media (max-width: 960px) { .nav-actions kbd, .nav-actions .nav-login { display: none; } .nav-signup { padding: 0 12px; } }
 .nav-dd-menu { background: var(--pop); border-color: var(--line-strong); border-radius: 12px; box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.8); }
 .nav-links .dd-group a { border-radius: 8px; color: var(--text); }

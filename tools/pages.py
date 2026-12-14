@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
 import pixel  # noqa: E402
-CSS_V = "20261214-3"
+CSS_V = "20261214-4"
 JS_V = "20261213-4"
 OG_V = "20"
 SITE = "https://ogbon.com"
@@ -63,10 +63,10 @@ def money(usd, full=False, ngn=None):
 
 
 # Links are absolute so the 404 page works at any depth.
-NAV = [("/vulnerability-discovery", "Vulnerability discovery"), ("/agent-protection", "Agent protection"), ("/ogbon-os", "Ogbon OS"), ("/pricing", "Pricing")]
+NAV = [("/vulnerability-discovery", "Vulnerability discovery"), ("/agent-protection", "Agent protection"), ("/ogbon-os", "Ogbon OS"), ("/pricing", "Pricing"), ("/docs", "Docs")]
 FOOTER = [
     ("Products", [("/vulnerability-discovery", "Vulnerability discovery"), ("/agent-protection", "Agent protection"), ("/ogbon-os", "Ogbon OS"),
-                  ("/pricing", "Pricing"), ("https://my.ogbon.com/signup", "Free security report"), ("/incident", "Under attack?")]),
+                  ("/pricing", "Pricing"), ("/docs", "Developer docs"), ("https://my.ogbon.com/signup", "Free security report"), ("/incident", "Under attack?")]),
     ("Company", [("/about", "About"), ("/blog", "Blog"), ("mailto:secure@ogbon.com", "Contact")]),
     ("Legal", [("/privacy", "Privacy"), ("/terms", "Terms"), ("#cookies", "Cookie settings")]),
 ]
