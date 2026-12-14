@@ -1536,6 +1536,12 @@ main:has(> .frame:last-child) + .footer, main:has(> .band:last-child) + .footer 
 .fx-foot-col ul { display: grid; gap: 10px; margin-top: 14px; padding: 0; list-style: none; }
 .fx-foot-col a { font-size: 14px; color: var(--muted); }
 .fx-foot-col a:hover { color: var(--text); }
+.ask-ai { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: clamp(48px, 5vw, 64px); }
+.ask-ai-links { display: flex; gap: 8px; }
+.ask-ai-links a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: 11px; background: var(--surface); color: var(--muted); transition: color 0.2s var(--ease), border-color 0.2s var(--ease); }
+.ask-ai-links a:hover { color: var(--text); border-color: var(--text); }
+.ask-ai-links svg { width: 20px; height: 20px; }
+.ask-ai p { font: 400 clamp(20px, 2.2vw, 26px)/1.2 var(--head); letter-spacing: -0.01em; color: var(--muted); }
 .fx-legal { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.6; color: var(--faint); }
 .fx-legal p + p { margin-top: 10px; }
 @media (max-width: 960px) {

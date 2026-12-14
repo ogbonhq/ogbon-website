@@ -1,6 +1,7 @@
 """Writes the site's HTML pages from one place, so the head, nav and footer stay the same on
 every page. Run from the repo root: python3 tools/pages.py
 Placeholders the team still has to fill in are written as [like this] and shown highlighted."""
+import urllib.parse
 import html
 import json
 import sys
@@ -11,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
 import pixel  # noqa: E402
-CSS_V = "20261214-2"
+CSS_V = "20261214-3"
 JS_V = "20261213-4"
 OG_V = "20"
 SITE = "https://ogbon.com"
@@ -109,6 +110,23 @@ THEME_SWITCH = """<div class="theme-switch" role="group" aria-label="Theme">
         </div>"""
 
 
+# "Ask AI about Ogbon": opens each assistant with a question about Ogbon, sourced from ogbon.com.
+ASK_AI_PROMPT = ("What is Ogbon (ogbon.com), and how does it find vulnerabilities in apps and APIs and block malicious AI agents "
+                 "and bots? Use ogbon.com as the main source.")
+ASK_AI = [
+    ("ChatGPT", "https://chatgpt.com/?hints=search&amp;q=", '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8.6" y="2.6" width="6.8" height="12.2" rx="3.4" transform="rotate(0 12 12) translate(1.7 0)"/><rect x="8.6" y="2.6" width="6.8" height="12.2" rx="3.4" transform="rotate(60 12 12) translate(1.7 0)"/><rect x="8.6" y="2.6" width="6.8" height="12.2" rx="3.4" transform="rotate(120 12 12) translate(1.7 0)"/><rect x="8.6" y="2.6" width="6.8" height="12.2" rx="3.4" transform="rotate(180 12 12) translate(1.7 0)"/><rect x="8.6" y="2.6" width="6.8" height="12.2" rx="3.4" transform="rotate(240 12 12) translate(1.7 0)"/><rect x="8.6" y="2.6" width="6.8" height="12.2" rx="3.4" transform="rotate(300 12 12) translate(1.7 0)"/></svg>'),
+    ("Claude", "https://claude.ai/new?q=", '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M14.18 12.31L21.51 13.34 M13.73 13.35L17.67 16.43 M12.82 14.04L15.60 20.90 M11.69 14.18L10.89 19.92 M10.65 13.73L6.58 18.93 M9.96 12.82L4.58 15.00 M9.82 11.69L2.49 10.66 M10.27 10.65L6.33 7.57 M11.18 9.96L8.40 3.10 M12.31 9.82L13.11 4.08 M13.35 10.27L17.42 5.07 M14.04 11.18L19.42 9.00"/></svg>'),
+    ("Perplexity", "https://www.perplexity.ai/search/new?q=", '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v19M5.5 3.5 12 9l6.5-5.5V9M5.5 3.5V9M3.5 9h17v7h-2M3.5 9v7h2M5.5 9v10.5L12 14l6.5 5.5V9M12 9l-6.5 6.5M12 9l6.5 6.5"/></svg>'),
+    ("Google AI Mode", "https://www.google.com/search?udm=50&amp;q=", '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg>'),
+]
+
+
+def ask_ai():
+    q = urllib.parse.quote(ASK_AI_PROMPT, safe="")
+    links = "".join(f'<a href="{base}{q}" target="_blank" rel="noopener" aria-label="Ask {name} about Ogbon" title="Ask {name}">{svg}</a>' for name, base, svg in ASK_AI)
+    return f'<div class="ask-ai"><div class="ask-ai-links">{links}</div><p>Ask AI about&nbsp;Ogbon</p></div>'
+
+
 def footer():
     navs = "\n".join(
         f"""        <nav class="fx-foot-col" aria-label="{t}">
@@ -126,6 +144,7 @@ def footer():
 {navs}
     </div>
     <div class="wrap">
+      {ask_ai()}
       <div class="fx-legal">
         <p>{LEGAL_SERVICES}</p>
       </div>
