@@ -4,7 +4,7 @@ description: "The events Ogbon sends, their payloads and how they're signed."
 ---
 
 Ogbon sends a signed `POST` to your endpoint for the events you choose. Set endpoints up under **Agent
-protection**, then **Keys and SDK**.
+Protection** → **Keys and SDK**.
 
 ## Payload
 

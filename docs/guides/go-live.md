@@ -10,8 +10,9 @@ description: "Switch to live keys and turn on enforcement without locking real p
     Put the live public key in your frontend's build settings and the live secret key in your server's environment
     as `OGBON_SECRET_KEY`. Keep test keys in development and staging.
   </Step>
-  <Step title="Limit where the public key works">
-    Under **Keys and SDK**, add your domains, Android package names and iOS bundle IDs.
+  <Step title="Limit where each public key works">
+    Under **Agent Protection** → **Keys and SDK**, check each per-asset key's allowed domains, Android package names
+    and iOS bundle IDs.
   </Step>
   <Step title="Update your Content Security Policy">
     Add the three allowances in [Content Security Policy](/guides/csp) and check the console for errors on your
@@ -47,10 +48,12 @@ app.post("/api/signup", async (req, res, next) => {
 }, createAccount);
 ```
 
-## Start in monitor only
+## Start custom rules in monitor only
 
-New rules start in **monitor only**: they're recorded in **Sessions** but don't change any verdict. Leave a new rule
-in monitor only for a few days, check what it would have done, then switch it on.
+Rules are configured **per asset** under **Agent Protection** → **Rules**. Ogbon seeds baseline rules enabled for each
+asset (with *new device in a new country* in monitor mode), while any new custom rule you create starts in **monitor
+only**: it's recorded in **Sessions** without changing any verdict. Leave a new custom rule in monitor only for a few
+days, check what it would have done, then switch it on.
 
 ## Fail safe, not open
 
