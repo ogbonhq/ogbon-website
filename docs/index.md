@@ -1,0 +1,51 @@
+---
+title: "Ogbon Agent protection"
+sidebarTitle: "Introduction"
+description: "Tell people apart from bots, automated browsers and AI agents on your sign-ups, logins and payments."
+---
+
+Ogbon Agent protection checks each sensitive request in your app and tells your server whether to **allow** it,
+**challenge** it or **block** it. It looks at the device, the network, how the form was filled in and who is in
+control of the browser, so you can stop fake accounts, credential stuffing, card testing and AI agents acting
+without a person's approval.
+
+It replaces CAPTCHAs. People don't solve puzzles: most never see Ogbon at all, and the rest get a one-time code or a
+passkey prompt only when something looks wrong.
+
+## How it fits into your app
+
+<Steps>
+  <Step title="Your frontend asks for a token">
+    Ogbon's browser SDK runs on your pages. Before a sign-up, login or payment, it gives you a one-time token for
+    that action.
+  </Step>
+  <Step title="Your server asks Ogbon for a verdict">
+    Your app sends the token to your server in the `X-Ogbon-Token` header. Your server sends it to Ogbon with your
+    secret key and gets `allow`, `challenge` or `block`.
+  </Step>
+  <Step title="Your server acts on it">
+    Go ahead, ask for a one-time code, or stop with a plain error. Every check shows up in the dashboard with the
+    signals and the rule behind it.
+  </Step>
+</Steps>
+
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Protect your sign-up form in about fifteen minutes.
+  </Card>
+  <Card title="How it works" icon="diagram-project" href="/how-it-works">
+    Tokens, verdicts, sessions and the two-second rule.
+  </Card>
+  <Card title="SDKs" icon="cubes" href="/sdks/overview">
+    Browser, React and Next.js, plus Node.js, Python, Go and PHP on the server.
+  </Card>
+  <Card title="API reference" icon="code" href="/api-reference/introduction">
+    The three server endpoints and the webhooks Ogbon sends.
+  </Card>
+</CardGroup>
+
+## What you need
+
+- An Ogbon account. Your keys are in the [dashboard](https://my.ogbon.com) under **Agent protection**, then
+  **Keys and SDK**.
+- A frontend you can add a script to, and a server that handles the request you want to protect.

@@ -22,3 +22,4 @@ Allow: /
 # The full text: https://ogbon.com/llms-full.txt
 
 Sitemap: https://ogbon.com/sitemap.xml
+Sitemap: https://ogbon.com/docs/sitemap.xml

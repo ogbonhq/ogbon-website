@@ -1,0 +1,1 @@
+function e(){return typeof document<`u`&&`MozAppearance`in document.documentElement.style||typeof CSS<`u`&&typeof CSS.supports==`function`&&CSS.supports(`-moz-appearance`,`none`)||typeof window<`u`&&`mozInnerScreenX`in window?!0:typeof navigator<`u`&&/Firefox\//.test(navigator.userAgent)}export{e as t};

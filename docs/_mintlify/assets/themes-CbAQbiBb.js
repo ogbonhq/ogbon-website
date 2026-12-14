@@ -1,0 +1,1 @@
+import{ho as e}from"./index-BksryeFs.js";import{n as t}from"./dist-BDEdlBm0.js";var n=t({name:`css-variables:--mint-`,variablePrefix:`--mint-`,variableDefaults:{},fontStyle:!0}),r=e=>e===`css-variables`?n:e,i=t=>{let{themes:n}=e(t);return{light:r(n.light),dark:r(n.dark)}};export{i as t};

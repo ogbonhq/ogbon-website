@@ -14,6 +14,7 @@ COPY index.html vulnerability-discovery.html agent-protection.html ogbon-os.html
 COPY assets/ assets/
 COPY blog/ blog/
 COPY compare/ compare/
+COPY docs/ docs/
 
 # Not served: the updater copies these out of the image onto the VM.
 COPY deploy/ /opt/ogbon-web/deploy/

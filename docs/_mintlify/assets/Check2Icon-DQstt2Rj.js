@@ -1,0 +1,1 @@
+import{t as e}from"./createIcon-gsjgjsZu.js";var t=e(`Check2Icon`,[[`path`,{d:`M2.75 9.5L6.5 13.25L15.25 4.5`,stroke:`currentColor`}]],`outlined`);export{t};

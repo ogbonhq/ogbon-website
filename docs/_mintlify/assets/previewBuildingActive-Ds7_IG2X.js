@@ -1,0 +1,1 @@
+import{s as e}from"./rolldown-runtime-Bjp52BOI.js";import{jr as t}from"./initial-vendor-C3TK3oK3.js";var n=e(t(),1),r=0,i=new Set,a=()=>i.forEach(e=>e()),o=e=>(i.add(e),()=>{i.delete(e)});function s(){(0,n.useEffect)(()=>(r+=1,a(),()=>{--r,a()}),[])}function c(){return(0,n.useSyncExternalStore)(o,()=>r>0,()=>!1)}export{c as n,s as t};

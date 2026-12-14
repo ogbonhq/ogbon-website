@@ -55,6 +55,20 @@ expect /assets/blog/how-to-block-artex-og.jpg 200 '^content-type: image/jpeg'
 expect /sitemap.xml 200 '^content-type: (text|application)/xml' '^cache-control: no-cache$'
 expect /site.webmanifest 200 '^content-type: application/manifest\+json' '^cache-control: no-cache$'
 
+# Developer docs (tools/docs.sh): pages, the Markdown copies, the sitemap, and the hashed assets.
+for p in /docs /docs/ /docs/quickstart /docs/guides/signup /docs/sdks/node /docs/api-reference/get-a-verdict; do
+  expect "$p" 200 "${PAGE[@]}" "${SECURITY[@]}"
+done
+grep -q 'rel="canonical" href="https://ogbon.com/docs/quickstart"' <(curl -s $SMOKE_CURL_ARGS "$BASE/docs/quickstart") \
+  || { echo "FAIL /docs/quickstart: canonical is not https://ogbon.com/docs/quickstart"; fail=1; }
+expect /docs/quickstart.md 200 '^content-type: text/markdown' '^cache-control: no-cache$'
+expect /docs/sitemap.xml 200 '^content-type: (text|application)/xml' '^cache-control: no-cache$'
+expect /docs/llms.txt 200 '^content-type: text/plain'
+expect /docs/_mintlify/search-index.json 200 '^content-type: application/json' '^cache-control: no-cache$'
+asset=$(find docs/_mintlify/assets -name '*.js' | head -1)
+expect "/$asset" 200 '^content-type: application/javascript' '^cache-control: public, max-age=31536000, immutable$'
+expect /docs/nope 404 '^content-type: text/html'
+
 for p in vulnerability-discovery agent-protection ogbon-os demo pricing blog blog/forgotten-subdomains compare compare/foil incident about privacy terms; do
   expect "/$p.html" 301 "^location: (https://[^/]+)?/$p\$"
 done
