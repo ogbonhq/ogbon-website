@@ -63,7 +63,13 @@ def money(usd, full=False, ngn=None):
 
 
 # Links are absolute so the 404 page works at any depth.
-NAV = [("/vulnerability-discovery", "Vulnerability discovery"), ("/agent-protection", "Agent protection"), ("/ogbon-os", "Ogbon OS"), ("/pricing", "Pricing"), ("/docs", "Docs")]
+NAV = [("menu", "Products"), ("/pricing", "Pricing"), ("/docs", "Docs")]
+# The Products menu in the top bar: each product with one line on what it does. Small screens list them under "Products".
+PRODUCTS = [
+    ("/vulnerability-discovery", "Vulnerability discovery", "Find and prove the vulnerabilities in your apps, APIs and cloud"),
+    ("/agent-protection", "Agent protection", "Block AI agents and bots at signup, login and payment"),
+    ("/ogbon-os", "Ogbon OS", "Stop phishing, malware and leaked keys on team laptops"),
+]
 FOOTER = [
     ("Products", [("/vulnerability-discovery", "Vulnerability discovery"), ("/agent-protection", "Agent protection"), ("/ogbon-os", "Ogbon OS"),
                   ("/pricing", "Pricing"), ("/docs", "Developer docs"), ("https://my.ogbon.com/signup", "Free security report"), ("/incident", "Under attack?")]),
@@ -84,7 +90,19 @@ def nav(current):
     def cur(href):
         return ' aria-current="page"' if href == here else ""
 
-    links = "\n".join(f'          <a href="{href}"{cur(href)}>{label}</a>' for href, label in NAV)
+    def products(label):
+        items = "\n".join(f'              <a href="{href}"{cur(href)}><b>{name}</b><span>{desc}</span></a>' for href, name, desc in PRODUCTS)
+        active = " is-current" if here in {p[0] for p in PRODUCTS} else ""
+        return f"""          <div class="nav-dd{active}">
+            <button class="nav-dd-btn" type="button" aria-expanded="false" aria-controls="nav-products">{label}{pixel.NAV_ICONS["chevron"]}</button>
+            <div class="nav-dd-menu" id="nav-products">
+            <div class="dd-group">
+{items}
+            </div>
+            </div>
+          </div>"""
+
+    links = "\n".join(products(label) if href == "menu" else f'          <a href="{href}"{cur(href)}>{label}</a>' for href, label in NAV)
     inc = ' aria-current="page"' if current == "incident.html" else ""
     return f"""  <header class="nav" id="nav">
     <div class="nav-inner">
