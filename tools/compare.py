@@ -3,7 +3,7 @@ Each value comes from the company's own website, checked on CHECKED. True shows 
 their website"), and a string is shown as written. Keep the wording plain and fair: say what they do well.
 "short" is the name used in the footer, where the column is narrow."""
 
-CHECKED = "13 December 2026"
+CHECKED = "14 December 2026"
 
 # Group, icon, rows. The keys match the cells in each company below.
 ROWS = [
@@ -16,6 +16,11 @@ ROWS = [
         ("bots", "Blocks bots at signup, login and payment"),
         ("agents", "Tells AI agents apart from people and bots"),
         ("trusted", "Lets your customers' trusted AI agents in"),
+        ("nocaptcha", "Never shows your customers a CAPTCHA"),
+        ("signals", "Shows the signals behind every verdict"),
+        ("replay", "Replays each session, step by step"),
+        ("devices", "Catches emulators, rooted and jailbroken phones"),
+        ("anyhost", "Works with any host or CDN"),
     ]),
     ("Laptops", "monitor", [
         ("endpoint", "Blocks phishing and malware on team laptops"),
@@ -42,7 +47,8 @@ COMPANIES = [
         "intro": "Foil detects AI agents and malicious devices",
         "them": "you only need AI agent and bot detection, or you build AI agents and want Foil's agent browser.",
         "us": "bots",
-        "cells": {"asm": False, "test": False, "pentest": False, "bots": True, "agents": True, "trusted": True,
+        "cells": {"nocaptcha": True, "signals": False, "replay": False, "devices": "Android and iOS SDKs", "anyhost": True,
+                  "asm": False, "test": False, "pentest": False, "bots": True, "agents": True, "trusted": True,
                   "endpoint": False, "sandbox": False, "free": "Yes, 100 user sessions a month"},
     },
     {
@@ -50,7 +56,8 @@ COMPANIES = [
         "intro": "Aikido scans code, cloud and running apps",
         "them": "you want one tool for code, dependency, container and cloud scanning across your repositories, alongside AI pentests.",
         "us": "devsec",
-        "cells": {"asm": True, "test": True, "pentest": "AI agent pentests", "bots": True, "agents": False, "trusted": False,
+        "cells": {"nocaptcha": False, "signals": False, "replay": False, "devices": False, "anyhost": True,
+                  "asm": True, "test": True, "pentest": "AI agent pentests", "bots": True, "agents": False, "trusted": False,
                   "endpoint": "Malicious packages and extensions on developer laptops", "sandbox": False, "free": "Yes, 2 users"},
     },
     {
@@ -58,7 +65,8 @@ COMPANIES = [
         "intro": "Group-IB covers threat intelligence and fraud",
         "them": "you want a large threat intelligence team, digital risk protection and incident response from one provider.",
         "us": "suite",
-        "cells": {"asm": True, "test": "Through its pentest services", "pentest": True, "bots": True, "agents": False,
+        "cells": {"nocaptcha": False, "signals": False, "replay": False, "devices": "Jailbreak and emulator detection", "anyhost": True,
+                  "asm": True, "test": "Through its pentest services", "pentest": True, "bots": True, "agents": False,
                   "trusted": False, "endpoint": "Through Managed XDR", "sandbox": "Malware detonation for files", "free": False},
     },
     {
@@ -66,7 +74,8 @@ COMPANIES = [
         "intro": "Cloudflare's network includes bot management",
         "them": "your sites already run through Cloudflare and you want bot management on the same network as your CDN and firewall.",
         "us": "network",
-        "cells": {"asm": "For sites on Cloudflare", "test": False, "pentest": False, "bots": True, "agents": True, "trusted": True,
+        "cells": {"nocaptcha": "Challenge pages when unsure", "signals": "A bot score and detection IDs", "replay": False, "devices": False, "anyhost": "Sites on Cloudflare's network",
+                  "asm": "For sites on Cloudflare", "test": False, "pentest": False, "bots": True, "agents": True, "trusted": True,
                   "endpoint": "Web filtering in Cloudflare One", "sandbox": False, "free": "Yes, basic bot blocking"},
     },
     {
@@ -74,7 +83,8 @@ COMPANIES = [
         "intro": "DataDome blocks bots and governs AI agents",
         "them": "you only need bot and AI agent protection, with options to charge AI crawlers for access.",
         "us": "bots",
-        "cells": {"asm": False, "test": False, "pentest": False, "bots": True, "agents": True, "trusted": True,
+        "cells": {"nocaptcha": "Its own CAPTCHA when unsure", "signals": False, "replay": False, "devices": "Android and iOS SDKs", "anyhost": True,
+                  "asm": False, "test": False, "pentest": False, "bots": True, "agents": True, "trusted": True,
                   "endpoint": False, "sandbox": False, "free": "No, paid plans"},
     },
     {
@@ -82,7 +92,8 @@ COMPANIES = [
         "intro": "HUMAN Security detects bots and AI agent fraud",
         "them": "you need bot protection together with ad fraud protection, at very large scale.",
         "us": "bots",
-        "cells": {"asm": False, "test": False, "pentest": False, "bots": True, "agents": True, "trusted": True,
+        "cells": {"nocaptcha": "Press-and-hold challenge when unsure", "signals": False, "replay": False, "devices": "Android and iOS SDKs", "anyhost": True,
+                  "asm": False, "test": False, "pentest": False, "bots": True, "agents": True, "trusted": True,
                   "endpoint": False, "sandbox": False, "free": False},
     },
     {
@@ -90,7 +101,8 @@ COMPANIES = [
         "intro": "Kasada blocks bots and verifies AI agents",
         "them": "you run a high-traffic online store and only need bot and AI agent protection, on an annual contract.",
         "us": "bots",
-        "cells": {"asm": False, "test": False, "pentest": False, "bots": True, "agents": True, "trusted": True,
+        "cells": {"nocaptcha": True, "signals": False, "replay": False, "devices": False, "anyhost": True,
+                  "asm": False, "test": False, "pentest": False, "bots": True, "agents": True, "trusted": True,
                   "endpoint": False, "sandbox": False, "free": False},
     },
     {
@@ -98,7 +110,8 @@ COMPANIES = [
         "intro": "Akamai's Bot Manager blocks bots and AI agents",
         "them": "your sites already run on Akamai and you want bot management on the same network as your CDN and firewall.",
         "us": "network",
-        "cells": {"asm": "For APIs", "test": "For APIs", "pentest": False, "bots": True,
+        "cells": {"nocaptcha": "reCAPTCHA or a crypto challenge when unsure", "signals": "A bot score from 0 to 100", "replay": False, "devices": "Mobile SDK", "anyhost": "Sites on Akamai's network",
+                  "asm": "For APIs", "test": "For APIs", "pentest": False, "bots": True,
                   "agents": True, "trusted": True, "endpoint": "DNS and browser security", "sandbox": False, "free": False},
     },
     {
@@ -106,7 +119,8 @@ COMPANIES = [
         "intro": "CrowdStrike Falcon protects laptops and servers",
         "them": "you need endpoint detection and response for a large fleet of laptops and servers, with a managed threat hunting team.",
         "us": "endpoint",
-        "cells": {"asm": True, "test": "Exposure scanning", "pentest": "Through CrowdStrike Services", "bots": False, "agents": False,
+        "cells": {"nocaptcha": False, "signals": False, "replay": False, "devices": False, "anyhost": False,
+                  "asm": True, "test": "Exposure scanning", "pentest": "Through CrowdStrike Services", "bots": False, "agents": False,
                   "trusted": False, "endpoint": True, "sandbox": "Malware analysis sandbox", "free": "No, free trial"},
     },
     {
@@ -114,7 +128,8 @@ COMPANIES = [
         "intro": "HackerOne runs bug bounties and pentests",
         "them": "you want thousands of outside researchers testing your apps through a bug bounty programme.",
         "us": "testing",
-        "cells": {"asm": "Asset inventory", "test": True, "pentest": True, "bots": False, "agents": False, "trusted": False,
+        "cells": {"nocaptcha": False, "signals": False, "replay": False, "devices": False, "anyhost": False,
+                  "asm": "Asset inventory", "test": True, "pentest": True, "bots": False, "agents": False, "trusted": False,
                   "endpoint": False, "sandbox": False, "free": False},
     },
     {
@@ -122,7 +137,8 @@ COMPANIES = [
         "intro": "Detectify scans your attack surface and web apps",
         "them": "you only need automated scanning of your attack surface and web apps.",
         "us": "testing",
-        "cells": {"asm": True, "test": "Web apps and APIs", "pentest": False, "bots": False, "agents": False, "trusted": False,
+        "cells": {"nocaptcha": False, "signals": False, "replay": False, "devices": False, "anyhost": False,
+                  "asm": True, "test": "Web apps and APIs", "pentest": False, "bots": False, "agents": False, "trusted": False,
                   "endpoint": False, "sandbox": False, "free": "Start for free"},
     },
 ]

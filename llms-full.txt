@@ -164,7 +164,7 @@ Yes, on every plan, including Free. [Contact us](https://ogbon.com/incident) eve
 
 ## Ogbon compared with other companies (https://ogbon.com/compare)
 
-Checked against each company's own website on 13 December 2026.
+Checked against each company's own website on 14 December 2026.
 
 ### Ogbon vs Foil (https://ogbon.com/compare/foil)
 
@@ -172,10 +172,10 @@ Checked against each company's own website on 13 December 2026.
 Foil detects AI agents and malicious devices. Ogbon covers vulnerability discovery, bot and AI agent protection and laptop security from one dashboard. Choose Foil if you only need AI agent and bot detection, or you build AI agents and want Foil's agent browser. Choose Ogbon if you want bots and AI agents blocked, and you also want your apps and APIs tested every day and your team's laptops protected, from one dashboard.
 
 **Is Ogbon an alternative to Foil?**
-Yes, for bot and AI agent protection. Ogbon also does these, which we couldn't find on usefoil.com on 13 December 2026: finds the domains, apps and APIs you have on the internet; tests web and mobile apps and APIs the way an attacker would; a security team proves findings and runs penetration tests; blocks phishing and malware on team laptops; runs untrusted code and AI agents away from your keys.
+Yes, for bot and AI agent protection. Ogbon also does these, which we couldn't find on usefoil.com on 14 December 2026: finds the domains, apps and APIs you have on the internet; tests web and mobile apps and APIs the way an attacker would; a security team proves findings and runs penetration tests; shows the signals behind every verdict; replays each session, step by step; blocks phishing and malware on team laptops; runs untrusted code and AI agents away from your keys.
 
 **Does Foil have a free plan?**
-Yes, 100 user sessions a month, according to usefoil.com on 13 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
+Yes, 100 user sessions a month, according to usefoil.com on 14 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
 
 ### Ogbon vs Aikido (https://ogbon.com/compare/aikido)
 
@@ -183,10 +183,10 @@ Yes, 100 user sessions a month, according to usefoil.com on 13 December 2026. Og
 Aikido scans code, cloud and running apps. Ogbon covers vulnerability discovery, bot and AI agent protection and laptop security from one dashboard. Choose Aikido if you want one tool for code, dependency, container and cloud scanning across your repositories, alongside AI pentests. Choose Ogbon if you want every finding proven by our security team before you see it, bot protection that tells AI agents apart from people, and a sandbox for AI agents on your team's laptops.
 
 **Is Ogbon an alternative to Aikido?**
-Yes, for vulnerability discovery, bot and AI agent protection and laptop security. Ogbon also does these, which we couldn't find on aikido.dev on 13 December 2026: tells AI agents apart from people and bots; lets your customers' trusted AI agents in; runs untrusted code and AI agents away from your keys.
+Yes, for vulnerability discovery, bot and AI agent protection and laptop security. Ogbon also does these, which we couldn't find on aikido.dev on 14 December 2026: tells AI agents apart from people and bots; lets your customers' trusted AI agents in; never shows your customers a CAPTCHA; shows the signals behind every verdict; replays each session, step by step; catches emulators, rooted and jailbroken phones; runs untrusted code and AI agents away from your keys.
 
 **Does Aikido have a free plan?**
-Yes, 2 users, according to aikido.dev on 13 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
+Yes, 2 users, according to aikido.dev on 14 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
 
 ### Ogbon vs Group-IB (https://ogbon.com/compare/group-ib)
 
@@ -194,10 +194,10 @@ Yes, 2 users, according to aikido.dev on 13 December 2026. Ogbon's Free plan inc
 Group-IB covers threat intelligence and fraud. Ogbon covers vulnerability discovery, bot and AI agent protection and laptop security from one dashboard. Choose Group-IB if you want a large threat intelligence team, digital risk protection and incident response from one provider. Choose Ogbon if you want to start free and set it up yourself: daily app and API testing, bot and AI agent protection and laptop protection, from one dashboard.
 
 **Is Ogbon an alternative to Group-IB?**
-Yes, for vulnerability discovery, bot and AI agent protection and laptop security. Ogbon also does these, which we couldn't find on group-ib.com on 13 December 2026: tells AI agents apart from people and bots; lets your customers' trusted AI agents in.
+Yes, for vulnerability discovery, bot and AI agent protection and laptop security. Ogbon also does these, which we couldn't find on group-ib.com on 14 December 2026: tells AI agents apart from people and bots; lets your customers' trusted AI agents in; never shows your customers a CAPTCHA; shows the signals behind every verdict; replays each session, step by step.
 
 **Does Group-IB have a free plan?**
-We couldn't find a free plan on group-ib.com on 13 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
+We couldn't find a free plan on group-ib.com on 14 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
 
 ### Ogbon vs Cloudflare (https://ogbon.com/compare/cloudflare)
 
@@ -205,10 +205,10 @@ We couldn't find a free plan on group-ib.com on 13 December 2026. Ogbon's Free p
 Cloudflare's network includes bot management. Ogbon covers vulnerability discovery, bot and AI agent protection and laptop security from one dashboard. Choose Cloudflare if your sites already run through Cloudflare and you want bot management on the same network as your CDN and firewall. Choose Ogbon if you want bot and AI agent protection that works with any host or CDN, plus daily testing of your apps and APIs and protection for your team's laptops.
 
 **Is Ogbon an alternative to Cloudflare?**
-Yes, for vulnerability discovery, bot and AI agent protection and laptop security. Ogbon also does these, which we couldn't find on cloudflare.com on 13 December 2026: tests web and mobile apps and APIs the way an attacker would; a security team proves findings and runs penetration tests; runs untrusted code and AI agents away from your keys.
+Yes, for vulnerability discovery, bot and AI agent protection and laptop security. Ogbon also does these, which we couldn't find on cloudflare.com on 14 December 2026: tests web and mobile apps and APIs the way an attacker would; a security team proves findings and runs penetration tests; replays each session, step by step; catches emulators, rooted and jailbroken phones; runs untrusted code and AI agents away from your keys.
 
 **Does Cloudflare have a free plan?**
-Yes, basic bot blocking, according to cloudflare.com on 13 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
+Yes, basic bot blocking, according to cloudflare.com on 14 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
 
 ### Ogbon vs DataDome (https://ogbon.com/compare/datadome)
 
@@ -216,10 +216,10 @@ Yes, basic bot blocking, according to cloudflare.com on 13 December 2026. Ogbon'
 DataDome blocks bots and governs AI agents. Ogbon covers vulnerability discovery, bot and AI agent protection and laptop security from one dashboard. Choose DataDome if you only need bot and AI agent protection, with options to charge AI crawlers for access. Choose Ogbon if you want bots and AI agents blocked, and you also want your apps and APIs tested every day and your team's laptops protected, from one dashboard.
 
 **Is Ogbon an alternative to DataDome?**
-Yes, for bot and AI agent protection. Ogbon also does these, which we couldn't find on datadome.co on 13 December 2026: finds the domains, apps and APIs you have on the internet; tests web and mobile apps and APIs the way an attacker would; a security team proves findings and runs penetration tests; blocks phishing and malware on team laptops; runs untrusted code and AI agents away from your keys.
+Yes, for bot and AI agent protection. Ogbon also does these, which we couldn't find on datadome.co on 14 December 2026: finds the domains, apps and APIs you have on the internet; tests web and mobile apps and APIs the way an attacker would; a security team proves findings and runs penetration tests; shows the signals behind every verdict; replays each session, step by step; blocks phishing and malware on team laptops; runs untrusted code and AI agents away from your keys.
 
 **Does DataDome have a free plan?**
-No, paid plans, according to datadome.co on 13 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
+No, paid plans, according to datadome.co on 14 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
 
 ### Ogbon vs HUMAN Security (https://ogbon.com/compare/human-security)
 
@@ -227,10 +227,10 @@ No, paid plans, according to datadome.co on 13 December 2026. Ogbon's Free plan 
 HUMAN Security detects bots and AI agent fraud. Ogbon covers vulnerability discovery, bot and AI agent protection and laptop security from one dashboard. Choose HUMAN Security if you need bot protection together with ad fraud protection, at very large scale. Choose Ogbon if you want bots and AI agents blocked, and you also want your apps and APIs tested every day and your team's laptops protected, from one dashboard.
 
 **Is Ogbon an alternative to HUMAN Security?**
-Yes, for bot and AI agent protection. Ogbon also does these, which we couldn't find on humansecurity.com on 13 December 2026: finds the domains, apps and APIs you have on the internet; tests web and mobile apps and APIs the way an attacker would; a security team proves findings and runs penetration tests; blocks phishing and malware on team laptops; runs untrusted code and AI agents away from your keys.
+Yes, for bot and AI agent protection. Ogbon also does these, which we couldn't find on humansecurity.com on 14 December 2026: finds the domains, apps and APIs you have on the internet; tests web and mobile apps and APIs the way an attacker would; a security team proves findings and runs penetration tests; shows the signals behind every verdict; replays each session, step by step; blocks phishing and malware on team laptops; runs untrusted code and AI agents away from your keys.
 
 **Does HUMAN Security have a free plan?**
-We couldn't find a free plan on humansecurity.com on 13 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
+We couldn't find a free plan on humansecurity.com on 14 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
 
 ### Ogbon vs Kasada (https://ogbon.com/compare/kasada)
 
@@ -238,10 +238,10 @@ We couldn't find a free plan on humansecurity.com on 13 December 2026. Ogbon's F
 Kasada blocks bots and verifies AI agents. Ogbon covers vulnerability discovery, bot and AI agent protection and laptop security from one dashboard. Choose Kasada if you run a high-traffic online store and only need bot and AI agent protection, on an annual contract. Choose Ogbon if you want bots and AI agents blocked, and you also want your apps and APIs tested every day and your team's laptops protected, from one dashboard.
 
 **Is Ogbon an alternative to Kasada?**
-Yes, for bot and AI agent protection. Ogbon also does these, which we couldn't find on kasada.io on 13 December 2026: finds the domains, apps and APIs you have on the internet; tests web and mobile apps and APIs the way an attacker would; a security team proves findings and runs penetration tests; blocks phishing and malware on team laptops; runs untrusted code and AI agents away from your keys.
+Yes, for bot and AI agent protection. Ogbon also does these, which we couldn't find on kasada.io on 14 December 2026: finds the domains, apps and APIs you have on the internet; tests web and mobile apps and APIs the way an attacker would; a security team proves findings and runs penetration tests; shows the signals behind every verdict; replays each session, step by step; catches emulators, rooted and jailbroken phones; blocks phishing and malware on team laptops; runs untrusted code and AI agents away from your keys.
 
 **Does Kasada have a free plan?**
-We couldn't find a free plan on kasada.io on 13 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
+We couldn't find a free plan on kasada.io on 14 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
 
 ### Ogbon vs Akamai (https://ogbon.com/compare/akamai)
 
@@ -249,10 +249,10 @@ We couldn't find a free plan on kasada.io on 13 December 2026. Ogbon's Free plan
 Akamai's Bot Manager blocks bots and AI agents. Ogbon covers vulnerability discovery, bot and AI agent protection and laptop security from one dashboard. Choose Akamai if your sites already run on Akamai and you want bot management on the same network as your CDN and firewall. Choose Ogbon if you want bot and AI agent protection that works with any host or CDN, plus daily testing of your apps and APIs and protection for your team's laptops.
 
 **Is Ogbon an alternative to Akamai?**
-Yes, for vulnerability discovery, bot and AI agent protection and laptop security. Ogbon also does these, which we couldn't find on akamai.com on 13 December 2026: a security team proves findings and runs penetration tests; runs untrusted code and AI agents away from your keys.
+Yes, for vulnerability discovery, bot and AI agent protection and laptop security. Ogbon also does these, which we couldn't find on akamai.com on 14 December 2026: a security team proves findings and runs penetration tests; replays each session, step by step; runs untrusted code and AI agents away from your keys.
 
 **Does Akamai have a free plan?**
-We couldn't find a free plan on akamai.com on 13 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
+We couldn't find a free plan on akamai.com on 14 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
 
 ### Ogbon vs CrowdStrike (https://ogbon.com/compare/crowdstrike)
 
@@ -260,10 +260,10 @@ We couldn't find a free plan on akamai.com on 13 December 2026. Ogbon's Free pla
 CrowdStrike Falcon protects laptops and servers. Ogbon covers vulnerability discovery, bot and AI agent protection and laptop security from one dashboard. Choose CrowdStrike if you need endpoint detection and response for a large fleet of laptops and servers, with a managed threat hunting team. Choose Ogbon if you want laptop protection built for engineers who run AI agents and packages, plus daily app and API testing and bot protection, from one dashboard.
 
 **Is Ogbon an alternative to CrowdStrike?**
-Yes, for vulnerability discovery and laptop security. Ogbon also does these, which we couldn't find on crowdstrike.com on 13 December 2026: blocks bots at signup, login and payment; tells AI agents apart from people and bots; lets your customers' trusted AI agents in.
+Yes, for vulnerability discovery and laptop security. Ogbon also does these, which we couldn't find on crowdstrike.com on 14 December 2026: blocks bots at signup, login and payment; tells AI agents apart from people and bots; lets your customers' trusted AI agents in; never shows your customers a CAPTCHA; shows the signals behind every verdict; replays each session, step by step; catches emulators, rooted and jailbroken phones; works with any host or CDN.
 
 **Does CrowdStrike have a free plan?**
-No, free trial, according to crowdstrike.com on 13 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
+No, free trial, according to crowdstrike.com on 14 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
 
 ### Ogbon vs HackerOne (https://ogbon.com/compare/hackerone)
 
@@ -271,10 +271,10 @@ No, free trial, according to crowdstrike.com on 13 December 2026. Ogbon's Free p
 HackerOne runs bug bounties and pentests. Ogbon covers vulnerability discovery, bot and AI agent protection and laptop security from one dashboard. Choose HackerOne if you want thousands of outside researchers testing your apps through a bug bounty programme. Choose Ogbon if you want daily testing with every finding proven by our team and fixed as a pull request, plus bot and AI agent protection and laptop protection.
 
 **Is Ogbon an alternative to HackerOne?**
-Yes, for vulnerability discovery. Ogbon also does these, which we couldn't find on hackerone.com on 13 December 2026: blocks bots at signup, login and payment; tells AI agents apart from people and bots; lets your customers' trusted AI agents in; blocks phishing and malware on team laptops; runs untrusted code and AI agents away from your keys.
+Yes, for vulnerability discovery. Ogbon also does these, which we couldn't find on hackerone.com on 14 December 2026: blocks bots at signup, login and payment; tells AI agents apart from people and bots; lets your customers' trusted AI agents in; never shows your customers a CAPTCHA; shows the signals behind every verdict; replays each session, step by step; catches emulators, rooted and jailbroken phones; works with any host or CDN; blocks phishing and malware on team laptops; runs untrusted code and AI agents away from your keys.
 
 **Does HackerOne have a free plan?**
-We couldn't find a free plan on hackerone.com on 13 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
+We couldn't find a free plan on hackerone.com on 14 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
 
 ### Ogbon vs Detectify (https://ogbon.com/compare/detectify)
 
@@ -282,10 +282,10 @@ We couldn't find a free plan on hackerone.com on 13 December 2026. Ogbon's Free 
 Detectify scans your attack surface and web apps. Ogbon covers vulnerability discovery, bot and AI agent protection and laptop security from one dashboard. Choose Detectify if you only need automated scanning of your attack surface and web apps. Choose Ogbon if you want daily testing with every finding proven by our team and fixed as a pull request, plus bot and AI agent protection and laptop protection.
 
 **Is Ogbon an alternative to Detectify?**
-Yes, for vulnerability discovery. Ogbon also does these, which we couldn't find on detectify.com on 13 December 2026: a security team proves findings and runs penetration tests; blocks bots at signup, login and payment; tells AI agents apart from people and bots; lets your customers' trusted AI agents in; blocks phishing and malware on team laptops; runs untrusted code and AI agents away from your keys.
+Yes, for vulnerability discovery. Ogbon also does these, which we couldn't find on detectify.com on 14 December 2026: a security team proves findings and runs penetration tests; blocks bots at signup, login and payment; tells AI agents apart from people and bots; lets your customers' trusted AI agents in; never shows your customers a CAPTCHA; shows the signals behind every verdict; replays each session, step by step; catches emulators, rooted and jailbroken phones; works with any host or CDN; blocks phishing and malware on team laptops; runs untrusted code and AI agents away from your keys.
 
 **Does Detectify have a free plan?**
-Start for free, according to detectify.com on 13 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
+Start for free, according to detectify.com on 14 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
 
 ## Guides
 
