@@ -49,3 +49,9 @@ passkey prompt only when something looks wrong.
 - An Ogbon account. Your keys are in the [dashboard](https://my.ogbon.com) under **Agent protection**, then
   **Keys and SDK**.
 - A frontend you can add a script to, and a server that handles the request you want to protect.
+
+## Get help
+
+Ask questions and talk to the Ogbon team in the
+[Ogbon developers Slack](https://join.slack.com/t/ogbondevelopers/shared_invite/zt-4kjv5drsm-ArZN0CvcNYO3fKpqyDl2dQ).
+Anyone can join with the invite link.
