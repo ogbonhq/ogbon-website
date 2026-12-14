@@ -12,8 +12,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
 import pixel  # noqa: E402
-CSS_V = "20261214-7"
-JS_V = "20261214-2"
+CSS_V = "20261214-9"
+JS_V = "20261214-5"
 OG_V = "20"
 SITE = "https://ogbon.com"
 PROTECT_CDN = "https://cdn.ogbon.com/protect.js"
@@ -1241,10 +1241,12 @@ demo = f"""    <div class="frame">
 {NEW_CTA}"""
 
 # ---------------------------------------------------------------- Pricing
-# One set of plans covers both products, the way the dashboard gives every account both. Pro is a flat monthly fee
-# that includes one asset and 20,000 user sessions; extra assets and sessions are billed on top. Change prices
-# here: the cards, the calculator, the table, the FAQ and the page description all read from PRICE.
-PRICE = {"pro": 1_000, "asset": 300, "session": 0.03, "pro_sessions": 20_000, "free_sessions": 1_000}
+# One set of plans covers both products, the way the dashboard gives every account both. Startup and Pro are the same
+# plan at two sizes: a flat monthly fee that includes one asset and 50,000 or 100,000 user sessions; extra assets are
+# billed at the same rate on both, and extra sessions at each plan's own rate. Change prices here: the cards, the calculator, the table, the FAQ and
+# the page description all read from PRICE.
+PRICE = {"startup": 500, "pro": 1_000, "asset": 300, "startup_session": 0.05, "pro_session": 0.03,
+         "startup_sessions": 50_000, "pro_sessions": 100_000, "free_sessions": 1_000}
 SIGNUP = "https://my.ogbon.com/signup"
 
 
@@ -1262,6 +1264,18 @@ def plan_group(ic, head, items):
     return f'<div class="pr-group"><p class="pr-ghead">{lead}{head}</p>{plan_list(items)}</div>'
 
 
+def paid_groups(plan):
+    """Startup and Pro include the same things; only the user sessions included and the extra-session rate differ."""
+    return [("shield", "Agent protection", [f"{PRICE[plan + '_sessions']:,} user sessions a month, then ${PRICE[plan + '_session']:.2f} each",
+                                            "Network, IP and behaviour signals", "Session replay and rules you control"]),
+                ("key", "Vulnerability discovery", [f"1 asset included, then {money(PRICE['asset'], True)} a month for each extra one",
+                                                    "Daily Swarm Attacks, Environments &amp; Attack Paths", "Every finding proven by our security team",
+                                                    "Remediation pull requests by <span class=\"nb\">ogbon-1</span>, retested once they ship"]),
+                ("chat", "Ogbon OS &amp; support", ["Full Ogbon OS endpoint, network &amp; Safe run protection",
+                                                    "Alerts in Slack, Teams, WhatsApp, SMS and email",
+                                                    "24/7 emergency responder &amp; Slack support"])]
+
+
 PLANS = [
     {"name": "Free", "for": "For trying Ogbon Agent Protection on your own app and&nbsp;traffic.", "price": money(0, True), "unit": "a month",
      "note": f"1 asset and {PRICE['free_sessions']:,} user sessions a month. No card&nbsp;needed.",
@@ -1273,17 +1287,14 @@ PLANS = [
                                                     "- Findings proven by our security team (Pro)"]),
                 ("chat", "Ogbon OS &amp; support", ["- Ogbon OS &amp; <span class=\"nb\">ogbon-1</span> remediation (Pro)",
                                                     "Alerts by email", "Docs and email support"])]},
+    {"name": "Startup", "for": "Everything in Pro, for teams with less traffic to&nbsp;check.", "price": money(PRICE["startup"], True), "unit": "a month",
+     "note": f"1 asset and {PRICE['startup_sessions']:,} user sessions included, then metered for what you&nbsp;add.",
+     "cta": f'<a class="btn btn-outline pr-cta" href="{SIGNUP}?plan=startup" target="_blank" rel="noopener">Start with Startup</a>',
+     "groups": "paid:startup"},
     {"name": "Pro", "pro": True, "for": "Full access to all Ogbon products with metered&nbsp;scaling.", "price": money(PRICE["pro"], True), "unit": "a month",
      "note": f"1 asset and {PRICE['pro_sessions']:,} user sessions included, then metered for what you&nbsp;add.",
      "cta": f'<a class="btn btn-primary pr-cta" href="{SIGNUP}?plan=pro" target="_blank" rel="noopener">Start with Pro {icon("arrow")}</a>',
-     "groups": [("shield", "Agent protection", [f"{PRICE['pro_sessions']:,} user sessions a month, then ${PRICE['session']:.2f} each",
-                                                "Network, IP and behaviour signals", "Session replay and rules you control"]),
-                ("key", "Vulnerability discovery", [f"1 asset included, then {money(PRICE['asset'], True)} a month for each extra one",
-                                                    "Daily Swarm Attacks, Environments &amp; Attack Paths", "Every finding proven by our security team",
-                                                    "Remediation pull requests by <span class=\"nb\">ogbon-1</span>, retested once they ship"]),
-                ("chat", "Ogbon OS &amp; support", ["Full Ogbon OS endpoint, network &amp; Safe run protection",
-                                                    "Alerts in Slack, Teams, WhatsApp, SMS and email",
-                                                    "24/7 emergency responder &amp; Slack support"])]},
+     "groups": "paid:pro"},
     {"name": "Enterprise", "for": "For banks, large platforms and custom&nbsp;needs.", "price": "Custom", "unit": "",
      "note": "Custom allotments and volume pricing on your assets and traffic, monthly or&nbsp;annual.",
      "cta": '<a class="btn btn-outline pr-cta" data-email="Sales: Enterprise pricing" href="#contact">Contact sales</a>',
@@ -1296,7 +1307,8 @@ PLANS = [
 def plan_card(p):
     tag = '<span class="pr-tag">Recommended</span>' if p.get("pro") else ""
     unit = f'<span>{p["unit"]}</span>' if p["unit"] else ""
-    groups = "".join(plan_group(*g) for g in p["groups"])
+    g = p["groups"]
+    groups = "".join(plan_group(*x) for x in (paid_groups(g.split(":")[1]) if isinstance(g, str) else g))
     return f"""          <article class="pr-plan{' is-pro' if p.get('pro') else ''}" aria-labelledby="plan-{p['name'].lower()}">
             {tag}<h3 class="pr-name" id="plan-{p['name'].lower()}">{p['name']}</h3>
             <p class="pr-for">{p['for']}</p>
@@ -1323,7 +1335,7 @@ def calc_slider(id_, label, stops, start, ticks, unit, help_):
             </div>"""
 
 
-calc_html = f"""        <div class="pr-calc" data-calc data-base="{PRICE['pro']}" data-asset="{PRICE['asset']}" data-session="{PRICE['session']}" data-incl="{PRICE['pro_sessions']}" data-free="{PRICE['free_sessions']}">
+calc_html = f"""        <div class="pr-calc" data-calc data-plans="Startup:{PRICE['startup']}:{PRICE['startup_sessions']}:{PRICE['startup_session']},Pro:{PRICE['pro']}:{PRICE['pro_sessions']}:{PRICE['pro_session']}" data-asset="{PRICE['asset']}" data-free="{PRICE['free_sessions']}">
           <div class="pr-sliders">
 {calc_slider("calc-assets", "Assets for vulnerability discovery", CALC_ASSETS, 0, [(0, "1"), (4, "5"), (7, "10"), (9, "20+")], "asset",
              "An asset is one web app, mobile app, API or cloud&nbsp;account.")}
@@ -1346,11 +1358,11 @@ calc_html = f"""        <div class="pr-calc" data-calc data-base="{PRICE['pro']}
 Y, N = True, False
 COMPARE = [
     ("Plan", None, [
-        ("Monthly price", money(0, True), money(PRICE["pro"], True), "Custom"),
-        ("Assets included", "1", "1", "Every one you own"),
-        ("Extra assets", "Not available", f"{money(PRICE['asset'], True)} a month each", "Volume pricing"),
-        ("User sessions included", f"{PRICE['free_sessions']:,} a month", f"{PRICE['pro_sessions']:,} a month", "Custom"),
-        ("Extra user sessions", "Hard limit", f"${PRICE['session']:.2f} each", "Volume pricing"),
+        ("Monthly price", money(0, True), money(PRICE["startup"], True), money(PRICE["pro"], True), "Custom"),
+        ("Assets included", "1", "1", "1", "Every one you own"),
+        ("Extra assets", "Not available", f"{money(PRICE['asset'], True)} a month each", f"{money(PRICE['asset'], True)} a month each", "Volume pricing"),
+        ("User sessions included", f"{PRICE['free_sessions']:,} a month", f"{PRICE['startup_sessions']:,} a month", f"{PRICE['pro_sessions']:,} a month", "Custom"),
+        ("Extra user sessions", "Hard limit", f"${PRICE['startup_session']:.2f} each", f"${PRICE['pro_session']:.2f} each", "Volume pricing"),
     ]),
     ("Vulnerability discovery", "key", [
         ("Attack Surface map &amp; inventory", Y, Y, Y),
@@ -1394,6 +1406,8 @@ COMPARE = [
 
 
 def compare_cell(v, pro=False):
+    """The table's rows list Free, Pro and Enterprise (plus Startup in the plan rows); Startup copies Pro's
+    cell wherever a row gives only three."""
     cls = ' class="is-pro"' if pro else ""
     if v is True:
         return f'<td{cls}><span class="yes">{icon("check")}<span class="sr-only">Included</span></span></td>'
@@ -1407,9 +1421,11 @@ def compare_html():
     body = ""
     for group, ic, rows in COMPARE:
         lead = icon(ic) if ic else ""
-        body += f'<tr class="pr-row-group"><th scope="rowgroup" colspan="4"><span>{lead}{group}</span></th></tr>'
+        body += f'<tr class="pr-row-group"><th scope="rowgroup" colspan="{len(PLANS) + 1}"><span>{lead}{group}</span></th></tr>'
         for label, *cells in rows:
-            body += f'<tr><th scope="row">{label}</th>' + "".join(compare_cell(c, i == 1) for i, c in enumerate(cells)) + "</tr>"
+            if len(cells) == 3:  # Free, Pro, Enterprise: Startup has what Pro has
+                cells = [cells[0], cells[1], cells[1], cells[2]]
+            body += f'<tr><th scope="row">{label}</th>' + "".join(compare_cell(c, PLANS[i].get("pro", False)) for i, c in enumerate(cells)) + "</tr>"
     return f"""        <div class="pr-table-wrap">
           <table class="pr-table">
             <caption class="sr-only">What each plan includes</caption>
@@ -1428,9 +1444,13 @@ PRICING_FAQ = [
      "and your public API are three assets."),
     ("What happens when I reach the Free limit?",
      f"Agent protection checks the first {PRICE['free_sessions']:,} user sessions each month. After that, new sessions go through without a check until the 1st of "
-     "the next month, or until you upgrade to Pro. Your app keeps working, and we never charge the Free plan for going over."),
-    ("How do extra user sessions work on Pro?",
-     f"Pro includes {PRICE['pro_sessions']:,} user sessions a month. Each extra session costs ${PRICE['session']:.2f} and is added to your next invoice. "
+     "the next month, or until you move to a paid plan. Your app keeps working, and we never charge the Free plan for going over."),
+    ("What's the difference between Startup and Pro?",
+     f"Only the user sessions. Startup is {money(PRICE['startup'], True)} a month with {PRICE['startup_sessions']:,} user sessions, then ${PRICE['startup_session']:.2f} for each extra one. "
+     f"Pro is {money(PRICE['pro'], True)} a month with {PRICE['pro_sessions']:,}, then ${PRICE['pro_session']:.2f} each. Both include every Ogbon product, and you can move between them at any time."),
+    ("How do extra user sessions work on Startup and Pro?",
+     f"Startup includes {PRICE['startup_sessions']:,} user sessions a month and Pro includes {PRICE['pro_sessions']:,}. Each extra session costs ${PRICE['startup_session']:.2f} on Startup "
+     f"and ${PRICE['pro_session']:.2f} on Pro, and is added to your next invoice. "
      "We never stop checking your traffic in the middle of the month, and the dashboard shows what you've used so far."),
     ("Do test keys count toward my usage?",
      "No. Sessions checked with a test key are free and never count toward your plan."),
@@ -1526,8 +1546,8 @@ PAGES = [
     ("demo.html", "Live demo: is this visit a person, a bot or an AI agent? · Ogbon",
      "See Ogbon classify your own visit as a person, a bot or an AI agent, with the device and behaviour signals behind the verdict. Then send an AI agent and compare.",
      demo, "index, follow", ""),
-    ("pricing.html", f"Pricing: start free, Pro from ${PRICE['pro']:,} a month · Ogbon",
-     f"Start free with 1 asset and {PRICE['free_sessions']:,} user sessions a month. Pro is ${PRICE['pro']:,} a month for daily vulnerability discovery and agent protection.",
+    ("pricing.html", f"Pricing: start free, paid plans from ${PRICE['startup']:,} a month · Ogbon",
+     f"Start free with 1 asset and {PRICE['free_sessions']:,} user sessions a month. Startup is ${PRICE['startup']:,} and Pro ${PRICE['pro']:,} a month for daily vulnerability discovery and agent protection.",
      pricing, "index, follow", pricing_ld),
     ("report.html", "Free cybersecurity report for your company · Ogbon",
      "Find out what attackers can see about your company from the outside, and what it could cost you. It takes under 10 minutes and nothing gets installed.",

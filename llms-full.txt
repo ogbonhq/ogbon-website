@@ -25,7 +25,7 @@ Fake signups, free credit and trial abuse, promo code and one-time password gues
 Yes. You decide which AI agents to allow, which to challenge and which to block, by product and by risk. Read [how to let trusted AI agents in while blocking the rest](https://ogbon.com/blog/allow-trusted-ai-agents).
 
 **How much does agent protection cost?**
-The Free plan checks 1,000 user sessions a month. Pro is $1,000 a month with 20,000 user sessions, and each extra session costs $0.03. See [pricing](https://ogbon.com/pricing).
+The Free plan checks 1,000 user sessions a month. Startup is $500 a month with 50,000 user sessions, Pro is $1,000 a month with 100,000. Extra sessions cost $0.05 each on Startup and $0.03 on Pro. See [pricing](https://ogbon.com/pricing).
 
 ## Vulnerability discovery (https://ogbon.com/vulnerability-discovery)
 
@@ -79,11 +79,11 @@ Pro and Enterprise. See [pricing](https://ogbon.com/pricing).
 
 | | Free | Pro | Enterprise |
 |---|---|---|---|
-| Monthly price | $0 | $1,000 | Custom |
-| Assets included | 1 | 1 | Every one you own |
-| Extra assets | Not available | $300 a month each | Volume pricing |
-| User sessions included | 1,000 a month | 20,000 a month | Custom |
-| Extra user sessions | Hard limit | $0.03 each | Volume pricing |
+| Monthly price | $0 | $500 | $1,000 | Custom |
+| Assets included | 1 | 1 | 1 | Every one you own |
+| Extra assets | Not available | $300 a month each | $300 a month each | Volume pricing |
+| User sessions included | 1,000 a month | 50,000 a month | 100,000 a month | Custom |
+| Extra user sessions | Hard limit | $0.05 each | $0.03 each | Volume pricing |
 
 ### Vulnerability discovery
 
@@ -142,10 +142,13 @@ A user session is one visitor on one device. We count it once, the first time Og
 An asset is one web app, mobile app, API or cloud account that vulnerability discovery covers. For example, your website, your Android app and your public API are three assets.
 
 **What happens when I reach the Free limit?**
-Agent protection checks the first 1,000 user sessions each month. After that, new sessions go through without a check until the 1st of the next month, or until you upgrade to Pro. Your app keeps working, and we never charge the Free plan for going over.
+Agent protection checks the first 1,000 user sessions each month. After that, new sessions go through without a check until the 1st of the next month, or until you move to a paid plan. Your app keeps working, and we never charge the Free plan for going over.
 
-**How do extra user sessions work on Pro?**
-Pro includes 20,000 user sessions a month. Each extra session costs $0.03 and is added to your next invoice. We never stop checking your traffic in the middle of the month, and the dashboard shows what you've used so far.
+**What's the difference between Startup and Pro?**
+Only the user sessions. Startup is $500 a month with 50,000 user sessions, then $0.05 for each extra one. Pro is $1,000 a month with 100,000, then $0.03 each. Both include every Ogbon product, and you can move between them at any time.
+
+**How do extra user sessions work on Startup and Pro?**
+Startup includes 50,000 user sessions a month and Pro includes 100,000. Each extra session costs $0.05 on Startup and $0.03 on Pro, and is added to your next invoice. We never stop checking your traffic in the middle of the month, and the dashboard shows what you've used so far.
 
 **Do test keys count toward my usage?**
 No. Sessions checked with a test key are free and never count toward your plan.

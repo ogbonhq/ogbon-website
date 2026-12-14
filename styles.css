@@ -1733,14 +1733,14 @@ main:has(> .frame:last-child) + .footer, main:has(> .band:last-child) + .footer 
   .og-gov-icon { flex: none; }
 }
 
-/* Pricing: three plans, a usage estimate, the comparison table and questions */
+/* Pricing: four plans, a usage estimate, the comparison table and questions */
 .pr-sec { padding-top: 8px; }
-.pr-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.pr-plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .pr-plan { --pad: clamp(24px, 2.4vw, 32px); position: relative; display: flex; flex-direction: column; padding: var(--pad); border-radius: 20px; background: var(--raised); }
 .pr-plan.is-pro { background: radial-gradient(110% 60% at 100% 0, rgba(68, 137, 255, 0.26), rgba(68, 137, 255, 0) 62%), var(--pro-bg); box-shadow: inset 0 0 0 1px rgba(68, 137, 255, 0.35); }
 .pr-tag { position: absolute; top: var(--pad); right: var(--pad); padding: 4px 8px; border-radius: 6px; background: rgba(31, 118, 255, 0.2); font: 400 12px/1.3 var(--mono); color: #5BA1FF; }
 .pr-name { font: 400 24px/1.2 var(--head); letter-spacing: -0.02em; color: var(--text); }
-.pr-for { margin-top: 8px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.pr-for { margin-top: 8px; font-size: 15px; line-height: 1.5; color: var(--muted); text-wrap: balance; }
 .pr-price { display: flex; align-items: baseline; gap: 8px; margin-top: 28px; }
 .pr-price b { font: 400 48px/1 var(--head); letter-spacing: -0.03em; color: var(--text); }
 .pr-price b .money { font: inherit; color: inherit; }
@@ -1790,13 +1790,13 @@ main:has(> .frame:last-child) + .footer, main:has(> .band:last-child) + .footer 
 .pr-fine { margin-top: auto; padding-top: 18px; font-size: 13px; color: var(--faint); }
 
 .pr-table-wrap { position: relative; overflow-x: auto; border-radius: 20px; background: var(--raised); }
-.pr-table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 15px; }
+.pr-table { width: 100%; min-width: 900px; border-collapse: collapse; font-size: 15px; }
 .pr-table th, .pr-table td { padding: 14px 22px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .pr-table thead th { padding-top: 28px; padding-bottom: 20px; font: 400 22px/1.2 var(--head); letter-spacing: -0.02em; color: var(--text); vertical-align: bottom; }
 .pr-table thead th small { display: block; margin-top: 6px; font: 400 14px/1.4 var(--body); letter-spacing: 0; color: var(--muted); }
 .pr-table thead th.is-pro { color: #5BA1FF; }
-.pr-table tbody th { width: 34%; font-weight: 400; color: var(--muted); }
-.pr-table td { width: 22%; color: var(--text); }
+.pr-table tbody th { width: 28%; font-weight: 400; color: var(--muted); }
+.pr-table td { width: 18%; color: var(--text); }
 .pr-table .is-pro { background: rgba(68, 137, 255, 0.05); }
 .pr-table .pr-row-group th { padding-top: 34px; font: 500 11.5px/1.3 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); background: none; }
 .pr-table .pr-row-group th .icon { display: inline-block; width: 14px; height: 14px; margin: -2px 8px 0 0; vertical-align: middle; color: var(--blue); }
@@ -1844,6 +1844,8 @@ main:has(> .frame:last-child) + .footer, main:has(> .band:last-child) + .footer 
   .pr-table.cmp-table .pr-row-group th span { position: static; }
   .pr-table.cmp-table .pr-row-group th { font-size: 11.5px; }
 }
+/* Four plans sit in one row on wide screens and two by two in between. */
+@media (min-width: 1041px) and (max-width: 1279px) { .pr-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 1040px) {
   .pr-plans { grid-template-columns: minmax(0, 560px); justify-content: center; }
   .pr-calc { grid-template-columns: 1fr; }

@@ -27,8 +27,8 @@ PRODUCT_FAQ = {
          "Yes. You decide which AI agents to allow, which to challenge and which to block, by product and by risk. Read "
          '<a class="link" href="/blog/allow-trusted-ai-agents">how to let trusted AI agents in while blocking the rest</a>.'),
         ("How much does agent protection cost?",
-         'The Free plan checks 1,000 user sessions a month. Pro is $1,000 a month with 20,000 user sessions, and each extra session costs '
-         '$0.03. See <a class="link" href="/pricing">pricing</a>.'),
+         'The Free plan checks 1,000 user sessions a month. Startup is $500 a month with 50,000 user sessions, Pro is $1,000 a month with 100,000. Extra sessions cost '
+         '$0.05 each on Startup and $0.03 on Pro. See <a class="link" href="/pricing">pricing</a>.'),
     ]),
     "vulnerability-discovery.html": ("Vulnerability discovery questions", "What people [[ask&nbsp;us]]", [
         ("What is Ogbon vulnerability discovery?",
