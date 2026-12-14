@@ -3,7 +3,7 @@ title: "Webhooks"
 description: "Get told when Ogbon blocks or challenges a session, a device is blocked or a rule changes."
 ---
 
-Add an endpoint under **Agent protection**, then **Keys and SDK**, then **Webhooks**. It must use `https://`.
+Add an endpoint under **Agent Protection** → **Keys and SDK** → **Webhooks**. It must use `https://`.
 Ogbon sends it a signed test event straight away, and shows you the endpoint's signing secret (`whsec_...`) once.
 
 ## Events

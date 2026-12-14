@@ -32,7 +32,9 @@ description: "Add Ogbon to any website with npm or a script tag."
     ```
 
     Script attributes: `data-public-key` (required), `data-debug`, `data-show-block-modal="false"`,
-    `data-auto-attach-forms`, `data-auto-check="false"`, `data-capture-email-domain="false"`.
+    `data-auto-attach-forms`, `data-auto-check="false"`, `data-capture-email-domain="false"`,
+    `data-endpoint`, `data-badge="bottom-right|bottom-left|none"`, `data-theme="dark|light|auto"`,
+    `data-above-chat="true|false"`, `data-offset="<px>"`.
   </Tab>
 </Tabs>
 
@@ -88,7 +90,15 @@ await fetch("/api/signup", {
   field. The server SDKs read that field when there's no header.
 </ParamField>
 <ParamField path="showBlockModal" type="boolean" default="true">Show Ogbon's block screen on `block`.</ParamField>
-<ParamField path="captureEmailDomain" type="boolean" default="true">Read the email's domain from forms passed to `check()`.</ParamField>
+<ParamField path="captureEmailDomain" type="boolean" default="true">
+  Automatically captures only the email domain (after `@`, never the local part) from email inputs and forms passed to
+  `check()`.
+</ParamField>
+<ParamField path="badge" type="object | false">
+  Override the floating **Protected by Ogbon** badge (`{ enabled, theme, position, above_chat, offset }`), or pass
+  `false` to hide it. Unset fields inherit from **Settings → General → Protected badge** in the dashboard (fetched via
+  `GET /v1/protect/config`).
+</ParamField>
 <ParamField path="timeoutMs" type="number" default="1800">How long `check()` waits for a token.</ParamField>
 <ParamField path="loadTimeoutMs" type="number" default="10000">How long to wait for the runtime script.</ParamField>
 <ParamField path="src" type="string">Load the runtime from somewhere else, if you host it yourself.</ParamField>
@@ -114,6 +124,7 @@ For plain HTML forms, let the SDK add the token:
 | `Protect.proveIntent(action, { params })` | Asks for a passkey or biometric. See [Proving human intent](/guides/human-intent). |
 | `Protect.challenge(options)` | Shows the code, passkey or proof-of-work screen. See [Challenges](/guides/challenges). |
 | `Protect.showBlocked()`, `Protect.hideBlocked()` | Shows or hides the block screen yourself. |
+| `window.OgbonProtect.configureBadge(options)`, `hideBadge()` | Overrides or hides the floating **Protected by Ogbon** badge at runtime. |
 | `Protect.current()` | The running client, or `null`. |
 | `Protect.destroy()` | Stops the SDK and removes its listeners. |
 

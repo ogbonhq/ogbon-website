@@ -56,15 +56,17 @@ A missing token usually means the script was blocked, and blocking the script mu
 
 ## Sessions and devices
 
-Each verdict creates or continues a **session** (`ses_...`) on a **device** (`dev_...`). Use the `session_id` to
+Each live verdict creates or continues a **session** (`ses_...`) on a **device** (`dev_...`). Use the `session_id` to
 [report how a challenge ended](/guides/challenges) and to [report events](/guides/events) such as a failed login.
-In the dashboard, **Sessions** shows every check with its timeline, and **Fingerprints** shows devices, their
-tampering flags and the accounts made on each one.
+In the dashboard under **Agent Protection**, **Sessions** shows every live check with its timeline, **Intent Proofs**
+tracks hardware-confirmed actions and signed receipts, and **Fingerprints** shows devices, their tampering flags and
+the accounts made on each one.
 
 ## Rules
 
-Rules run in order from the top, and the first one that matches decides the verdict. Ogbon starts you with rules
-for the common attacks: blocking throwaway email domains on sign-up, challenging unknown AI agents, blocking
-brute-force logins and card testing, and more. New rules start in **monitor only**, which records what they would
-have done without changing any verdict. When no rule matches, Ogbon decides from the risk score: `allow` below 60,
-`challenge` from 60, `block` from 90.
+Rules are scoped **per asset** and run in order from the top; the first one that matches decides the verdict. For each
+asset, Ogbon seeds baseline rules for common attacks — blocking throwaway email domains on sign-up, challenging
+unknown AI agents, blocking brute-force logins, code guessing, card testing, automated bots and more — enabled by
+default (with *new device in a new country* starting in **monitor only**). Any new custom rule you create starts in
+**monitor only**, recording what it would have done without changing any verdict until you switch it on. When no rule
+matches, Ogbon decides from the risk score: `allow` below 60, `challenge` from 60, `block` from 90.

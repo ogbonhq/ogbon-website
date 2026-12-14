@@ -37,18 +37,18 @@ passkey prompt only when something looks wrong.
     Tokens, verdicts, sessions and the two-second rule.
   </Card>
   <Card title="SDKs" icon="cubes" href="/sdks/overview">
-    Browser, React and Next.js, plus Node.js, Python, Go and PHP on the server.
+    Browser, React, Next.js and Android, plus Node.js, Python, Go and PHP on the server.
   </Card>
   <Card title="API reference" icon="code" href="/api-reference/introduction">
-    The three server endpoints and the webhooks Ogbon sends.
+    Server endpoints, client and Intent Proofs endpoints, JWKS and webhooks.
   </Card>
 </CardGroup>
 
 ## What you need
 
-- An Ogbon account. Your keys are in the [dashboard](https://my.ogbon.com) under **Agent protection**, then
-  **Keys and SDK**.
-- A frontend you can add a script to, and a server that handles the request you want to protect.
+- An Ogbon account — sign up free at [my.ogbon.com/signup](https://my.ogbon.com/signup). Your keys are in the
+  [dashboard](https://my.ogbon.com) under **Agent Protection**, then **Keys and SDK**.
+- A frontend or mobile app you can add the SDK to, and a server that handles the request you want to protect.
 
 ## Get help
 

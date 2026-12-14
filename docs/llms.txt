@@ -18,7 +18,7 @@
 - [Protect APIs](https://ogbon.com/docs/guides/api-protection): Check server-to-server and API requests that don't come from a browser with Ogbon's SDK.
 - [Challenges](https://ogbon.com/docs/guides/challenges): Ask for a one-time code or a passkey when Ogbon isn't sure, and tell Ogbon how it went.
 - [Report events](https://ogbon.com/docs/guides/events): Tell Ogbon what happened after you allowed a request, so it catches attacks that look fine one request at a time.
-- [Proving human intent](https://ogbon.com/docs/guides/human-intent): Ask for a passkey or device biometric so your server knows a person approved an action, not an AI agent acting alone.
+- [Intent Proofs](https://ogbon.com/docs/guides/human-intent): Ask for a passkey or device biometric so your server knows a person approved an action, not an AI agent acting alone.
 - [Webhooks](https://ogbon.com/docs/guides/webhooks): Get told when Ogbon blocks or challenges a session, a device is blocked or a rule changes.
 - [Content Security Policy](https://ogbon.com/docs/guides/csp): The three allowances the browser SDK needs if your site sends a Content Security Policy.
 - [Testing](https://ogbon.com/docs/guides/testing): Test every verdict with test keys, in development, CI and end-to-end tests.
@@ -27,15 +27,24 @@
 - [Web](https://ogbon.com/docs/sdks/web): Add Ogbon to any website with npm or a script tag.
 - [React](https://ogbon.com/docs/sdks/react): Start Ogbon once with a provider and make tokens from any component.
 - [Next.js](https://ogbon.com/docs/sdks/nextjs): Add Ogbon to a Next.js app router project, and check tokens in route handlers and server actions.
+- [Android](https://ogbon.com/docs/sdks/android): Protect Android apps with hardware-attested device integrity, sealed X25519 telemetry and BiometricPrompt Intent Proofs.
 - [Node.js](https://ogbon.com/docs/sdks/node): Check Ogbon tokens from Node.js, Bun, Deno and edge runtimes.
 - [Python](https://ogbon.com/docs/sdks/python): Check Ogbon tokens from Python, with helpers for Flask, Django and FastAPI.
 - [Go](https://ogbon.com/docs/sdks/go): Check Ogbon tokens from Go, with net/http middleware.
 - [PHP](https://ogbon.com/docs/sdks/php): Check Ogbon tokens from PHP, with Laravel middleware.
-- [Introduction](https://ogbon.com/docs/api-reference/introduction): Ogbon's server API: get a verdict, report a challenge outcome, report an event.
+- [Introduction](https://ogbon.com/docs/api-reference/introduction): Ogbon's Protect API: server verdict, outcome and event endpoints, plus public SDK, Intent Proofs and JWKS endpoints.
 - [Errors](https://ogbon.com/docs/api-reference/errors): Error codes the API returns, and what to do about each.
 - [Get a verdict](https://ogbon.com/docs/api-reference/get-a-verdict): Redeems a one-time token and returns what Ogbon decided: `allow`, `challenge` or `block`. A token works once, for two minutes. If Ogbon hasn't answered within two seconds, treat the request as a challenge.
 
 You can call this without a token to check a server-to-server or API request from its IP address, user agent and email alone. With a test secret key, emails containing `+block@` get `block` and emails containing `+challenge@` get `challenge`.
 - [Report a challenge outcome](https://ogbon.com/docs/api-reference/report-a-challenge-outcome): Tells Ogbon how a challenge ended. The session in your dashboard shows the outcome, and Ogbon uses it to learn which challenges people pass and which bots abandon. Subscribed webhooks get `session.challenged`.
 - [Report an event](https://ogbon.com/docs/api-reference/report-an-event): Tells Ogbon what happened after you allowed a request, such as a wrong password, a wrong one-time code or a declined card. Ogbon counts these per device, IP address and email to catch credential stuffing, code guessing and card testing.
+- [Mint a client token](https://ogbon.com/docs/api-reference/mint-a-client-token): Called by Ogbon's Web, Android and iOS SDKs using your public key (`ogb_pub_...`). Evaluates sealed device telemetry and returns a single-use token (`otk_...`, valid for 2 minutes) plus an early verdict on live keys. Test keys (`ogb_pub_test_...`) return stateless `otk_test_...` tokens without writing to your database (rate-limited to 60 requests/minute).
+- [Create an Intent Proof challenge](https://ogbon.com/docs/api-reference/create-an-intent-proof-challenge): Issues a single-use 60-second action-bound SHA-256 intent digest to be signed inside a hardware authenticator (WebAuthn `UV=true`, Android Keystore / StrongBox or iOS Secure Enclave).
+- [Verify an Intent Proof signature](https://ogbon.com/docs/api-reference/verify-an-intent-proof-signature): Verifies a WebAuthn `UV=true` registration/assertion or a native Android Keystore / StrongBox or iOS Secure Enclave ECDSA-P256 / Ed25519 signature over the challenge's `intent_digest`. Returns a short-lived signed `intent_proof_token` (120s TTL) and an Ed25519 JWS `intent_receipt`.
+- [Get Intent Receipt JWKS](https://ogbon.com/docs/api-reference/get-intent-receipt-jwks): Returns Ogbon's active RFC 7517 Ed25519 public verification keys (`kty: "OKP"`, `crv: "Ed25519"`, `alg: "EdDSA"`) for offline verification of `intent_receipt` JWS tokens. Also served at `GET /v1/protect/jwks`.
+- [Get SDK UI configuration](https://ogbon.com/docs/api-reference/get-sdk-ui-configuration): Returns organization-level SDK UI configuration (the floating **Protected by Ogbon** badge settings configured under **Settings → General → Protected badge**).
+- [Get an ephemeral SDK seed](https://ogbon.com/docs/api-reference/get-an-ephemeral-sdk-seed): Returns a platform-aware signed ephemeral seed and challenge bundle for sealed `OGB4` telemetry.
+- [Send a behavioral stream and presence beacon](https://ogbon.com/docs/api-reference/send-a-behavioral-stream-and-presence-beacon): Called by Ogbon SDKs every 25 seconds while active and on page hide / app background to update rolling behavioral cadence summaries and live presence (`heartbeat` or `leave`). No-op on test keys.
+- [Append journey breadcrumbs](https://ogbon.com/docs/api-reference/append-journey-breadcrumbs): Appends privacy-safe navigation and interaction breadcrumbs (`route`, `click`, `form_focus`, `paste`, `scroll`, `visibility`, `check`, `challenge`, `outcome`) — never keystrokes or form field values — to an active session. No-op on test keys.
 - [Webhooks](https://ogbon.com/docs/api-reference/webhooks): The events Ogbon sends, their payloads and how they're signed.

@@ -14,11 +14,22 @@ Every call to `POST /v1/protect/verdicts` returns a verdict object:
   "action": "signup",
   "platform": "web",
   "trust_tier": "wasm-verified",
+  "provenance": "hostile_automation",
+  "uv_verified": false,
+  "hardware_key_id": null,
+  "intent_receipt": "eyJhbGciOiJFZERTQSIsInR5cCI6Im9nYm9uLWludGVudCtqd3Qi...",
+  "intent_chain": [
+    { "step": "silicon", "label": "Verified SDK telemetry", "detail": "Encrypted session from web", "verified": true },
+    { "step": "unverified", "label": "No human confirmation", "detail": "Unverified AI agent or automated traffic", "verified": false },
+    { "step": "action", "label": "Action: signup", "detail": "Standard route check", "verified": false },
+    { "step": "receipt", "label": "Signed receipt (block)", "detail": "Tamper-proof audit record · rcpt_...", "verified": false }
+  ],
   "rule": { "id": "rul_throwaway", "name": "Block throwaway email domains" },
   "signals": [
     { "key": "throwaway", "level": "high" },
     { "key": "headless", "level": "high" }
-  ]
+  ],
+  "email_domain": ["mailinator.com", "Throwaway"]
 }
 ```
 
@@ -67,11 +78,29 @@ Every call to `POST /v1/protect/verdicts` returns a verdict object:
   [Proving human intent](/guides/human-intent).
 </ResponseField>
 <ResponseField name="provenance" type="string">
-  Whether a person stands behind the action: `proven_human`, `delegated_human`, `likely_human` or
-  `unproven_agent`.
+  Whether a person stands behind the action: `proven_human`, `delegated_human`, `likely_human`,
+  `unproven_agent` or `hostile_automation`.
+</ResponseField>
+<ResponseField name="hardware_key_id" type="string | null">
+  The ID (`hwk_...`) of the registered hardware key that signed the action when `uv_verified` is true.
+</ResponseField>
+<ResponseField name="intent_receipt" type="string | null">
+  A signed Ed25519 JWS (`alg: "EdDSA"`, `typ: "ogbon-intent+jwt"`) audit record of the verdict and provenance.
+  Verify offline against `https://api.ogbon.com/.well-known/jwks.json`.
+</ResponseField>
+<ResponseField name="intent_chain" type="array">
+  Ordered list of evidence hops for this decision (`silicon`, `human_uv`/`delegation`/`passive`/`unverified`,
+  `action`, `receipt`), each with `{ step, label, detail, verified }`.
+</ResponseField>
+<ResponseField name="email_domain" type="[string, string]">
+  Present when `email` or `email_domain` was evaluated, as `[domain, classification]` (for example
+  `["mailinator.com", "Throwaway"]`).
 </ResponseField>
 <ResponseField name="challenge" type="object">
-  Present when the rule that matched asks for a particular challenge, as `{ kind, prompt }`.
+  Present when the rule or intent policy asks for a particular challenge, as `{ kind, prompt }`.
+</ResponseField>
+<ResponseField name="env" type="'test'">
+  Present and set to `"test"` when called with a test secret key (`ogb_sec_test_...`).
 </ResponseField>
 <ResponseField name="quota_exceeded" type="boolean">
   Present and `true` when your plan's monthly sessions are used up. Ogbon then answers `allow` without checking,
