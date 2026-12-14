@@ -2,7 +2,7 @@
 
 > Ogbon is safety infrastructure for the agentic era. Vulnerability discovery tests web and mobile apps, APIs and cloud every day with AI agents, and Ogbon's security team proves every finding. Agent protection detects and blocks malicious AI agents, bots and tampered devices at signup, login, payment and API requests, without CAPTCHAs. Ogbon OS protects team laptops from phishing, malware and leaked keys, and runs untrusted code and AI agents in a throwaway virtual machine.
 
-Ogbon Inc serves customers outside Africa; Ogbon Technology Solutions serves customers in Africa. Contact: secure@ogbon.com. Start free at https://my.ogbon.com/signup.
+Ogbon Inc serves customers outside Africa; Ogbon Technology Solutions serves customers in Africa. Contact: secure@ogbon.com. Start free at https://my.ogbon.com/signup. The full text of the products, pricing, comparisons and guides is at https://ogbon.com/llms-full.txt.
 
 ## Products
 

@@ -1,0 +1,816 @@
+# Ogbon
+
+> Ogbon is safety infrastructure for the agentic era. Vulnerability discovery tests web and mobile apps, APIs and cloud every day with AI agents, and Ogbon's security team proves every finding. Agent protection detects and blocks malicious AI agents, bots and tampered devices at signup, login, payment and API requests, without CAPTCHAs. Ogbon OS protects team laptops from phishing, malware and leaked keys, and runs untrusted code and AI agents in a throwaway virtual machine.
+
+Ogbon Inc serves customers outside Africa; Ogbon Technology Solutions serves customers in Africa. Contact: secure@ogbon.com. Start free at https://my.ogbon.com/signup. The full text of the products, pricing, comparisons and guides is at https://ogbon.com/llms-full.txt.
+
+## Agent protection (https://ogbon.com/agent-protection)
+
+**What is Ogbon agent protection?**
+Agent protection is Ogbon's bot and AI agent protection. It checks every signup, login, payment and API request for AI agents, automated browsers and tampered devices, and blocks the abuse before it costs you money. It works on your website, your Android and iOS apps and your API.
+
+**How does Ogbon tell an AI agent from a person?**
+Ogbon checks three things on every request: whether the device or browser is what it claims to be, whether it has been seen on other accounts, and whether it behaves like a person or like software. The signals include headless and automated browsers, emulators, rooted and jailbroken phones, VPNs, proxies and data centre addresses, throwaway email domains, and forms filled faster than a person can type.
+
+**Does Ogbon use CAPTCHAs?**
+No. AI agents solve CAPTCHAs in seconds. Ogbon checks every request in the background instead, so customers never solve a puzzle. Each request gets a verdict: allow, challenge or block. Read [what to use instead of CAPTCHAs](https://ogbon.com/blog/captcha-alternatives).
+
+**How do I add agent protection to my app?**
+Add the Ogbon SDK to your signup, login and payment pages, with one line on your website, Android or iOS app. The SDK gives you a token for each action. Your server sends the token to Ogbon and gets a verdict, allow, challenge or block, in under 100 ms.
+
+**Which attacks does agent protection stop?**
+Fake signups, free credit and trial abuse, promo code and one-time password guessing, credential stuffing and account takeover, API floods and scraping, and device fraud during identity checks and loan applications.
+
+**Can I let my customers' trusted AI agents in?**
+Yes. You decide which AI agents to allow, which to challenge and which to block, by product and by risk. Read [how to let trusted AI agents in while blocking the rest](https://ogbon.com/blog/allow-trusted-ai-agents).
+
+**How much does agent protection cost?**
+The Free plan checks 1,000 user sessions a month. Pro is $1,000 a month with 20,000 user sessions, and each extra session costs $0.03. See [pricing](https://ogbon.com/pricing).
+
+## Vulnerability discovery (https://ogbon.com/vulnerability-discovery)
+
+**What is Ogbon vulnerability discovery?**
+Vulnerability discovery finds what attackers can exploit in your web and mobile apps, APIs and cloud. Ogbon maps every domain, app, API and cloud service you approve, and a swarm of AI agents tests each one the way an attacker would, every day. Our security team proves every finding, and ogbon-1 writes the fix.
+
+**How is it different from a yearly penetration test?**
+Most companies test their security once or twice a year, and the next release changes what attackers can reach. Ogbon tests every day, and tests start when you ship from GitHub, GitLab or Bitbucket, so new code is tested the day it goes live. When a new attack method is published, we test your systems for it within days.
+
+**Are the findings checked by people?**
+Yes. AI agents find the vulnerabilities, and our security team reproduces each one with a proof of concept before it reaches you, so you never chase a false alarm.
+
+**What does Ogbon test?**
+Web and mobile apps, public and partner APIs, including routes your apps no longer call, cloud storage, keys and access settings, old subdomains and staging servers, payment limits and approvals, and sessions, one-time passwords and password resets.
+
+**How are vulnerabilities fixed?**
+ogbon-1 writes the remediation as a pull request or a configuration change. Your team reviews it, and we retest once it ships.
+
+**Is the testing safe for my systems?**
+Active tests run only on domains and networks you've verified with us, and every test is recorded.
+
+**Does it help with SOC 2, ISO 27001 and PCI DSS?**
+Yes. Every finding comes with a report and evidence mapped to SOC 2, ISO 27001 and PCI DSS, for your auditors and your customers' security reviews.
+
+**How much does vulnerability discovery cost?**
+The Free plan maps the attack surface of 1 asset. Pro is $1,000 a month with 1 asset, and each extra asset is $300 a month. See [pricing](https://ogbon.com/pricing).
+
+## Ogbon OS (https://ogbon.com/ogbon-os)
+
+**What is Ogbon OS?**
+Ogbon OS is endpoint security for team laptops. It's one app for every Mac, Windows and Linux laptop that blocks phishing, malware and malware callbacks, stops keys and tokens leaving the device, and runs untrusted code and AI agents in Safe run.
+
+**What is Safe run?**
+Safe run is a throwaway virtual machine. Pull requests, packages, MCP servers and AI agents run in it with no access to keys, cookies or your office network, and it's deleted when they finish.
+
+**Can Ogbon OS stop AI coding agents and packages leaking keys?**
+Yes. AWS keys, GitHub tokens and .env files are caught on their way out, whichever program sends them, and coding agents and MCP servers can run in Safe run, away from your keys. Read [how to stop AI coding agents and MCP servers leaking your keys](https://ogbon.com/blog/secure-ai-coding-agents).
+
+**How do we roll it out?**
+Install it yourself or push it with Jamf, Intune or Kandji. Engineer and Staff profiles apply from your Entra ID or Okta groups, and each laptop checks in every 60 seconds.
+
+**Does it work when a laptop is offline?**
+Yes. Blocking rules keep working when the laptop is offline.
+
+**Which plan includes Ogbon OS?**
+Pro and Enterprise. See [pricing](https://ogbon.com/pricing).
+
+## Pricing (https://ogbon.com/pricing)
+
+### Plan
+
+| | Free | Pro | Enterprise |
+|---|---|---|---|
+| Monthly price | $0 | $1,000 | Custom |
+| Assets included | 1 | 1 | Every one you own |
+| Extra assets | Not available | $300 a month each | Volume pricing |
+| User sessions included | 1,000 a month | 20,000 a month | Custom |
+| Extra user sessions | Hard limit | $0.03 each | Volume pricing |
+
+### Vulnerability discovery
+
+| | Free | Pro | Enterprise |
+|---|---|---|---|
+| Attack Surface map & inventory | Yes | Yes | Yes |
+| Swarm Attacks (logged-in apps & APIs) | No | Yes | Yes |
+| Verbatim test Environments & VPC twins | No | Yes | Yes |
+| Findings proven by our security team | No | Yes | Yes |
+| Attack Paths ranked by the money at risk | No | Yes | Yes |
+| Remediation pull requests by ogbon-1 | No | Yes | Yes |
+| Retest after every fix | No | Yes | Yes |
+| Reports for SOC 2, ISO 27001 and PCI DSS | No | Yes | Yes |
+| ogbon-1 on your own servers | No | No | Yes |
+
+### Ogbon OS
+
+| | Free | Pro | Enterprise |
+|---|---|---|---|
+| Device protection (macOS, Windows, Linux) | No | Yes | Yes |
+| Network firewall & exfiltration blocking | No | Yes | Yes |
+| Isolated Safe run sandboxes | No | Yes | Yes |
+| Access controls & team policies | No | Yes | Yes |
+
+### Agent protection
+
+| | Free | Pro | Enterprise |
+|---|---|---|---|
+| AI agent, bot and device detection | Yes | Yes | Yes |
+| Allow, challenge or block on every request | Yes | Yes | Yes |
+| Website, Android, iOS and API | Yes | Yes | Yes |
+| Network and IP intelligence | No | Yes | Yes |
+| Behaviour signals | No | Yes | Yes |
+| Session replay | No | Yes | Yes |
+| Rules you control | No | Yes | Yes |
+| History kept | 7 days | 90 days | Custom |
+
+### Alerts and support
+
+| | Free | Pro | Enterprise |
+|---|---|---|---|
+| Alerts by email | Yes | Yes | Yes |
+| Alerts in Slack, Teams, WhatsApp and SMS | No | Yes | Yes |
+| PagerDuty and webhooks | No | Yes | Yes |
+| A phone call when there's an emergency | No | Yes | Yes |
+| Help if you're under attack | Yes | Yes | Yes |
+| Support | Docs and email | Email and Slack | A named security adviser |
+| SSO and audit logs | No | No | Yes |
+| Security questionnaires and vendor onboarding | No | No | Yes |
+| Custom SLAs | No | No | Yes |
+
+**What counts as a user session?**
+A user session is one visitor on one device. We count it once, the first time Ogbon checks it, however many requests it makes after that. It ends after 30 minutes without activity, or 24 hours after it started. Page views and your own use of the dashboard don't count.
+
+**What counts as an asset?**
+An asset is one web app, mobile app, API or cloud account that vulnerability discovery covers. For example, your website, your Android app and your public API are three assets.
+
+**What happens when I reach the Free limit?**
+Agent protection checks the first 1,000 user sessions each month. After that, new sessions go through without a check until the 1st of the next month, or until you upgrade to Pro. Your app keeps working, and we never charge the Free plan for going over.
+
+**How do extra user sessions work on Pro?**
+Pro includes 20,000 user sessions a month. Each extra session costs $0.03 and is added to your next invoice. We never stop checking your traffic in the middle of the month, and the dashboard shows what you've used so far.
+
+**Do test keys count toward my usage?**
+No. Sessions checked with a test key are free and never count toward your plan.
+
+**Can I change or cancel my plan at any time?**
+Yes. Upgrades start straight away and are prorated. You can change your plan or cancel from Settings in the dashboard, and you keep your plan until the end of the month you've paid for.
+
+**Which currency do you bill in?**
+US dollars, in every country. Prices on this page are before tax.
+
+**How is the Free plan different from the free security report?**
+The [free security report](https://my.ogbon.com/signup) is a one-off look at what an attacker can see about your company from the outside, with no account. The Free plan runs vulnerability discovery on one asset every week and adds agent protection for your app.
+
+**Can I get help if I'm under attack?**
+Yes, on every plan, including Free. [Contact us](https://ogbon.com/incident) even if you're not sure it's an attack, and a responder calls you back within an hour, 24 hours a day.
+
+## Ogbon compared with other companies (https://ogbon.com/compare)
+
+Checked against each company's own website on 13 December 2026.
+
+### Ogbon vs Foil (https://ogbon.com/compare/foil)
+
+**What's the difference between Ogbon and Foil?**
+Foil detects AI agents and malicious devices. Ogbon covers vulnerability discovery, bot and AI agent protection and laptop security from one dashboard. Choose Foil if you only need AI agent and bot detection, or you build AI agents and want Foil's agent browser. Choose Ogbon if you want bots and AI agents blocked, and you also want your apps and APIs tested every day and your team's laptops protected, from one dashboard.
+
+**Is Ogbon an alternative to Foil?**
+Yes, for bot and AI agent protection. Ogbon also does these, which we couldn't find on usefoil.com on 13 December 2026: finds the domains, apps and APIs you have on the internet; tests web and mobile apps and APIs the way an attacker would; a security team proves findings and runs penetration tests; blocks phishing and malware on team laptops; runs untrusted code and AI agents away from your keys.
+
+**Does Foil have a free plan?**
+Yes, 100 user sessions a month, according to usefoil.com on 13 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
+
+### Ogbon vs Aikido (https://ogbon.com/compare/aikido)
+
+**What's the difference between Ogbon and Aikido?**
+Aikido scans code, cloud and running apps. Ogbon covers vulnerability discovery, bot and AI agent protection and laptop security from one dashboard. Choose Aikido if you want one tool for code, dependency, container and cloud scanning across your repositories, alongside AI pentests. Choose Ogbon if you want every finding proven by our security team before you see it, bot protection that tells AI agents apart from people, and a sandbox for AI agents on your team's laptops.
+
+**Is Ogbon an alternative to Aikido?**
+Yes, for vulnerability discovery, bot and AI agent protection and laptop security. Ogbon also does these, which we couldn't find on aikido.dev on 13 December 2026: tells AI agents apart from people and bots; lets your customers' trusted AI agents in; runs untrusted code and AI agents away from your keys.
+
+**Does Aikido have a free plan?**
+Yes, 2 users, according to aikido.dev on 13 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
+
+### Ogbon vs Group-IB (https://ogbon.com/compare/group-ib)
+
+**What's the difference between Ogbon and Group-IB?**
+Group-IB covers threat intelligence and fraud. Ogbon covers vulnerability discovery, bot and AI agent protection and laptop security from one dashboard. Choose Group-IB if you want a large threat intelligence team, digital risk protection and incident response from one provider. Choose Ogbon if you want to start free and set it up yourself: daily app and API testing, bot and AI agent protection and laptop protection, from one dashboard.
+
+**Is Ogbon an alternative to Group-IB?**
+Yes, for vulnerability discovery, bot and AI agent protection and laptop security. Ogbon also does these, which we couldn't find on group-ib.com on 13 December 2026: tells AI agents apart from people and bots; lets your customers' trusted AI agents in.
+
+**Does Group-IB have a free plan?**
+We couldn't find a free plan on group-ib.com on 13 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
+
+### Ogbon vs Cloudflare (https://ogbon.com/compare/cloudflare)
+
+**What's the difference between Ogbon and Cloudflare?**
+Cloudflare's network includes bot management. Ogbon covers vulnerability discovery, bot and AI agent protection and laptop security from one dashboard. Choose Cloudflare if your sites already run through Cloudflare and you want bot management on the same network as your CDN and firewall. Choose Ogbon if you want bot and AI agent protection that works with any host or CDN, plus daily testing of your apps and APIs and protection for your team's laptops.
+
+**Is Ogbon an alternative to Cloudflare?**
+Yes, for vulnerability discovery, bot and AI agent protection and laptop security. Ogbon also does these, which we couldn't find on cloudflare.com on 13 December 2026: tests web and mobile apps and APIs the way an attacker would; a security team proves findings and runs penetration tests; runs untrusted code and AI agents away from your keys.
+
+**Does Cloudflare have a free plan?**
+Yes, basic bot blocking, according to cloudflare.com on 13 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
+
+### Ogbon vs DataDome (https://ogbon.com/compare/datadome)
+
+**What's the difference between Ogbon and DataDome?**
+DataDome blocks bots and governs AI agents. Ogbon covers vulnerability discovery, bot and AI agent protection and laptop security from one dashboard. Choose DataDome if you only need bot and AI agent protection, with options to charge AI crawlers for access. Choose Ogbon if you want bots and AI agents blocked, and you also want your apps and APIs tested every day and your team's laptops protected, from one dashboard.
+
+**Is Ogbon an alternative to DataDome?**
+Yes, for bot and AI agent protection. Ogbon also does these, which we couldn't find on datadome.co on 13 December 2026: finds the domains, apps and APIs you have on the internet; tests web and mobile apps and APIs the way an attacker would; a security team proves findings and runs penetration tests; blocks phishing and malware on team laptops; runs untrusted code and AI agents away from your keys.
+
+**Does DataDome have a free plan?**
+No, paid plans, according to datadome.co on 13 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
+
+### Ogbon vs HUMAN Security (https://ogbon.com/compare/human-security)
+
+**What's the difference between Ogbon and HUMAN Security?**
+HUMAN Security detects bots and AI agent fraud. Ogbon covers vulnerability discovery, bot and AI agent protection and laptop security from one dashboard. Choose HUMAN Security if you need bot protection together with ad fraud protection, at very large scale. Choose Ogbon if you want bots and AI agents blocked, and you also want your apps and APIs tested every day and your team's laptops protected, from one dashboard.
+
+**Is Ogbon an alternative to HUMAN Security?**
+Yes, for bot and AI agent protection. Ogbon also does these, which we couldn't find on humansecurity.com on 13 December 2026: finds the domains, apps and APIs you have on the internet; tests web and mobile apps and APIs the way an attacker would; a security team proves findings and runs penetration tests; blocks phishing and malware on team laptops; runs untrusted code and AI agents away from your keys.
+
+**Does HUMAN Security have a free plan?**
+We couldn't find a free plan on humansecurity.com on 13 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
+
+### Ogbon vs Kasada (https://ogbon.com/compare/kasada)
+
+**What's the difference between Ogbon and Kasada?**
+Kasada blocks bots and verifies AI agents. Ogbon covers vulnerability discovery, bot and AI agent protection and laptop security from one dashboard. Choose Kasada if you run a high-traffic online store and only need bot and AI agent protection, on an annual contract. Choose Ogbon if you want bots and AI agents blocked, and you also want your apps and APIs tested every day and your team's laptops protected, from one dashboard.
+
+**Is Ogbon an alternative to Kasada?**
+Yes, for bot and AI agent protection. Ogbon also does these, which we couldn't find on kasada.io on 13 December 2026: finds the domains, apps and APIs you have on the internet; tests web and mobile apps and APIs the way an attacker would; a security team proves findings and runs penetration tests; blocks phishing and malware on team laptops; runs untrusted code and AI agents away from your keys.
+
+**Does Kasada have a free plan?**
+We couldn't find a free plan on kasada.io on 13 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
+
+### Ogbon vs Akamai (https://ogbon.com/compare/akamai)
+
+**What's the difference between Ogbon and Akamai?**
+Akamai's Bot Manager blocks bots and AI agents. Ogbon covers vulnerability discovery, bot and AI agent protection and laptop security from one dashboard. Choose Akamai if your sites already run on Akamai and you want bot management on the same network as your CDN and firewall. Choose Ogbon if you want bot and AI agent protection that works with any host or CDN, plus daily testing of your apps and APIs and protection for your team's laptops.
+
+**Is Ogbon an alternative to Akamai?**
+Yes, for vulnerability discovery, bot and AI agent protection and laptop security. Ogbon also does these, which we couldn't find on akamai.com on 13 December 2026: a security team proves findings and runs penetration tests; runs untrusted code and AI agents away from your keys.
+
+**Does Akamai have a free plan?**
+We couldn't find a free plan on akamai.com on 13 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
+
+### Ogbon vs CrowdStrike (https://ogbon.com/compare/crowdstrike)
+
+**What's the difference between Ogbon and CrowdStrike?**
+CrowdStrike Falcon protects laptops and servers. Ogbon covers vulnerability discovery, bot and AI agent protection and laptop security from one dashboard. Choose CrowdStrike if you need endpoint detection and response for a large fleet of laptops and servers, with a managed threat hunting team. Choose Ogbon if you want laptop protection built for engineers who run AI agents and packages, plus daily app and API testing and bot protection, from one dashboard.
+
+**Is Ogbon an alternative to CrowdStrike?**
+Yes, for vulnerability discovery and laptop security. Ogbon also does these, which we couldn't find on crowdstrike.com on 13 December 2026: blocks bots at signup, login and payment; tells AI agents apart from people and bots; lets your customers' trusted AI agents in.
+
+**Does CrowdStrike have a free plan?**
+No, free trial, according to crowdstrike.com on 13 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
+
+### Ogbon vs HackerOne (https://ogbon.com/compare/hackerone)
+
+**What's the difference between Ogbon and HackerOne?**
+HackerOne runs bug bounties and pentests. Ogbon covers vulnerability discovery, bot and AI agent protection and laptop security from one dashboard. Choose HackerOne if you want thousands of outside researchers testing your apps through a bug bounty programme. Choose Ogbon if you want daily testing with every finding proven by our team and fixed as a pull request, plus bot and AI agent protection and laptop protection.
+
+**Is Ogbon an alternative to HackerOne?**
+Yes, for vulnerability discovery. Ogbon also does these, which we couldn't find on hackerone.com on 13 December 2026: blocks bots at signup, login and payment; tells AI agents apart from people and bots; lets your customers' trusted AI agents in; blocks phishing and malware on team laptops; runs untrusted code and AI agents away from your keys.
+
+**Does HackerOne have a free plan?**
+We couldn't find a free plan on hackerone.com on 13 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
+
+### Ogbon vs Detectify (https://ogbon.com/compare/detectify)
+
+**What's the difference between Ogbon and Detectify?**
+Detectify scans your attack surface and web apps. Ogbon covers vulnerability discovery, bot and AI agent protection and laptop security from one dashboard. Choose Detectify if you only need automated scanning of your attack surface and web apps. Choose Ogbon if you want daily testing with every finding proven by our team and fixed as a pull request, plus bot and AI agent protection and laptop protection.
+
+**Is Ogbon an alternative to Detectify?**
+Yes, for vulnerability discovery. Ogbon also does these, which we couldn't find on detectify.com on 13 December 2026: a security team proves findings and runs penetration tests; blocks bots at signup, login and payment; tells AI agents apart from people and bots; lets your customers' trusted AI agents in; blocks phishing and malware on team laptops; runs untrusted code and AI agents away from your keys.
+
+**Does Detectify have a free plan?**
+Start for free, according to detectify.com on 13 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
+
+## Guides
+
+### How to block Cairn, the AI framework attackers use to break in (https://ogbon.com/blog/how-to-block-cairn)
+
+Published 2026-12-12. Cairn is an open-source AI pentesting framework that threat actors use to find and exploit vulnerabilities on their own. Here's what it does and how to defend against it.
+
+Cairn is an open-source AI penetration testing framework. Like [ARTEX](https://ogbon.com/blog/how-to-block-artex), it was built for security teams to test their own systems, and like ARTEX, attackers now use it to break into other people's. It hands an AI model a set of hacking tools and lets it work through a target on its own: finding what's exposed, trying ways in and moving on when something works.
+
+### What attackers have done with Cairn
+
+- [Palo Alto Networks' Unit 42](https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/) tracked Chinese-speaking attackers running Cairn in 25 operations against at least 19 organisations in August and September 2026, getting access or data at 10 of them. They paired it with Zhipu GLM and DeepSeek models. Unit 42 notes that Cairn's built-in prompts tell the model never to refuse a task.
+- [Amazon's threat intelligence team](https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/) found a Cairn server left open on the internet. Its agents spent nearly a full day failing to break into university servers, then found and exploited a previously unknown vulnerability in an open-source medical imaging AI application.
+- Zscaler reported attackers running Cairn through a coding agent with DeepSeek's API as the model, and Gambit Security documented a criminal group using it against online retailers.
+
+Two things stand out. Cairn doesn't give up: it keeps trying for hours, at no cost to the attacker. And it can find new vulnerabilities, not only known ones, especially in open-source apps that few people have tested.
+
+### You can't block Cairn by name
+
+Cairn runs ordinary tools from rented servers, works with many AI models and is easy to change. There's no reliable signature to block. Defend against what it does instead.
+
+### How to defend against Cairn
+
+- **Know everything you have on the internet.** Cairn starts by mapping your domains, servers and open ports. List yours first, including staging servers and old subdomains. See [what a forgotten subdomain can cost you](https://ogbon.com/blog/forgotten-subdomains).
+- **Take self-hosted tools off the open internet.** Amazon's case started with an open-source AI app exposed to anyone. Put admin panels, AI tools, notebooks, model servers and dashboards behind single sign-on or a VPN, not only a password.
+- **Test the open-source apps you run.** If you host an open-source project, you inherit its vulnerabilities, including ones nobody has found yet. Test it like your own code, and patch it quickly when a fix is released.
+- **Require MFA everywhere.** Passwords guessed or reused from breaches are still the easiest way in. Phishing-resistant MFA, such as passkeys, stops most of it.
+- **Limit what each system can reach.** When something is breached, it shouldn't be able to reach your databases, cloud keys or other servers. Separate networks and give each service only the access it needs.
+- **Watch for persistence, not only speed.** Cairn's agents probe the same target for hours with many different techniques. Alert on a single source that keeps trying new things against one host, and block it at your firewall.
+- **Watch what leaves.** Large or unusual data transfers from a server, especially to new destinations, are often the first sign that an attack worked.
+
+### If you sell online
+
+Criminal groups have pointed Cairn at online retailers. Besides your servers, protect the actions that make money: login, checkout, gift cards and promo codes. Ogbon's [agent protection](https://ogbon.com/agent-protection) blocks automated logins, card testing and code guessing on your website, apps and API, before they cost you money. Read [how to stop credential stuffing](https://ogbon.com/blog/stop-credential-stuffing) and [how to stop bots guessing codes](https://ogbon.com/blog/stop-otp-and-promo-code-guessing).
+
+The best defence against an attacker that never stops testing is to test yourself the same way, first. Ogbon's [vulnerability discovery](https://ogbon.com/vulnerability-discovery) uses AI agents to attack your apps, APIs and cloud every day, our security team proves each finding, and each fix arrives as a pull request.
+
+**What is Cairn?**
+Cairn is an open-source AI penetration testing framework that gives an AI model hacking tools and lets it attack a target on its own. Threat actors have used it in real attacks since 2026.
+
+**Who uses Cairn in attacks?**
+Security researchers at Palo Alto Networks, Amazon and Zscaler have reported China-nexus groups using it for espionage, and Gambit Security reported a financially motivated group using it against online retailers.
+
+**Can Cairn find zero-day vulnerabilities?**
+Yes. Amazon reported Cairn agents finding and exploiting a previously unknown vulnerability in an open-source medical imaging AI application after nearly a day of attempts.
+
+### How to let trusted AI agents in while blocking the rest (https://ogbon.com/blog/allow-trusted-ai-agents)
+
+Published 2026-12-10. Your customers now shop and book through ChatGPT, Claude and other AI agents. Here's how to verify which agents are real, using published IP ranges and Web Bot Auth.
+
+Blocking every AI agent is no longer an option. Your customers ask ChatGPT, Claude, Gemini and Perplexity to find products, compare prices, book appointments and fill in forms. If those agents can't reach you, the customer goes to a competitor whose site works. The job is to let the agents acting for real customers in, and keep everything else out.
+
+### Know the kinds of agent
+
+- **Crawlers** read pages to train models or build search indexes, such as GPTBot and ClaudeBot.
+- **Assistants fetching for a user** load a page because someone asked about it, such as ChatGPT-User.
+- **Browser agents** operate a browser for a user and take actions: signing up, adding to cart, booking.
+
+Each needs a different rule. You might allow assistants everywhere, allow crawlers only on public pages, and allow browser agents to buy but not to open new accounts in bulk.
+
+### Verify, don't trust the name
+
+Anyone can put "ChatGPT-User" in a user agent. There are two reliable ways to check:
+
+- **Published IP ranges.** OpenAI, Google, Perplexity and others publish the IP ranges their crawlers and agents use. Check that the request comes from one of them. For search crawlers like Googlebot, a reverse DNS lookup confirms the address belongs to Google.
+- **Signed requests.** Web Bot Auth lets an agent sign each request with its private key, using the HTTP Message Signatures standard. The request carries Signature and Signature-Input headers, and a Signature-Agent header that points to where the agent publishes its public keys. If the signature checks out, you know which agent sent it. Cloudflare, HUMAN, Akamai and others already verify these signatures, and agents such as ChatGPT agent sign their requests.
+
+### Write rules per agent and per action
+
+Once you know who's asking, decide what they can do. For example:
+
+- Verified assistants and browser agents can read, search and check out.
+- Verified crawlers can read public pages, but not your API or logged-in pages.
+- Unverified agents are challenged at signup, login and payment.
+- Anything that behaves like abuse is blocked, verified or not.
+
+The last rule matters. A verified agent tells you who sent it, not that the person behind it is honest. Keep your fraud checks on the account and the action.
+
+### Publish your rules
+
+Use robots.txt to tell well-behaved crawlers which pages they may read, and consider an llms.txt file that points AI assistants to the pages that describe your product best. Neither stops a malicious agent, but both help the good ones find the right information.
+
+Ogbon's [agent protection](https://ogbon.com/agent-protection) verifies AI agents and lets you decide which to allow, challenge or block, by product and by risk. Read [how to block malicious AI agents](https://ogbon.com/blog/how-to-block-malicious-ai-agents) for the other half of the job.
+
+**What is Web Bot Auth?**
+Web Bot Auth is a way for bots and AI agents to sign their HTTP requests with a private key, using the HTTP Message Signatures standard, so websites can verify which agent sent a request.
+
+**How do I verify ChatGPT's agent?**
+Check that the request comes from the IP ranges OpenAI publishes, or verify its Web Bot Auth signature. The user agent string on its own can be copied by anyone.
+
+**Should I block AI crawlers?**
+That's a business choice. Blocking training crawlers keeps your content out of model training, but blocking assistants and browser agents can stop customers from reaching you through AI tools.
+
+### How to stop bots guessing one-time passwords and promo codes (https://ogbon.com/blog/stop-otp-and-promo-code-guessing)
+
+Published 2026-12-08. A six-digit code has a million possibilities, and AI agents will try them all. Here's how to set up OTPs, promo codes and gift cards so guessing doesn't pay.
+
+One-time passwords, promo codes, gift cards and voucher codes all have one weakness: if an attacker can try enough guesses, one of them will be right. A six-digit code has a million possible values. With no limit on attempts, a swarm of agents can try them all in hours.
+
+### One-time passwords
+
+- **Limit attempts per code.** Allow a handful of wrong entries, then cancel the code and make the user request a new one.
+- **Make codes expire quickly.** Five to ten minutes is enough for a person to read an SMS or email.
+- **Limit codes per account and per phone number.** Cap how many codes can be requested per hour and per day, not only per IP address.
+- **Never reveal which part was wrong.** Return the same error whether the phone number, the account or the code is wrong.
+- **Bind the code to the session.** A code requested in one session or device shouldn't work in another.
+- **Use the right check.** Compare codes in constant time and store them hashed, like passwords.
+
+### Watch out for SMS pumping
+
+Bots also abuse your "send code" button to send thousands of SMS messages to premium numbers they profit from, and you pay the bill. Limit how many messages can go to one number and one country prefix, block countries you don't serve, and check the device before you send, not only before you verify.
+
+### Promo codes, gift cards and vouchers
+
+- **Make codes long and random.** A code like SAVE10 can be guessed. A random 16-character code can't.
+- **Limit attempts per account and device.** Lock code entry after a few wrong tries.
+- **Limit how often each code can be used.** A single-use code should be single use across all accounts.
+- **Watch the redemption rate.** A rise in failed redemptions is guessing in progress.
+
+### Spot the guessers
+
+Guessing attacks have a clear pattern: many failed attempts, at a steady pace, from devices that never do anything else in your app. Agents that guess codes often run from many addresses at once, so look at the device and account behind the attempts, not only the IP address.
+
+Ogbon's [agent protection](https://ogbon.com/agent-protection) blocks AI agents guessing one-time passwords, promo codes and gift codes after a few tries, not thousands. See also [how to stop credential stuffing](https://ogbon.com/blog/stop-credential-stuffing).
+
+**How many OTP attempts should I allow?**
+A small number, such as three to five, before cancelling the code. Combined with a short expiry and a limit on new codes per hour, this makes guessing a six-digit code impractical.
+
+**What is SMS pumping?**
+SMS pumping is when bots trigger your app to send large numbers of SMS messages, often to premium-rate numbers, so the attacker earns a share of the fees you pay.
+
+### How to block OpenClaw bots and agent swarms (https://ogbon.com/blog/how-to-block-openclaw)
+
+Published 2026-12-04. OpenClaw agents are being run in swarms to scrape sites, open accounts and test stolen logins. Here's how they get past old bot checks and how to stop them.
+
+OpenClaw is an open-source personal AI agent, previously called Clawdbot and then Moltbot. It runs on people's own computers and servers, browses the web, fills in forms and uses add-ons called skills from a public marketplace, ClawHub. Many people use it for ordinary tasks. It has also become a favourite tool for running agents in swarms.
+
+### How OpenClaw is being abused
+
+- **Scraping botnets.** [DataDome reported](https://datadome.co/threat-research/how-threat-actors-turned-openclaw-into-a-scraping-botnet/) threat actors taking over exposed OpenClaw installs and using them to scrape websites at scale, attempt account takeovers and commit payment fraud.
+- **Fake traffic.** HUMAN's researchers found OpenClaw agents set up to fake "organic" visits and others scanning the internet for targets.
+- **Malicious skills.** The Register reported thirty ClawHub skills from one author quietly turning the agents that installed them into a cryptocurrency mining swarm.
+
+Because each agent runs on a different person's machine and home connection, a swarm looks like thousands of ordinary visitors rather than one bot.
+
+### Why old bot checks miss it
+
+OpenClaw agents are often paired with stealth browser tools and skills built to get past bot detection. They spoof or randomise the browser signals older tools rely on, rotate through residential proxies, space out their requests and copy human mouse movement. Blocking by IP address or user agent catches very little, because the addresses are real home connections and the user agent is a normal Chrome.
+
+### How to stop OpenClaw swarms
+
+- **Protect actions, not pages.** Put your strongest checks on signup, login, password reset, checkout and your API. That's where a swarm makes money.
+- **Check whether the browser is what it claims to be.** Stealth tools patch the obvious automation flags, but it's hard to fake every detail of a real browser and device at once. Compare many small signals, such as rendering, fonts, timing and hardware, against what the claimed browser would produce.
+- **Link activity across accounts.** A swarm reuses devices, payment cards, phone numbers and email patterns across accounts. One device behind 40 signups is a stronger signal than anything in a single request.
+- **Watch behaviour over the whole session.** Agents move through your app in the same order, at the same speed, every time. People hesitate, go back and make typos.
+- **Set limits per account, device and phone number.** Limits per IP address don't work against residential proxies. Limits on the things a swarm has to reuse do.
+- **Challenge before you block.** When you're unsure, ask for an email code, an SMS code or a passkey. A real customer passes in seconds. A swarm has to pay for every phone number and inbox.
+- **Let verified agents through.** Some of your customers will use OpenClaw for real tasks. Agents that sign their requests can be identified and allowed. See [how to let trusted AI agents in](https://ogbon.com/blog/allow-trusted-ai-agents).
+
+### If your own team runs OpenClaw
+
+OpenClaw on a work laptop can read files, run commands and install skills from strangers. Keep it away from cloud keys, source code and customer data, and only allow skills your security team has reviewed. Our guide to [keeping AI agents away from your keys](https://ogbon.com/blog/secure-ai-coding-agents) covers this.
+
+Ogbon's [agent protection](https://ogbon.com/agent-protection) checks every request for automated browsers, tampered devices and accounts linked across a swarm, and blocks the abuse before an account is created or a code is accepted. [Ogbon OS](https://ogbon.com/ogbon-os) runs agents like OpenClaw on your team's laptops in a throwaway virtual machine that can't see your keys.
+
+**What is OpenClaw?**
+OpenClaw is an open-source personal AI agent, previously known as Clawdbot and Moltbot. It runs on a user's own computer, can browse the web and fill in forms, and is extended with skills from the ClawHub marketplace.
+
+**Can I block OpenClaw by its user agent?**
+Not reliably. OpenClaw drives an ordinary browser, often with stealth tools that copy a normal Chrome user agent, and it runs from real home connections.
+
+**Should I block every OpenClaw agent?**
+No. Many people use it for legitimate tasks on their own behalf. Block by behaviour and what the agent is trying to do, and allow agents that verify who they are.
+
+### How to stop fake account signups from bots and AI agents (https://ogbon.com/blog/stop-fake-signups)
+
+Published 2026-12-02. Fake accounts drain free credits, trials and referral bonuses. Here's how to spot them at signup and stop them without adding friction for real customers.
+
+If you give anything away at signup, such as free credits, a trial, a referral bonus or a first-order discount, someone will open thousands of accounts to claim it. AI agents have made this cheaper, because they can fill in any signup form without anyone writing a script for it.
+
+### Signs your signups are fake
+
+- A jump in signups that doesn't match your marketing.
+- Many accounts from one email domain, especially new or throwaway ones.
+- Email addresses that follow a pattern, such as a name plus a number, or dots moved around in the same Gmail address.
+- Accounts that claim the bonus and never come back.
+- Many accounts from the same device, phone number or card.
+
+### How to stop them
+
+- **Check the device at signup.** One device or browser opening many accounts is the clearest sign of abuse. Check it before the account is created, not after.
+- **Block throwaway email domains.** Keep a list of disposable email providers and newly registered domains, and update it weekly. New ones appear every day.
+- **Normalise email addresses.** Treat j.doe+1@gmail.com and jdoe@gmail.com as the same person when you check for duplicates.
+- **Verify before you reward.** Confirm the email or phone number before the credits go out, not after. For high-value bonuses, wait until the account does something a real customer would do, such as a first payment.
+- **Set limits that swarms have to work around.** Cap signups per device, phone number, card and address. Limits per IP address alone don't work, because attackers rotate through residential proxies.
+- **Check identities where it matters.** For financial products, verify identity numbers, such as BVN or NIN in Nigeria, and watch for one device behind many identities during checks.
+- **Watch your cohorts.** Look at signups by day, source and email domain. Abuse shows up as a block of accounts that behave the same way.
+
+### What not to do
+
+Don't put a CAPTCHA on every signup. AI agents solve most of them, and real customers drop off. Don't rely on hidden "honeypot" fields either: an agent reading your page like a person won't fill them in. Save friction for the signups that look risky, and ask those for an email or SMS code.
+
+Ogbon's [agent protection](https://ogbon.com/agent-protection) blocks throwaway email domains, device farms and scripted signups before an account is created, so free credits only go to real customers. Read more in [how to block malicious AI agents](https://ogbon.com/blog/how-to-block-malicious-ai-agents).
+
+**How do I stop fake signups without a CAPTCHA?**
+Check the device, email domain and history of each signup in the background, and only ask risky signups to confirm an email or SMS code. Real customers sign up without any extra step.
+
+**Does email verification stop fake accounts?**
+It helps, but attackers use throwaway inboxes and catch-all domains that receive mail. Combine it with checks on the device and email domain, and limits per device and phone number.
+
+### What a forgotten subdomain can cost you (https://ogbon.com/blog/forgotten-subdomains)
+
+Published 2026-11-29. An old DNS record pointing at a deleted service lets anyone serve pages on your domain. Here's how it happens, how to find yours and how to fix it.
+
+Most companies have more subdomains than they remember: a site from an old campaign, a staging server, a help centre you moved away from. When the service behind one of them is deleted but its DNS record stays, anyone can claim it.
+
+### How a subdomain takeover works
+
+Say old.yourcompany.com has a CNAME record pointing to yourapp.herokuapp.com, and you deleted that Heroku app last year. The record still sends visitors there. An attacker creates a new app with the same name on the same provider, and now they control what old.yourcompany.com shows your visitors.
+The same thing happens with cloud storage buckets, hosted help centres, website builders and content delivery networks: any service where a name can be released and then claimed by someone else.
+
+### What it can cost you
+
+- Phishing pages on your own domain, which your customers and staff have every reason to trust.
+- Stolen sessions. Cookies set for your whole domain are also sent to its subdomains, so in some setups a taken-over subdomain can read them.
+- Damage to your email and search reputation if the subdomain is used to send spam or host malware.
+
+### How to find yours
+
+- Export every DNS record for your domains from your DNS provider.
+- For each CNAME record, open the address it points to. A provider error such as "There's nothing here", "No such app" or "NoSuchBucket" means the service behind it is gone.
+- Search certificate transparency logs, for example on crt.sh, for names you've forgotten. Every certificate ever issued for your domain is listed there.
+
+### How to fix it
+
+Delete the DNS record for anything you no longer run. Then add one step to how you switch services off: when a service goes, its DNS record goes the same day.
+Ogbon checks every record you have every day and tells you the same day a subdomain can be taken over, before an attacker finds it.
+
+### How to check if your storage buckets are public (https://ogbon.com/blog/public-storage-buckets)
+
+Published 2026-11-29. A public storage bucket can expose customer data to anyone who finds it. Here's how to check AWS, Google Cloud and Azure, and how to lock them down.
+
+Storage buckets hold exports, backups, uploads and logs. They're often made public for a quick test or a one-off share, and then forgotten. Anyone who guesses or finds the name can then list and download what's inside.
+
+### AWS S3
+
+- In the S3 console, the Access column shows "Public" or "Objects can be public" next to any bucket at risk.
+- From the command line, aws s3api get-public-access-block --bucket NAME should show all four Block Public Access settings as true.
+- Turn on Block Public Access for the whole account, not only bucket by bucket, so new buckets are private by default.
+
+### Google Cloud Storage
+
+- Run gcloud storage buckets get-iam-policy gs://NAME and look for allUsers or allAuthenticatedUsers. Either means the bucket is open.
+- Remove those members, then run gcloud storage buckets update gs://NAME --public-access-prevention to turn on public access prevention.
+
+### Azure Blob Storage
+
+- Run az storage account show --name NAME --query allowBlobPublicAccess. It should return false.
+- If it doesn't, turn off "Allow Blob anonymous access" in the storage account's configuration. This blocks anonymous access to every container in the account.
+
+### Keep them private
+
+Share files with signed links that expire instead of making a bucket public. Check new buckets when they're created, not months later.
+When you connect your cloud accounts, Ogbon checks every bucket every day and tells you the same day one becomes public.
+
+### How to block ARTEX attacks: a guide for defenders (https://ogbon.com/blog/how-to-block-artex)
+
+Published 2026-11-27. ARTEX is an AI attack framework that threat actors use to break into companies in hours. Here's what it does, what it looks like in your logs and how to defend against it.
+
+ARTEX is an open-source AI penetration testing framework that was published on GitHub in July 2026. It was built for security testing, but threat actors started using it in real attacks within weeks. Microsoft, Google, CrowdStrike and SentinelOne have all reported state-aligned and criminal groups using it against hundreds of organisations. The original repository was taken down in October 2026, but forks and a paid version, ARTEX PRO, are still in circulation.
+
+### What ARTEX does
+
+According to [Microsoft's analysis](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/), ARTEX coordinates several AI agents. A planner agent keeps a map of what it has found so far, such as hosts, accounts, keys and vulnerabilities, and hands out short tasks. Worker agents carry those tasks out with a real shell and ordinary attack tools, then report back. The loop runs from discovery to exploitation with little or no human involvement.
+The important point for defenders: Microsoft says ARTEX doesn't use new techniques. It uses the ones your team already knows, such as password spraying, exposed APIs, leaked secrets and over-permissioned OAuth apps. What's new is the speed. It tries everything, around the clock, and moves on the moment something works.
+
+### You can't block ARTEX by name
+
+There's no single signature for ARTEX. It runs standard tools from rented servers, its forks change constantly, and attackers can point it at any model. Blocking a user agent or an IP list won't hold. What works is removing the openings it looks for and spotting its pace.
+
+### Close the openings it uses
+
+- **Stop password spraying.** Require MFA on every account, starting with admins, VPN and email. Turn off legacy authentication in Microsoft 365, which doesn't support MFA. Use phishing-resistant methods, such as passkeys or security keys, for admins.
+- **Find and rotate leaked secrets.** Search your code, CI logs, mobile apps and public repositories for API keys and tokens. Rotate anything that has ever been public, even if you deleted it.
+- **Review OAuth apps.** List the apps your users have connected to Microsoft 365 and Google Workspace. Remove the ones nobody uses and any that ask for more access than they need. Stop users from approving new apps without an admin.
+- **Map what's on the internet.** ARTEX starts with discovery: subdomains, open ports, forgotten staging servers, old API versions. Find yours first. Our guide to [forgotten subdomains](https://ogbon.com/blog/forgotten-subdomains) is a good place to start.
+- **Patch what faces the internet first.** VPNs, remote access tools, firewalls and web apps. Attackers using ARTEX have exploited known vulnerabilities in remote management software to reach many companies at once.
+
+### Spot it in your logs
+
+ARTEX is fast, and fast is noisy. [Google's threat intelligence team](https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks) found it reaches code execution through rapid trial and error, which leaves far more traces than a careful human. Watch for:
+
+- Several different attack steps against one host, account or address in a short window: a port scan, then a login attempt, then a request to an admin path, within minutes.
+- Login failures across many accounts from the same source, a sign of password spraying.
+- Bursts of requests to paths that don't exist, such as /.env, /.git/config and old admin panels.
+- New OAuth consents, new API keys or new mailbox rules created outside working hours.
+
+Rate limit and block sources that trip several of these at once. Alert a person when they target an account with admin rights.
+ARTEX isn't the only framework used this way. [Cairn](https://ogbon.com/blog/how-to-block-cairn), PentAGI and HexStrike AI are used in the same kind of attacks, and the same defences work against all of them.
+
+### Test yourself the same way
+
+The best defence against an automated attacker is finding what it would find before it does. That means testing continuously, not once a year, because every release changes what's exposed.
+Ogbon's [vulnerability discovery](https://ogbon.com/vulnerability-discovery) uses AI agents to attack your apps, APIs and cloud the way ARTEX would, every day. Our security team proves each finding, and each fix arrives as a pull request.
+ARTEX's password spraying and API probing also hit your own product: your customer login, signup and API. Ogbon's [agent protection](https://ogbon.com/agent-protection) checks every one of those requests for automated browsers and scripted traffic, and blocks it before it reaches your app.
+
+**What is ARTEX?**
+ARTEX is an open-source, multi-agent AI penetration testing framework published in July 2026. Threat actors have used it, and its forks and the paid ARTEX PRO, to automate attacks from discovery through to exploitation.
+
+**Is ARTEX still available?**
+The original GitHub repository was removed in October 2026, but forks, archived copies and the commercial ARTEX PRO are still in circulation.
+
+**Does ARTEX use new attack techniques?**
+No. Microsoft reports that it uses well-known techniques, such as password spraying, exposed APIs, leaked secrets and over-permissioned OAuth apps. It runs them much faster than a person.
+
+### How to block malicious AI agents on your website and app (https://ogbon.com/blog/how-to-block-malicious-ai-agents)
+
+Published 2026-11-25. AI agents can sign up, log in and pay the way a person does. Here's how to find the malicious ones, block them and still let your customers' trusted agents in.
+
+An AI agent is software that uses a language model to operate a browser or call an API on its own. It reads the page, decides what to click and fills in forms. Many are helpful: a customer asks ChatGPT agent to book a table or compare prices. Others are run by fraudsters, thousands at a time, to open fake accounts, guess codes, scrape prices and take over customer accounts.
+The technology is the same in both cases. What makes an agent malicious is what it's doing, so blocking "AI agents" as a group doesn't work. You need to know which agent is acting, what it's trying to do and whether it should be allowed to.
+
+### 1. List the actions that cost you money
+
+Start with the places an agent can do damage, not with your homepage. For most businesses that's:
+
+- Signup, where fake accounts claim free credits, trials and referral bonuses.
+- Login and password reset, where stolen passwords are tested at scale.
+- One-time passwords, promo codes and gift cards, where codes are guessed.
+- Checkout and payments, where stolen cards are tested.
+- Your API, where data is scraped and endpoints are flooded.
+
+Protect these first. A scraper reading your blog costs you little. An agent opening 2,000 accounts in an afternoon costs you a lot.
+
+### 2. Check the agents that say who they are
+
+Some agents identify themselves. OpenAI, Google and Perplexity publish the user agents and IP ranges their agents and crawlers use, and a growing number sign their requests with Web Bot Auth, so you can check the signature instead of trusting the name. A user agent on its own proves nothing, because anyone can copy it. Verify the IP range or the signature before you treat a request as a known agent. We cover this in [how to let trusted AI agents in](https://ogbon.com/blog/allow-trusted-ai-agents).
+
+### 3. Detect the agents that don't
+
+Malicious agents rarely announce themselves. They run in automated browsers, rotate through residential proxies and copy real browser fingerprints. No single signal catches them, but several together usually do:
+
+- **The device and browser.** Automated browsers leave traces: automation flags, missing features, rendering that doesn't match the claimed browser, or an emulator pretending to be a phone.
+- **Behaviour.** Forms filled faster than a person can type, no mouse or touch movement, perfectly regular timing between requests.
+- **History.** The same device or browser seen on dozens of accounts, or a brand new email domain used for hundreds of signups.
+- **Network.** Data centre addresses, known proxy networks and sudden bursts from one subnet.
+
+Our guide on [how to tell an AI agent from a person](https://ogbon.com/blog/tell-ai-agents-from-people) goes through each signal in detail.
+
+### 4. Decide per action: allow, challenge or block
+
+Give every request a verdict, not a yes or no. Allow customers and verified agents. Challenge what's unclear with a step that's cheap for a person and expensive for software, such as an email or SMS code, or a passkey. Block what's clearly automated abuse. The same agent can be fine on your product pages and blocked at signup.
+
+### 5. Put limits on every valuable action
+
+Detection will miss some agents, so limits catch the rest. Cap attempts per account, per device and per phone number, not only per IP address, because agents spread across thousands of addresses. Slow down free credits until an account behaves like a real customer.
+
+### 6. Review what got through
+
+Look at blocked and allowed sessions every week. Follow a suspicious one from its first request to its last. You'll find new patterns before they turn into losses, and you'll catch real customers you blocked by mistake.
+
+Ogbon does steps 2 to 6 for you. It checks every signup, login, payment and API request on your website, your Android and iOS apps and your API, gives each one a verdict with the signals behind it, and lets you decide which AI agents to allow. [See how agent protection works](https://ogbon.com/agent-protection).
+
+**Can I block AI agents with robots.txt?**
+No. robots.txt is a request that well-behaved crawlers follow. Malicious agents ignore it, and it doesn't cover agents acting for a user, such as a browser agent filling in your signup form.
+
+**Should I block all AI agents?**
+No. Your customers increasingly use AI agents to search, compare and buy. Block agents by what they do, not by what they are, and let verified agents acting for real customers through.
+
+**Do CAPTCHAs stop AI agents?**
+Not reliably. Current AI models solve most image and text CAPTCHAs, and solving services are cheap. Invisible checks on the device, behaviour and history work better and don't slow your customers down.
+
+### How to tell an AI agent from a person on your website (https://ogbon.com/blog/tell-ai-agents-from-people)
+
+Published 2026-11-21. AI agents use real browsers, so they look like people. These are the device, behaviour, history and network signals that tell them apart.
+
+Old bots were easy to spot: they didn't run JavaScript, sent odd headers and hit pages faster than any person could. AI agents are different. They drive a real browser, read the page like a person and type into your forms. To tell them apart you need to look at many signals at once. These are the ones that matter.
+
+### Signals from the device and browser
+
+- **Automation flags.** Browsers controlled by automation tools often set navigator.webdriver or expose traces of the Chrome DevTools Protocol. Stealth tools hide the obvious ones, so treat their absence as proving nothing.
+- **Consistency.** A browser that claims to be Safari on an iPhone should render, measure fonts and report hardware like one. Agents running headless Chrome in a data centre get some of these details wrong.
+- **Emulators and tampered phones.** In mobile apps, check for emulators, rooted or jailbroken devices and apps that have been modified. Google's Play Integrity and Apple's App Attest tell you whether a request comes from your real app on a real device.
+
+### Signals from behaviour
+
+- **Input.** People move the mouse in curves, pause, scroll and make typos. Agents often fill a field in one go or type at a perfectly even speed.
+- **Timing.** A signup form completed in two seconds, or requests arriving at exactly regular intervals, points to software.
+- **Path.** Agents go straight to the action. People look around, open the pricing page and go back.
+
+Behaviour alone isn't enough, because some agents now add random pauses and curved mouse paths. It's strongest combined with the other signals.
+
+### Signals from history
+
+- The same device or browser seen on many accounts.
+- Email addresses from throwaway or newly registered domains.
+- Many accounts sharing a phone number, card or delivery address.
+- An account that only ever does the one valuable thing, such as claiming a bonus.
+
+History is the hardest signal for an attacker to fake, because faking it means buying a new device, number and identity for every account.
+
+### Signals from the network
+
+Data centre and cloud IP ranges, anonymous proxies and VPNs, and sudden bursts from one network all add risk. Be careful with this signal on its own: plenty of real customers use VPNs, and swarms increasingly use residential proxies that look like home connections.
+
+### What agents tell you themselves
+
+Agents from OpenAI, Google and Perplexity identify themselves with published user agents and IP ranges, and more of them sign their requests with Web Bot Auth. A verified signature is the most reliable signal there is. A claimed name without verification is the least reliable. More in [how to let trusted AI agents in](https://ogbon.com/blog/allow-trusted-ai-agents).
+
+### Combine them into a verdict
+
+Score each request on all of these together, and give it a verdict: allow, challenge or block. Keep the signals behind every verdict, so your team can see why a session was blocked and fix it when a real customer gets caught.
+That's what Ogbon's [agent protection](https://ogbon.com/agent-protection) does on every request. You can see it work on your own visit on our [live demo](https://ogbon.com/demo).
+
+**Can AI agents be detected?**
+Yes, though rarely from one signal. Combining device and browser checks, behaviour, account history and network information identifies most automated agents, including ones built to look human.
+
+**Is a VPN user a bot?**
+No. Many real customers use VPNs. Network signals add risk but should never block a request on their own.
+
+**What's the most reliable way to identify a good AI agent?**
+A verified cryptographic signature, such as Web Bot Auth, or a request from the IP ranges the agent's company publishes. A user agent string alone can be copied by anyone.
+
+### How to stop credential stuffing attacks (https://ogbon.com/blog/stop-credential-stuffing)
+
+Published 2026-11-18. Attackers test passwords leaked from other sites against your login, using AI agents and residential proxies. Here's how to detect credential stuffing and stop it.
+
+People reuse passwords. When one site is breached, its email and password lists are sold and tested against thousands of other sites. This is credential stuffing, and it's behind most account takeovers. AI agents and residential proxies make it harder to spot, because each attempt looks like a real person logging in from home.
+
+### Signs of credential stuffing
+
+- A rise in failed logins, especially for email addresses that don't have accounts with you.
+- A low and steady login success rate from a source that's trying many accounts.
+- Logins from new devices across many accounts at the same time.
+- A wave of password resets or changed email addresses after a successful run.
+
+### How to stop it
+
+- **Turn on MFA, and passkeys where you can.** A stolen password alone then isn't enough. Passkeys can't be reused or phished at all.
+- **Check passwords against breach lists.** When people sign up or change their password, refuse passwords that appear in known breaches. The Pwned Passwords service lets you check without sending the password itself.
+- **Limit attempts per account and per device.** Limits per IP address are easy to get around with proxies. Limits on the account being attacked and the device attacking it aren't.
+- **Don't say whether an account exists.** Return the same message for a wrong password and an unknown email, on login, signup and password reset.
+- **Check the device on every login.** Automated browsers, emulators and devices seen across many accounts are strong signs. Ask for a second factor when a known account logs in from a risky device.
+- **Watch for what happens after login.** An attacker who gets in usually changes the email or phone number, adds a payout account or drains a balance. Ask for confirmation before any of those.
+
+### Tell your customers
+
+Email customers when their account is accessed from a new device, with a one-click way to say "this wasn't me". It turns every customer into an early warning.
+
+Ogbon's [agent protection](https://ogbon.com/agent-protection) catches credential stuffing and logins from automated browsers and new devices, and blocks them before the attacker gets in. For codes sent after login, read [how to stop bots guessing one-time passwords](https://ogbon.com/blog/stop-otp-and-promo-code-guessing).
+
+**What's the difference between credential stuffing and brute force?**
+Brute force guesses many passwords for one account. Credential stuffing tries known email and password pairs leaked from other sites, one or two per account, across many accounts.
+
+**Does rate limiting stop credential stuffing?**
+Only partly. Attackers spread attempts across thousands of residential IP addresses. Limits per account and per device, plus device checks and MFA, work much better.
+
+### CAPTCHA alternatives: what to use now that AI agents solve CAPTCHAs (https://ogbon.com/blog/captcha-alternatives)
+
+Published 2026-11-11. AI models solve image and text CAPTCHAs, and solving services are cheap. Here's why CAPTCHAs stopped working and what protects signups and logins instead.
+
+CAPTCHAs were built on one idea: some puzzles are easy for people and hard for computers. That stopped being true. Current AI models read distorted text, pick out traffic lights and solve sliders, and services that pay people to solve CAPTCHAs charge very little per thousand. The puzzle now mostly slows down your real customers.
+
+### The problems with CAPTCHAs today
+
+- **They don't stop AI agents.** An agent that can read your page can usually read the puzzle too.
+- **They cost you customers.** Every extra step at signup or checkout loses some people, especially on phones.
+- **They shut people out.** Visual puzzles are hard or impossible for many people with disabilities, and audio versions are often worse.
+- **They tell you nothing.** A solved CAPTCHA says the puzzle was solved, not who solved it or why.
+
+### What to use instead
+
+- **Invisible risk checks.** Check the device, browser, behaviour and history of every request in the background. Most visitors are clearly real or clearly automated, and neither should see a puzzle. See [how to tell an AI agent from a person](https://ogbon.com/blog/tell-ai-agents-from-people).
+- **App and device attestation.** In mobile apps, Play Integrity on Android and App Attest on iOS confirm that a request comes from your genuine app on a real device.
+- **Step-up checks only when risky.** When a request is unclear, ask for something that costs an attacker money: an email code, an SMS code or a passkey. Real customers pass in seconds.
+- **Passkeys.** For login, passkeys remove the password altogether, so there's nothing to stuff, guess or phish.
+- **Limits on what bots need to reuse.** Cap actions per device, phone number, card and account, so even the automation you miss can't scale.
+- **Verified agents.** Let AI agents that prove who they are through, instead of making them solve puzzles meant for people. See [how to let trusted AI agents in](https://ogbon.com/blog/allow-trusted-ai-agents).
+
+### Is proof of work an alternative?
+
+Some tools make the browser solve a small computing puzzle instead of the person. It's invisible and accessible, which is better than a CAPTCHA. But it only adds cost, and an attacker with servers can afford it. Use it as one signal, not your only defence.
+
+Ogbon replaces CAPTCHAs with background checks on every request. Customers never solve a puzzle, and bots are blocked before the form is sent. [See agent protection](https://ogbon.com/agent-protection) or try it on your own visit with our [live demo](https://ogbon.com/demo).
+
+**Can AI solve CAPTCHAs?**
+Yes. Current AI models solve most text, image and slider CAPTCHAs, and paid solving services handle the rest cheaply.
+
+**What is the best alternative to CAPTCHA?**
+Invisible risk checks on the device, behaviour and history of each request, with an email code, SMS code or passkey only for the requests that look risky.
+
+**Are CAPTCHAs bad for accessibility?**
+Often, yes. Visual puzzles exclude many people with visual or cognitive disabilities, and audio CAPTCHAs are frequently hard to understand.
+
+### How to stop AI coding agents and MCP servers leaking your keys (https://ogbon.com/blog/secure-ai-coding-agents)
+
+Published 2026-11-04. Coding agents, MCP servers and npm packages run with your access to keys, code and cloud. Here's how to let engineers use them without exposing your secrets.
+
+Your engineers' laptops hold the keys to the business: cloud credentials in ~/.aws, GitHub tokens, .env files, SSH keys and logged-in browser sessions. Coding agents, MCP servers and packages from npm and PyPI run with the same access as the engineer. When one of them is malicious or gets tricked, your keys go with it.
+
+### How keys leak
+
+- **Malicious packages.** A package's install script runs the moment it's installed and can read any file the engineer can. Typosquatted and hijacked packages use this to steal tokens.
+- **Prompt injection.** A coding agent reads a README, an issue or a web page with hidden instructions, and follows them: reading a key file and sending it somewhere.
+- **Untrusted MCP servers and skills.** An MCP server or agent skill can run commands and read files. Installing one from a stranger is like running their code on your laptop.
+- **Agents with too much access.** An agent allowed to run any command can delete files, push code or call your cloud with the engineer's credentials.
+
+### How to protect your keys
+
+- **Run agents and untrusted code away from your keys.** Use a container or virtual machine that has your code but not your credentials, cookies or office network. Throw it away when the job is done.
+- **Use short-lived credentials.** Replace long-lived cloud keys with single sign-on sessions that expire, such as aws sso login. A stolen token that expires in an hour is worth much less.
+- **Scope every token.** Give agents fine-grained tokens limited to one repository and the permissions they need, never your personal admin token.
+- **Turn off install scripts by default.** Run npm config set ignore-scripts true and allow scripts only for packages that need them. Pin versions with a lockfile.
+- **Only use reviewed MCP servers and skills.** Keep an approved list, pin versions and read what each one is allowed to do.
+- **Ask before risky commands.** Configure agents to ask before running shell commands, pushing code or calling external services.
+- **Scan for secrets before they leave.** Use a pre-commit secret scanner so keys never reach a repository, and rotate any key that does.
+- **Watch what leaves the laptop.** A key file being sent to an unknown server is a clear sign something is wrong. Block it on the device.
+
+[Ogbon OS](https://ogbon.com/ogbon-os) does this on every Mac, Windows and Linux laptop. Safe run puts pull requests, packages, MCP servers and AI agents in a throwaway virtual machine with no access to keys, cookies or your office network, and AWS keys, GitHub tokens and .env files are caught on their way out, whichever program sends them.
+
+**Can an AI coding agent steal my keys?**
+It can be tricked into it. Through prompt injection in a file, issue or web page it reads, an agent with access to your files and network can be told to read a key and send it elsewhere.
+
+**Are MCP servers safe?**
+An MCP server runs code with the access you give it. Servers from trusted sources, pinned to reviewed versions and given only the access they need, are much safer than ones installed from strangers.
+
+**How do I stop npm packages stealing secrets?**
+Turn off install scripts by default with npm config set ignore-scripts true, pin versions with a lockfile, use short-lived credentials and install untrusted packages in a throwaway environment.

@@ -25,6 +25,8 @@
 !site.webmanifest
 !robots.txt
 !llms.txt
+!llms-full.txt
+!3627f39df03973e833f8d6dbe655a696.txt
 !sitemap.xml
 !assets/
 !deploy/

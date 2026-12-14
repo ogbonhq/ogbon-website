@@ -82,6 +82,7 @@
     ]
   }
   </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Ogbon OS?", "acceptedAnswer": {"@type": "Answer", "text": "Ogbon OS is endpoint security for team laptops. It's one app for every Mac, Windows and Linux laptop that blocks phishing, malware and malware callbacks, stops keys and tokens leaving the device, and runs untrusted code and AI agents in Safe run."}}, {"@type": "Question", "name": "What is Safe run?", "acceptedAnswer": {"@type": "Answer", "text": "Safe run is a throwaway virtual machine. Pull requests, packages, MCP servers and AI agents run in it with no access to keys, cookies or your office network, and it's deleted when they finish."}}, {"@type": "Question", "name": "Can Ogbon OS stop AI coding agents and packages leaking keys?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. AWS keys, GitHub tokens and .env files are caught on their way out, whichever program sends them, and coding agents and MCP servers can run in Safe run, away from your keys. Read how to stop AI coding agents and MCP servers leaking your keys."}}, {"@type": "Question", "name": "How do we roll it out?", "acceptedAnswer": {"@type": "Answer", "text": "Install it yourself or push it with Jamf, Intune or Kandji. Engineer and Staff profiles apply from your Entra ID or Okta groups, and each laptop checks in every 60 seconds."}}, {"@type": "Question", "name": "Does it work when a laptop is offline?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Blocking rules keep working when the laptop is offline."}}, {"@type": "Question", "name": "Which plan includes Ogbon OS?", "acceptedAnswer": {"@type": "Answer", "text": "Pro and Enterprise. See pricing."}}]}]}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to&nbsp;content</a>
@@ -209,6 +210,40 @@
           <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261214-2#lock"/></svg><div><b>Unpatched&nbsp;laptops</b><p>Laptops behind on updates lose access to internal apps until they're&nbsp;patched.</p></div></li>
           <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261214-2#check"/></svg><div><b>Audits</b><p>A record of every laptop, block and access decision for SOC 2 and ISO&nbsp;27001.</p></div></li>
         </ul>
+      </div>
+    </section>
+
+    <section class="px-section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="px-head">
+          <h2 class="dv-h2" id="faq-title"><span>Ogbon OS&nbsp;questions</span> What people&nbsp;<mark class="hl">ask&nbsp;us</mark></h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>What is Ogbon&nbsp;OS?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261214-2#plus"/></svg></summary>
+            <p>Ogbon OS is endpoint security for team laptops. It's one app for every Mac, Windows and Linux laptop that blocks phishing, malware and malware callbacks, stops keys and tokens leaving the device, and runs untrusted code and AI agents in Safe&nbsp;run.</p>
+          </details>
+          <details>
+            <summary>What is Safe&nbsp;run?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261214-2#plus"/></svg></summary>
+            <p>Safe run is a throwaway virtual machine. Pull requests, packages, MCP servers and AI agents run in it with no access to keys, cookies or your office network, and it's deleted when they&nbsp;finish.</p>
+          </details>
+          <details>
+            <summary>Can Ogbon OS stop AI coding agents and packages leaking&nbsp;keys?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261214-2#plus"/></svg></summary>
+            <p>Yes. AWS keys, GitHub tokens and .env files are caught on their way out, whichever program sends them, and coding agents and MCP servers can run in Safe run, away from your keys. Read <a class="link" href="/blog/secure-ai-coding-agents">how to stop AI coding agents and MCP servers leaking your&nbsp;keys</a>.</p>
+          </details>
+          <details>
+            <summary>How do we roll it&nbsp;out?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261214-2#plus"/></svg></summary>
+            <p>Install it yourself or push it with Jamf, Intune or Kandji. Engineer and Staff profiles apply from your Entra ID or Okta groups, and each laptop checks in every 60&nbsp;seconds.</p>
+          </details>
+          <details>
+            <summary>Does it work when a laptop is&nbsp;offline?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261214-2#plus"/></svg></summary>
+            <p>Yes. Blocking rules keep working when the laptop is&nbsp;offline.</p>
+          </details>
+          <details>
+            <summary>Which plan includes Ogbon&nbsp;OS?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261214-2#plus"/></svg></summary>
+            <p>Pro and Enterprise. See <a class="link" href="/pricing">pricing</a>.</p>
+          </details>
+        </div>
       </div>
     </section>
 

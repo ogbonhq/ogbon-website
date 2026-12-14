@@ -69,7 +69,8 @@ FOOTER = [
     ("Company", [("/about", "About"), ("/blog", "Blog"), ("mailto:secure@ogbon.com", "Contact")]),
     ("Legal", [("/privacy", "Privacy"), ("/terms", "Terms"), ("#cookies", "Cookie settings")]),
 ]
-import compare as CMP  # noqa: E402
+import compare as CMP
+import faqs as FAQS  # noqa: E402
 FOOTER.insert(2, ("Compare", [(f"/compare/{c['slug']}", f"Ogbon vs {c.get('short', c['name'])}") for c in CMP.COMPANIES] + [("/compare", "All comparisons")]))
 LEGAL_SERVICES = (
     "Ogbon's testing and detection help you find weaknesses and block abuse, but no security service can find every "
@@ -732,7 +733,8 @@ home_ld = f"""
         "contactPoint": {{ "@type": "ContactPoint", "contactType": "incident response", "email": "secure@ogbon.com", "areaServed": ["US", "GB", "Africa"], "availableLanguage": "en" }},
         "logo": "{SITE}/assets/icons/icon-512.png",
         "slogan": "{TAGLINE}",
-        "description": "Ogbon gives businesses continuous security intelligence to defend against autonomous AI attacks, coordinated threats and malicious devices.",
+        "description": "Ogbon is safety infrastructure for the agentic era. Vulnerability discovery tests web and mobile apps, APIs and cloud every day with AI agents, and Ogbon's security team proves every finding. Agent protection detects and blocks malicious AI agents, bots and tampered devices at signup, login, payment and on APIs, without CAPTCHAs. Ogbon OS protects team laptops from phishing, malware and leaked keys.",
+        "knowsAbout": ["Vulnerability discovery", "Penetration testing", "Attack surface management", "Bot protection", "AI agent detection", "Account takeover prevention", "Credential stuffing", "Fake account prevention", "Endpoint security", "AI coding agent security"],
         "email": "secure@ogbon.com",
         "address": {{ "@type": "PostalAddress", "streetAddress": "14B Grace Anjous Street, Lekki Phase 1", "addressLocality": "Lekki", "addressRegion": "Lagos State", "addressCountry": "NG" }}
       }}
@@ -1435,7 +1437,7 @@ pricing = f"""    <div class="frame">
 
 PAGES = [
     ("index.html", "Safety infrastructure in the agentic era | Ogbon",
-     "Ogbon gives businesses continuous security intelligence to defend against autonomous AI attacks, coordinated threats and malicious devices.",
+     "Ogbon finds vulnerabilities in your apps and APIs, blocks malicious AI agents and bots, and protects your team's laptops. Safety infrastructure for the agentic era.",
      home, "index, follow", home_ld),
     ("vulnerability-discovery.html", "Vulnerability discovery for apps and APIs · Ogbon",
      "Ogbon finds the vulnerabilities in your web and mobile apps, APIs and cloud every day. Our security team proves every finding, and ogbon-1 writes the fix.",
@@ -1550,6 +1552,37 @@ def faq_html(x):
         </section>"""
 
 
+# A question list on a page (the pricing page's look) and the matching FAQPage data.
+def faq_block(kicker, heading, items, sid="faq"):
+    rows = "\n".join(f"""          <details>
+            <summary>{q}{icon("plus")}</summary>
+            <p>{a}</p>
+          </details>""" for q, a in items)
+    return f"""
+    <section class="px-section" id="{sid}" aria-labelledby="{sid}-title">
+      <div class="wrap">
+        <div class="px-head">
+          <h2 class="dv-h2" id="{sid}-title"><span>{kicker}</span> {heading}</h2>
+        </div>
+        <div class="faq">
+{rows}
+        </div>
+      </div>
+    </section>"""
+
+
+def faq_ld(items):
+    return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": _plain(q), "acceptedAnswer": {"@type": "Answer", "text": _plain(a)}} for q, a in items]}
+
+
+def ld_script(*nodes):
+    return '\n  <script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": list(nodes)}, ensure_ascii=False) + "</script>"
+
+
+def breadcrumbs(*crumbs):
+    return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": f"{SITE}{u}"} for i, (n, u) in enumerate(crumbs)]}
+
+
 def article_ld(x, base, kind):
     return "\n  <script type=\"application/ld+json\">" + json.dumps({
         "@context": "https://schema.org", "@type": kind, "headline": x["title"], "description": x["description"],
@@ -1558,7 +1591,7 @@ def article_ld(x, base, kind):
         "articleSection": x.get("category", ""),
         "author": {"@type": "Organization", "name": "Ogbon", "url": SITE},
         "publisher": {"@type": "Organization", "name": "Ogbon", "url": SITE, "logo": {"@type": "ImageObject", "url": f"{SITE}/apple-touch-icon.png"}},
-    }, ensure_ascii=False) + "</script>" + ("" if not x.get("faq") else "\n  <script type=\"application/ld+json\">" + json.dumps({
+    }, ensure_ascii=False) + "</script>" + ld_script(breadcrumbs(("Ogbon", "/"), (base.capitalize(), f"/{base}"), (x["title"], f"/{base}/{x['slug']}"))) + ("" if not x.get("faq") else "\n  <script type=\"application/ld+json\">" + json.dumps({
         "@context": "https://schema.org", "@type": "FAQPage",
         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in x["faq"]],
     }, ensure_ascii=False) + "</script>")
@@ -1653,6 +1686,40 @@ def cmp_cards(items):
     return "\n".join(f"""          <a class="card cmp-card" href="/compare/{c['slug']}"><p class="cmp-kind">{c['kind']}</p><h3>Ogbon vs {c['name']}</h3><p>{c['intro']}.</p><span class="link">Compare {icon("arrow")}</span></a>""" for c in items)
 
 
+CMP_AREAS = {"Vulnerability discovery": "vulnerability discovery", "Agent protection": "bot and AI agent protection", "Laptops": "laptop security"}
+
+
+def cmp_faq(c):
+    shared = [CMP_AREAS[g] for g, _i, rows in CMP.ROWS if g in CMP_AREAS and any(c["cells"].get(k) for k, _l in rows)]
+    missing = [l[0].lower() + l[1:] for g, _i, rows in CMP.ROWS if g in CMP_AREAS for k, l in rows if c["cells"].get(k) is False]
+    join = lambda xs: xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+    alt = (f"Yes, for {join(shared)}." if shared else f"{c['name']} and Ogbon cover different ground.")
+    if missing:
+        alt += f" Ogbon also does these, which we couldn't find on {c['site']} on {CMP.CHECKED}: " + "; ".join(missing) + "."
+    free = c["cells"].get("free")
+    if free is False:
+        free_a = f"We couldn't find a free plan on {c['site']} on {CMP.CHECKED}."
+    else:
+        free_a = f"{'Yes' if free is True else free}, according to {c['site']} on {CMP.CHECKED}."
+    free_a += f" Ogbon's Free plan includes 1 asset for vulnerability discovery and {PRICE['free_sessions']:,} user sessions a month for agent protection, with no card needed."
+    return [
+        (f"What's the difference between Ogbon and {c['name']}?",
+         f"{c['intro']}. Ogbon covers vulnerability discovery, bot and AI agent protection and laptop security from one dashboard. "
+         f"Choose {c['name']} if {c['them']} Choose Ogbon if {CMP.US[c['us']]}"),
+        (f"Is Ogbon an alternative to {c['name']}?", alt),
+        (f"Does {c['name']} have a free plan?", free_a),
+    ]
+
+
+def cmp_ld(c):
+    url = f"/compare/{c['slug']}"
+    return ld_script(
+        {"@type": "WebPage", "@id": f"{SITE}{url}", "url": f"{SITE}{url}", "name": f"Ogbon vs {c['name']}", "dateModified": "2026-12-13",
+         "about": [{"@id": f"{SITE}/#organization"}, {"@type": "Organization", "name": c["name"], "url": f"https://{c['site']}"}]},
+        breadcrumbs(("Ogbon", "/"), ("Compare", "/compare"), (f"Ogbon vs {c['name']}", url)),
+        faq_ld(cmp_faq(c)))
+
+
 def cmp_page(c):
     others = " ".join(f'<a class="cmp-chip" href="/compare/{o["slug"]}">Ogbon vs {o["name"]}</a>' for o in CMP.COMPANIES if o is not c)
     return f"""    <div class="frame">
@@ -1682,6 +1749,7 @@ def cmp_page(c):
 {cmp_table(c)}
       </div>
     </section>
+{faq_block(f"Ogbon and {c['name']}", "Common [[questions]]", cmp_faq(c))}
 
     <section class="px-section" aria-labelledby="others-title">
       <div class="wrap">
@@ -1718,12 +1786,22 @@ for c in CMP.COMPANIES:
 PAGES += [
     ("compare.html", "Ogbon vs other security companies · Ogbon",
      "How Ogbon compares with Foil, Aikido, Group-IB, Cloudflare, DataDome, HUMAN Security, Kasada, Akamai, CrowdStrike, HackerOne and Detectify.",
-     compare_index, "index, follow", ""),
+     compare_index, "index, follow", ld_script(
+         breadcrumbs(("Ogbon", "/"), ("Compare", "/compare")),
+         {"@type": "ItemList", "name": "Ogbon compared with other security companies",
+          "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": f"Ogbon vs {c['name']}", "url": f"{SITE}/compare/{c['slug']}"} for i, c in enumerate(CMP.COMPANIES)]})),
 ]
 PAGES += [(f"compare/{c['slug']}.html", f"Ogbon vs {c['name']}: features compared · Ogbon",
            f"{c['intro']}. Compare {c['name']} and Ogbon on vulnerability discovery, bot and AI agent protection, laptop security and free plans.",
-           cmp_page(c), "index, follow", "") for c in CMP.COMPANIES]
+           cmp_page(c), "index, follow", cmp_ld(c)) for c in CMP.COMPANIES]
 (ROOT / "compare").mkdir(exist_ok=True)
+
+for i, (slug, title, desc, body, robots, ld) in enumerate(PAGES):
+    if slug in FAQS.PRODUCT_FAQ:
+        kicker, heading, items = FAQS.PRODUCT_FAQ[slug]
+        assert body.rstrip().endswith(NEW_CTA.rstrip()), slug
+        body = body.rstrip()[: -len(NEW_CTA.rstrip())] + faq_block(kicker, heading, items) + "\n" + NEW_CTA
+        PAGES[i] = (slug, title, desc, body, robots, ld + ld_script(faq_ld(items)))
 
 # /llms.txt (llmstxt.org): a plain list of the pages that describe Ogbon best, for AI assistants and agents.
 def llms_txt():
@@ -1743,7 +1821,7 @@ def llms_txt():
 
 > Ogbon is safety infrastructure for the agentic era. Vulnerability discovery tests web and mobile apps, APIs and cloud every day with AI agents, and Ogbon's security team proves every finding. Agent protection detects and blocks malicious AI agents, bots and tampered devices at signup, login, payment and API requests, without CAPTCHAs. Ogbon OS protects team laptops from phishing, malware and leaked keys, and runs untrusted code and AI agents in a throwaway virtual machine.
 
-Ogbon Inc serves customers outside Africa; Ogbon Technology Solutions serves customers in Africa. Contact: secure@ogbon.com. Start free at https://my.ogbon.com/signup.
+Ogbon Inc serves customers outside Africa; Ogbon Technology Solutions serves customers in Africa. Contact: secure@ogbon.com. Start free at https://my.ogbon.com/signup. The full text of the products, pricing, comparisons and guides is at https://ogbon.com/llms-full.txt.
 
 {body}
 """
@@ -1751,6 +1829,44 @@ Ogbon Inc serves customers outside Africa; Ogbon Technology Solutions serves cus
 
 (ROOT / "llms.txt").write_text(llms_txt(), encoding="utf-8")
 assert "—" not in llms_txt()
+
+
+# /llms-full.txt: the facts behind the site as plain Markdown in one file, for AI assistants that read a whole
+# site at once. Built from the same data as the pages: product questions, pricing, comparisons and every guide.
+def md(h):
+    h = re.sub(r'<a [^>]*href="(/[^"]*)"[^>]*>(.*?)</a>', lambda m: f"[{m.group(2)}]({SITE}{m.group(1)})", h, flags=re.S)
+    h = re.sub(r'<a [^>]*href="(https?://[^"]*)"[^>]*>(.*?)</a>', r"[\2](\1)", h, flags=re.S)
+    h = re.sub(r"<h2[^>]*>(.*?)</h2>", r"\n### \1\n", h, flags=re.S)
+    h = re.sub(r"<li[^>]*>(.*?)</li>", r"- \1", h, flags=re.S)
+    h = re.sub(r"</?(b|strong)>", "**", h)
+    h = re.sub(r"<[^>]+>", "", h)
+    h = html.unescape(h.replace("&nbsp;", " "))
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(l.strip() for l in h.split("\n"))).strip()
+
+
+def llms_full():
+    out = [llms_txt().split("\n## ")[0].rstrip(), ""]
+    for slug, (kicker, _h, items) in FAQS.PRODUCT_FAQ.items():
+        out += [f"## {kicker.removesuffix(' questions')} ({SITE}/{slug.removesuffix('.html')})", ""]
+        out += [f"**{q}**\n{md(a)}\n" for q, a in items]
+    out += [f"## Pricing ({SITE}/pricing)", ""]
+    for group, _ic, rows in COMPARE:
+        out += [f"### {md(group)}", "", "| | Free | Pro | Enterprise |", "|---|---|---|---|"]
+        cell = lambda v: "Yes" if v is True else "No" if v is False else md(str(v))
+        out += [f"| {md(label)} | " + " | ".join(cell(v) for v in cells) + " |" for label, *cells in rows] + [""]
+    out += [f"**{q}**\n{md(a)}\n" for q, a in PRICING_FAQ]
+    out += [f"## Ogbon compared with other companies ({SITE}/compare)", "", f"Checked against each company's own website on {CMP.CHECKED}.", ""]
+    for c in CMP.COMPANIES:
+        out += [f"### Ogbon vs {c['name']} ({SITE}/compare/{c['slug']})", ""] + [f"**{q}**\n{md(a)}\n" for q, a in cmp_faq(c)]
+    out += ["## Guides", ""]
+    for x in P.BLOG:
+        out += [f"### {x['title']} ({SITE}/blog/{x['slug']})", "", f"Published {x['date']}. {x['description']}", "", md(x["body"]), ""]
+        out += [f"**{q}**\n{md(a)}\n" for q, a in x.get("faq", [])]
+    return "\n".join(out).rstrip() + "\n"
+
+
+(ROOT / "llms-full.txt").write_text(llms_full(), encoding="utf-8")
+assert "—" not in llms_full()
 
 for slug, title, desc, body, robots, ld in PAGES:
     out = keep_last_words(highlight(page(slug, title, desc, body, robots, ld)))
