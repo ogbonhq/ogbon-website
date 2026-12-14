@@ -57,7 +57,7 @@
   <link rel="preconnect" href="https://cdn.ogbon.com" crossorigin>
   <link rel="preload" href="/assets/fonts/duplicate-sans/DuplicateSans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=20261214-4">
+  <link rel="stylesheet" href="/styles.css?v=20261214-7">
 </head>
 <body>
   <a class="skip" href="#main">Skip to&nbsp;content</a>
@@ -65,13 +65,38 @@
     <div class="nav-inner">
       <a class="nav-logo" href="/" aria-label="Ogbon home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 5" shape-rendering="crispEdges" fill="currentColor" class="logo-svg" aria-hidden="true"><rect x="8" y="0" width="1" height="1"/><rect x="0" y="1" width="3" height="1"/><rect x="4" y="1" width="3" height="1"/><rect x="8" y="1" width="2" height="1"/><rect x="12" y="1" width="3" height="1"/><rect x="16" y="1" width="2" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="14" y="2" width="1" height="1"/><rect x="16" y="2" width="1" height="1"/><rect x="18" y="2" width="1" height="1"/><rect x="0" y="3" width="3" height="1"/><rect x="5" y="3" width="2" height="1"/><rect x="8" y="3" width="3" height="1"/><rect x="12" y="3" width="3" height="1"/><rect x="16" y="3" width="1" height="1"/><rect x="18" y="3" width="1" height="1"/><rect x="20" y="3" width="1" height="1"/><rect x="4" y="4" width="2" height="1"/></svg></a>
       <nav class="nav-links" aria-label="Primary">
-          <div class="nav-dd">
+          <div class="nav-dd nav-dd-mega">
             <button class="nav-dd-btn" type="button" aria-expanded="false" aria-controls="nav-products">Products<svg viewBox="0 0 7 5" width="14" height="10" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="1" width="1" height="1" fill="currentColor"/><rect x="5" y="1" width="1" height="1" fill="currentColor"/><rect x="2" y="2" width="1" height="1" fill="currentColor"/><rect x="4" y="2" width="1" height="1" fill="currentColor"/><rect x="3" y="3" width="1" height="1" fill="currentColor"/></svg></button>
             <div class="nav-dd-menu" id="nav-products">
-            <div class="dd-group">
-              <a href="/vulnerability-discovery"><b>Vulnerability&nbsp;discovery</b><span>Find and prove the vulnerabilities in your apps, APIs and&nbsp;cloud</span></a>
-              <a href="/agent-protection"><b>Agent&nbsp;protection</b><span>Block AI agents and bots at signup, login and&nbsp;payment</span></a>
-              <a href="/ogbon-os"><b>Ogbon&nbsp;OS</b><span>Stop phishing, malware and leaked keys on team&nbsp;laptops</span></a>
+            <div class="dd-mega">
+            <div class="dd-cols">
+              <div class="dd-group">
+                <p class="dd-head">Products</p>
+                <a href="/vulnerability-discovery"><b>Vulnerability&nbsp;discovery</b><span>Find and prove the vulnerabilities in your apps, APIs and&nbsp;cloud</span></a>
+                <a href="/agent-protection"><b>Agent&nbsp;protection</b><span>Block AI agents and bots at signup, login and&nbsp;payment</span></a>
+                <a href="/ogbon-os"><b>Ogbon&nbsp;OS</b><span>Stop phishing, malware and leaked keys on team&nbsp;laptops</span></a>
+              </div>
+              <div class="dd-group" data-desktop-only>
+                <p class="dd-head">Stop an&nbsp;attack</p>
+                <a href="/blog/stop-fake-signups"><b>Fake&nbsp;signups</b><span>Throwaway emails, device farms and bulk&nbsp;accounts</span></a>
+                <a href="/blog/stop-credential-stuffing"><b>Credential&nbsp;stuffing</b><span>Logins with passwords from other&nbsp;leaks</span></a>
+                <a href="/blog/how-to-block-malicious-ai-agents"><b>Malicious AI&nbsp;agents</b><span>Agents that abuse your product at&nbsp;scale</span></a>
+                <a href="/blog/stop-otp-and-promo-code-guessing"><b>Code&nbsp;guessing</b><span>One-time passwords, promo and gift&nbsp;codes</span></a>
+                <a href="/blog/forgotten-subdomains"><b>Forgotten&nbsp;subdomains</b><span>Old sites attackers find before you&nbsp;do</span></a>
+              </div>
+              <div class="dd-group">
+                <p class="dd-head">Company</p>
+                <a href="/about"><b>About</b><span>Who we are and why we built&nbsp;Ogbon</span></a>
+                <a href="/blog" aria-current="page"><b>Blog</b><span>Guides to the attacks we see&nbsp;most</span></a>
+                <a href="/compare"><b>Compare</b><span>Ogbon next to other security&nbsp;companies</span></a>
+              </div>
+            </div>
+            <div class="dd-side" data-desktop-only>
+              <p class="dd-head">Get&nbsp;started</p>
+              <a class="dd-feature" href="https://my.ogbon.com/signup" target="_blank" rel="noopener"><b>Free security&nbsp;report</b><span>See what attackers can find on your domain, with no card&nbsp;needed.</span><em>Get your&nbsp;report <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261214-7#arrow"/></svg></em></a>
+                <a href="/docs"><b>Developer&nbsp;docs</b><span>SDKs, API reference and&nbsp;guides</span></a>
+                <a href="/incident" class="dd-alert"><b>Under&nbsp;attack?</b><span>24/7 emergency help from our&nbsp;responders</span></a>
+            </div>
             </div>
             </div>
           </div>
@@ -101,19 +126,19 @@
     <section class="section">
       <div class="wrap">
         <div class="post-list">
-          <a class="post-row" href="/blog/how-to-block-cairn"><img class="post-thumb" src="/assets/blog/how-to-block-cairn.webp?v=20261214-4" alt="" width="800" height="800" loading="lazy" decoding="async"><div class="post-row-text"><h3>How to block Cairn, the AI framework attackers use to break&nbsp;in</h3><p class="post-meta"><span>Threat&nbsp;research</span> <time datetime="2026-12-12">Dec 12, 2026</time></p></div></a>
-          <a class="post-row" href="/blog/allow-trusted-ai-agents"><img class="post-thumb" src="/assets/blog/allow-trusted-ai-agents.webp?v=20261214-4" alt="" width="800" height="800" loading="lazy" decoding="async"><div class="post-row-text"><h3>How to let trusted AI agents in while blocking the&nbsp;rest</h3><p class="post-meta"><span>Agent&nbsp;protection</span> <time datetime="2026-12-10">Dec 10, 2026</time></p></div></a>
-          <a class="post-row" href="/blog/stop-otp-and-promo-code-guessing"><img class="post-thumb" src="/assets/blog/stop-otp-and-promo-code-guessing.webp?v=20261214-4" alt="" width="800" height="800" loading="lazy" decoding="async"><div class="post-row-text"><h3>How to stop bots guessing one-time passwords and promo&nbsp;codes</h3><p class="post-meta"><span>Agent&nbsp;protection</span> <time datetime="2026-12-08">Dec 8, 2026</time></p></div></a>
-          <a class="post-row" href="/blog/how-to-block-openclaw"><img class="post-thumb" src="/assets/blog/how-to-block-openclaw.webp?v=20261214-4" alt="" width="800" height="800" loading="lazy" decoding="async"><div class="post-row-text"><h3>How to block OpenClaw bots and agent&nbsp;swarms</h3><p class="post-meta"><span>Threat&nbsp;research</span> <time datetime="2026-12-04">Dec 4, 2026</time></p></div></a>
-          <a class="post-row" href="/blog/stop-fake-signups"><img class="post-thumb" src="/assets/blog/stop-fake-signups.webp?v=20261214-4" alt="" width="800" height="800" loading="lazy" decoding="async"><div class="post-row-text"><h3>How to stop fake account signups from bots and AI&nbsp;agents</h3><p class="post-meta"><span>Agent&nbsp;protection</span> <time datetime="2026-12-02">Dec 2, 2026</time></p></div></a>
-          <a class="post-row" href="/blog/forgotten-subdomains"><img class="post-thumb" src="/assets/blog/forgotten-subdomains.webp?v=20261214-4" alt="" width="800" height="800" loading="lazy" decoding="async"><div class="post-row-text"><h3>What a forgotten subdomain can cost&nbsp;you</h3><p class="post-meta"><span>Vulnerability&nbsp;discovery</span> <time datetime="2026-11-29">Nov 29, 2026</time></p></div></a>
-          <a class="post-row" href="/blog/public-storage-buckets"><img class="post-thumb" src="/assets/blog/public-storage-buckets.webp?v=20261214-4" alt="" width="800" height="800" loading="lazy" decoding="async"><div class="post-row-text"><h3>How to check if your storage buckets are&nbsp;public</h3><p class="post-meta"><span>Vulnerability&nbsp;discovery</span> <time datetime="2026-11-29">Nov 29, 2026</time></p></div></a>
-          <a class="post-row" href="/blog/how-to-block-artex"><img class="post-thumb" src="/assets/blog/how-to-block-artex.webp?v=20261214-4" alt="" width="800" height="800" loading="lazy" decoding="async"><div class="post-row-text"><h3>How to block ARTEX attacks: a guide for&nbsp;defenders</h3><p class="post-meta"><span>Threat&nbsp;research</span> <time datetime="2026-11-27">Nov 27, 2026</time></p></div></a>
-          <a class="post-row" href="/blog/how-to-block-malicious-ai-agents"><img class="post-thumb" src="/assets/blog/how-to-block-malicious-ai-agents.webp?v=20261214-4" alt="" width="800" height="800" loading="lazy" decoding="async"><div class="post-row-text"><h3>How to block malicious AI agents on your website and&nbsp;app</h3><p class="post-meta"><span>Agent&nbsp;protection</span> <time datetime="2026-11-25">Nov 25, 2026</time></p></div></a>
-          <a class="post-row" href="/blog/tell-ai-agents-from-people"><img class="post-thumb" src="/assets/blog/tell-ai-agents-from-people.webp?v=20261214-4" alt="" width="800" height="800" loading="lazy" decoding="async"><div class="post-row-text"><h3>How to tell an AI agent from a person on your&nbsp;website</h3><p class="post-meta"><span>Agent&nbsp;protection</span> <time datetime="2026-11-21">Nov 21, 2026</time></p></div></a>
-          <a class="post-row" href="/blog/stop-credential-stuffing"><img class="post-thumb" src="/assets/blog/stop-credential-stuffing.webp?v=20261214-4" alt="" width="800" height="800" loading="lazy" decoding="async"><div class="post-row-text"><h3>How to stop credential stuffing&nbsp;attacks</h3><p class="post-meta"><span>Agent&nbsp;protection</span> <time datetime="2026-11-18">Nov 18, 2026</time></p></div></a>
-          <a class="post-row" href="/blog/captcha-alternatives"><img class="post-thumb" src="/assets/blog/captcha-alternatives.webp?v=20261214-4" alt="" width="800" height="800" loading="lazy" decoding="async"><div class="post-row-text"><h3>CAPTCHA alternatives: what to use now that AI agents solve&nbsp;CAPTCHAs</h3><p class="post-meta"><span>Agent&nbsp;protection</span> <time datetime="2026-11-11">Nov 11, 2026</time></p></div></a>
-          <a class="post-row" href="/blog/secure-ai-coding-agents"><img class="post-thumb" src="/assets/blog/secure-ai-coding-agents.webp?v=20261214-4" alt="" width="800" height="800" loading="lazy" decoding="async"><div class="post-row-text"><h3>How to stop AI coding agents and MCP servers leaking your&nbsp;keys</h3><p class="post-meta"><span>Ogbon&nbsp;OS</span> <time datetime="2026-11-04">Nov 4, 2026</time></p></div></a>
+          <a class="post-row" href="/blog/how-to-block-cairn"><img class="post-thumb" src="/assets/blog/how-to-block-cairn.webp?v=20261214-7" alt="" width="800" height="800" loading="lazy" decoding="async"><div class="post-row-text"><h3>How to block Cairn, the AI framework attackers use to break&nbsp;in</h3><p class="post-meta"><span>Threat&nbsp;research</span> <time datetime="2026-12-12">Dec 12, 2026</time></p></div></a>
+          <a class="post-row" href="/blog/allow-trusted-ai-agents"><img class="post-thumb" src="/assets/blog/allow-trusted-ai-agents.webp?v=20261214-7" alt="" width="800" height="800" loading="lazy" decoding="async"><div class="post-row-text"><h3>How to let trusted AI agents in while blocking the&nbsp;rest</h3><p class="post-meta"><span>Agent&nbsp;protection</span> <time datetime="2026-12-10">Dec 10, 2026</time></p></div></a>
+          <a class="post-row" href="/blog/stop-otp-and-promo-code-guessing"><img class="post-thumb" src="/assets/blog/stop-otp-and-promo-code-guessing.webp?v=20261214-7" alt="" width="800" height="800" loading="lazy" decoding="async"><div class="post-row-text"><h3>How to stop bots guessing one-time passwords and promo&nbsp;codes</h3><p class="post-meta"><span>Agent&nbsp;protection</span> <time datetime="2026-12-08">Dec 8, 2026</time></p></div></a>
+          <a class="post-row" href="/blog/how-to-block-openclaw"><img class="post-thumb" src="/assets/blog/how-to-block-openclaw.webp?v=20261214-7" alt="" width="800" height="800" loading="lazy" decoding="async"><div class="post-row-text"><h3>How to block OpenClaw bots and agent&nbsp;swarms</h3><p class="post-meta"><span>Threat&nbsp;research</span> <time datetime="2026-12-04">Dec 4, 2026</time></p></div></a>
+          <a class="post-row" href="/blog/stop-fake-signups"><img class="post-thumb" src="/assets/blog/stop-fake-signups.webp?v=20261214-7" alt="" width="800" height="800" loading="lazy" decoding="async"><div class="post-row-text"><h3>How to stop fake account signups from bots and AI&nbsp;agents</h3><p class="post-meta"><span>Agent&nbsp;protection</span> <time datetime="2026-12-02">Dec 2, 2026</time></p></div></a>
+          <a class="post-row" href="/blog/forgotten-subdomains"><img class="post-thumb" src="/assets/blog/forgotten-subdomains.webp?v=20261214-7" alt="" width="800" height="800" loading="lazy" decoding="async"><div class="post-row-text"><h3>What a forgotten subdomain can cost&nbsp;you</h3><p class="post-meta"><span>Vulnerability&nbsp;discovery</span> <time datetime="2026-11-29">Nov 29, 2026</time></p></div></a>
+          <a class="post-row" href="/blog/public-storage-buckets"><img class="post-thumb" src="/assets/blog/public-storage-buckets.webp?v=20261214-7" alt="" width="800" height="800" loading="lazy" decoding="async"><div class="post-row-text"><h3>How to check if your storage buckets are&nbsp;public</h3><p class="post-meta"><span>Vulnerability&nbsp;discovery</span> <time datetime="2026-11-29">Nov 29, 2026</time></p></div></a>
+          <a class="post-row" href="/blog/how-to-block-artex"><img class="post-thumb" src="/assets/blog/how-to-block-artex.webp?v=20261214-7" alt="" width="800" height="800" loading="lazy" decoding="async"><div class="post-row-text"><h3>How to block ARTEX attacks: a guide for&nbsp;defenders</h3><p class="post-meta"><span>Threat&nbsp;research</span> <time datetime="2026-11-27">Nov 27, 2026</time></p></div></a>
+          <a class="post-row" href="/blog/how-to-block-malicious-ai-agents"><img class="post-thumb" src="/assets/blog/how-to-block-malicious-ai-agents.webp?v=20261214-7" alt="" width="800" height="800" loading="lazy" decoding="async"><div class="post-row-text"><h3>How to block malicious AI agents on your website and&nbsp;app</h3><p class="post-meta"><span>Agent&nbsp;protection</span> <time datetime="2026-11-25">Nov 25, 2026</time></p></div></a>
+          <a class="post-row" href="/blog/tell-ai-agents-from-people"><img class="post-thumb" src="/assets/blog/tell-ai-agents-from-people.webp?v=20261214-7" alt="" width="800" height="800" loading="lazy" decoding="async"><div class="post-row-text"><h3>How to tell an AI agent from a person on your&nbsp;website</h3><p class="post-meta"><span>Agent&nbsp;protection</span> <time datetime="2026-11-21">Nov 21, 2026</time></p></div></a>
+          <a class="post-row" href="/blog/stop-credential-stuffing"><img class="post-thumb" src="/assets/blog/stop-credential-stuffing.webp?v=20261214-7" alt="" width="800" height="800" loading="lazy" decoding="async"><div class="post-row-text"><h3>How to stop credential stuffing&nbsp;attacks</h3><p class="post-meta"><span>Agent&nbsp;protection</span> <time datetime="2026-11-18">Nov 18, 2026</time></p></div></a>
+          <a class="post-row" href="/blog/captcha-alternatives"><img class="post-thumb" src="/assets/blog/captcha-alternatives.webp?v=20261214-7" alt="" width="800" height="800" loading="lazy" decoding="async"><div class="post-row-text"><h3>CAPTCHA alternatives: what to use now that AI agents solve&nbsp;CAPTCHAs</h3><p class="post-meta"><span>Agent&nbsp;protection</span> <time datetime="2026-11-11">Nov 11, 2026</time></p></div></a>
+          <a class="post-row" href="/blog/secure-ai-coding-agents"><img class="post-thumb" src="/assets/blog/secure-ai-coding-agents.webp?v=20261214-7" alt="" width="800" height="800" loading="lazy" decoding="async"><div class="post-row-text"><h3>How to stop AI coding agents and MCP servers leaking your&nbsp;keys</h3><p class="post-meta"><span>Ogbon&nbsp;OS</span> <time datetime="2026-11-04">Nov 4, 2026</time></p></div></a>
         </div>
       </div>
     </section>
@@ -122,7 +147,7 @@
       <article class="fx-tile" aria-labelledby="demo-title">
         <h2 id="demo-title">See Ogbon on your&nbsp;own&nbsp;systems</h2>
         <p class="fx-text">Book 30 minutes with our security team to walk through Ogbon on your own apps, APIs&nbsp;and&nbsp;laptops.</p>
-        <a class="btn btn-outline btn-sm" data-email="Sales: demo" href="#contact">Book a&nbsp;demo <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261214-4#arrow"/></svg></a>
+        <a class="btn btn-outline btn-sm" data-email="Sales: demo" href="#contact">Book a&nbsp;demo <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261214-7#arrow"/></svg></a>
       </article>
       <article class="fx-tile" aria-labelledby="report-title">
         <h2 id="report-title">Start with a free&nbsp;security&nbsp;report</h2>
@@ -179,6 +204,6 @@
   </footer>
 
   <script src="https://cdn.ogbon.com/protect.js" data-public-key="ogb_pub_live_Z56YekcFoG9CxE3c" data-above-chat="true" defer crossorigin="anonymous"></script>
-  <script src="/script.js?v=20261213-4" defer></script>
+  <script src="/script.js?v=20261214-2" defer></script>
 </body>
 </html>

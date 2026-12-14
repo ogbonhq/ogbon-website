@@ -23,9 +23,12 @@ panel.hidden = true;
 const plain = (a) => `<li>${a.outerHTML.replace(/ aria-current="page"/, "")}</li>`;
 const rows = [...nav.querySelector(".nav-links").children].map((el) => {
   if (!el.classList.contains("nav-dd")) return plain(el);
-  const name = el.querySelector(".nav-dd-btn").textContent.trim();
-  const items = [...el.querySelectorAll(".dd-group a")];
-  return `<li><p class="np-head">${name}</p><ul>${items.map(plain).join("")}</ul></li>`;
+  // Each column of the menu under its own heading; columns marked desktop-only stay out of the small-screen panel.
+  const groups = [...el.querySelectorAll(".dd-group:not([data-desktop-only])")];
+  return groups.map((g) => {
+    const name = (g.querySelector(".dd-head") || el.querySelector(".nav-dd-btn")).textContent.trim();
+    return `<li><p class="np-head">${name}</p><ul>${[...g.querySelectorAll("a")].map(plain).join("")}</ul></li>`;
+  }).join("");
 });
 const login = nav.querySelector(".nav-login");
 if (login) rows.push(plain(login));
@@ -137,15 +140,29 @@ if (reportForm) {
 }
 
 // Top-bar menus: open on hover or focus, and on click for touch screens and keyboards. One open at a time.
+// While one is open the page under the bar is blurred (.nav-scrim); a short delay on leaving forgives a diagonal move.
 const dds = [...document.querySelectorAll(".nav-dd")];
-const setDd = (dd, open) => { dd.classList.toggle("is-open", open); dd.querySelector(".nav-dd-btn").setAttribute("aria-expanded", String(open)); };
+const scrim = document.createElement("div");
+scrim.className = "nav-scrim";
+scrim.setAttribute("aria-hidden", "true");
+document.body.appendChild(scrim);
+const setDd = (dd, open) => {
+  dd.classList.toggle("is-open", open);
+  dd.querySelector(".nav-dd-btn").setAttribute("aria-expanded", String(open));
+  document.documentElement.classList.toggle("dd-open", dds.some((d) => d.classList.contains("is-open")));
+};
+const hoverable = window.matchMedia("(hover: hover) and (min-width: 961px)");
 dds.forEach((dd) => {
   const btn = dd.querySelector(".nav-dd-btn");
+  let leave;
   btn.addEventListener("click", () => {
-    const open = !dd.classList.contains("is-open");
+    // With a mouse the menu is already open from hovering, so a click keeps it open rather than closing it.
+    const open = hoverable.matches || !dd.classList.contains("is-open");
     dds.forEach((o) => setDd(o, o === dd && open));
   });
-  dd.addEventListener("mouseleave", () => setDd(dd, false));
+  dd.addEventListener("mouseenter", () => { clearTimeout(leave); if (hoverable.matches) dds.forEach((o) => setDd(o, o === dd)); });
+  dd.addEventListener("mouseleave", () => { leave = setTimeout(() => setDd(dd, false), 120); });
+  dd.addEventListener("focusout", (e) => { if (!dd.contains(e.relatedTarget)) setDd(dd, false); });
 });
 document.addEventListener("click", (e) => { dds.forEach((dd) => { if (!dd.contains(e.target)) setDd(dd, false); }); });
 document.addEventListener("keydown", (e) => {
@@ -1019,3 +1036,27 @@ document.querySelectorAll(".fx-tiles-3").forEach((row) => {
   media.addEventListener("change", () => { if (read() === "system") apply("system"); });
   apply(read());
 })();
+
+// Home hero pill: a light runs round the border at a steady speed (the attio.com effect). The conic gradient's centre
+// slides along the pill's middle line and turns at each round end, so the lit arc follows the edge. Still with reduced motion.
+document.querySelectorAll(".fx-news-glow").forEach((glow) => {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const SPEED = 150; // px a second along the middle line
+  let seen = true;
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(glow);
+  const tick = (now) => {
+    if (seen) {
+      const w = glow.offsetWidth, h = glow.offsetHeight, r = h / 2, run = Math.max(w - h, 0);
+      const cap = Math.PI * r, loop = 2 * run + 2 * cap;
+      let d = ((now / 1000) * SPEED) % loop, x, a;
+      if (d < run) { x = r + d; a = -80; } // top, left to right
+      else if ((d -= run) < cap) { x = r + run; a = -80 + (d / cap) * 180; } // right end
+      else if ((d -= cap) < run) { x = r + run - d; a = 100; } // bottom, right to left
+      else { d -= run; x = r; a = 100 + (d / cap) * 180; } // left end
+      glow.style.setProperty("--x", `${x}px`);
+      glow.style.setProperty("--a", `${a}deg`);
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+});

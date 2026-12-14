@@ -2033,3 +2033,52 @@ main:has(> .frame:last-child) + .footer, main:has(> .band:last-child) + .footer 
   --ok: #4CD38A; --warn: #F0B54A; --bad: #FF6B6B; --pink: #FF8F8F;
   background: #111111; color: var(--text); border-color: transparent;
 }
+
+/* ---------- Products menu: a full-width panel in columns under the top bar, like Stripe's ---------- */
+/* The panel hangs from the bar itself, so the menu's column stretches the bar's height and the pointer can travel down into it. */
+.nav-links { align-self: stretch; }
+.nav-dd-mega { position: static; align-self: stretch; display: flex; align-items: center; }
+.nav-dd-mega .nav-dd-menu {
+  position: absolute; top: 100%; left: 0; right: 0; width: auto; padding: 0; gap: 0;
+  /* The grey of the last column runs on to the right edge of the window, as on Stripe. */
+  background: linear-gradient(to right, var(--pop) 50%, var(--sunken, var(--surface)) 50%); border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.35);
+}
+.nav-dd-mega .nav-dd-menu::before { display: none; }
+/* Shown only while open (script.js opens it on hover, click or keyboard), so the blur behind always matches. */
+.nav-dd-mega .nav-dd-menu, .nav-dd-mega:hover .nav-dd-menu, .nav-dd-mega:focus-within .nav-dd-menu { display: none; }
+.nav-dd-mega.is-open .nav-dd-menu { display: block; animation: dd-in 0.18s var(--ease); }
+@keyframes dd-in { from { opacity: 0; transform: translateY(-6px); } }
+.dd-mega { display: grid; grid-template-columns: minmax(0, 1fr) 300px; max-width: var(--max); margin: 0 auto; padding: 0 0 0 var(--gutter); }
+.dd-cols { background: var(--pop); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; padding: 32px 40px 36px 0; }
+.dd-mega .dd-group { gap: 4px; }
+.dd-mega .dd-head { padding: 0 0 14px; margin-bottom: 10px; border-bottom: 1px solid var(--line); font: 500 14.5px/1.2 var(--body); color: var(--strong); }
+.nav-links .dd-mega a { display: grid; gap: 3px; margin: 0 -10px; padding: 9px 10px; border-radius: 8px; background: none; color: inherit; }
+.nav-links .dd-mega a b { font-weight: 500; font-size: 15px; color: var(--blue); }
+.nav-links .dd-mega a span { font-size: 14px; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
+.nav-links .dd-mega a:hover, .nav-links .dd-mega a[aria-current="page"] { background: rgba(var(--fg-rgb), 0.04); }
+.nav-links .dd-mega a:hover b { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.dd-side { display: grid; align-content: start; gap: 4px; padding: 32px var(--gutter) 36px 32px; background: var(--sunken, var(--surface)); border-left: 1px solid var(--line); }
+.nav-links .dd-side .dd-feature { display: flex; flex-direction: column; gap: 6px; margin: 0 0 12px; padding: 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--pop); }
+.nav-links .dd-side .dd-feature b { font: 500 16px/1.25 var(--body); letter-spacing: 0; color: var(--strong); text-wrap: wrap; }
+.nav-links .dd-side .dd-feature em { padding-top: 6px; color: var(--blue); }
+.nav-links .dd-mega a.dd-alert b { color: var(--bad); }
+@media (max-width: 1180px) { .dd-mega { grid-template-columns: minmax(0, 1fr) 260px; } .dd-cols { gap: 28px; padding-right: 28px; } }
+
+/* While a menu is open, the page under the bar is dimmed and blurred. */
+.nav-scrim { position: fixed; inset: 0; z-index: 40; background: rgba(var(--fg-rgb), 0.06); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; visibility: hidden; transition: opacity 0.2s var(--ease), visibility 0.2s; }
+html.dd-open .nav-scrim { opacity: 1; visibility: visible; z-index: 65; }
+html.dd-open .nav { z-index: 70; } /* above the film card (z 60), so it blurs with the page */
+@media (max-width: 960px) { .nav-scrim { display: none; } }
+@media (prefers-reduced-motion: reduce) { .nav-dd-mega .nav-dd-menu { animation: none; } .nav-scrim { transition: none; } }
+
+/* Home hero: a pill above the heading that links to the newest blog post, by its short title.
+   A teal-to-blue light runs round its border, as on attio.com: .fx-news-glow sits 1px out under the opaque
+   inner pill, so only the 1px ring shows, and script.js moves the centre and angle of its conic gradient. */
+.fx-news { position: relative; display: inline-block; margin-bottom: 26px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--text); font-size: 14.5px; line-height: 1.2; transition: border-color 0.2s var(--ease); }
+.fx-news:hover { border-color: rgba(var(--fg-rgb), 0.24); }
+.fx-news-glow { position: absolute; inset: -1px; border-radius: inherit; background: conic-gradient(from var(--a, 100deg) at var(--x, 75%) var(--y, 50%), rgba(163, 236, 233, 0), #A3ECE9 20deg, #5B8EF5 100deg, rgba(91, 142, 245, 0) 120deg); }
+.fx-news-in { position: relative; display: flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border-radius: inherit; background: var(--pop); }
+.fx-news-tag { padding: 4px 9px; border-radius: 999px; background: rgba(var(--fg-rgb), 0.06); color: var(--blue); font: 500 12px/1 var(--body); }
+.fx-news svg { width: 12px; height: 9px; transform: rotate(-90deg); color: var(--muted); transition: transform 0.2s var(--ease); }
+.fx-news:hover svg { transform: rotate(-90deg) translateY(2px); }

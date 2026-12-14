@@ -12,8 +12,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
 import pixel  # noqa: E402
-CSS_V = "20261214-4"
-JS_V = "20261213-4"
+CSS_V = "20261214-7"
+JS_V = "20261214-2"
 OG_V = "20"
 SITE = "https://ogbon.com"
 PROTECT_CDN = "https://cdn.ogbon.com/protect.js"
@@ -64,11 +64,31 @@ def money(usd, full=False, ngn=None):
 
 # Links are absolute so the 404 page works at any depth.
 NAV = [("menu", "Products"), ("/pricing", "Pricing"), ("/docs", "Docs")]
-# The Products menu in the top bar: each product with one line on what it does. Small screens list them under "Products".
+# The Products menu in the top bar, a full-width panel in columns like Stripe's: each link's name with one line under it.
+# The last column sits on a grey ground. Small screens list only the columns marked for the menu panel.
 PRODUCTS = [
     ("/vulnerability-discovery", "Vulnerability discovery", "Find and prove the vulnerabilities in your apps, APIs and cloud"),
     ("/agent-protection", "Agent protection", "Block AI agents and bots at signup, login and payment"),
     ("/ogbon-os", "Ogbon OS", "Stop phishing, malware and leaked keys on team laptops"),
+]
+MENU_COLUMNS = [
+    ("Products", True, PRODUCTS),
+    ("Stop an attack", False, [
+        ("/blog/stop-fake-signups", "Fake signups", "Throwaway emails, device farms and bulk accounts"),
+        ("/blog/stop-credential-stuffing", "Credential stuffing", "Logins with passwords from other leaks"),
+        ("/blog/how-to-block-malicious-ai-agents", "Malicious AI agents", "Agents that abuse your product at scale"),
+        ("/blog/stop-otp-and-promo-code-guessing", "Code guessing", "One-time passwords, promo and gift codes"),
+        ("/blog/forgotten-subdomains", "Forgotten subdomains", "Old sites attackers find before you do"),
+    ]),
+    ("Company", True, [
+        ("/about", "About", "Who we are and why we built Ogbon"),
+        ("/blog", "Blog", "Guides to the attacks we see most"),
+        ("/compare", "Compare", "Ogbon next to other security companies"),
+    ]),
+]
+MENU_SIDE = [
+    ("/docs", "Developer docs", "SDKs, API reference and guides", ""),
+    ("/incident", "Under attack?", "24/7 emergency help from our responders", "dd-alert"),
 ]
 FOOTER = [
     ("Products", [("/vulnerability-discovery", "Vulnerability discovery"), ("/agent-protection", "Agent protection"), ("/ogbon-os", "Ogbon OS"),
@@ -77,6 +97,7 @@ FOOTER = [
     ("Legal", [("/privacy", "Privacy"), ("/terms", "Terms"), ("#cookies", "Cookie settings")]),
 ]
 import compare as CMP
+import posts as P  # noqa: E402
 import faqs as FAQS  # noqa: E402
 FOOTER.insert(2, ("Compare", [(f"/compare/{c['slug']}", f"Ogbon vs {c.get('short', c['name'])}") for c in CMP.COMPANIES] + [("/compare", "All comparisons")]))
 LEGAL_SERVICES = (
@@ -90,14 +111,30 @@ def nav(current):
     def cur(href):
         return ' aria-current="page"' if href == here else ""
 
+    def item(href, name, desc, cls=""):
+        c = f' class="{cls}"' if cls else ""
+        return f'                <a href="{href}"{c}{cur(href)}><b>{name}</b><span>{desc}</span></a>'
+
     def products(label):
-        items = "\n".join(f'              <a href="{href}"{cur(href)}><b>{name}</b><span>{desc}</span></a>' for href, name, desc in PRODUCTS)
+        cols = "\n".join(
+            f'''              <div class="dd-group"{"" if mobile else ' data-desktop-only'}>
+                <p class="dd-head">{head}</p>
+{chr(10).join(item(*i) for i in items)}
+              </div>''' for head, mobile, items in MENU_COLUMNS)
+        side = "\n".join(item(*i) for i in MENU_SIDE)
         active = " is-current" if here in {p[0] for p in PRODUCTS} else ""
-        return f"""          <div class="nav-dd{active}">
+        return f"""          <div class="nav-dd nav-dd-mega{active}">
             <button class="nav-dd-btn" type="button" aria-expanded="false" aria-controls="nav-products">{label}{pixel.NAV_ICONS["chevron"]}</button>
             <div class="nav-dd-menu" id="nav-products">
-            <div class="dd-group">
-{items}
+            <div class="dd-mega">
+            <div class="dd-cols">
+{cols}
+            </div>
+            <div class="dd-side" data-desktop-only>
+              <p class="dd-head">Get started</p>
+              <a class="dd-feature" href="https://my.ogbon.com/signup" target="_blank" rel="noopener"><b>Free security report</b><span>See what attackers can find on your domain, with no card needed.</span><em>Get your report {icon("arrow")}</em></a>
+{side}
+            </div>
             </div>
             </div>
           </div>"""
@@ -696,6 +733,7 @@ def fx_rows(rows):
 
 home = f"""    <section class="fx-hero" data-scan="centre" aria-labelledby="hero-title">
       <div class="wrap">
+        <a class="fx-news" href="/blog/{P.BLOG[0]['slug']}"><span class="fx-news-glow" aria-hidden="true"></span><span class="fx-news-in"><span class="fx-news-tag">New</span>{P.BLOG[0]['short']}{pixel.NAV_ICONS["chevron"]}</span></a>
         <h1 id="hero-title">Safety infrastructure in the agentic&nbsp;era</h1>
         <p>Ogbon gives businesses continuous security intelligence to defend against <br class="br-wide">autonomous AI attacks, coordinated threats and malicious&nbsp;devices.</p>
       </div>
