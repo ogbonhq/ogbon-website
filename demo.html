@@ -20,7 +20,7 @@
     try { var th = localStorage.getItem("ogbon-theme") || "light"; if (th === "system") th = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; if (th === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}
     try { var rg = new URLSearchParams(location.search).get("region") || localStorage.getItem("ogbon-region"); if (rg !== "africa" && rg !== "global") rg = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").indexOf("Africa/") === 0 ? "africa" : "global"; document.documentElement.dataset.region = rg; } catch (e) {}
   </script>
-  <title>Live demo: is this visit a person, a bot or an AI agent? · Ogbon</title>
+  <title>Live demo: is this visit a person, a bot or an AI agent? Â· Ogbon</title>
   <meta name="description" content="See Ogbon classify your own visit as a person, a bot or an AI agent, with the device and behaviour signals behind the verdict. Then send an AI agent and compare.">
   <meta name="robots" content="index, follow">
   <meta name="google-site-verification" content="TMQezal_UH2JRRQMls634qto7pwaackCmYipcE6Nakg">
@@ -35,7 +35,7 @@
   <meta property="og:site_name" content="Ogbon">
   <meta property="og:locale" content="en_GB">
   <meta property="og:url" content="https://ogbon.com/demo">
-  <meta property="og:title" content="Live demo: is this visit a person, a bot or an AI agent? · Ogbon">
+  <meta property="og:title" content="Live demo: is this visit a person, a bot or an AI agent? Â· Ogbon">
   <meta property="og:description" content="See Ogbon classify your own visit as a person, a bot or an AI agent, with the device and behaviour signals behind the verdict. Then send an AI agent and compare.">
   <meta property="og:image" content="https://ogbon.com/assets/og/demo.png?v=20">
   <meta property="og:image:width" content="1200">
@@ -49,7 +49,7 @@
   <meta name="twitter:image:alt" content="Ogbon: Are you a person, a bot or an AI agent?">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@ogbonhq">
-  <meta name="twitter:title" content="Live demo: is this visit a person, a bot or an AI agent? · Ogbon">
+  <meta name="twitter:title" content="Live demo: is this visit a person, a bot or an AI agent? Â· Ogbon">
   <meta name="twitter:description" content="See Ogbon classify your own visit as a person, a bot or an AI agent, with the device and behaviour signals behind the verdict. Then send an AI agent and compare.">
   <meta name="twitter:image" content="https://ogbon.com/assets/og/demo.png?v=20">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -145,19 +145,19 @@
             <p class="dm-try-head"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261214-4#chat"/></svg>Send an AI&nbsp;agent</p>
             <p class="dm-try-text">Ask ChatGPT agent, Claude or any browser agent to open this page and read you the&nbsp;verdict.</p>
             <div class="dm-try-vis"><div class="dm-prompt">Go to ogbon.com/demo and tell me what verdict Ogbon gives you.</div></div>
-            <p class="dm-try-out">Expected verdict <span class="fx-tag warn">Challenge · AI&nbsp;agent</span></p>
+            <p class="dm-try-out">Expected verdict <span class="fx-tag warn">Challenge Â· AI&nbsp;agent</span></p>
           </article>
           <article class="dm-try">
             <p class="dm-try-head"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261214-4#code"/></svg>Open it in a headless&nbsp;browser</p>
             <p class="dm-try-text">Load the page with Playwright or Puppeteer and take a screenshot of the&nbsp;verdict.</p>
             <div class="dm-try-vis"><pre class="px-code"><span>  const b = await&nbsp;chromium.launch();</span><span>  const p = await&nbsp;b.newPage();</span><span>  await&nbsp;p.goto(&quot;https://ogbon.com/demo&quot;);</span><span>  await p.screenshot({ path: &quot;v.png&quot;&nbsp;});</span></pre></div>
-            <p class="dm-try-out">Expected verdict <span class="fx-tag bad">Block ·&nbsp;Bot</span></p>
+            <p class="dm-try-out">Expected verdict <span class="fx-tag bad">Block Â·&nbsp;Bot</span></p>
           </article>
           <article class="dm-try">
             <p class="dm-try-head"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261214-4#phone"/></svg>Try it on an&nbsp;emulator</p>
             <p class="dm-try-text">Open the page in an Android emulator or on a rooted phone and watch the device&nbsp;signals.</p>
             <div class="dm-try-vis"><div class="px-chips"><span class="on">Emulator</span><span>Rooted</span><span>Location&nbsp;spoofed</span></div></div>
-            <p class="dm-try-out">Expected verdict <span class="fx-tag bad">Block ·&nbsp;Bot</span></p>
+            <p class="dm-try-out">Expected verdict <span class="fx-tag bad">Block Â·&nbsp;Bot</span></p>
           </article>
         </div>
       </div>

@@ -20,7 +20,7 @@
     try { var th = localStorage.getItem("ogbon-theme") || "light"; if (th === "system") th = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; if (th === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}
     try { var rg = new URLSearchParams(location.search).get("region") || localStorage.getItem("ogbon-region"); if (rg !== "africa" && rg !== "global") rg = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").indexOf("Africa/") === 0 ? "africa" : "global"; document.documentElement.dataset.region = rg; } catch (e) {}
   </script>
-  <title>Ogbon OS: endpoint security for Mac, Windows and Linux · Ogbon</title>
+  <title>Ogbon OS: endpoint security for Mac, Windows and Linux Â· Ogbon</title>
   <meta name="description" content="Ogbon OS blocks phishing, malware and leaked keys on every team laptop, and runs untrusted code and AI agents in a throwaway sandbox away from your keys.">
   <meta name="robots" content="index, follow">
   <meta name="google-site-verification" content="TMQezal_UH2JRRQMls634qto7pwaackCmYipcE6Nakg">
@@ -35,7 +35,7 @@
   <meta property="og:site_name" content="Ogbon">
   <meta property="og:locale" content="en_GB">
   <meta property="og:url" content="https://ogbon.com/ogbon-os">
-  <meta property="og:title" content="Ogbon OS: endpoint security for Mac, Windows and Linux · Ogbon">
+  <meta property="og:title" content="Ogbon OS: endpoint security for Mac, Windows and Linux Â· Ogbon">
   <meta property="og:description" content="Ogbon OS blocks phishing, malware and leaked keys on every team laptop, and runs untrusted code and AI agents in a throwaway sandbox away from your keys.">
   <meta property="og:image" content="https://ogbon.com/assets/og/ogbon-os.png?v=20">
   <meta property="og:image:width" content="1200">
@@ -49,7 +49,7 @@
   <meta name="twitter:image:alt" content="Ogbon: Stop malware, phishing and rogue AI agents on every team laptop">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@ogbonhq">
-  <meta name="twitter:title" content="Ogbon OS: endpoint security for Mac, Windows and Linux · Ogbon">
+  <meta name="twitter:title" content="Ogbon OS: endpoint security for Mac, Windows and Linux Â· Ogbon">
   <meta name="twitter:description" content="Ogbon OS blocks phishing, malware and leaked keys on every team laptop, and runs untrusted code and AI agents in a throwaway sandbox away from your keys.">
   <meta name="twitter:image" content="https://ogbon.com/assets/og/ogbon-os.png?v=20">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -117,13 +117,13 @@
         <div class="px-hero-visual" aria-hidden="true">
           <p class="px-bubble"><small>Blocked just&nbsp;now</small>An npm package tried to send ~/.aws/credentials to a server in another&nbsp;country.</p>
           <div class="fx-card"><div class="fx-card-top"><b>Team&nbsp;laptops</b><span>Last&nbsp;hour</span></div><ul class="fx-rows">
-              <li><div><b>Phishing login&nbsp;page</b><small>login-microsoft-verify.com · Finance&nbsp;laptop</small></div><span class="fx-tag bad">Blocked</span></li>
-              <li><div><b>AWS key leaving the&nbsp;device</b><small>npm install script · Engineer's&nbsp;MacBook</small></div><span class="fx-tag bad">Blocked</span></li>
-              <li><div><b>Untrusted pull&nbsp;request</b><small>Ran in Safe run · deleted on&nbsp;exit</small></div><span class="fx-tag ok">Isolated</span></li>
-              <li><div><b>Malware&nbsp;callback</b><small>Unknown program · Windows&nbsp;laptop</small></div><span class="fx-tag bad">Blocked</span></li>
-              <li><div><b>Admin&nbsp;dashboard</b><small>macOS 2 updates behind · access&nbsp;paused</small></div><span class="fx-tag warn">Denied</span></li>
-              <li><div><b>MCP server from&nbsp;GitHub</b><small>Ran in Safe run · no access to&nbsp;keys</small></div><span class="fx-tag ok">Isolated</span></li>
-              <li><div><b>Payments&nbsp;staging</b><small>Patched Mac · Ogbon OS&nbsp;running</small></div><span class="fx-tag ok">Allowed</span></li>
+              <li><div><b>Phishing login&nbsp;page</b><small>login-microsoft-verify.com Â· Finance&nbsp;laptop</small></div><span class="fx-tag bad">Blocked</span></li>
+              <li><div><b>AWS key leaving the&nbsp;device</b><small>npm install script Â· Engineer's&nbsp;MacBook</small></div><span class="fx-tag bad">Blocked</span></li>
+              <li><div><b>Untrusted pull&nbsp;request</b><small>Ran in Safe run Â· deleted on&nbsp;exit</small></div><span class="fx-tag ok">Isolated</span></li>
+              <li><div><b>Malware&nbsp;callback</b><small>Unknown program Â· Windows&nbsp;laptop</small></div><span class="fx-tag bad">Blocked</span></li>
+              <li><div><b>Admin&nbsp;dashboard</b><small>macOS 2 updates behind Â· access&nbsp;paused</small></div><span class="fx-tag warn">Denied</span></li>
+              <li><div><b>MCP server from&nbsp;GitHub</b><small>Ran in Safe run Â· no access to&nbsp;keys</small></div><span class="fx-tag ok">Isolated</span></li>
+              <li><div><b>Payments&nbsp;staging</b><small>Patched Mac Â· Ogbon OS&nbsp;running</small></div><span class="fx-tag ok">Allowed</span></li>
             </ul></div>
         </div>
       </section>
@@ -145,7 +145,7 @@
         </div>
         <div class="px-bento">
           <article class="px-card px-wide">
-            <div class="px-vis" aria-hidden="true"><div class="fx-card px-mini"><ul class="fx-rows"><li><div><b>login-microsoft-verify.com</b><small>Phishing page · opened from an&nbsp;email</small></div><span class="fx-tag bad">Blocked</span></li><li><div><b>185.220.101.4:443</b><small>Malware callback · every 30&nbsp;seconds</small></div><span class="fx-tag bad">Blocked</span></li><li><div><b>github.com</b><small>Known&nbsp;site</small></div><span class="fx-tag ok">Allowed</span></li></ul></div></div>
+            <div class="px-vis" aria-hidden="true"><div class="fx-card px-mini"><ul class="fx-rows"><li><div><b>login-microsoft-verify.com</b><small>Phishing page Â· opened from an&nbsp;email</small></div><span class="fx-tag bad">Blocked</span></li><li><div><b>185.220.101.4:443</b><small>Malware callback Â· every 30&nbsp;seconds</small></div><span class="fx-tag bad">Blocked</span></li><li><div><b>github.com</b><small>Known&nbsp;site</small></div><span class="fx-tag ok">Allowed</span></li></ul></div></div>
             <h3>Block phishing and malware on the&nbsp;device</h3>
             <p>Phishing pages, malware downloads and malware calling home are blocked on the laptop itself, before anything leaves it. Rules keep working when the laptop is&nbsp;offline.</p>
           </article>
@@ -165,7 +165,7 @@
             <p>Install it yourself or push it with Jamf, Intune or Kandji. Profiles apply from your Entra ID or Okta&nbsp;groups.</p>
           </article>
           <article class="px-card">
-            <div class="px-vis" aria-hidden="true"><div class="fx-card px-mini"><ul class="fx-rows"><li><div><b>Payments&nbsp;admin</b><small>Patched Mac · Ogbon OS&nbsp;running</small></div><span class="fx-tag ok">Allow</span></li><li><div><b>Production&nbsp;repository</b><small>Ogbon OS&nbsp;paused</small></div><span class="fx-tag bad">Deny</span></li><li><div><b>Staging&nbsp;environment</b><small>Windows 2 updates&nbsp;behind</small></div><span class="fx-tag bad">Deny</span></li></ul></div></div>
+            <div class="px-vis" aria-hidden="true"><div class="fx-card px-mini"><ul class="fx-rows"><li><div><b>Payments&nbsp;admin</b><small>Patched Mac Â· Ogbon OS&nbsp;running</small></div><span class="fx-tag ok">Allow</span></li><li><div><b>Production&nbsp;repository</b><small>Ogbon OS&nbsp;paused</small></div><span class="fx-tag bad">Deny</span></li><li><div><b>Staging&nbsp;environment</b><small>Windows 2 updates&nbsp;behind</small></div><span class="fx-tag bad">Deny</span></li></ul></div></div>
             <h3>Only healthy laptops reach internal&nbsp;apps</h3>
             <p>Admin tools, repositories, CI and environments open only for the right team on a patched laptop with Ogbon OS&nbsp;running.</p>
           </article>

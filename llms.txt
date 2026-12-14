@@ -45,7 +45,7 @@ Ogbon Inc serves customers outside Africa; Ogbon Technology Solutions serves cus
 
 ## Company
 
-- [About Ogbon · Safety infrastructure in the agentic era](https://ogbon.com/about): Ogbon gives businesses continuous security intelligence to defend against autonomous AI attacks, coordinated threats and malicious devices. Built in Lagos by the team behind Mono.
+- [About Ogbon Â· Safety infrastructure in the agentic era](https://ogbon.com/about): Ogbon gives businesses continuous security intelligence to defend against autonomous AI attacks, coordinated threats and malicious devices. Built in Lagos by the team behind Mono.
 - [Under attack? 24/7 emergency help](https://ogbon.com/incident): Under attack? Contact Ogbon now, even if you're not sure it's an attack. A responder calls you back within an hour, 24 hours a day, 7 days a week.
 - [Privacy policy](https://ogbon.com/privacy): How Ogbon collects, uses and protects personal data, and your rights under data protection law, including the NDPA, UK GDPR and GDPR.
 - [Terms of service](https://ogbon.com/terms): The terms for using ogbon.com, the free security report and Ogbon's services.

@@ -1,4 +1,4 @@
-"""Writes the site's HTML pages from one place, so the head, nav and footer stay the same on
+﻿"""Writes the site's HTML pages from one place, so the head, nav and footer stay the same on
 every page. Run from the repo root: python3 tools/pages.py
 Placeholders the team still has to fill in are written as [like this] and shown highlighted."""
 import urllib.parse
@@ -464,9 +464,9 @@ results = f"""    <div class="frame">
         <div>
           <h2 class="h2">What to fix first</h2>
           <ol class="numbered" style="margin-top:24px">
-            <li>{tbd("[fix]")} · reduces expected loss by {tbd("[amount]")}</li>
-            <li>{tbd("[fix]")} · reduces expected loss by {tbd("[amount]")}</li>
-            <li>{tbd("[fix]")} · reduces expected loss by {tbd("[amount]")}</li>
+            <li>{tbd("[fix]")} Â· reduces expected loss by {tbd("[amount]")}</li>
+            <li>{tbd("[fix]")} Â· reduces expected loss by {tbd("[amount]")}</li>
+            <li>{tbd("[fix]")} Â· reduces expected loss by {tbd("[amount]")}</li>
           </ol>
         </div>
       </div>
@@ -649,25 +649,25 @@ notfound = """    <div class="frame">
 # Ogbon as two products, laid out after usefoil.com: a centred hero, one large tile per product with a mock-up of
 # it at work, and two small tiles to get started.
 VULN_ROWS = [
-    ("bad", "Critical", "Transfers trust the limit sent by the app", "api.yourcompany.com · proved by our team"),
-    ("warn", "High", "Old app version accepts any session token", "Android 3.2 · reproduced twice"),
-    ("ok", "Fixed", "Admin route exposed on the API gateway", "Pull request #519 by ogbon-1 · retest passed"),
+    ("bad", "Critical", "Transfers trust the limit sent by the app", "api.yourcompany.com Â· proved by our team"),
+    ("warn", "High", "Old app version accepts any session token", "Android 3.2 Â· reproduced twice"),
+    ("ok", "Fixed", "Admin route exposed on the API gateway", "Pull request #519 by ogbon-1 Â· retest passed"),
     ("warn", "Medium", "staging-api.yourcompany.com is public", "Found while mapping"),
-    ("ok", "Fixed", "Card numbers written to error logs", "Pull request #522 by ogbon-1 · retest passed"),
+    ("ok", "Fixed", "Card numbers written to error logs", "Pull request #522 by ogbon-1 Â· retest passed"),
 ]
 AGENT_ROWS = [
-    ("bad", "Blocked", "Signup", "Throwaway email domain · 2,400 accounts today"),
-    ("bad", "Blocked", "Promo code", "AI agent guessing codes · 900 tries a minute"),
+    ("bad", "Blocked", "Signup", "Throwaway email domain Â· 2,400 accounts today"),
+    ("bad", "Blocked", "Promo code", "AI agent guessing codes Â· 900 tries a minute"),
     ("warn", "Challenged", "Login", "AI agent in a headless browser"),
     ("bad", "Blocked", "API request", "Request flood from accounts opened today"),
-    ("ok", "Allowed", "Transfer", "Known iPhone · 2 years on this account"),
+    ("ok", "Allowed", "Transfer", "Known iPhone Â· 2 years on this account"),
 ]
 OS_ROWS = [
-    ("bad", "Blocked", "Phishing login page", "login-microsoft-verify.com · Finance laptop"),
-    ("bad", "Blocked", "AWS key leaving the device", "npm install script · Engineer's MacBook"),
-    ("ok", "Isolated", "Untrusted pull request", "Ran in Safe run · deleted on exit"),
-    ("bad", "Blocked", "Malware callback", "Unknown program · Windows laptop"),
-    ("warn", "Denied", "Admin dashboard", "macOS 2 updates behind · access paused"),
+    ("bad", "Blocked", "Phishing login page", "login-microsoft-verify.com Â· Finance laptop"),
+    ("bad", "Blocked", "AWS key leaving the device", "npm install script Â· Engineer's MacBook"),
+    ("ok", "Isolated", "Untrusted pull request", "Ran in Safe run Â· deleted on exit"),
+    ("bad", "Blocked", "Malware callback", "Unknown program Â· Windows laptop"),
+    ("warn", "Denied", "Admin dashboard", "macOS 2 updates behind Â· access paused"),
 ]
 
 
@@ -912,8 +912,8 @@ new_vulns = product_page({
     "actions": '<a class="btn btn-primary" href="https://my.ogbon.com/signup" target="_blank" rel="noopener">Get a free security report</a><a class="btn btn-outline" data-email="Sales: vulnerability discovery" href="#contact">Talk to sales</a>',
     "bubble": ("ogbon-1", "Opened pull request #519 for the transfer limit. Retest passed."),
     "visual": fx_card("yourcompany.com", "Testing every day", VULN_ROWS + [
-        ("warn", "High", "Password reset link never expires", "auth.yourcompany.com · proved by our team"),
-        ("ok", "Fixed", "Public storage bucket holds statements", "Pull request #526 by ogbon-1 · retest passed")]),
+        ("warn", "High", "Password reset link never expires", "auth.yourcompany.com Â· proved by our team"),
+        ("ok", "Fixed", "Public storage bucket holds statements", "Pull request #526 by ogbon-1 Â· retest passed")]),
     "what_title": "What is vulnerability discovery?",
     "what": [
         "Most companies test their security once or twice a year. A week later, a new release has changed what attackers can reach, and attackers test your apps and APIs every day.",
@@ -922,9 +922,9 @@ new_vulns = product_page({
     ],
     "feat_head": "<span>Security testing that keeps up with</span> [[every&nbsp;release]]",
     "features": [
-        (True, px_rows([("bad", "Critical", "Transfers trust the limit sent by the app", "Reproduced twice · proved by our team"),
-                        ("warn", "High", "Old app version accepts any session token", "Reproduced twice · proved by our team"),
-                        ("mute", "Dismissed", "Outdated server banner", "Not exploitable · left out of your report")]),
+        (True, px_rows([("bad", "Critical", "Transfers trust the limit sent by the app", "Reproduced twice Â· proved by our team"),
+                        ("warn", "High", "Old app version accepts any session token", "Reproduced twice Â· proved by our team"),
+                        ("mute", "Dismissed", "Outdated server banner", "Not exploitable Â· left out of your report")]),
          "Every finding proven by people", "AI agents find the vulnerabilities. Our security team reproduces each one before it reaches you, so you never chase a false alarm."),
         (False, px_chain(["Public staging API", "Any session token accepted", "Transfer limit set by the app"], f"{money(210_000, True)} at risk"),
          "Attack paths, not lists", "Single findings are linked into the path an attacker would take, and ranked by the money at risk."),
@@ -969,8 +969,8 @@ new_agents = product_page({
     "actions": '<a class="btn btn-primary" data-email="Sales: agent protection demo" href="#contact">Book a demo</a><a class="btn btn-outline" href="#how">See what we check</a>',
     "bubble": ("Blocked today", "2,400 signups from one throwaway email domain, before any free credits went out."),
     "visual": fx_card("Live requests", "Last 5 minutes", AGENT_ROWS + [
-        ("bad", "Blocked", "New account", "Device farm · 41 accounts on one phone"),
-        ("ok", "Allowed", "Bill payment by an AI agent", "Verified agent · acting for a known customer")]),
+        ("bad", "Blocked", "New account", "Device farm Â· 41 accounts on one phone"),
+        ("ok", "Allowed", "Bill payment by an AI agent", "Verified agent Â· acting for a known customer")]),
     "what_title": "What is agent protection?",
     "what": [
         "AI agents can now sign up, log in and use your product the way a person does. Fraudsters run thousands of them at once. They open fake accounts to claim free credits and trials, flood your API, guess promo codes and one-time passwords, and take over customer accounts.",
@@ -1030,8 +1030,8 @@ new_os = product_page({
     "actions": '<a class="btn btn-primary" data-email="Sales: Ogbon OS demo" href="#contact">Book a demo</a><a class="btn btn-outline" href="#how">See how it works</a>',
     "bubble": ("Blocked just now", "An npm package tried to send ~/.aws/credentials to a server in another country."),
     "visual": fx_card("Team laptops", "Last hour", OS_ROWS + [
-        ("ok", "Isolated", "MCP server from GitHub", "Ran in Safe run · no access to keys"),
-        ("ok", "Allowed", "Payments staging", "Patched Mac · Ogbon OS running")]),
+        ("ok", "Isolated", "MCP server from GitHub", "Ran in Safe run Â· no access to keys"),
+        ("ok", "Allowed", "Payments staging", "Patched Mac Â· Ogbon OS running")]),
     "what_title": "What is Ogbon OS?",
     "what": [
         "Your team's laptops hold the keys to your business: cloud credentials, source code, customer data and admin logins. Engineers install packages, run AI agents and test pull requests on the same machine. Staff open links and attachments all day. One bad package or one phishing link is enough to leak them.",
@@ -1040,8 +1040,8 @@ new_os = product_page({
     ],
     "feat_head": "<span>Every laptop protected,</span> [[even&nbsp;offline]]",
     "features": [
-        (True, px_rows([("bad", "Blocked", "login-microsoft-verify.com", "Phishing page · opened from an email"),
-                        ("bad", "Blocked", "185.220.101.4:443", "Malware callback · every 30 seconds"),
+        (True, px_rows([("bad", "Blocked", "login-microsoft-verify.com", "Phishing page Â· opened from an email"),
+                        ("bad", "Blocked", "185.220.101.4:443", "Malware callback Â· every 30 seconds"),
                         ("ok", "Allowed", "github.com", "Known site")]),
          "Block phishing and malware on the device", "Phishing pages, malware downloads and malware calling home are blocked on the laptop itself, before anything leaves it. Rules keep working when the laptop is offline."),
         (False, px_log([(False, "read  ~/.aws/credentials"), (False, "read  .env"), (True, "POST  paste-bin.example  blocked")]),
@@ -1050,7 +1050,7 @@ new_os = product_page({
          "Run untrusted code in Safe run", "Pull requests, packages, MCP servers and AI agents run in a throwaway virtual machine with no access to keys, cookies or your office network. It's deleted when they finish."),
         (False, px_tiles([("macOS", "apple"), ("Windows", "windows"), ("Linux", "code")], logos=False),
          "One app for Mac, Windows and Linux", "Install it yourself or push it with Jamf, Intune or Kandji. Profiles apply from your Entra ID or Okta groups."),
-        (False, px_rows([("ok", "Allow", "Payments admin", "Patched Mac · Ogbon OS running"),
+        (False, px_rows([("ok", "Allow", "Payments admin", "Patched Mac Â· Ogbon OS running"),
                          ("bad", "Deny", "Production repository", "Ogbon OS paused"),
                          ("bad", "Deny", "Staging environment", "Windows 2 updates behind")]),
          "Only healthy laptops reach internal apps", "Admin tools, repositories, CI and environments open only for the right team on a patched laptop with Ogbon OS running."),
@@ -1100,12 +1100,12 @@ demo_groups = "\n".join(f"""          <div class="dm-group" data-group="{k}">
 
 demo_try = [
     ("chat", "Send an AI agent", "Ask ChatGPT agent, Claude or any browser agent to open this page and read you the verdict.",
-     '<div class="dm-prompt">Go to ogbon.com/demo and tell me what verdict Ogbon gives you.</div>', "warn", "Challenge · AI agent"),
+     '<div class="dm-prompt">Go to ogbon.com/demo and tell me what verdict Ogbon gives you.</div>', "warn", "Challenge Â· AI agent"),
     ("code", "Open it in a headless browser", "Load the page with Playwright or Puppeteer and take a screenshot of the verdict.",
      px_code([(" ", "const b = await chromium.launch();"), (" ", "const p = await b.newPage();"),
-              (" ", 'await p.goto("https://ogbon.com/demo");'), (" ", 'await p.screenshot({ path: "v.png" });')]), "bad", "Block · Bot"),
+              (" ", 'await p.goto("https://ogbon.com/demo");'), (" ", 'await p.screenshot({ path: "v.png" });')]), "bad", "Block Â· Bot"),
     ("phone", "Try it on an emulator", "Open the page in an Android emulator or on a rooted phone and watch the device signals.",
-     px_chips(["Emulator", "Rooted", "Location spoofed"], on=("Emulator",)), "bad", "Block · Bot"),
+     px_chips(["Emulator", "Rooted", "Location spoofed"], on=("Emulator",)), "bad", "Block Â· Bot"),
 ]
 demo_try_html = "\n".join(f"""          <article class="dm-try">
             <p class="dm-try-head">{icon(ic)}{t}</p>
@@ -1458,39 +1458,39 @@ PAGES = [
     ("index.html", "Safety infrastructure in the agentic era | Ogbon",
      "Ogbon finds vulnerabilities in your apps and APIs, blocks malicious AI agents and bots, and protects your team's laptops. Safety infrastructure for the agentic era.",
      home, "index, follow", home_ld),
-    ("vulnerability-discovery.html", "Vulnerability discovery for apps and APIs · Ogbon",
+    ("vulnerability-discovery.html", "Vulnerability discovery for apps and APIs Â· Ogbon",
      "Ogbon finds the vulnerabilities in your web and mobile apps, APIs and cloud every day. Our security team proves every finding, and ogbon-1 writes the fix.",
      new_vulns, "index, follow", product_ld("vulnerability-discovery", "Vulnerability discovery", "Vulnerability assessment and penetration testing", "Ogbon finds the vulnerabilities in your web and mobile apps, APIs and cloud every day. Our security team proves every finding, and ogbon-1 writes the fix.")),
-    ("agent-protection.html", "AI agent and bot protection without CAPTCHAs · Ogbon",
+    ("agent-protection.html", "AI agent and bot protection without CAPTCHAs Â· Ogbon",
      "Ogbon detects and blocks AI agents, bots and tampered devices at signup, login, payment and on your API, with no CAPTCHAs for your customers.",
      new_agents, "index, follow", product_ld("agent-protection", "Agent protection", "Bot and AI agent protection", "Ogbon detects and blocks AI agents, bots and tampered devices at signup, login, payment and on your API, with no CAPTCHAs for your customers.")),
-    ("ogbon-os.html", "Ogbon OS: endpoint security for Mac, Windows and Linux · Ogbon",
+    ("ogbon-os.html", "Ogbon OS: endpoint security for Mac, Windows and Linux Â· Ogbon",
      "Ogbon OS blocks phishing, malware and leaked keys on every team laptop, and runs untrusted code and AI agents in a throwaway sandbox away from your keys.",
      new_os, "index, follow", product_ld("ogbon-os", "Ogbon OS", "Endpoint security", "Ogbon OS blocks phishing, malware and leaked keys on every team laptop, and runs untrusted code and AI agents in a throwaway sandbox away from your keys.")),
-    ("demo.html", "Live demo: is this visit a person, a bot or an AI agent? · Ogbon",
+    ("demo.html", "Live demo: is this visit a person, a bot or an AI agent? Â· Ogbon",
      "See Ogbon classify your own visit as a person, a bot or an AI agent, with the device and behaviour signals behind the verdict. Then send an AI agent and compare.",
      demo, "index, follow", ""),
-    ("pricing.html", f"Pricing: start free, Pro from ${PRICE['pro']:,} a month · Ogbon",
+    ("pricing.html", f"Pricing: start free, Pro from ${PRICE['pro']:,} a month Â· Ogbon",
      f"Start free with 1 asset and {PRICE['free_sessions']:,} user sessions a month. Pro is ${PRICE['pro']:,} a month for daily vulnerability discovery and agent protection.",
      pricing, "index, follow", pricing_ld),
-    ("report.html", "Free cybersecurity report for your company · Ogbon",
+    ("report.html", "Free cybersecurity report for your company Â· Ogbon",
      "Find out what attackers can see about your company from the outside, and what it could cost you. It takes under 10 minutes and nothing gets installed.",
      report, "index, follow", ""),
-    ("incident.html", "Under attack? 24/7 emergency help · Ogbon",
+    ("incident.html", "Under attack? 24/7 emergency help Â· Ogbon",
      "Under attack? Contact Ogbon now, even if you're not sure it's an attack. A responder calls you back within an hour, 24 hours a day, 7 days a week.",
      incident, "index, follow", ""),
-    ("about.html", "About Ogbon · Safety infrastructure in the agentic era",
+    ("about.html", "About Ogbon Â· Safety infrastructure in the agentic era",
      "Ogbon gives businesses continuous security intelligence to defend against autonomous AI attacks, coordinated threats and malicious devices. Built in Lagos by the team behind Mono.",
      about, "index, follow", ""),
-    ("privacy.html", "Privacy policy · Ogbon",
+    ("privacy.html", "Privacy policy Â· Ogbon",
      "How Ogbon collects, uses and protects personal data, and your rights under data protection law, including the NDPA, UK GDPR and GDPR.",
      privacy, "index, follow", ""),
-    ("terms.html", "Terms of service · Ogbon",
+    ("terms.html", "Terms of service Â· Ogbon",
      "The terms for using ogbon.com, the free security report and Ogbon's services.",
      terms, "index, follow", ""),
-    ("report-results.html", "Your security report · Ogbon",
+    ("report-results.html", "Your security report Â· Ogbon",
      "Your Ogbon security report.", results, "noindex, nofollow", ""),
-    ("404.html", "Page not found · Ogbon", "There is nothing at this address.", notfound, "noindex", ""),
+    ("404.html", "Page not found Â· Ogbon", "There is nothing at this address.", notfound, "noindex", ""),
 ]
 
 # Never leave one word alone on a last line: the last two words of each text block are joined
@@ -1626,7 +1626,7 @@ def article(x, base, back, more):
         </div>
       </div>
     </section>""" if others else ""
-    who = f" · {P.AUTHOR}"
+    who = f" Â· {P.AUTHOR}"
     return f"""    <article class="section post" aria-labelledby="page-title">
       <div class="wrap">
         <a class="link post-back" href="/{base}">{icon("arrow")} {back}</a>
@@ -1663,11 +1663,11 @@ blog = f"""    <div class="frame">
 """
 
 PAGES += [
-    ("blog.html", "Blog · Ogbon",
+    ("blog.html", "Blog Â· Ogbon",
      "How cyberattacks happen, how to find the gaps attackers use, and how to fix them. Practical guides from the Ogbon team.",
      blog, "index, follow", ""),
 ]
-PAGES += [(f"blog/{x['slug']}.html", f"{x['title']} · Ogbon", x["description"], article(x, "blog", "Blog", P.BLOG), "index, follow", article_ld(x, "blog", "BlogPosting")) for x in P.BLOG]
+PAGES += [(f"blog/{x['slug']}.html", f"{x['title']} Â· Ogbon", x["description"], article(x, "blog", "Blog", P.BLOG), "index, follow", article_ld(x, "blog", "BlogPosting")) for x in P.BLOG]
 (ROOT / "blog").mkdir(exist_ok=True)
 
 # ---------------------------------------------------------------- Comparisons (content in tools/compare.py)
@@ -1803,14 +1803,14 @@ compare_index = f"""    <div class="frame">
 for c in CMP.COMPANIES:
     KICKERS[f"compare/{c['slug']}.html"] = "Compare"
 PAGES += [
-    ("compare.html", "Ogbon vs other security companies · Ogbon",
+    ("compare.html", "Ogbon vs other security companies Â· Ogbon",
      "How Ogbon compares with Foil, Aikido, Group-IB, Cloudflare, DataDome, HUMAN Security, Kasada, Akamai, CrowdStrike, HackerOne and Detectify.",
      compare_index, "index, follow", ld_script(
          breadcrumbs(("Ogbon", "/"), ("Compare", "/compare")),
          {"@type": "ItemList", "name": "Ogbon compared with other security companies",
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": f"Ogbon vs {c['name']}", "url": f"{SITE}/compare/{c['slug']}"} for i, c in enumerate(CMP.COMPANIES)]})),
 ]
-PAGES += [(f"compare/{c['slug']}.html", f"Ogbon vs {c['name']}: features compared · Ogbon",
+PAGES += [(f"compare/{c['slug']}.html", f"Ogbon vs {c['name']}: features compared Â· Ogbon",
            f"{c['intro']}. Compare {c['name']} and Ogbon on vulnerability discovery, bot and AI agent protection, laptop security and free plans.",
            cmp_page(c), "index, follow", cmp_ld(c)) for c in CMP.COMPANIES]
 (ROOT / "compare").mkdir(exist_ok=True)
@@ -1824,7 +1824,7 @@ for i, (slug, title, desc, body, robots, ld) in enumerate(PAGES):
 
 # /llms.txt (llmstxt.org): a plain list of the pages that describe Ogbon best, for AI assistants and agents.
 def llms_txt():
-    meta = {slug: (title.removesuffix(" · Ogbon"), desc) for slug, title, desc, _b, robots, _l in PAGES if robots.startswith("index")}
+    meta = {slug: (title.removesuffix(" Â· Ogbon"), desc) for slug, title, desc, _b, robots, _l in PAGES if robots.startswith("index")}
 
     def line(slug):
         title, desc = meta[slug]
@@ -1847,7 +1847,7 @@ Ogbon Inc serves customers outside Africa; Ogbon Technology Solutions serves cus
 
 
 (ROOT / "llms.txt").write_text(llms_txt(), encoding="utf-8")
-assert "—" not in llms_txt()
+assert "â€”" not in llms_txt()
 
 
 # /llms-full.txt: the facts behind the site as plain Markdown in one file, for AI assistants that read a whole
@@ -1885,11 +1885,11 @@ def llms_full():
 
 
 (ROOT / "llms-full.txt").write_text(llms_full(), encoding="utf-8")
-assert "—" not in llms_full()
+assert "â€”" not in llms_full()
 
 for slug, title, desc, body, robots, ld in PAGES:
     out = keep_last_words(highlight(page(slug, title, desc, body, robots, ld)))
-    assert "—" not in out, f"em dash in {slug}"
+    assert "â€”" not in out, f"em dash in {slug}"
     assert "[[" not in out, f"unclosed highlight in {slug}"
     (ROOT / slug).write_text(out, encoding="utf-8")
     print("wrote", slug)
