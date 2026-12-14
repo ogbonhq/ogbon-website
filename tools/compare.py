@@ -106,6 +106,15 @@ COMPANIES = [
                   "endpoint": False, "sandbox": False, "free": False},
     },
     {
+        "slug": "ipqualityscore", "name": "IPQualityScore", "short": "IPQS", "site": "ipqualityscore.com", "kind": "Fraud detection and IP intelligence",
+        "intro": "IPQualityScore scores the fraud risk of IP addresses, emails, phone numbers and devices",
+        "them": "you mainly want to check IP addresses, emails and phone numbers for fraud risk through an API, with 1,000 free lookups a month.",
+        "us": "bots",
+        "cells": {"nocaptcha": True, "signals": "A fraud score with proxy, VPN and Tor flags", "replay": False, "devices": "Emulators, with Android and iOS SDKs", "anyhost": True,
+                  "asm": False, "test": False, "pentest": False, "bots": True, "agents": False, "trusted": False,
+                  "endpoint": False, "sandbox": False, "free": "Yes, 1,000 lookups a month"},
+    },
+    {
         "slug": "akamai", "name": "Akamai", "site": "akamai.com", "kind": "Network and bot management",
         "intro": "Akamai's Bot Manager blocks bots and AI agents",
         "them": "your sites already run on Akamai and you want bot management on the same network as your CDN and firewall.",

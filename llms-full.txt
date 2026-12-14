@@ -243,6 +243,17 @@ Yes, for bot and AI agent protection. Ogbon also does these, which we couldn't f
 **Does Kasada have a free plan?**
 We couldn't find a free plan on kasada.io on 14 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
 
+### Ogbon vs IPQualityScore (https://ogbon.com/compare/ipqualityscore)
+
+**What's the difference between Ogbon and IPQualityScore?**
+IPQualityScore scores the fraud risk of IP addresses, emails, phone numbers and devices. Ogbon covers vulnerability discovery, bot and AI agent protection and laptop security from one dashboard. Choose IPQualityScore if you mainly want to check IP addresses, emails and phone numbers for fraud risk through an API, with 1,000 free lookups a month. Choose Ogbon if you want bots and AI agents blocked, and you also want your apps and APIs tested every day and your team's laptops protected, from one dashboard.
+
+**Is Ogbon an alternative to IPQualityScore?**
+Yes, for bot and AI agent protection. Ogbon also does these, which we couldn't find on ipqualityscore.com on 14 December 2026: finds the domains, apps and APIs you have on the internet; tests web and mobile apps and APIs the way an attacker would; a security team proves findings and runs penetration tests; tells AI agents apart from people and bots; lets your customers' trusted AI agents in; replays each session, step by step; blocks phishing and malware on team laptops; runs untrusted code and AI agents away from your keys.
+
+**Does IPQualityScore have a free plan?**
+Yes, 1,000 lookups a month, according to ipqualityscore.com on 14 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
+
 ### Ogbon vs Akamai (https://ogbon.com/compare/akamai)
 
 **What's the difference between Ogbon and Akamai?**
