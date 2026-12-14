@@ -49,6 +49,7 @@ else
   expect /robots.txt 200 '^content-type: text/plain'
 fi
 expect /llms.txt 200 '^content-type: text/plain'
+expect /assets/blog/how-to-block-artex-og.jpg 200 '^content-type: image/jpeg'
 expect /sitemap.xml 200 '^content-type: (text|application)/xml' '^cache-control: no-cache$'
 expect /site.webmanifest 200 '^content-type: application/manifest\+json' '^cache-control: no-cache$'
 

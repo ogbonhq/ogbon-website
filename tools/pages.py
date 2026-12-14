@@ -150,12 +150,18 @@ def page(slug, title, desc, body, robots="index, follow", ld=""):
     og = f"{og_base}.png?v={OG_V}"
     # The same card as a looping video with the dot matrix moving (tools/og-video.mjs); iMessage plays it inline.
     og_video = f"{og_base}.mp4?v={OG_V}"
+    # A blog post shares its own cover picture (tools/blog_art.py), with no video.
+    if slug.startswith("blog/"):
+        og = f"{SITE}/assets/blog/{slug.removeprefix('blog/').removesuffix('.html')}-og.jpg?v={CSS_V}"
+        og_video = None
     t = html.escape(title, quote=True)
     # The share image shows the logo and the page's own headline, so its alt text says that.
     h1 = re.search(r"<h1[^>]*>(.*?)</h1>", body, re.S)
     h1_text = re.sub(r"\[\[|(\|\d+)?\]\]|<[^>]+>", "", h1.group(1)) if h1 else ""
     h1_text = re.sub(r"\s+", " ", html.unescape(h1_text)).strip()
     alt = html.escape(f"Ogbon: {h1_text}" if h1_text else title, quote=True)
+    if slug.startswith("blog/"):
+        alt = html.escape(f"Gradient cover picture for the Ogbon blog post: {h1_text}", quote=True)
     d = html.escape(desc, quote=True)
     current = slug
     return f"""<!doctype html>
@@ -201,12 +207,12 @@ def page(slug, title, desc, body, robots="index, follow", ld=""):
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="{alt}">
-  <meta property="og:video" content="{og_video}">
+{f"""  <meta property="og:video" content="{og_video}">
   <meta property="og:video:secure_url" content="{og_video}">
   <meta property="og:video:type" content="video/mp4">
   <meta property="og:video:width" content="2400">
   <meta property="og:video:height" content="1260">
-  <meta name="twitter:image:alt" content="{alt}">
+""" if og_video else ""}  <meta name="twitter:image:alt" content="{alt}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@ogbonhq">
   <meta name="twitter:title" content="{t}">
@@ -1548,7 +1554,7 @@ def article_ld(x, base, kind):
     return "\n  <script type=\"application/ld+json\">" + json.dumps({
         "@context": "https://schema.org", "@type": kind, "headline": x["title"], "description": x["description"],
         "datePublished": x["date"], "dateModified": x["date"], "mainEntityOfPage": f"{SITE}/{base}/{x['slug']}",
-        "image": [f"{SITE}/assets/blog/{x['slug']}-wide.webp", f"{SITE}/assets/og/{base}/{x['slug']}.png?v={OG_V}"],
+        "image": [f"{SITE}/assets/blog/{x['slug']}-wide.webp", f"{SITE}/assets/blog/{x['slug']}-og.jpg"],
         "articleSection": x.get("category", ""),
         "author": {"@type": "Organization", "name": "Ogbon", "url": SITE},
         "publisher": {"@type": "Organization", "name": "Ogbon", "url": SITE, "logo": {"@type": "ImageObject", "url": f"{SITE}/apple-touch-icon.png"}},
