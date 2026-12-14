@@ -10,6 +10,52 @@ AUTHOR = "The Ogbon team"
 
 BLOG = [
     {
+        "slug": "see-attacks-as-they-happen",
+        "date": "2026-12-14",
+        "title": "See every attack on your app as it happens, one session at a time",
+        "short": "See attacks as they happen",
+        "description": "Most bot protection dashboards show attacks as totals in a chart. Ogbon shows each session live: where it comes from, what it's doing and why it was blocked.",
+        "category": "Agent protection",
+        "colors": ["123A5E", "1F6FB2", "5EC2F2", "2F8FD8", "D8F1FF"], "seed": 53,
+        "body": """
+<p>Most bot protection dashboards show your traffic as totals: requests blocked, bot scores, top paths. Some of them update in close to real time. A total tells you that something is happening. It doesn't tell you who is behind it, what they're trying or whether it's still going.</p>
+<p>Ogbon's dashboard shows the sessions themselves, live, as they reach your website, app or API.</p>
+
+<h2>What you see while an attack is running</h2>
+<ul>
+<li><b>A live map of every session.</b> Each visitor appears as a pin the moment they arrive, coloured by verdict: allowed, challenged, blocked or verified AI agent. Pins clear when visitors leave. Click one to open that session.</li>
+<li><b>What each session is doing right now.</b> A session's user journey fills in as it happens: each page it opens and each button it clicks.</li>
+<li><b>Attacks grouped as they start.</b> When many requests come from one source, Ogbon groups them into one attack with how many requests it has made, the rule that stopped them, when it started and whether it's still going. One click shows every session in it.</li>
+<li><b>The reason behind every verdict.</b> Open any session to see the signals behind its verdict, such as a headless browser or a data centre address, and replay each step from the first request to the block.</li>
+<li><b>Alerts when an attack starts.</b> Ogbon sends signed webhooks to your own systems when it blocks a session or a device, or when an attack starts.</li>
+</ul>
+
+<h2>Why one session at a time matters</h2>
+<p>An attack on signup or login often looks small in a chart. A few dozen fake signups an hour from residential proxies is a bump in a line. Seen as sessions, the pattern is plain: the same page opened, the same form filled in the same order, from the same few networks. That's one attacker.</p>
+<p>Seeing sessions live also answers the questions that matter during an attack. Is it still going? Is any of it getting through? Is a real customer being blocked by mistake? If a verdict is wrong, you can unblock that device or exempt it from a rule on the same page, while the customer is still there.</p>
+
+<h2>An example: headless Chrome on Google Cloud</h2>
+<p>Here's a request Ogbon blocked on a website's homepage in 45 milliseconds. The replay showed each step:</p>
+<ol>
+<li>A request arrived from 35.224.110.54, in Council Bluffs, United States.</li>
+<li>Ogbon's token checked out, so the request came through a real browser.</li>
+<li>The device check flagged a headless browser: Chrome with a headless user agent and a software GPU.</li>
+<li>The address belonged to a data centre network run by Google.</li>
+<li>The rule "Block automated traffic and bots" matched, and the request was blocked.</li>
+</ol>
+<p>A Google address can look like Google's own crawler, so it's worth checking. Googlebot's addresses resolve to <code>googlebot.com</code> or <code>google.com</code> and are listed in <a href="https://developers.google.com/search/docs/crawling-indexing/verifying-googlebot" rel="noopener">Google's published IP ranges</a>. This one resolved to <code>bc.googleusercontent.com</code>, the name Google gives rented Google Cloud servers. It was someone's script running headless Chrome on a cloud server, not Google.</p>
+
+<h2>Get started</h2>
+<p>Add <a href="/agent-protection">Ogbon's agent protection</a> to your website, app or API, and your sessions appear on the live map as soon as they arrive. The <a href="/pricing">Free plan</a> includes 1,000 user sessions a month, with no card needed. Read <a href="/blog/stop-fake-signups">how to stop fake signups</a> and <a href="/blog/stop-credential-stuffing">how to stop credential stuffing</a> for what to block first.</p>
+""",
+        "faq": [
+            ("Does Ogbon show attacks in real time?", "Yes. Sessions appear on a live map as they arrive, each session's pages and clicks fill in as they happen, and attacks are grouped with a label saying whether they're still going."),
+            ("How is this different from a bot traffic chart?", "A chart shows totals over time. Ogbon shows each session: where it came from, what it did, the signals behind its verdict and a step-by-step replay."),
+            ("Can Ogbon alert me when an attack starts?", "Yes. Ogbon sends signed webhooks to your own systems when an attack starts and when it blocks a session or a device."),
+            ("How do I check whether a blocked request was Googlebot?", "Look up the IP address's reverse DNS. Googlebot resolves to googlebot.com or google.com and is in Google's published IP ranges. Addresses that resolve to googleusercontent.com are rented Google Cloud servers, not Google's crawler."),
+        ],
+    },
+    {
         "slug": "how-to-block-malicious-ai-agents",
         "date": "2026-11-25",
         "title": "How to block malicious AI agents on your website and app",

@@ -14,6 +14,7 @@ Ogbon Inc serves customers outside Africa; Ogbon Technology Solutions serves cus
 
 ## Guides
 
+- [See every attack on your app as it happens, one session at a time](https://ogbon.com/blog/see-attacks-as-they-happen): Most bot protection dashboards show attacks as totals in a chart. Ogbon shows each session live: where it comes from, what it's doing and why it was blocked.
 - [How to block Cairn, the AI framework attackers use to break in](https://ogbon.com/blog/how-to-block-cairn): Cairn is an open-source AI pentesting framework that threat actors use to find and exploit vulnerabilities on their own. Here's what it does and how to defend against it.
 - [How to let trusted AI agents in while blocking the rest](https://ogbon.com/blog/allow-trusted-ai-agents): Your customers now shop and book through ChatGPT, Claude and other AI agents. Here's how to verify which agents are real, using published IP ranges and Web Bot Auth.
 - [How to stop bots guessing one-time passwords and promo codes](https://ogbon.com/blog/stop-otp-and-promo-code-guessing): A six-digit code has a million possibilities, and AI agents will try them all. Here's how to set up OTPs, promo codes and gift cards so guessing doesn't pay.

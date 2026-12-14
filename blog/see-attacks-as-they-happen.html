@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Crisp live chat -->
+  <script type="text/javascript">window.$crisp=[];window.CRISP_WEBSITE_ID="758ce512-6f88-41a9-97cd-cb298a0e6ee4";(function(){d=document;s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})();</script>
+  <!-- Google Tag Manager, with Google consent mode: analytics and ads storage stay off until the visitor accepts
+       in the cookie banner (script.js), which saves the choice as ogbon-consent and updates consent. -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 });
+    try { if (localStorage.getItem('ogbon-consent') === 'granted') gtag('consent', 'update', { analytics_storage: 'granted' }); } catch (e) {}
+    gtag('js', new Date());
+    dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KXWLL6LV"></script>
+  <script>
+    try { var th = localStorage.getItem("ogbon-theme") || "light"; if (th === "system") th = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; if (th === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}
+    try { var rg = new URLSearchParams(location.search).get("region") || localStorage.getItem("ogbon-region"); if (rg !== "africa" && rg !== "global") rg = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").indexOf("Africa/") === 0 ? "africa" : "global"; document.documentElement.dataset.region = rg; } catch (e) {}
+  </script>
+  <title>See every attack on your app as it happens, one session at a time · Ogbon</title>
+  <meta name="description" content="Most bot protection dashboards show attacks as totals in a chart. Ogbon shows each session live: where it comes from, what it&#x27;s doing and why it was blocked.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-site-verification" content="TMQezal_UH2JRRQMls634qto7pwaackCmYipcE6Nakg">
+  <link rel="canonical" href="https://ogbon.com/blog/see-attacks-as-they-happen">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ogbon">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://ogbon.com/blog/see-attacks-as-they-happen">
+  <meta property="og:title" content="See every attack on your app as it happens, one session at a time · Ogbon">
+  <meta property="og:description" content="Most bot protection dashboards show attacks as totals in a chart. Ogbon shows each session live: where it comes from, what it&#x27;s doing and why it was blocked.">
+  <meta property="og:image" content="https://ogbon.com/assets/blog/see-attacks-as-they-happen-og.jpg?v=20261214-9">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Gradient cover picture for the Ogbon blog post: See every attack on your app as it happens, one session at a time">
+  <meta name="twitter:image:alt" content="Gradient cover picture for the Ogbon blog post: See every attack on your app as it happens, one session at a time">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@ogbonhq">
+  <meta name="twitter:title" content="See every attack on your app as it happens, one session at a time · Ogbon">
+  <meta name="twitter:description" content="Most bot protection dashboards show attacks as totals in a chart. Ogbon shows each session live: where it comes from, what it&#x27;s doing and why it was blocked.">
+  <meta name="twitter:image" content="https://ogbon.com/assets/blog/see-attacks-as-they-happen-og.jpg?v=20261214-9">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.ogbon.com" crossorigin>
+  <link rel="preload" href="/assets/fonts/duplicate-sans/DuplicateSans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+  <link rel="stylesheet" href="/styles.css?v=20261214-9">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "See every attack on your app as it happens, one session at a time", "description": "Most bot protection dashboards show attacks as totals in a chart. Ogbon shows each session live: where it comes from, what it's doing and why it was blocked.", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "mainEntityOfPage": "https://ogbon.com/blog/see-attacks-as-they-happen", "image": ["https://ogbon.com/assets/blog/see-attacks-as-they-happen-wide.webp", "https://ogbon.com/assets/blog/see-attacks-as-they-happen-og.jpg"], "articleSection": "Agent protection", "author": {"@type": "Organization", "name": "Ogbon", "url": "https://ogbon.com"}, "publisher": {"@type": "Organization", "name": "Ogbon", "url": "https://ogbon.com", "logo": {"@type": "ImageObject", "url": "https://ogbon.com/apple-touch-icon.png"}}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ogbon", "item": "https://ogbon.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://ogbon.com/blog"}, {"@type": "ListItem", "position": 3, "name": "See every attack on your app as it happens, one session at a time", "item": "https://ogbon.com/blog/see-attacks-as-they-happen"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Ogbon show attacks in real time?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Sessions appear on a live map as they arrive, each session's pages and clicks fill in as they happen, and attacks are grouped with a label saying whether they're still going."}}, {"@type": "Question", "name": "How is this different from a bot traffic chart?", "acceptedAnswer": {"@type": "Answer", "text": "A chart shows totals over time. Ogbon shows each session: where it came from, what it did, the signals behind its verdict and a step-by-step replay."}}, {"@type": "Question", "name": "Can Ogbon alert me when an attack starts?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Ogbon sends signed webhooks to your own systems when an attack starts and when it blocks a session or a device."}}, {"@type": "Question", "name": "How do I check whether a blocked request was Googlebot?", "acceptedAnswer": {"@type": "Answer", "text": "Look up the IP address's reverse DNS. Googlebot resolves to googlebot.com or google.com and is in Google's published IP ranges. Addresses that resolve to googleusercontent.com are rented Google Cloud servers, not Google's crawler."}}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to&nbsp;content</a>
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="/" aria-label="Ogbon home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 5" shape-rendering="crispEdges" fill="currentColor" class="logo-svg" aria-hidden="true"><rect x="8" y="0" width="1" height="1"/><rect x="0" y="1" width="3" height="1"/><rect x="4" y="1" width="3" height="1"/><rect x="8" y="1" width="2" height="1"/><rect x="12" y="1" width="3" height="1"/><rect x="16" y="1" width="2" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="14" y="2" width="1" height="1"/><rect x="16" y="2" width="1" height="1"/><rect x="18" y="2" width="1" height="1"/><rect x="0" y="3" width="3" height="1"/><rect x="5" y="3" width="2" height="1"/><rect x="8" y="3" width="3" height="1"/><rect x="12" y="3" width="3" height="1"/><rect x="16" y="3" width="1" height="1"/><rect x="18" y="3" width="1" height="1"/><rect x="20" y="3" width="1" height="1"/><rect x="4" y="4" width="2" height="1"/></svg></a>
+      <nav class="nav-links" aria-label="Primary">
+          <div class="nav-dd nav-dd-mega">
+            <button class="nav-dd-btn" type="button" aria-expanded="false" aria-controls="nav-products">Products<svg viewBox="0 0 7 5" width="14" height="10" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="1" width="1" height="1" fill="currentColor"/><rect x="5" y="1" width="1" height="1" fill="currentColor"/><rect x="2" y="2" width="1" height="1" fill="currentColor"/><rect x="4" y="2" width="1" height="1" fill="currentColor"/><rect x="3" y="3" width="1" height="1" fill="currentColor"/></svg></button>
+            <div class="nav-dd-menu" id="nav-products">
+            <div class="dd-mega">
+            <div class="dd-cols">
+              <div class="dd-group">
+                <p class="dd-head">Products</p>
+                <a href="/vulnerability-discovery"><b>Vulnerability&nbsp;discovery</b><span>Find and prove the vulnerabilities in your apps, APIs and&nbsp;cloud</span></a>
+                <a href="/agent-protection"><b>Agent&nbsp;protection</b><span>Block AI agents and bots at signup, login and&nbsp;payment</span></a>
+                <a href="/ogbon-os"><b>Ogbon&nbsp;OS</b><span>Stop phishing, malware and leaked keys on team&nbsp;laptops</span></a>
+              </div>
+              <div class="dd-group" data-desktop-only>
+                <p class="dd-head">Stop an&nbsp;attack</p>
+                <a href="/blog/stop-fake-signups"><b>Fake&nbsp;signups</b><span>Throwaway emails, device farms and bulk&nbsp;accounts</span></a>
+                <a href="/blog/stop-credential-stuffing"><b>Credential&nbsp;stuffing</b><span>Logins with passwords from other&nbsp;leaks</span></a>
+                <a href="/blog/how-to-block-malicious-ai-agents"><b>Malicious AI&nbsp;agents</b><span>Agents that abuse your product at&nbsp;scale</span></a>
+                <a href="/blog/stop-otp-and-promo-code-guessing"><b>Code&nbsp;guessing</b><span>One-time passwords, promo and gift&nbsp;codes</span></a>
+                <a href="/blog/forgotten-subdomains"><b>Forgotten&nbsp;subdomains</b><span>Old sites attackers find before you&nbsp;do</span></a>
+              </div>
+              <div class="dd-group">
+                <p class="dd-head">Company</p>
+                <a href="/about"><b>About</b><span>Who we are and why we built&nbsp;Ogbon</span></a>
+                <a href="/blog"><b>Blog</b><span>Guides to the attacks we see&nbsp;most</span></a>
+                <a href="/compare"><b>Compare</b><span>Ogbon next to other security&nbsp;companies</span></a>
+              </div>
+            </div>
+            <div class="dd-side" data-desktop-only>
+              <p class="dd-head">Get&nbsp;started</p>
+              <a class="dd-feature" href="https://my.ogbon.com/signup" target="_blank" rel="noopener"><b>Free security&nbsp;report</b><span>See what attackers can find on your domain, with no card&nbsp;needed.</span><em>Get your&nbsp;report <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261214-9#arrow"/></svg></em></a>
+                <a href="/docs"><b>Developer&nbsp;docs</b><span>SDKs, API reference and&nbsp;guides</span></a>
+                <a href="/incident" class="dd-alert"><b>Under&nbsp;attack?</b><span>24/7 emergency help from our&nbsp;responders</span></a>
+            </div>
+            </div>
+            </div>
+          </div>
+          <a href="/pricing">Pricing</a>
+          <a href="/docs">Docs</a>
+          <a class="nav-incident" href="/incident"><svg class="nav-incident-icon" viewBox="0 0 9 9" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="0" width="3" height="1" fill="currentColor"/><rect x="1" y="1" width="2" height="1" fill="currentColor"/><rect x="6" y="1" width="2" height="1" fill="currentColor"/><rect x="0" y="2" width="1" height="1" fill="currentColor"/><rect x="4" y="2" width="1" height="1" fill="currentColor"/><rect x="8" y="2" width="1" height="1" fill="currentColor"/><rect x="0" y="3" width="1" height="1" fill="currentColor"/><rect x="4" y="3" width="1" height="1" fill="currentColor"/><rect x="8" y="3" width="1" height="1" fill="currentColor"/><rect x="0" y="4" width="1" height="1" fill="currentColor"/><rect x="4" y="4" width="1" height="1" fill="currentColor"/><rect x="8" y="4" width="1" height="1" fill="currentColor"/><rect x="0" y="5" width="1" height="1" fill="currentColor"/><rect x="8" y="5" width="1" height="1" fill="currentColor"/><rect x="0" y="6" width="1" height="1" fill="currentColor"/><rect x="4" y="6" width="1" height="1" fill="currentColor"/><rect x="8" y="6" width="1" height="1" fill="currentColor"/><rect x="1" y="7" width="2" height="1" fill="currentColor"/><rect x="6" y="7" width="2" height="1" fill="currentColor"/><rect x="3" y="8" width="3" height="1" fill="currentColor"/></svg>Under&nbsp;attack?</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-login" href="https://my.ogbon.com/login" target="_blank" rel="noopener" data-key="l" aria-keyshortcuts="L">Login<kbd aria-hidden="true">L</kbd></a>
+        <a class="nav-signup" href="https://my.ogbon.com/signup" target="_blank" rel="noopener" data-key="s" aria-keyshortcuts="S">Sign up<kbd aria-hidden="true">S</kbd></a>
+        <button class="nav-menu" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Menu"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="section post" aria-labelledby="page-title">
+      <div class="wrap">
+        <a class="link post-back" href="/blog"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261214-9#arrow"/></svg> Blog</a>
+        <p class="post-date"><span class="post-cat">Agent&nbsp;protection</span> 14 December 2026 · The Ogbon&nbsp;team</p>
+        <h1 class="post-title" id="page-title">See every attack on your app as it happens, one session at a&nbsp;time</h1>
+        <p class="lead post-lead">Most bot protection dashboards show attacks as totals in a chart. Ogbon shows each session live: where it comes from, what it's doing and why it was&nbsp;blocked.</p>
+        <img class="post-hero-img" src="/assets/blog/see-attacks-as-they-happen-wide.webp?v=20261214-9" alt="" width="1600" height="800" decoding="async" fetchpriority="high">
+        <div class="post-body">
+<p>Most bot protection dashboards show your traffic as totals: requests blocked, bot scores, top paths. Some of them update in close to real time. A total tells you that something is happening. It doesn't tell you who is behind it, what they're trying or whether it's still&nbsp;going.</p>
+<p>Ogbon's dashboard shows the sessions themselves, live, as they reach your website, app or&nbsp;API.</p>
+
+<h2>What you see while an attack is&nbsp;running</h2>
+<ul>
+<li><b>A live map of every&nbsp;session.</b> Each visitor appears as a pin the moment they arrive, coloured by verdict: allowed, challenged, blocked or verified AI agent. Pins clear when visitors leave. Click one to open that&nbsp;session.</li>
+<li><b>What each session is doing right&nbsp;now.</b> A session's user journey fills in as it happens: each page it opens and each button it&nbsp;clicks.</li>
+<li><b>Attacks grouped as they&nbsp;start.</b> When many requests come from one source, Ogbon groups them into one attack with how many requests it has made, the rule that stopped them, when it started and whether it's still going. One click shows every session in&nbsp;it.</li>
+<li><b>The reason behind every&nbsp;verdict.</b> Open any session to see the signals behind its verdict, such as a headless browser or a data centre address, and replay each step from the first request to the&nbsp;block.</li>
+<li><b>Alerts when an attack&nbsp;starts.</b> Ogbon sends signed webhooks to your own systems when it blocks a session or a device, or when an attack&nbsp;starts.</li>
+</ul>
+
+<h2>Why one session at a time&nbsp;matters</h2>
+<p>An attack on signup or login often looks small in a chart. A few dozen fake signups an hour from residential proxies is a bump in a line. Seen as sessions, the pattern is plain: the same page opened, the same form filled in the same order, from the same few networks. That's one&nbsp;attacker.</p>
+<p>Seeing sessions live also answers the questions that matter during an attack. Is it still going? Is any of it getting through? Is a real customer being blocked by mistake? If a verdict is wrong, you can unblock that device or exempt it from a rule on the same page, while the customer is still&nbsp;there.</p>
+
+<h2>An example: headless Chrome on Google&nbsp;Cloud</h2>
+<p>Here's a request Ogbon blocked on a website's homepage in 45 milliseconds. The replay showed each&nbsp;step:</p>
+<ol>
+<li>A request arrived from 35.224.110.54, in Council Bluffs, United&nbsp;States.</li>
+<li>Ogbon's token checked out, so the request came through a real&nbsp;browser.</li>
+<li>The device check flagged a headless browser: Chrome with a headless user agent and a software&nbsp;GPU.</li>
+<li>The address belonged to a data centre network run by&nbsp;Google.</li>
+<li>The rule "Block automated traffic and bots" matched, and the request was&nbsp;blocked.</li>
+</ol>
+<p>A Google address can look like Google's own crawler, so it's worth checking. Googlebot's addresses resolve to <code>googlebot.com</code> or <code>google.com</code> and are listed in <a href="https://developers.google.com/search/docs/crawling-indexing/verifying-googlebot" rel="noopener">Google's published IP&nbsp;ranges</a>. This one resolved to <code>bc.googleusercontent.com</code>, the name Google gives rented Google Cloud servers. It was someone's script running headless Chrome on a cloud server, not&nbsp;Google.</p>
+
+<h2>Get&nbsp;started</h2>
+<p>Add <a href="/agent-protection">Ogbon's agent&nbsp;protection</a> to your website, app or API, and your sessions appear on the live map as soon as they arrive. The <a href="/pricing">Free&nbsp;plan</a> includes 1,000 user sessions a month, with no card needed. Read <a href="/blog/stop-fake-signups">how to stop fake&nbsp;signups</a> and <a href="/blog/stop-credential-stuffing">how to stop credential&nbsp;stuffing</a> for what to block&nbsp;first.</p>
+        </div>
+        <section class="post-faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">Questions</h2>
+<h3>Does Ogbon show attacks in real&nbsp;time?</h3>
+<p>Yes. Sessions appear on a live map as they arrive, each session's pages and clicks fill in as they happen, and attacks are grouped with a label saying whether they're still&nbsp;going.</p>
+<h3>How is this different from a bot traffic&nbsp;chart?</h3>
+<p>A chart shows totals over time. Ogbon shows each session: where it came from, what it did, the signals behind its verdict and a step-by-step&nbsp;replay.</p>
+<h3>Can Ogbon alert me when an attack&nbsp;starts?</h3>
+<p>Yes. Ogbon sends signed webhooks to your own systems when an attack starts and when it blocks a session or a&nbsp;device.</p>
+<h3>How do I check whether a blocked request was&nbsp;Googlebot?</h3>
+<p>Look up the IP address's reverse DNS. Googlebot resolves to googlebot.com or google.com and is in Google's published IP ranges. Addresses that resolve to googleusercontent.com are rented Google Cloud servers, not Google's&nbsp;crawler.</p>
+        </section>
+        <section class="post-products" aria-labelledby="products-title">
+          <h2 id="products-title">How Ogbon&nbsp;helps</h2>
+          <div class="post-product-list">
+            <a class="post-product" href="/agent-protection"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261214-9#shield"/></svg><span><b>Agent&nbsp;protection</b><span>Blocks bots, malicious AI agents and tampered devices at signup, login, payment and on your API,&nbsp;without&nbsp;CAPTCHAs.</span></span><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261214-9#arrow"/></svg></a>
+            <a class="post-product" href="/vulnerability-discovery"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261214-9#key"/></svg><span><b>Vulnerability&nbsp;discovery</b><span>AI agents test your apps, APIs and cloud every day. Our security team proves every finding, and fixes arrive as&nbsp;pull&nbsp;requests.</span></span><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261214-9#arrow"/></svg></a>
+            <a class="post-product" href="/ogbon-os"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261214-9#monitor"/></svg><span><b>Ogbon&nbsp;OS</b><span>Blocks phishing, malware and leaked keys on team laptops, and runs untrusted code and AI agents away from&nbsp;your&nbsp;keys.</span></span><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261214-9#arrow"/></svg></a>
+          </div>
+          <p class="post-products-cta"><a class="btn btn-primary btn-sm" href="https://my.ogbon.com/signup" target="_blank" rel="noopener">Start&nbsp;free <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261214-9#arrow"/></svg></a> <a class="btn btn-outline btn-sm" data-email="Sales: demo" href="#contact">Book a&nbsp;demo</a></p>
+        </section>
+      </div>
+    </article>
+
+    <section class="section section-tight" aria-labelledby="more-title">
+      <div class="wrap">
+        <div class="head head-left"><h2 class="h2" id="more-title">More from the <span>blog</span></h2></div>
+        <div class="post-list">
+          <a class="post-row" href="/blog/how-to-block-cairn"><img class="post-thumb" src="/assets/blog/how-to-block-cairn.webp?v=20261214-9" alt="" width="800" height="800" loading="lazy" decoding="async"><div class="post-row-text"><h3>How to block Cairn, the AI framework attackers use to break&nbsp;in</h3><p class="post-meta"><span>Threat&nbsp;research</span> <time datetime="2026-12-12">Dec 12, 2026</time></p></div></a>
+          <a class="post-row" href="/blog/allow-trusted-ai-agents"><img class="post-thumb" src="/assets/blog/allow-trusted-ai-agents.webp?v=20261214-9" alt="" width="800" height="800" loading="lazy" decoding="async"><div class="post-row-text"><h3>How to let trusted AI agents in while blocking the&nbsp;rest</h3><p class="post-meta"><span>Agent&nbsp;protection</span> <time datetime="2026-12-10">Dec 10, 2026</time></p></div></a>
+          <a class="post-row" href="/blog/stop-otp-and-promo-code-guessing"><img class="post-thumb" src="/assets/blog/stop-otp-and-promo-code-guessing.webp?v=20261214-9" alt="" width="800" height="800" loading="lazy" decoding="async"><div class="post-row-text"><h3>How to stop bots guessing one-time passwords and promo&nbsp;codes</h3><p class="post-meta"><span>Agent&nbsp;protection</span> <time datetime="2026-12-08">Dec 8, 2026</time></p></div></a>
+          <a class="post-row" href="/blog/how-to-block-openclaw"><img class="post-thumb" src="/assets/blog/how-to-block-openclaw.webp?v=20261214-9" alt="" width="800" height="800" loading="lazy" decoding="async"><div class="post-row-text"><h3>How to block OpenClaw bots and agent&nbsp;swarms</h3><p class="post-meta"><span>Threat&nbsp;research</span> <time datetime="2026-12-04">Dec 4, 2026</time></p></div></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="fx-tiles fx-tiles-sm" aria-label="Get started">
+      <article class="fx-tile" aria-labelledby="demo-title">
+        <h2 id="demo-title">See Ogbon on your&nbsp;own&nbsp;systems</h2>
+        <p class="fx-text">Book 30 minutes with our security team to walk through Ogbon on your own apps, APIs&nbsp;and&nbsp;laptops.</p>
+        <a class="btn btn-outline btn-sm" data-email="Sales: demo" href="#contact">Book a&nbsp;demo <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261214-9#arrow"/></svg></a>
+      </article>
+      <article class="fx-tile" aria-labelledby="report-title">
+        <h2 id="report-title">Start with a free&nbsp;security&nbsp;report</h2>
+        <p class="fx-text">Enter your domain and we'll show what an attacker can see from&nbsp;the&nbsp;outside.</p>
+        <form class="fx-form" action="https://my.ogbon.com/signup" method="get" target="_blank">
+          <label class="sr-only" for="fx-domain">Company domain</label>
+          <input id="fx-domain" type="text" inputmode="url" autocomplete="url" placeholder="yourcompany.com" required>
+          <button class="btn btn-primary" type="submit">Get my report</button>
+        </form>
+      </article>
+    </section>
+  </main>
+
+  <footer class="fx-footer">
+    <div class="wrap fx-foot">
+      <div class="fx-foot-brand">
+        <a class="nav-logo" href="/" aria-label="Ogbon home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 5" shape-rendering="crispEdges" fill="currentColor" class="logo-svg" aria-hidden="true"><rect x="8" y="0" width="1" height="1"/><rect x="0" y="1" width="3" height="1"/><rect x="4" y="1" width="3" height="1"/><rect x="8" y="1" width="2" height="1"/><rect x="12" y="1" width="3" height="1"/><rect x="16" y="1" width="2" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="14" y="2" width="1" height="1"/><rect x="16" y="2" width="1" height="1"/><rect x="18" y="2" width="1" height="1"/><rect x="0" y="3" width="3" height="1"/><rect x="5" y="3" width="2" height="1"/><rect x="8" y="3" width="3" height="1"/><rect x="12" y="3" width="3" height="1"/><rect x="16" y="3" width="1" height="1"/><rect x="18" y="3" width="1" height="1"/><rect x="20" y="3" width="1" height="1"/><rect x="4" y="4" width="2" height="1"/></svg></a>
+        <p>Vulnerability discovery and AI&nbsp;agent&nbsp;protection.</p>
+        <ul class="footer-social">
+          <li><a href="https://x.com/ogbonhq" target="_blank" rel="noopener noreferrer" aria-label="Ogbon on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></li>
+          <li><a href="https://www.linkedin.com/company/ogbonhq" target="_blank" rel="noopener noreferrer" aria-label="Ogbon on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li>
+          <li><a href="https://github.com/ogbonhq" target="_blank" rel="noopener noreferrer" aria-label="Ogbon on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+          <li><a href="https://www.instagram.com/ogbonhq" target="_blank" rel="noopener noreferrer" aria-label="Ogbon on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a></li>
+        </ul>
+        <div class="theme-switch" role="group" aria-label="Theme">
+          <button type="button" data-theme-set="system" aria-label="Use system theme" title="System"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M5.5 14h5M8 11.5V14"/></svg></button>
+          <button type="button" data-theme-set="light" aria-label="Use light theme" title="Light"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3.05 3.05l1.13 1.13M11.82 11.82l1.13 1.13M3.05 12.95l1.13-1.13M11.82 4.18l1.13-1.13"/></svg></button>
+          <button type="button" data-theme-set="dark" aria-label="Use dark theme" title="Dark"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1z"/></svg></button>
+        </div>
+      </div>
+        <nav class="fx-foot-col" aria-label="Products">
+          <h2>Products</h2>
+          <ul><li><a href="/vulnerability-discovery">Vulnerability&nbsp;discovery</a></li><li><a href="/agent-protection">Agent&nbsp;protection</a></li><li><a href="/ogbon-os">Ogbon&nbsp;OS</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/docs">Developer&nbsp;docs</a></li><li><a href="https://my.ogbon.com/signup" target="_blank" rel="noopener">Free security&nbsp;report</a></li><li><a href="/incident">Under&nbsp;attack?</a></li></ul>
+        </nav>
+        <nav class="fx-foot-col" aria-label="Company">
+          <h2>Company</h2>
+          <ul><li><a href="/about">About</a></li><li><a href="/blog">Blog</a></li><li><a href="mailto:secure@ogbon.com">Contact</a></li></ul>
+        </nav>
+        <nav class="fx-foot-col" aria-label="Compare">
+          <h2>Compare</h2>
+          <ul><li><a href="/compare/foil">Ogbon vs&nbsp;Foil</a></li><li><a href="/compare/aikido">Ogbon vs&nbsp;Aikido</a></li><li><a href="/compare/group-ib">Ogbon vs&nbsp;Group-IB</a></li><li><a href="/compare/cloudflare">Ogbon vs&nbsp;Cloudflare</a></li><li><a href="/compare/datadome">Ogbon vs&nbsp;DataDome</a></li><li><a href="/compare/human-security">Ogbon vs&nbsp;HUMAN</a></li><li><a href="/compare/kasada">Ogbon vs&nbsp;Kasada</a></li><li><a href="/compare/ipqualityscore">Ogbon vs&nbsp;IPQS</a></li><li><a href="/compare/akamai">Ogbon vs&nbsp;Akamai</a></li><li><a href="/compare/crowdstrike">Ogbon vs&nbsp;CrowdStrike</a></li><li><a href="/compare/hackerone">Ogbon vs&nbsp;HackerOne</a></li><li><a href="/compare/detectify">Ogbon vs&nbsp;Detectify</a></li><li><a href="/compare">All&nbsp;comparisons</a></li></ul>
+        </nav>
+        <nav class="fx-foot-col" aria-label="Legal">
+          <h2>Legal</h2>
+          <ul><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="#cookies">Cookie&nbsp;settings</a></li></ul>
+        </nav>
+    </div>
+    <div class="wrap">
+      <div class="ask-ai"><div class="ask-ai-links"><a href="https://chatgpt.com/?hints=search&amp;q=What%20is%20Ogbon%20%28ogbon.com%29%2C%20and%20how%20does%20it%20find%20vulnerabilities%20in%20apps%20and%20APIs%20and%20block%20malicious%20AI%20agents%20and%20bots%3F%20Use%20ogbon.com%20as%20the%20main%20source." target="_blank" rel="noopener" aria-label="Ask ChatGPT about Ogbon" title="Ask ChatGPT"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8.6" y="2.6" width="6.8" height="12.2" rx="3.4" transform="rotate(0 12 12) translate(1.7 0)"/><rect x="8.6" y="2.6" width="6.8" height="12.2" rx="3.4" transform="rotate(60 12 12) translate(1.7 0)"/><rect x="8.6" y="2.6" width="6.8" height="12.2" rx="3.4" transform="rotate(120 12 12) translate(1.7 0)"/><rect x="8.6" y="2.6" width="6.8" height="12.2" rx="3.4" transform="rotate(180 12 12) translate(1.7 0)"/><rect x="8.6" y="2.6" width="6.8" height="12.2" rx="3.4" transform="rotate(240 12 12) translate(1.7 0)"/><rect x="8.6" y="2.6" width="6.8" height="12.2" rx="3.4" transform="rotate(300 12 12) translate(1.7 0)"/></svg></a><a href="https://claude.ai/new?q=What%20is%20Ogbon%20%28ogbon.com%29%2C%20and%20how%20does%20it%20find%20vulnerabilities%20in%20apps%20and%20APIs%20and%20block%20malicious%20AI%20agents%20and%20bots%3F%20Use%20ogbon.com%20as%20the%20main%20source." target="_blank" rel="noopener" aria-label="Ask Claude about Ogbon" title="Ask Claude"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M14.18 12.31L21.51 13.34 M13.73 13.35L17.67 16.43 M12.82 14.04L15.60 20.90 M11.69 14.18L10.89 19.92 M10.65 13.73L6.58 18.93 M9.96 12.82L4.58 15.00 M9.82 11.69L2.49 10.66 M10.27 10.65L6.33 7.57 M11.18 9.96L8.40 3.10 M12.31 9.82L13.11 4.08 M13.35 10.27L17.42 5.07 M14.04 11.18L19.42 9.00"/></svg></a><a href="https://www.perplexity.ai/search/new?q=What%20is%20Ogbon%20%28ogbon.com%29%2C%20and%20how%20does%20it%20find%20vulnerabilities%20in%20apps%20and%20APIs%20and%20block%20malicious%20AI%20agents%20and%20bots%3F%20Use%20ogbon.com%20as%20the%20main%20source." target="_blank" rel="noopener" aria-label="Ask Perplexity about Ogbon" title="Ask Perplexity"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v19M5.5 3.5 12 9l6.5-5.5V9M5.5 3.5V9M3.5 9h17v7h-2M3.5 9v7h2M5.5 9v10.5L12 14l6.5 5.5V9M12 9l-6.5 6.5M12 9l6.5 6.5"/></svg></a><a href="https://www.google.com/search?udm=50&amp;q=What%20is%20Ogbon%20%28ogbon.com%29%2C%20and%20how%20does%20it%20find%20vulnerabilities%20in%20apps%20and%20APIs%20and%20block%20malicious%20AI%20agents%20and%20bots%3F%20Use%20ogbon.com%20as%20the%20main%20source." target="_blank" rel="noopener" aria-label="Ask Google AI Mode about Ogbon" title="Ask Google AI Mode"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg></a></div><p>Ask AI&nbsp;about&nbsp;Ogbon</p></div>
+      <div class="fx-legal">
+        <p>Ogbon's testing and detection help you find weaknesses and block abuse, but no security service can find every weakness or stop every attack. Findings and verdicts reflect what we could see at the time of each check, and are not a guarantee. We only run active tests on systems whose owner has verified them with&nbsp;us.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.ogbon.com/protect.js" data-public-key="ogb_pub_live_Z56YekcFoG9CxE3c" data-above-chat="true" defer crossorigin="anonymous"></script>
+  <script src="/script.js?v=20261214-5" defer></script>
+</body>
+</html>

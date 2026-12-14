@@ -175,7 +175,7 @@ Checked against each company's own website on 14 December 2026.
 Foil detects AI agents and malicious devices. Ogbon covers vulnerability discovery, bot and AI agent protection and laptop security from one dashboard. Choose Foil if you only need AI agent and bot detection, or you build AI agents and want Foil's agent browser. Choose Ogbon if you want bots and AI agents blocked, and you also want your apps and APIs tested every day and your team's laptops protected, from one dashboard.
 
 **Is Ogbon an alternative to Foil?**
-Yes, for bot and AI agent protection. Ogbon also does these, which we couldn't find on usefoil.com on 14 December 2026: finds the domains, apps and APIs you have on the internet; tests web and mobile apps and APIs the way an attacker would; a security team proves findings and runs penetration tests; shows the signals behind every verdict; replays each session, step by step; blocks phishing and malware on team laptops; runs untrusted code and AI agents away from your keys.
+Yes, for bot and AI agent protection. Ogbon also does these, which we couldn't find on usefoil.com on 14 December 2026: finds the domains, apps and APIs you have on the internet; tests web and mobile apps and APIs the way an attacker would; a security team proves findings and runs penetration tests; shows the signals behind every verdict; shows each session and attack live, as it happens; replays each session, step by step; blocks phishing and malware on team laptops; runs untrusted code and AI agents away from your keys.
 
 **Does Foil have a free plan?**
 Yes, 100 user sessions a month, according to usefoil.com on 14 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
@@ -186,7 +186,7 @@ Yes, 100 user sessions a month, according to usefoil.com on 14 December 2026. Og
 Aikido scans code, cloud and running apps. Ogbon covers vulnerability discovery, bot and AI agent protection and laptop security from one dashboard. Choose Aikido if you want one tool for code, dependency, container and cloud scanning across your repositories, alongside AI pentests. Choose Ogbon if you want every finding proven by our security team before you see it, bot protection that tells AI agents apart from people, and a sandbox for AI agents on your team's laptops.
 
 **Is Ogbon an alternative to Aikido?**
-Yes, for vulnerability discovery, bot and AI agent protection and laptop security. Ogbon also does these, which we couldn't find on aikido.dev on 14 December 2026: tells AI agents apart from people and bots; lets your customers' trusted AI agents in; never shows your customers a CAPTCHA; shows the signals behind every verdict; replays each session, step by step; catches emulators, rooted and jailbroken phones; runs untrusted code and AI agents away from your keys.
+Yes, for vulnerability discovery, bot and AI agent protection and laptop security. Ogbon also does these, which we couldn't find on aikido.dev on 14 December 2026: tells AI agents apart from people and bots; lets your customers' trusted AI agents in; never shows your customers a CAPTCHA; shows the signals behind every verdict; shows each session and attack live, as it happens; replays each session, step by step; catches emulators, rooted and jailbroken phones; runs untrusted code and AI agents away from your keys.
 
 **Does Aikido have a free plan?**
 Yes, 2 users, according to aikido.dev on 14 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
@@ -197,7 +197,7 @@ Yes, 2 users, according to aikido.dev on 14 December 2026. Ogbon's Free plan inc
 Group-IB covers threat intelligence and fraud. Ogbon covers vulnerability discovery, bot and AI agent protection and laptop security from one dashboard. Choose Group-IB if you want a large threat intelligence team, digital risk protection and incident response from one provider. Choose Ogbon if you want to start free and set it up yourself: daily app and API testing, bot and AI agent protection and laptop protection, from one dashboard.
 
 **Is Ogbon an alternative to Group-IB?**
-Yes, for vulnerability discovery, bot and AI agent protection and laptop security. Ogbon also does these, which we couldn't find on group-ib.com on 14 December 2026: tells AI agents apart from people and bots; lets your customers' trusted AI agents in; never shows your customers a CAPTCHA; shows the signals behind every verdict; replays each session, step by step.
+Yes, for vulnerability discovery, bot and AI agent protection and laptop security. Ogbon also does these, which we couldn't find on group-ib.com on 14 December 2026: tells AI agents apart from people and bots; lets your customers' trusted AI agents in; never shows your customers a CAPTCHA; shows the signals behind every verdict; shows each session and attack live, as it happens; replays each session, step by step.
 
 **Does Group-IB have a free plan?**
 We couldn't find a free plan on group-ib.com on 14 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
@@ -241,7 +241,7 @@ We couldn't find a free plan on humansecurity.com on 14 December 2026. Ogbon's F
 Kasada blocks bots and verifies AI agents. Ogbon covers vulnerability discovery, bot and AI agent protection and laptop security from one dashboard. Choose Kasada if you run a high-traffic online store and only need bot and AI agent protection, on an annual contract. Choose Ogbon if you want bots and AI agents blocked, and you also want your apps and APIs tested every day and your team's laptops protected, from one dashboard.
 
 **Is Ogbon an alternative to Kasada?**
-Yes, for bot and AI agent protection. Ogbon also does these, which we couldn't find on kasada.io on 14 December 2026: finds the domains, apps and APIs you have on the internet; tests web and mobile apps and APIs the way an attacker would; a security team proves findings and runs penetration tests; shows the signals behind every verdict; replays each session, step by step; catches emulators, rooted and jailbroken phones; blocks phishing and malware on team laptops; runs untrusted code and AI agents away from your keys.
+Yes, for bot and AI agent protection. Ogbon also does these, which we couldn't find on kasada.io on 14 December 2026: finds the domains, apps and APIs you have on the internet; tests web and mobile apps and APIs the way an attacker would; a security team proves findings and runs penetration tests; shows the signals behind every verdict; shows each session and attack live, as it happens; replays each session, step by step; catches emulators, rooted and jailbroken phones; blocks phishing and malware on team laptops; runs untrusted code and AI agents away from your keys.
 
 **Does Kasada have a free plan?**
 We couldn't find a free plan on kasada.io on 14 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
@@ -252,7 +252,7 @@ We couldn't find a free plan on kasada.io on 14 December 2026. Ogbon's Free plan
 IPQualityScore scores the fraud risk of IP addresses, emails, phone numbers and devices. Ogbon covers vulnerability discovery, bot and AI agent protection and laptop security from one dashboard. Choose IPQualityScore if you mainly want to check IP addresses, emails and phone numbers for fraud risk through an API, priced by the lookup. Its bot detection and device fingerprinting are on the Enterprise plan. Choose Ogbon if you want bots and AI agents blocked, and you also want your apps and APIs tested every day and your team's laptops protected, from one dashboard.
 
 **Is Ogbon an alternative to IPQualityScore?**
-Yes, for bot and AI agent protection. Ogbon also does these, which we couldn't find on ipqualityscore.com on 14 December 2026: finds the domains, apps and APIs you have on the internet; tests web and mobile apps and APIs the way an attacker would; a security team proves findings and runs penetration tests; tells AI agents apart from people and bots; lets your customers' trusted AI agents in; replays each session, step by step; blocks phishing and malware on team laptops; runs untrusted code and AI agents away from your keys.
+Yes, for bot and AI agent protection. Ogbon also does these, which we couldn't find on ipqualityscore.com on 14 December 2026: finds the domains, apps and APIs you have on the internet; tests web and mobile apps and APIs the way an attacker would; a security team proves findings and runs penetration tests; tells AI agents apart from people and bots; lets your customers' trusted AI agents in; shows each session and attack live, as it happens; replays each session, step by step; blocks phishing and malware on team laptops; runs untrusted code and AI agents away from your keys.
 
 **Does IPQualityScore have a free plan?**
 Yes, 1,000 lookups a month. Bot and device detection only on its Enterprise plan, according to ipqualityscore.com on 14 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
@@ -274,7 +274,7 @@ We couldn't find a free plan on akamai.com on 14 December 2026. Ogbon's Free pla
 CrowdStrike Falcon protects laptops and servers. Ogbon covers vulnerability discovery, bot and AI agent protection and laptop security from one dashboard. Choose CrowdStrike if you need endpoint detection and response for a large fleet of laptops and servers, with a managed threat hunting team. Choose Ogbon if you want laptop protection built for engineers who run AI agents and packages, plus daily app and API testing and bot protection, from one dashboard.
 
 **Is Ogbon an alternative to CrowdStrike?**
-Yes, for vulnerability discovery and laptop security. Ogbon also does these, which we couldn't find on crowdstrike.com on 14 December 2026: blocks bots at signup, login and payment; tells AI agents apart from people and bots; lets your customers' trusted AI agents in; never shows your customers a CAPTCHA; shows the signals behind every verdict; replays each session, step by step; catches emulators, rooted and jailbroken phones; works with any host or CDN.
+Yes, for vulnerability discovery and laptop security. Ogbon also does these, which we couldn't find on crowdstrike.com on 14 December 2026: blocks bots at signup, login and payment; tells AI agents apart from people and bots; lets your customers' trusted AI agents in; never shows your customers a CAPTCHA; shows the signals behind every verdict; shows each session and attack live, as it happens; replays each session, step by step; catches emulators, rooted and jailbroken phones; works with any host or CDN.
 
 **Does CrowdStrike have a free plan?**
 No, free trial, according to crowdstrike.com on 14 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
@@ -285,7 +285,7 @@ No, free trial, according to crowdstrike.com on 14 December 2026. Ogbon's Free p
 HackerOne runs bug bounties and pentests. Ogbon covers vulnerability discovery, bot and AI agent protection and laptop security from one dashboard. Choose HackerOne if you want thousands of outside researchers testing your apps through a bug bounty programme. Choose Ogbon if you want daily testing with every finding proven by our team and fixed as a pull request, plus bot and AI agent protection and laptop protection.
 
 **Is Ogbon an alternative to HackerOne?**
-Yes, for vulnerability discovery. Ogbon also does these, which we couldn't find on hackerone.com on 14 December 2026: blocks bots at signup, login and payment; tells AI agents apart from people and bots; lets your customers' trusted AI agents in; never shows your customers a CAPTCHA; shows the signals behind every verdict; replays each session, step by step; catches emulators, rooted and jailbroken phones; works with any host or CDN; blocks phishing and malware on team laptops; runs untrusted code and AI agents away from your keys.
+Yes, for vulnerability discovery. Ogbon also does these, which we couldn't find on hackerone.com on 14 December 2026: blocks bots at signup, login and payment; tells AI agents apart from people and bots; lets your customers' trusted AI agents in; never shows your customers a CAPTCHA; shows the signals behind every verdict; shows each session and attack live, as it happens; replays each session, step by step; catches emulators, rooted and jailbroken phones; works with any host or CDN; blocks phishing and malware on team laptops; runs untrusted code and AI agents away from your keys.
 
 **Does HackerOne have a free plan?**
 We couldn't find a free plan on hackerone.com on 14 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
@@ -296,12 +296,60 @@ We couldn't find a free plan on hackerone.com on 14 December 2026. Ogbon's Free 
 Detectify scans your attack surface and web apps. Ogbon covers vulnerability discovery, bot and AI agent protection and laptop security from one dashboard. Choose Detectify if you only need automated scanning of your attack surface and web apps. Choose Ogbon if you want daily testing with every finding proven by our team and fixed as a pull request, plus bot and AI agent protection and laptop protection.
 
 **Is Ogbon an alternative to Detectify?**
-Yes, for vulnerability discovery. Ogbon also does these, which we couldn't find on detectify.com on 14 December 2026: a security team proves findings and runs penetration tests; blocks bots at signup, login and payment; tells AI agents apart from people and bots; lets your customers' trusted AI agents in; never shows your customers a CAPTCHA; shows the signals behind every verdict; replays each session, step by step; catches emulators, rooted and jailbroken phones; works with any host or CDN; blocks phishing and malware on team laptops; runs untrusted code and AI agents away from your keys.
+Yes, for vulnerability discovery. Ogbon also does these, which we couldn't find on detectify.com on 14 December 2026: a security team proves findings and runs penetration tests; blocks bots at signup, login and payment; tells AI agents apart from people and bots; lets your customers' trusted AI agents in; never shows your customers a CAPTCHA; shows the signals behind every verdict; shows each session and attack live, as it happens; replays each session, step by step; catches emulators, rooted and jailbroken phones; works with any host or CDN; blocks phishing and malware on team laptops; runs untrusted code and AI agents away from your keys.
 
 **Does Detectify have a free plan?**
 Start for free, according to detectify.com on 14 December 2026. Ogbon's Free plan includes 1 asset for vulnerability discovery and 1,000 user sessions a month for agent protection, with no card needed.
 
 ## Guides
+
+### See every attack on your app as it happens, one session at a time (https://ogbon.com/blog/see-attacks-as-they-happen)
+
+Published 2026-12-14. Most bot protection dashboards show attacks as totals in a chart. Ogbon shows each session live: where it comes from, what it's doing and why it was blocked.
+
+Most bot protection dashboards show your traffic as totals: requests blocked, bot scores, top paths. Some of them update in close to real time. A total tells you that something is happening. It doesn't tell you who is behind it, what they're trying or whether it's still going.
+Ogbon's dashboard shows the sessions themselves, live, as they reach your website, app or API.
+
+### What you see while an attack is running
+
+- **A live map of every session.** Each visitor appears as a pin the moment they arrive, coloured by verdict: allowed, challenged, blocked or verified AI agent. Pins clear when visitors leave. Click one to open that session.
+- **What each session is doing right now.** A session's user journey fills in as it happens: each page it opens and each button it clicks.
+- **Attacks grouped as they start.** When many requests come from one source, Ogbon groups them into one attack with how many requests it has made, the rule that stopped them, when it started and whether it's still going. One click shows every session in it.
+- **The reason behind every verdict.** Open any session to see the signals behind its verdict, such as a headless browser or a data centre address, and replay each step from the first request to the block.
+- **Alerts when an attack starts.** Ogbon sends signed webhooks to your own systems when it blocks a session or a device, or when an attack starts.
+
+### Why one session at a time matters
+
+An attack on signup or login often looks small in a chart. A few dozen fake signups an hour from residential proxies is a bump in a line. Seen as sessions, the pattern is plain: the same page opened, the same form filled in the same order, from the same few networks. That's one attacker.
+Seeing sessions live also answers the questions that matter during an attack. Is it still going? Is any of it getting through? Is a real customer being blocked by mistake? If a verdict is wrong, you can unblock that device or exempt it from a rule on the same page, while the customer is still there.
+
+### An example: headless Chrome on Google Cloud
+
+Here's a request Ogbon blocked on a website's homepage in 45 milliseconds. The replay showed each step:
+
+- A request arrived from 35.224.110.54, in Council Bluffs, United States.
+- Ogbon's token checked out, so the request came through a real browser.
+- The device check flagged a headless browser: Chrome with a headless user agent and a software GPU.
+- The address belonged to a data centre network run by Google.
+- The rule "Block automated traffic and bots" matched, and the request was blocked.
+
+A Google address can look like Google's own crawler, so it's worth checking. Googlebot's addresses resolve to googlebot.com or google.com and are listed in [Google's published IP ranges](https://developers.google.com/search/docs/crawling-indexing/verifying-googlebot). This one resolved to bc.googleusercontent.com, the name Google gives rented Google Cloud servers. It was someone's script running headless Chrome on a cloud server, not Google.
+
+### Get started
+
+Add [Ogbon's agent protection](https://ogbon.com/agent-protection) to your website, app or API, and your sessions appear on the live map as soon as they arrive. The [Free plan](https://ogbon.com/pricing) includes 1,000 user sessions a month, with no card needed. Read [how to stop fake signups](https://ogbon.com/blog/stop-fake-signups) and [how to stop credential stuffing](https://ogbon.com/blog/stop-credential-stuffing) for what to block first.
+
+**Does Ogbon show attacks in real time?**
+Yes. Sessions appear on a live map as they arrive, each session's pages and clicks fill in as they happen, and attacks are grouped with a label saying whether they're still going.
+
+**How is this different from a bot traffic chart?**
+A chart shows totals over time. Ogbon shows each session: where it came from, what it did, the signals behind its verdict and a step-by-step replay.
+
+**Can Ogbon alert me when an attack starts?**
+Yes. Ogbon sends signed webhooks to your own systems when an attack starts and when it blocks a session or a device.
+
+**How do I check whether a blocked request was Googlebot?**
+Look up the IP address's reverse DNS. Googlebot resolves to googlebot.com or google.com and is in Google's published IP ranges. Addresses that resolve to googleusercontent.com are rented Google Cloud servers, not Google's crawler.
 
 ### How to block Cairn, the AI framework attackers use to break in (https://ogbon.com/blog/how-to-block-cairn)
 
