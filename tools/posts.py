@@ -10,6 +10,68 @@ AUTHOR = "The Ogbon team"
 
 BLOG = [
     {
+        "slug": "cloudflare-artex-cairn",
+        "date": "2026-12-15",
+        "title": "Why Cloudflare alone won't stop AI attack frameworks like ARTEX and Cairn",
+        "short": "Why Cloudflare alone won't stop ARTEX",
+        "description": "Cloudflare protects the network edge from DDoS attacks and generic bots. ARTEX and Cairn get in with leaked keys and find holes no rule knows about. That takes full-stack security.",
+        "category": "Threat research",
+        "colors": ["0F3B3A", "137A6F", "3FC1A5", "1FA088", "D3F7EC"], "seed": 59,
+        "body": """
+<p><a href="/blog/how-to-block-artex">ARTEX</a> and <a href="/blog/how-to-block-cairn">Cairn</a> are open-source AI frameworks that attack companies on their own. They map what you have on the internet, try ways in and keep going for hours, with little help from the person running them.</p>
+<p>Cloudflare sees more of this traffic than almost anyone. In <a href="https://blog.cloudflare.com/adapting-to-ai-penetration-testing-orchestrators" rel="noopener">its November 2026 report</a>, Cloudflare said more than 50 families of these frameworks tried to scan its customers in three days, that daily requests from them had grown 30 times since October 1, and that ARTEX and its forks made up over 60% of them.</p>
+<p>Cloudflare's job is largely to protect the network edge. It's very good at stopping DDoS attacks and generic bots before they reach you, and if your website runs through Cloudflare, keep it. But ARTEX and Cairn aren't generic bots. Most of what makes them dangerous happens past the edge: in your app, your keys and the laptops your team works on.</p>
+
+<h2>Where ARTEX and Cairn get past the edge</h2>
+
+<h3>They log in with your own keys</h3>
+<p>Cloudflare's own report describes a customer breach where ARTEX used a leaked API token from the customer's CI/CD pipeline. The token had full account access, no IP restrictions and no rate limit. With it, the attacker created Workers scripts named <code>artex-*</code> and sent 400 database dump requests in an hour. Cloudflare says the root cause in several cases like this was the same: long-lived tokens that never expire.</p>
+<p>A firewall lets a valid key through, because that's its job. Stopping this means finding leaked and over-permissioned keys before an attacker does, and protecting the laptops and pipelines they leak from.</p>
+
+<h3>They change their requests faster than you can write rules</h3>
+<p>Eye Security <a href="https://eye.security/blog/ai-vs-ai-artex-autonomous-attack-incident-response/" rel="noopener">responded to an ARTEX attack</a> in November 2026 and timed how long each defence held:</p>
+<ul>
+<li>A Cloudflare firewall block that still let trusted vendors through: 2 minutes 49 seconds. The agents tried different user agents until one matched a trusted payment provider, and the same requests went through.</li>
+<li>An IP block: about a minute, until the next residential proxy address.</li>
+<li>A rate limit: about 13 minutes, by spoofing the header that carries the client's IP address.</li>
+</ul>
+<p>Any rule based on what a request says about itself, such as its user agent, IP address or headers, can be beaten by changing the request. An AI agent will try thousands of variations without getting tired.</p>
+
+<h3>They find vulnerabilities no rule knows about</h3>
+<p><a href="https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/" rel="noopener">Amazon's threat intelligence team</a> watched Cairn agents spend nearly a day on university servers before finding and exploiting a vulnerability nobody had reported, in an open-source medical imaging app. A firewall rule blocks attacks people already know about. It can't tell you that your own app has a broken access check on one API endpoint, and it can't fix it.</p>
+
+<h3>They go after what isn't behind Cloudflare</h3>
+<p>Cloudflare protects the traffic that flows through its network. A mobile app API hosted elsewhere, a staging server on a different provider or an admin panel someone forgot about are all outside it. ARTEX and Cairn start by mapping everything you have on the internet, so they find those first.</p>
+
+<h2>Cloudflare protects the edge. Ogbon is full stack.</h2>
+<p>AI agents can now sign up, log in, pay and break in the way a person does, and they don't stop. Defending against them takes more than a filter at the edge. Ogbon covers the full stack behind it: your apps, APIs and cloud, every request that reaches them and the device it came from, and the laptops your team works on.</p>
+
+<h3>Find the holes first</h3>
+<p>Ogbon's <a href="/vulnerability-discovery">vulnerability discovery</a> attacks your web and mobile apps, APIs and cloud every day with AI agents, the same way ARTEX and Cairn would. It maps your attack surface, including forgotten subdomains and exposed storage. Our security team proves every finding before it reaches you, and ogbon-1 writes the fix as a pull request, so your engineers spend their time on remediation instead of sorting false positives.</p>
+
+<h3>Check the device behind every request</h3>
+<p>Ogbon's <a href="/agent-protection">agent protection</a> doesn't trust what a request says about itself. On every signup, login, payment and API call, it checks the device the request came from, whether a real browser sent it, how the visitor behaves and the network it uses. A spoofed user agent or a fresh residential address doesn't change what the device looks like. It works on any host, whether or not your traffic runs through Cloudflare.</p>
+<p>You see each session and attack live, with the signals behind every verdict and a replay of each step, and trusted AI agents your customers use still get through.</p>
+
+<h3>Protect the laptops keys leak from</h3>
+<p><a href="/ogbon-os">Ogbon OS</a> protects your team's laptops on Mac, Windows and Linux from phishing, malware and leaked keys. It runs untrusted code, npm packages and AI coding agents in a throwaway virtual machine, away from the tokens ARTEX goes looking for.</p>
+
+<h2>What to do this week</h2>
+<ol>
+<li><b>Rotate long-lived tokens.</b> Replace CI/CD and cloud API tokens that never expire with short-lived ones, limit each to the access it needs and restrict them to known IP addresses.</li>
+<li><b>Require MFA everywhere,</b> with passkeys or security keys for admins.</li>
+<li><b>List everything you have on the internet,</b> including what isn't behind Cloudflare.</li>
+<li><b>Test yourself the way these frameworks do,</b> every day rather than once a year.</li>
+</ol>
+<p>Ogbon works alongside Cloudflare, so you don't have to move anything. <a href="https://my.ogbon.com/signup">Start free</a> with 1 asset and 1,000 user sessions a month, or see how Ogbon compares in <a href="/compare/cloudflare">Ogbon vs Cloudflare</a>.</p>
+""",
+        "faq": [
+            ("Does Cloudflare block ARTEX and Cairn?", "Cloudflare protects the network edge, and its firewall, rate limits and bot management can block some of their traffic. In reported attacks they also used leaked API tokens, changed their requests to get past firewall rules within minutes and found new vulnerabilities, which a filter in front of your website can't stop on its own."),
+            ("Do I need to leave Cloudflare to use Ogbon?", "No. Ogbon works alongside Cloudflare. Keep Cloudflare at the network edge for your CDN, firewall and DDoS protection, and add Ogbon for the full stack behind it: to test your apps every day, check the device behind every request and protect your team's laptops."),
+            ("What does Ogbon cover that a web application firewall doesn't?", "Ogbon tests your apps, APIs and cloud for vulnerabilities every day and proves each finding, checks the device behind every signup, login, payment and API request on any host, and protects team laptops from phishing, malware and leaked keys."),
+        ],
+    },
+    {
         "slug": "see-attacks-as-they-happen",
         "date": "2026-12-14",
         "title": "See every attack on your app as it happens, one session at a time",
