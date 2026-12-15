@@ -15,12 +15,6 @@ description: "One SDK in the browser makes tokens. One on your server checks the
   </Card>
 </CardGroup>
 
-<CardGroup cols={2}>
-  <Card title="Android" icon="android" href="/sdks/android">
-    `com.ogbon:protect-android` via `pkg.ogbon.com/maven`
-  </Card>
-</CardGroup>
-
 <CardGroup cols={4}>
   <Card title="Node.js" icon="node-js" href="/sdks/node">
     `@ogbon/node`
@@ -56,9 +50,6 @@ All of them:
 - treat a missing token as a `challenge`, unless you turn that off for server-to-server routes;
 - answer rejected requests with HTTP 403 and a message that doesn't say why.
 
-## Source and distribution
+## Source
 
-The web and server SDKs plus the Android sample app are open source under the MIT licence at
-[github.com/ogbonhq](https://github.com/ogbonhq). The compiled Android SDK (`.aar` with native Rust anti-tamper core)
-is distributed through Ogbon's private Maven registry at `https://pkg.ogbon.com/maven` using a read-only download token
-(`ogb_pkg_...`) from **Keys and SDK**.
+All SDKs are open source under the MIT licence at [github.com/ogbonhq](https://github.com/ogbonhq).

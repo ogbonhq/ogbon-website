@@ -30,25 +30,17 @@ function svg(rows, fill = "currentColor", extra = "") {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" fill="${fill}"${extra}>${rects(rows)}</svg>`;
 }
 
-// Wordmark in the "tiny" style: 3-unit x-height, 1-unit ascender and descender,
-// corners notched instead of curved, 1-unit letter spacing.
-const font = {
-  o: ["...", "###", "#.#", "###", "..."],
-  g: ["...", "###", "#.#", ".##", "##."],
-  b: ["#..", "##.", "#.#", "###", "..."],
-  n: ["...", "##.", "#.#", "#.#", "..."],
-  ".": [".", ".", ".", "#", "."],
-};
-
-function word(text) {
-  const rows = ["", "", "", "", ""];
-  [...text].forEach((ch, i) => {
-    font[ch].forEach((r, y) => (rows[y] += (i ? "." : "") + r));
-  });
-  return rows;
-}
-
-const logo = word("ogbon.");
+// Wordmark (December 2026): 3-unit x-height, 1-unit ascender, 2-unit descender. The "o" has its bottom-right
+// corner cut, the "b" a flag at the top, and the "g" tail runs back under the first "o".
+const logo = [
+  ".......##............",
+  "###.###.##..###.##...",
+  "#.#.#.#.#.#.#.#.#.#..",
+  "##..###.###.##..#.#.#",
+  "..#...#..............",
+  "..#####..............",
+];
+const font = { o: ["...", "###", "#.#", "##.", "...", "..."] };
 writeFileSync(join(root, "logo.svg"), svg(logo, "#141413"));
 writeFileSync(join(root, "logo-light.svg"), svg(logo, "#EEE9E3"));
 

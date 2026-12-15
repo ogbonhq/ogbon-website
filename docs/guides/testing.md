@@ -5,11 +5,8 @@ description: "Test every verdict with test keys, in development, CI and end-to-e
 
 ## Test keys
 
-Use a test key pair (`ogb_pub_test_...` and `ogb_sec_test_...`) everywhere except production. Test keys are stateless:
-
-- `POST /v1/protect/tokens` returns stateless `otk_test_...` tokens without writing to your database.
-- `POST /v1/protect/verdicts` returns `env: "test"`, synthetic `ses_test_...` / `dev_test_...` IDs, and chooses the
-  verdict deterministically from the email:
+Use your test key pair (`ogb_pub_test_...` and `ogb_sec_test_...`) everywhere except production. With a test
+secret key, the email decides the verdict:
 
 | Email | Verdict | who | signals |
 | --- | --- | --- | --- |
@@ -17,12 +14,7 @@ Use a test key pair (`ogb_pub_test_...` and `ogb_sec_test_...`) everywhere excep
 | `amaka+challenge@example.com` | `challenge` | `person` | `new_device` (medium) |
 | anything else | `allow` | `person` | none |
 
-- `POST /v1/protect/intent/challenge` and `POST /v1/protect/intent/verify` also support test keys, returning
-  `ich_test_...`, `ipt_test_...` and `rcpt_test_...`.
-- Test checks don't count towards your plan, make zero database writes or DNS/MX probes, and don't appear in **Agent
-  Protection → Sessions**.
-- Test keys are rate-limited to **60 requests per minute** per key (HTTP `429` with code `test_rate_limited`). Use a
-  live key for production traffic.
+Test checks don't count towards your plan and don't appear in your live sessions.
 
 ## Unit tests
 

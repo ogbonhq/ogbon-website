@@ -1,0 +1,1 @@
+export{t as OpenApiReferenceProvider}from"./OpenApiReferenceData-BI8CD6Xl.js";

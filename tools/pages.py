@@ -14,7 +14,7 @@ import legal  # noqa: E402
 import pixel  # noqa: E402
 CSS_V = "20261214-9"
 JS_V = "20261214-5"
-OG_V = "20"
+OG_V = "21"
 SITE = "https://ogbon.com"
 PROTECT_CDN = "https://cdn.ogbon.com/protect.js"
 # Live Ogbon Agent Protection public key (ogb_pub_live_...) from https://my.ogbon.com/agent/keys.

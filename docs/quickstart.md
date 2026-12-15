@@ -8,18 +8,15 @@ action name changes.
 
 <Steps>
   <Step title="Get your keys">
-    Sign up free at [my.ogbon.com/signup](https://my.ogbon.com/signup), then open **Agent Protection** → **Keys and
-    SDK** in the [dashboard](https://my.ogbon.com). API keys are created per asset, each with a public key and a
-    secret key:
+    In the [dashboard](https://my.ogbon.com), open **Agent protection**, then **Keys and SDK**. You get two pairs:
 
     | Key | Starts with | Where it goes |
     | --- | --- | --- |
-    | Public key | `ogb_pub_` | Your frontend or mobile app. Safe to ship. |
-    | Secret key | `ogb_sec_` | Your server only, as `OGBON_SECRET_KEY`. Shown once on creation. |
+    | Public key | `ogb_pub_` | Your frontend. Safe to ship. |
+    | Secret key | `ogb_sec_` | Your server only, as `OGBON_SECRET_KEY`. |
 
-    Use a **test** key pair (`ogb_pub_test_...` / `ogb_sec_test_...`) while you build. Test keys are stateless and
-    let you pick the verdict by email so you can test every branch without writing to your live sessions. See
-    [Testing](/guides/testing).
+    Use the test pair while you build. Test keys let you pick the verdict you get, so you can try every branch.
+    See [Testing](/guides/testing).
   </Step>
 
   <Step title="Add the browser SDK">
@@ -175,9 +172,8 @@ action name changes.
 
   <Step title="Try each verdict">
     With your test keys, sign up as `you+block@example.com` and `you+challenge@example.com`. You should get a
-    `block` and a `challenge`, and any other email gets `allow`. Test keys are stateless (up to 60 requests/minute)
-    and don't write to your live dashboard; once you switch to live keys, every real check appears under **Agent
-    Protection** → **Sessions**.
+    `block` and a `challenge`, and any other email gets `allow`. Each check appears under **Agent protection**,
+    then **Sessions**.
   </Step>
 </Steps>
 
