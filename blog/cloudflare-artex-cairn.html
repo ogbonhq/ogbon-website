@@ -21,7 +21,7 @@
     try { var rg = new URLSearchParams(location.search).get("region") || localStorage.getItem("ogbon-region"); if (rg !== "africa" && rg !== "global") rg = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").indexOf("Africa/") === 0 ? "africa" : "global"; document.documentElement.dataset.region = rg; } catch (e) {}
   </script>
   <title>Why Cloudflare alone won&#x27;t stop AI attack frameworks like ARTEX and Cairn · Ogbon</title>
-  <meta name="description" content="Cloudflare protects the network edge from DDoS attacks and generic bots. ARTEX and Cairn get in with leaked keys and find holes no rule knows about. That takes full-stack security.">
+  <meta name="description" content="Cloudflare is one network layer that stops DDoS attacks and generic bots. ARTEX and Cairn get in with leaked keys and find holes no rule knows about. Ogbon protects the whole company.">
   <meta name="robots" content="index, follow">
   <meta name="google-site-verification" content="TMQezal_UH2JRRQMls634qto7pwaackCmYipcE6Nakg">
   <link rel="canonical" href="https://ogbon.com/blog/cloudflare-artex-cairn">
@@ -36,7 +36,7 @@
   <meta property="og:locale" content="en_GB">
   <meta property="og:url" content="https://ogbon.com/blog/cloudflare-artex-cairn">
   <meta property="og:title" content="Why Cloudflare alone won&#x27;t stop AI attack frameworks like ARTEX and Cairn · Ogbon">
-  <meta property="og:description" content="Cloudflare protects the network edge from DDoS attacks and generic bots. ARTEX and Cairn get in with leaked keys and find holes no rule knows about. That takes full-stack security.">
+  <meta property="og:description" content="Cloudflare is one network layer that stops DDoS attacks and generic bots. ARTEX and Cairn get in with leaked keys and find holes no rule knows about. Ogbon protects the whole company.">
   <meta property="og:image" content="https://ogbon.com/assets/blog/cloudflare-artex-cairn-og.jpg?v=20261214-9">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -45,7 +45,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@ogbonhq">
   <meta name="twitter:title" content="Why Cloudflare alone won&#x27;t stop AI attack frameworks like ARTEX and Cairn · Ogbon">
-  <meta name="twitter:description" content="Cloudflare protects the network edge from DDoS attacks and generic bots. ARTEX and Cairn get in with leaked keys and find holes no rule knows about. That takes full-stack security.">
+  <meta name="twitter:description" content="Cloudflare is one network layer that stops DDoS attacks and generic bots. ARTEX and Cairn get in with leaked keys and find holes no rule knows about. Ogbon protects the whole company.">
   <meta name="twitter:image" content="https://ogbon.com/assets/blog/cloudflare-artex-cairn-og.jpg?v=20261214-9">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,9 +53,9 @@
   <link rel="preload" href="/assets/fonts/duplicate-sans/DuplicateSans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
   <link rel="stylesheet" href="/styles.css?v=20261214-9">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Why Cloudflare alone won't stop AI attack frameworks like ARTEX and Cairn", "description": "Cloudflare protects the network edge from DDoS attacks and generic bots. ARTEX and Cairn get in with leaked keys and find holes no rule knows about. That takes full-stack security.", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "mainEntityOfPage": "https://ogbon.com/blog/cloudflare-artex-cairn", "image": ["https://ogbon.com/assets/blog/cloudflare-artex-cairn-wide.webp", "https://ogbon.com/assets/blog/cloudflare-artex-cairn-og.jpg"], "articleSection": "Threat research", "author": {"@type": "Organization", "name": "Ogbon", "url": "https://ogbon.com"}, "publisher": {"@type": "Organization", "name": "Ogbon", "url": "https://ogbon.com", "logo": {"@type": "ImageObject", "url": "https://ogbon.com/apple-touch-icon.png"}}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Why Cloudflare alone won't stop AI attack frameworks like ARTEX and Cairn", "description": "Cloudflare is one network layer that stops DDoS attacks and generic bots. ARTEX and Cairn get in with leaked keys and find holes no rule knows about. Ogbon protects the whole company.", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "mainEntityOfPage": "https://ogbon.com/blog/cloudflare-artex-cairn", "image": ["https://ogbon.com/assets/blog/cloudflare-artex-cairn-wide.webp", "https://ogbon.com/assets/blog/cloudflare-artex-cairn-og.jpg"], "articleSection": "Threat research", "author": {"@type": "Organization", "name": "Ogbon", "url": "https://ogbon.com"}, "publisher": {"@type": "Organization", "name": "Ogbon", "url": "https://ogbon.com", "logo": {"@type": "ImageObject", "url": "https://ogbon.com/apple-touch-icon.png"}}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ogbon", "item": "https://ogbon.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://ogbon.com/blog"}, {"@type": "ListItem", "position": 3, "name": "Why Cloudflare alone won't stop AI attack frameworks like ARTEX and Cairn", "item": "https://ogbon.com/blog/cloudflare-artex-cairn"}]}]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Cloudflare block ARTEX and Cairn?", "acceptedAnswer": {"@type": "Answer", "text": "Cloudflare protects the network edge, and its firewall, rate limits and bot management can block some of their traffic. In reported attacks they also used leaked API tokens, changed their requests to get past firewall rules within minutes and found new vulnerabilities, which a filter in front of your website can't stop on its own."}}, {"@type": "Question", "name": "Do I need to leave Cloudflare to use Ogbon?", "acceptedAnswer": {"@type": "Answer", "text": "No. Ogbon works alongside Cloudflare. Keep Cloudflare at the network edge for your CDN, firewall and DDoS protection, and add Ogbon for the full stack behind it: to test your apps every day, check the device behind every request and protect your team's laptops."}}, {"@type": "Question", "name": "What does Ogbon cover that a web application firewall doesn't?", "acceptedAnswer": {"@type": "Answer", "text": "Ogbon tests your apps, APIs and cloud for vulnerabilities every day and proves each finding, checks the device behind every signup, login, payment and API request on any host, and protects team laptops from phishing, malware and leaked keys."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Cloudflare block ARTEX and Cairn?", "acceptedAnswer": {"@type": "Answer", "text": "Cloudflare protects the network edge, and its firewall, rate limits and bot management can block some of their traffic. In reported attacks they also used leaked API tokens, changed their requests to get past firewall rules within minutes and found new vulnerabilities, which a filter in front of your website can't stop on its own."}}, {"@type": "Question", "name": "Do I need to leave Cloudflare to use Ogbon?", "acceptedAnswer": {"@type": "Answer", "text": "No. Ogbon works alongside Cloudflare. Keep Cloudflare at the network edge for your CDN, firewall and DDoS protection, and add Ogbon to protect the rest of the company from hacks and fraud: it tests your apps every day, checks the device behind every request and protects your team's laptops."}}, {"@type": "Question", "name": "What does Ogbon cover that a web application firewall doesn't?", "acceptedAnswer": {"@type": "Answer", "text": "Ogbon tests your apps, APIs and cloud for vulnerabilities every day and proves each finding, checks the device behind every signup, login, payment and API request on any host, and protects team laptops from phishing, malware and leaked keys."}}]}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to&nbsp;content</a>
@@ -116,7 +116,7 @@
         <a class="link post-back" href="/blog"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261214-9#arrow"/></svg> Blog</a>
         <p class="post-date"><span class="post-cat">Threat&nbsp;research</span> 15 December 2026 · The Ogbon&nbsp;team</p>
         <h1 class="post-title" id="page-title">Why Cloudflare alone won't stop AI attack frameworks like ARTEX and&nbsp;Cairn</h1>
-        <p class="lead post-lead">Cloudflare protects the network edge from DDoS attacks and generic bots. ARTEX and Cairn get in with leaked keys and find holes no rule knows about. That takes full-stack&nbsp;security.</p>
+        <p class="lead post-lead">Cloudflare is one network layer that stops DDoS attacks and generic bots. ARTEX and Cairn get in with leaked keys and find holes no rule knows about. Ogbon protects the whole&nbsp;company.</p>
         <img class="post-hero-img" src="/assets/blog/cloudflare-artex-cairn-wide.webp?v=20261214-9" alt="" width="1600" height="800" decoding="async" fetchpriority="high">
         <div class="post-body">
 <p><a href="/blog/how-to-block-artex">ARTEX</a> and <a href="/blog/how-to-block-cairn">Cairn</a> are open-source AI frameworks that attack companies on their own. They map what you have on the internet, try ways in and keep going for hours, with little help from the person running&nbsp;them.</p>
@@ -144,8 +144,8 @@
 <h3>They go after what isn't behind&nbsp;Cloudflare</h3>
 <p>Cloudflare protects the traffic that flows through its network. A mobile app API hosted elsewhere, a staging server on a different provider or an admin panel someone forgot about are all outside it. ARTEX and Cairn start by mapping everything you have on the internet, so they find those&nbsp;first.</p>
 
-<h2>Cloudflare protects the edge. Ogbon is full&nbsp;stack.</h2>
-<p>AI agents can now sign up, log in, pay and break in the way a person does, and they don't stop. Defending against them takes more than a filter at the edge. Ogbon covers the full stack behind it: your apps, APIs and cloud, every request that reaches them and the device it came from, and the laptops your team works&nbsp;on.</p>
+<h2>One engine to protect the whole&nbsp;company</h2>
+<p>AI agents can now sign up, log in, pay and break in the way a person does, and they don't stop. Cloudflare is one generic network layer in front of your website. Ogbon is one unified engine that protects your entire company from hacks and fraud: your apps, APIs and cloud, every signup, login and payment and the device behind it, and the laptops your team works&nbsp;on.</p>
 
 <h3>Find the holes&nbsp;first</h3>
 <p>Ogbon's <a href="/vulnerability-discovery">vulnerability&nbsp;discovery</a> attacks your web and mobile apps, APIs and cloud every day with AI agents, the same way ARTEX and Cairn would. It maps your attack surface, including forgotten subdomains and exposed storage. Our security team proves every finding before it reaches you, and ogbon-1 writes the fix as a pull request, so your engineers spend their time on remediation instead of sorting false&nbsp;positives.</p>
@@ -171,7 +171,7 @@
 <h3>Does Cloudflare block ARTEX and&nbsp;Cairn?</h3>
 <p>Cloudflare protects the network edge, and its firewall, rate limits and bot management can block some of their traffic. In reported attacks they also used leaked API tokens, changed their requests to get past firewall rules within minutes and found new vulnerabilities, which a filter in front of your website can't stop on its&nbsp;own.</p>
 <h3>Do I need to leave Cloudflare to use&nbsp;Ogbon?</h3>
-<p>No. Ogbon works alongside Cloudflare. Keep Cloudflare at the network edge for your CDN, firewall and DDoS protection, and add Ogbon for the full stack behind it: to test your apps every day, check the device behind every request and protect your team's&nbsp;laptops.</p>
+<p>No. Ogbon works alongside Cloudflare. Keep Cloudflare at the network edge for your CDN, firewall and DDoS protection, and add Ogbon to protect the rest of the company from hacks and fraud: it tests your apps every day, checks the device behind every request and protects your team's&nbsp;laptops.</p>
 <h3>What does Ogbon cover that a web application firewall&nbsp;doesn't?</h3>
 <p>Ogbon tests your apps, APIs and cloud for vulnerabilities every day and proves each finding, checks the device behind every signup, login, payment and API request on any host, and protects team laptops from phishing, malware and leaked&nbsp;keys.</p>
         </section>

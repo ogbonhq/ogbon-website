@@ -14,7 +14,7 @@ BLOG = [
         "date": "2026-12-15",
         "title": "Why Cloudflare alone won't stop AI attack frameworks like ARTEX and Cairn",
         "short": "Why Cloudflare alone won't stop ARTEX",
-        "description": "Cloudflare protects the network edge from DDoS attacks and generic bots. ARTEX and Cairn get in with leaked keys and find holes no rule knows about. That takes full-stack security.",
+        "description": "Cloudflare is one network layer that stops DDoS attacks and generic bots. ARTEX and Cairn get in with leaked keys and find holes no rule knows about. Ogbon protects the whole company.",
         "category": "Threat research",
         "colors": ["0F3B3A", "137A6F", "3FC1A5", "1FA088", "D3F7EC"], "seed": 59,
         "body": """
@@ -43,8 +43,8 @@ BLOG = [
 <h3>They go after what isn't behind Cloudflare</h3>
 <p>Cloudflare protects the traffic that flows through its network. A mobile app API hosted elsewhere, a staging server on a different provider or an admin panel someone forgot about are all outside it. ARTEX and Cairn start by mapping everything you have on the internet, so they find those first.</p>
 
-<h2>Cloudflare protects the edge. Ogbon is full stack.</h2>
-<p>AI agents can now sign up, log in, pay and break in the way a person does, and they don't stop. Defending against them takes more than a filter at the edge. Ogbon covers the full stack behind it: your apps, APIs and cloud, every request that reaches them and the device it came from, and the laptops your team works on.</p>
+<h2>One engine to protect the whole company</h2>
+<p>AI agents can now sign up, log in, pay and break in the way a person does, and they don't stop. Cloudflare is one generic network layer in front of your website. Ogbon is one unified engine that protects your entire company from hacks and fraud: your apps, APIs and cloud, every signup, login and payment and the device behind it, and the laptops your team works on.</p>
 
 <h3>Find the holes first</h3>
 <p>Ogbon's <a href="/vulnerability-discovery">vulnerability discovery</a> attacks your web and mobile apps, APIs and cloud every day with AI agents, the same way ARTEX and Cairn would. It maps your attack surface, including forgotten subdomains and exposed storage. Our security team proves every finding before it reaches you, and ogbon-1 writes the fix as a pull request, so your engineers spend their time on remediation instead of sorting false positives.</p>
@@ -67,7 +67,7 @@ BLOG = [
 """,
         "faq": [
             ("Does Cloudflare block ARTEX and Cairn?", "Cloudflare protects the network edge, and its firewall, rate limits and bot management can block some of their traffic. In reported attacks they also used leaked API tokens, changed their requests to get past firewall rules within minutes and found new vulnerabilities, which a filter in front of your website can't stop on its own."),
-            ("Do I need to leave Cloudflare to use Ogbon?", "No. Ogbon works alongside Cloudflare. Keep Cloudflare at the network edge for your CDN, firewall and DDoS protection, and add Ogbon for the full stack behind it: to test your apps every day, check the device behind every request and protect your team's laptops."),
+            ("Do I need to leave Cloudflare to use Ogbon?", "No. Ogbon works alongside Cloudflare. Keep Cloudflare at the network edge for your CDN, firewall and DDoS protection, and add Ogbon to protect the rest of the company from hacks and fraud: it tests your apps every day, checks the device behind every request and protects your team's laptops."),
             ("What does Ogbon cover that a web application firewall doesn't?", "Ogbon tests your apps, APIs and cloud for vulnerabilities every day and proves each finding, checks the device behind every signup, login, payment and API request on any host, and protects team laptops from phishing, malware and leaked keys."),
         ],
     },
