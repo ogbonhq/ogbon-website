@@ -1,6 +1,7 @@
 # ogbon.com: the static site served by nginx on 127.0.0.1:8092 (nginx.conf). Built and pushed to
 # ghcr.io/ogbonhq/ogbon-website:<branch> by CI; the web VM pulls :main (deploy/ogbon-web-update.sh).
-FROM nginx:1.30.6-alpine
+# Docker Hub's nginx image through Google's mirror (same digest); CI could not pull from Docker Hub on 2026-12-16.
+FROM mirror.gcr.io/library/nginx:1.30.6-alpine
 
 RUN rm -f /etc/nginx/conf.d/default.conf
 COPY nginx.conf /etc/nginx/nginx.conf
