@@ -14,6 +14,7 @@ Ogbon Inc serves customers outside Africa; Ogbon Technology Solutions serves cus
 
 ## Guides
 
+- [euploading.com: the throwaway email domain AI attack agents sign up with](https://ogbon.com/blog/euploading-com-throwaway-email): AI attack frameworks like ARTEX and Cairn sign up with mail.tm inboxes, and euploading.com is the domain mail.tm hands out now. Here's why blocklists fall behind and how Ogbon blocks these signups as they happen.
 - [Why Cloudflare alone won't stop AI attack frameworks like ARTEX and Cairn](https://ogbon.com/blog/cloudflare-artex-cairn): Cloudflare is one network layer that stops DDoS attacks and generic bots. ARTEX and Cairn get in with leaked keys and find holes no rule knows about. Ogbon protects the whole company.
 - [See every attack on your app as it happens, one session at a time](https://ogbon.com/blog/see-attacks-as-they-happen): Most bot protection dashboards show attacks as totals in a chart. Ogbon shows each session live: where it comes from, what it's doing and why it was blocked.
 - [How to block Cairn, the AI framework attackers use to break in](https://ogbon.com/blog/how-to-block-cairn): Cairn is an open-source AI pentesting framework that threat actors use to find and exploit vulnerabilities on their own. Here's what it does and how to defend against it.

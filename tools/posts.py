@@ -10,6 +10,58 @@ AUTHOR = "The Ogbon team"
 
 BLOG = [
     {
+        "slug": "euploading-com-throwaway-email",
+        "date": "2026-12-16",
+        "title": "euploading.com: the throwaway email domain AI attack agents sign up with",
+        "short": "euploading.com and AI attack agents",
+        "description": "AI attack frameworks like ARTEX and Cairn sign up with mail.tm inboxes, and euploading.com is the domain mail.tm hands out now. Here's why blocklists fall behind and how Ogbon blocks these signups as they happen.",
+        "category": "Threat research",
+        "colors": ["2A0F3D", "5B1F8C", "C04BE8", "8A2BE2", "F3D6FF"], "seed": 61,
+        "body": """
+<p>If you see new accounts on your app with addresses like <code>fylxwqbqauje6h@euploading.com</code>, you're looking at the inbox AI attack agents are using right now.</p>
+<p>On November 24, 2026, <a href="https://www.okta.com/blog/threat-intelligence/ai-agents-prefer-specific-disposable-email-services-during-ident/" rel="noopener">Okta Threat Intelligence and Permiso's P0 Labs</a> reported that AI agents have been signing up for accounts with throwaway email addresses since June 2026, at scale in October and November. Okta called the activity almost certainly malicious. The signups always came within a short window of other attempts by the same agents to scan and break into the same companies.</p>
+
+<h2>Why AI agents pick mail.tm</h2>
+<p>An attack agent often needs a working account before it can test much of an app: the pages behind a login, the API a signed-in customer can call, a free trial. So it signs up, and to sign up it needs an inbox that can receive the confirmation email.</p>
+<p>P0 Labs found four AI attack frameworks, <a href="/blog/how-to-block-artex">ARTEX</a>, <a href="/blog/how-to-block-cairn">Cairn</a>, CyberStrikeAI and pentestcode, each choosing the throwaway email service mail.tm on their own while they ran. On 80% of the attacker machines where P0 Labs found throwaway email in use, it was mail.tm. mail.tm has a free API, so an agent can create an inbox, read the code and confirm the account without any help.</p>
+
+<h2>Where euploading.com comes in</h2>
+<p>mail.tm hands out addresses on only one or two domains at a time, and it changes them every few weeks. Okta listed the ones it saw: uberip.com, then maxxspace.com in September 2026, then fldubai.com from October 30.</p>
+<p>The domain has already moved on. When <a href="https://playciso.com/blog/okta-ai-agents-disposable-email-mail-tm" rel="noopener">PlayCISO</a> checked the mail.tm API on the day Okta published, the only active domain was <b>euploading.com</b>, created on mail.tm on November 17. Spam services saw it quickly. CleanTalk logged one euploading.com address on <a href="https://cleantalk.org/blacklists/fylxwqbqauje6h@euploading.com" rel="noopener">275 websites</a> between November 22 and 25, and it is still finding new addresses on the domain this month.</p>
+<p>So the domain in Okta's report was out of date before most teams read it. Any blocklist copied from it would have missed every signup from euploading.com.</p>
+
+<h2>Why a list of domains isn't enough</h2>
+<p>Okta says it plainly: a blocklist built from domains you've already seen will very likely stop matching within weeks. Throwaway email services add domains faster than lists are updated, and an attacker only needs one that isn't on yours yet.</p>
+<p>A list also only looks at the email. An AI agent signing up with a throwaway inbox usually gives itself away in other ways at the same moment: it runs in an automated browser, fills the form faster than a person can, comes from a data centre or a rotating proxy and opens many accounts from the same device.</p>
+
+<h2>How Ogbon blocks throwaway email signups as they happen</h2>
+<p>Ogbon's <a href="/agent-protection">agent protection</a> checks every signup before the account exists, in the same request. It doesn't rely on a single list:</p>
+<ul>
+<li><b>It checks the email domain.</b> Ogbon flags throwaway email domains and email domains that were only just registered.</li>
+<li><b>It checks the device behind the signup.</b> Headless and automated browsers, emulators and tampered devices are flagged, and so is one device opening many accounts.</li>
+<li><b>It checks the network.</b> Data centre addresses, VPNs and proxies, and locations that don't match the device.</li>
+<li><b>It checks how the form was filled.</b> A form completed in under a second, with no typing or mouse movement, wasn't filled in by a person.</li>
+</ul>
+<p>Ogbon puts these signals together into one verdict: allow, challenge or block. A rule that blocks throwaway email domains on signup is switched on for every app by default, and you can change it, or allow business emails only, from the dashboard. When mail.tm moves on from euploading.com, the agent signing up still looks like an agent, so the signup is still blocked.</p>
+<p>You see each blocked signup in the dashboard as it happens, with the email domain, the device, the network and the replay of each step. Many blocked signups from one source are grouped into a single attack, so you can see whether it's still going.</p>
+
+<h2>What to do this week</h2>
+<ol>
+<li><b>Search your users for euploading.com, fldubai.com and maxxspace.com.</b> Accounts on these domains made since September are worth reviewing, along with anything they did after signing up.</li>
+<li><b>Block throwaway email domains on signup,</b> and keep the list updated from more than one source.</li>
+<li><b>Check the device and behaviour, not just the email,</b> so a new domain doesn't get through.</li>
+<li><b>Ask for more on sensitive actions.</b> Payments, password changes and new API keys should need more than a confirmed email address.</li>
+</ol>
+<p><a href="https://my.ogbon.com/signup">Start free</a> with 1 asset and 1,000 user sessions a month, or read more in <a href="/blog/stop-fake-signups">how to stop fake signups</a>.</p>
+""",
+        "faq": [
+            ("What is euploading.com?", "euploading.com is a throwaway email domain. It's the domain the free service mail.tm has been handing out since November 17, 2026, and addresses on it have been used to sign up on hundreds of websites."),
+            ("Why do AI attack agents use throwaway email?", "Many apps need a confirmed account before an agent can reach the pages and API behind the login. A throwaway inbox with a free API, like mail.tm, lets the agent create an address, read the confirmation email and finish signing up on its own."),
+            ("Is blocking euploading.com enough?", "No. mail.tm changes its domain every few weeks, so a fixed list falls behind. Block throwaway domains, and also check the device, network and behaviour behind each signup, so a new domain still gets caught."),
+            ("How does Ogbon block throwaway email signups?", "Ogbon checks the email domain, the device, the network and how the form was filled on every signup, in the same request, and blocks the account before it's created. A rule that blocks throwaway email domains is on by default."),
+        ],
+    },
+    {
         "slug": "cloudflare-artex-cairn",
         "date": "2026-12-15",
         "title": "Why Cloudflare alone won't stop AI attack frameworks like ARTEX and Cairn",
