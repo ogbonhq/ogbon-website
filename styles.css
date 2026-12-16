@@ -2021,11 +2021,16 @@ main:has(> .frame:last-child) + .footer, main:has(> .band:last-child) + .footer 
 :root[data-theme="light"] .fx-card { box-shadow: 0 1px 2px rgba(10, 10, 10, 0.04), 0 10px 28px -14px rgba(10, 10, 10, 0.12); }
 
 /* Theme switcher in the footer: System, Light, Dark. */
-.theme-switch { display: inline-flex; gap: 2px; margin-top: 20px; padding: 3px; border: 1px solid var(--line-strong); border-radius: 999px; }
+.foot-prefs { display: flex; align-items: center; gap: 8px; margin-top: 20px; }
+.theme-switch { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line-strong); border-radius: 999px; }
 .theme-switch button { display: grid; place-items: center; width: 30px; height: 26px; padding: 0; border: 0; border-radius: 999px; background: transparent; color: var(--faint); cursor: pointer; transition: color 0.2s var(--ease), background-color 0.2s var(--ease); }
 .theme-switch button:hover { color: var(--text); }
 .theme-switch button[aria-pressed="true"] { background: rgba(var(--fg-rgb), 0.08); color: var(--strong); }
 .theme-switch svg { width: 15px; height: 15px; }
+.sound-switch { display: grid; place-items: center; width: 38px; height: 34px; padding: 0; border: 1px solid var(--line-strong); border-radius: 999px; background: transparent; color: var(--faint); cursor: pointer; transition: color 0.2s var(--ease); }
+.sound-switch:hover, .sound-switch[aria-checked="true"] { color: var(--strong); }
+.sound-switch svg { width: 15px; height: 15px; }
+.sound-switch[aria-checked="true"] .sw-off, .sound-switch[aria-checked="false"] .sw-on { display: none; }
 
 /* Code blocks stay dark in light mode: their syntax colours are made for a dark ground. */
 :root[data-theme="light"] :is(.px-code, .dm-code) {

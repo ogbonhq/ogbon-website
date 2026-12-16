@@ -36,7 +36,7 @@ SECURITY=('^strict-transport-security: max-age=31536000' '^x-content-type-option
 for p in / /index.html /vulnerability-discovery /agent-protection /ogbon-os /demo /pricing /privacy /terms /blog /blog/forgotten-subdomains /blog/public-storage-buckets /blog/how-to-block-artex /compare /compare/foil /compare/crowdstrike /incident /about; do
   expect "$p" 200 "${PAGE[@]}" "${SECURITY[@]}"
 done
-for p in /styles.css?v=1 /script.js?v=1 /favicon.ico /favicon.svg /apple-touch-icon.png; do
+for p in /styles.css?v=1 /script.js?v=1 /sound.js?v=1 /favicon.ico /favicon.svg /apple-touch-icon.png; do
   expect "$p" 200 "$WEEK"
 done
 while read -r f; do expect "/$f" 200 "$WEEK"; done < <(find assets -type f ! -name '.*' | sort)

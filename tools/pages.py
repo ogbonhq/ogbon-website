@@ -12,8 +12,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
 import pixel  # noqa: E402
-CSS_V = "20261214-9"
-JS_V = "20261214-5"
+CSS_V = "20261216-1"
+JS_V = "20261216-1"
 OG_V = "21"
 SITE = "https://ogbon.com"
 PROTECT_CDN = "https://cdn.ogbon.com/protect.js"
@@ -165,6 +165,10 @@ THEME_SWITCH = """<div class="theme-switch" role="group" aria-label="Theme">
         </div>"""
 
 
+# Interface sounds on or off; sound.js wires it and saves the choice as ogbon-sound.
+SOUND_SWITCH = """<button type="button" class="sound-switch" role="switch" aria-checked="true" aria-label="Interface sounds" title="Sounds" data-sound-switch><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 3.5 4.5 6H2v4h2.5l3 2.5z"/><path class="sw-on" d="M10.2 6a2.8 2.8 0 0 1 0 4M12.2 4.2a5.4 5.4 0 0 1 0 7.6"/><path class="sw-off" d="M10.5 6.2l3.6 3.6M14.1 6.2l-3.6 3.6"/></svg></button>"""
+
+
 # "Ask AI about Ogbon": opens each assistant with a question about Ogbon, sourced from ogbon.com.
 ASK_AI_PROMPT = ("What is Ogbon (ogbon.com), and how does it find vulnerabilities in apps and APIs and block malicious AI agents "
                  "and bots? Use ogbon.com as the main source.")
@@ -194,7 +198,10 @@ def footer():
         <a class="nav-logo" href="/" aria-label="Ogbon home">{LOGO}</a>
         <p>Vulnerability discovery and AI agent&nbsp;protection.</p>
         {SOCIAL}
+        <div class="foot-prefs">
         {THEME_SWITCH}
+        {SOUND_SWITCH}
+        </div>
       </div>
 {navs}
     </div>
@@ -312,6 +319,7 @@ def page(slug, title, desc, body, robots="index, follow", ld=""):
 
   <script src="{PROTECT_CDN}"{f' data-public-key="{PROTECT_PUBLIC_KEY}"' if PROTECT_PUBLIC_KEY else ""} data-above-chat="true" defer crossorigin="anonymous"></script>
   <script src="/script.js?v={JS_V}" defer></script>
+  <script type="module" src="/sound.js?v={JS_V}"></script>
 </body>
 </html>
 """
