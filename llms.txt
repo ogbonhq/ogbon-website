@@ -14,6 +14,8 @@ Ogbon Inc serves customers outside Africa; Ogbon Technology Solutions serves cus
 
 ## Guides
 
+- [What is an ARTEX attack?](https://ogbon.com/blog/what-is-an-artex-attack): An ARTEX attack is a break-in run by AI agents using ARTEX, an open-source attack framework. Here's how one works, who uses it, the signs to look for and how to defend against it.
+- [What is a Cairn attack?](https://ogbon.com/blog/what-is-a-cairn-attack): A Cairn attack is a break-in run by an AI model using Cairn, an open-source attack framework that keeps trying for hours and can find new vulnerabilities. Here's how it works and how to defend against it.
 - [euploading.com: the throwaway email domain AI attack agents sign up with](https://ogbon.com/blog/euploading-com-throwaway-email): AI attack frameworks like ARTEX and Cairn sign up with mail.tm inboxes, and euploading.com is the domain mail.tm hands out now. Here's why blocklists fall behind and how Ogbon blocks these signups as they happen.
 - [Why Cloudflare alone won't stop AI attack frameworks like ARTEX and Cairn](https://ogbon.com/blog/cloudflare-artex-cairn): Cloudflare is one network layer that stops DDoS attacks and generic bots. ARTEX and Cairn get in with leaked keys and find holes no rule knows about. Ogbon protects the whole company.
 - [See every attack on your app as it happens, one session at a time](https://ogbon.com/blog/see-attacks-as-they-happen): Most bot protection dashboards show attacks as totals in a chart. Ogbon shows each session live: where it comes from, what it's doing and why it was blocked.

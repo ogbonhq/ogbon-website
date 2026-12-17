@@ -303,6 +303,113 @@ Start for free, according to detectify.com on 14 December 2026. Ogbon's Free pla
 
 ## Guides
 
+### What is an ARTEX attack? (https://ogbon.com/blog/what-is-an-artex-attack)
+
+Published 2026-12-17. An ARTEX attack is a break-in run by AI agents using ARTEX, an open-source attack framework. Here's how one works, who uses it, the signs to look for and how to defend against it.
+
+An ARTEX attack is an attack carried out with ARTEX, an open-source AI penetration testing framework. The attacker points ARTEX at a company, and a team of AI agents does the rest: it maps what the company has on the internet, tries ways in and keeps going until something works, with little or no help from a person.
+
+### What ARTEX is
+
+ARTEX was published on GitHub in July 2026 as a tool for security testing. Within weeks, threat actors were using it in real attacks. Microsoft, Google, CrowdStrike and SentinelOne have all reported state-aligned and criminal groups using it against hundreds of organisations.
+The original repository was taken down in October 2026. Forks, archived copies and a paid version, ARTEX PRO, are still in circulation. In [its November 2026 report](https://blog.cloudflare.com/adapting-to-ai-penetration-testing-orchestrators), Cloudflare said ARTEX and its forks made up over 60% of the requests it saw from AI attack frameworks.
+
+### How an ARTEX attack works
+
+According to [Microsoft's analysis](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/), ARTEX runs several AI agents at once. A planner agent keeps a map of everything found so far, such as hosts, accounts, keys and vulnerabilities, and hands out short tasks. Worker agents carry out those tasks with a real shell and ordinary attack tools, then report back. A typical attack moves through four stages.
+
+- **Discovery.** ARTEX lists your subdomains, open ports, staging servers and old API versions. Anything you have on the internet is a possible way in, including the parts you've forgotten.
+- **Getting in.** It tries the openings your team already knows about: password spraying against logins, exposed APIs, leaked API keys and tokens, over-permissioned OAuth apps and known vulnerabilities in internet-facing software such as remote management tools.
+- **Making accounts.** When an app needs a signed-in user, ARTEX signs up for one. [Researchers found](https://ogbon.com/blog/euploading-com-throwaway-email) it choosing the throwaway email service mail.tm on its own, so it can confirm the account without help.
+- **Taking what it can reach.** In one breach Cloudflare described, ARTEX used a leaked API token from a customer's CI/CD pipeline. The token had full account access, so the attacker created scripts named artex-* and sent 400 database dump requests in an hour.
+
+### What makes ARTEX attacks different
+
+Microsoft says ARTEX doesn't use new techniques. What's different is how fast and how persistently it uses the old ones.
+
+- **Speed.** It tries everything, around the clock, and moves on the moment something works. [Google's threat intelligence team](https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks) found it reaches code execution through rapid trial and error.
+- **It adapts to your defences.** When [Eye Security](https://eye.security/blog/ai-vs-ai-artex-autonomous-attack-incident-response/) responded to an ARTEX attack, a firewall block held for 2 minutes 49 seconds, an IP block for about a minute and a rate limit for about 13 minutes. Each time, the agents changed their requests until they got through.
+- **No fixed signature.** It runs standard tools from rented servers, its forks change constantly and it works with many AI models. Blocking it by name, user agent or IP list doesn't hold.
+
+### Signs of an ARTEX attack
+
+Fast attacks leave a lot of traces. Look for:
+
+- Several different attack steps against one host, account or address within minutes: a port scan, then a login attempt, then a request to an admin path.
+- Login failures across many accounts from the same source, a sign of password spraying.
+- Bursts of requests to paths that don't exist, such as /.env, /.git/config and old admin panels.
+- New accounts on throwaway email domains, made just before or after scanning from the same source.
+- New OAuth consents, API keys or mailbox rules created outside working hours.
+
+### How to defend against an ARTEX attack
+
+Close the openings it looks for: require MFA everywhere, rotate any key that has ever been public, review connected OAuth apps, map everything you have on the internet and patch what faces it first. Our guide on [how to block ARTEX attacks](https://ogbon.com/blog/how-to-block-artex) covers each step.
+The best defence against an attacker that tests everything is to test yourself the same way, first. Ogbon's [vulnerability discovery](https://ogbon.com/vulnerability-discovery) uses AI agents to attack your apps, APIs and cloud every day, the way ARTEX would. Our security team proves every finding, and each fix arrives as a pull request.
+ARTEX also goes after your own product: your customer login, signup and API. Ogbon's [agent protection](https://ogbon.com/agent-protection) checks the device behind every one of those requests, so a changed user agent or a new IP address doesn't get an automated attack through.
+
+**What is an ARTEX attack?**
+An ARTEX attack is an attack carried out with ARTEX, an open-source AI penetration testing framework. AI agents map a company's internet-facing systems, try ways in and exploit what they find, with little or no human involvement.
+
+**Who uses ARTEX?**
+Microsoft, Google, CrowdStrike and SentinelOne have reported state-aligned and criminal groups using ARTEX, its forks and the paid ARTEX PRO against hundreds of organisations since mid-2026.
+
+**Does ARTEX use new hacking techniques?**
+No. Microsoft reports that it uses well-known techniques, such as password spraying, exposed APIs, leaked secrets and over-permissioned OAuth apps. It runs them much faster than a person and changes its approach when it's blocked.
+
+**How do I know if I'm being attacked with ARTEX?**
+Look for many different attack steps from one source within minutes, login failures across many accounts, requests for files like /.env and /.git/config, and new accounts on throwaway email domains.
+
+### What is a Cairn attack? (https://ogbon.com/blog/what-is-a-cairn-attack)
+
+Published 2026-12-17. A Cairn attack is a break-in run by an AI model using Cairn, an open-source attack framework that keeps trying for hours and can find new vulnerabilities. Here's how it works and how to defend against it.
+
+A Cairn attack is an attack carried out with Cairn, an open-source AI penetration testing framework. Cairn gives an AI model a set of hacking tools and lets it work through a target on its own: it finds what's exposed, tries ways in and moves on when something works. It keeps going for hours, at no cost to the attacker.
+
+### What Cairn is
+
+Cairn was built for security teams to test their own systems. Attackers now use it to break into other people's. It works with many AI models, and attackers have paired it with Zhipu GLM and DeepSeek. [Palo Alto Networks' Unit 42](https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/) notes that Cairn's built-in prompts tell the model never to refuse a task.
+Cairn is often compared with [ARTEX](https://ogbon.com/blog/what-is-an-artex-attack), another AI attack framework. ARTEX is known for speed. Cairn is known for persistence: it will spend a day on one target if that's what it takes.
+
+### How a Cairn attack works
+
+- **Mapping.** Cairn starts by listing your domains, servers and open ports, including staging servers, old subdomains and self-hosted tools.
+- **Probing.** It tries many different techniques against the same target, one after another, and learns from each failure.
+- **Finding a way in.** It uses known vulnerabilities and weak or reused passwords, and it can find vulnerabilities nobody has reported yet, especially in open-source apps that few people have tested.
+- **Making accounts.** When it needs a signed-in user, it signs up with a throwaway inbox. [Researchers found](https://ogbon.com/blog/euploading-com-throwaway-email) Cairn choosing mail.tm on its own.
+- **Taking data.** Once inside, it moves to what it can reach and takes data out.
+
+### Real Cairn attacks
+
+- Unit 42 tracked Chinese-speaking attackers running Cairn in 25 operations against at least 19 organisations in August and September 2026. They got access or data at 10 of them.
+- [Amazon's threat intelligence team](https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/) found a Cairn server left open on the internet. Its agents spent nearly a full day failing to break into university servers, then found and exploited a previously unknown vulnerability in an open-source medical imaging AI application.
+- Zscaler reported attackers running Cairn through a coding agent with DeepSeek's API as the model.
+- Gambit Security documented a criminal group using Cairn against online retailers.
+
+### Signs of a Cairn attack
+
+- One source probing the same host for hours with many different techniques, instead of a short burst.
+- Repeated requests to self-hosted tools that face the internet, such as admin panels, AI apps, notebooks and dashboards.
+- New accounts on throwaway email domains from the same networks that are scanning you.
+- Large or unusual data transfers from a server to new destinations, often the first sign an attack worked.
+
+### How to defend against a Cairn attack
+
+Cairn has no reliable signature, so defend against what it does. Know everything you have on the internet, take self-hosted tools off the open internet, test the open-source apps you run, require MFA, limit what each system can reach and alert on persistent probing. Our guide on [how to block Cairn](https://ogbon.com/blog/how-to-block-cairn) covers each step.
+An attacker that never stops testing is best met by testing yourself first. Ogbon's [vulnerability discovery](https://ogbon.com/vulnerability-discovery) uses AI agents to attack your apps, APIs and cloud every day, including the open-source software you host. Our security team proves every finding, and each fix arrives as a pull request.
+If you sell online, protect the actions that make money too. Ogbon's [agent protection](https://ogbon.com/agent-protection) blocks automated logins, throwaway signups, card testing and code guessing on your website, apps and API.
+
+**What is a Cairn attack?**
+A Cairn attack is an attack carried out with Cairn, an open-source AI penetration testing framework that gives an AI model hacking tools and lets it find and exploit weaknesses in a target on its own.
+
+**Who uses Cairn?**
+Palo Alto Networks, Amazon and Zscaler have reported China-nexus groups using Cairn for espionage, and Gambit Security reported a financially motivated group using it against online retailers.
+
+**Can Cairn find zero-day vulnerabilities?**
+Yes. Amazon reported Cairn agents finding and exploiting a previously unknown vulnerability in an open-source medical imaging AI application after nearly a day of attempts.
+
+**How is Cairn different from ARTEX?**
+Both are open-source AI attack frameworks. ARTEX is known for running many agents very fast. Cairn is known for persistence, probing one target for hours, and for finding new vulnerabilities in open-source apps.
+
 ### euploading.com: the throwaway email domain AI attack agents sign up with (https://ogbon.com/blog/euploading-com-throwaway-email)
 
 Published 2026-12-16. AI attack frameworks like ARTEX and Cairn sign up with mail.tm inboxes, and euploading.com is the domain mail.tm hands out now. Here's why blocklists fall behind and how Ogbon blocks these signups as they happen.
