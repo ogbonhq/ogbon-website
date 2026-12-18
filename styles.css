@@ -626,6 +626,17 @@ main:has(> .frame:last-child) + .footer, main:has(> .band:last-child) + .footer 
 .post-body li::marker { color: var(--blue); }
 .post-body a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
 .post-body code { font: 0.88em/1.4 var(--mono); background: var(--lav); color: var(--purple); padding: 2px 6px; border-radius: 4px; overflow-wrap: anywhere; }
+/* A recording shown in a browser window frame inside a blog post. */
+.post-video { margin: 32px 0 36px; }
+.post-video-bar, .post-video-screen { border: 1px solid var(--line-strong); background: var(--surface); background-clip: padding-box; }
+.post-video-bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; border-bottom: 0; border-radius: 12px 12px 0 0; }
+.post-video-bar span { width: 10px; height: 10px; border-radius: 50%; background: rgba(var(--fg-rgb), 0.16); }
+.post-video-bar b { flex: 1; margin: 0 22px 0 12px; padding: 4px 12px; border-radius: 6px; background: rgba(var(--fg-rgb), 0.06); font: 400 13px/1.4 var(--mono); color: var(--faint); text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.post-video-screen { aspect-ratio: 16 / 9; border-radius: 0 0 12px 12px; overflow: hidden; }
+.post-video-screen:has(video) { aspect-ratio: auto; }
+.post-video-screen video { display: block; width: 100%; height: auto; background: #000; }
+.post-video-empty { display: grid; place-items: center; height: 100%; padding: 24px; font-size: 15px; text-align: center; background: var(--surface); }
+.post-video figcaption { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--faint); text-align: center; text-wrap: balance; }
 .press-facts { margin: 22px 0 0; display: grid; gap: 0; }
 .press-facts div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; }
 .press-facts dt { color: var(--faint); }

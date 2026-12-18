@@ -14,6 +14,7 @@ Ogbon Inc serves customers outside Africa; Ogbon Technology Solutions serves cus
 
 ## Guides
 
+- [Ogbon vs Foil: we sent an AI agent to Foil's sign-up page](https://ogbon.com/blog/ogbon-vs-foil): Foil sells AI agent detection. We pointed our AI agent at Foil's public sign-up page, and it signed up. Ogbon blocks the same agent. Here's the recording and how the two compare.
 - [What is an ARTEX attack?](https://ogbon.com/blog/what-is-an-artex-attack): An ARTEX attack is a break-in run by AI agents using ARTEX, an open-source attack framework. Here's how one works, who uses it, the signs to look for and how to defend against it.
 - [What is a Cairn attack?](https://ogbon.com/blog/what-is-a-cairn-attack): A Cairn attack is a break-in run by an AI model using Cairn, an open-source attack framework that keeps trying for hours and can find new vulnerabilities. Here's how it works and how to defend against it.
 - [euploading.com: the throwaway email domain AI attack agents sign up with](https://ogbon.com/blog/euploading-com-throwaway-email): AI attack frameworks like ARTEX and Cairn sign up with mail.tm inboxes, and euploading.com is the domain mail.tm hands out now. Here's why blocklists fall behind and how Ogbon blocks these signups as they happen.

@@ -10,6 +10,93 @@ AUTHOR = "The Ogbon team"
 
 BLOG = [
     {
+        "slug": "ogbon-vs-foil",
+        "date": "2026-12-18",
+        "title": "Ogbon vs Foil: we sent an AI agent to Foil's sign-up page",
+        "short": "Ogbon vs Foil",
+        "description": "Foil sells AI agent detection. We pointed our AI agent at Foil's public sign-up page, and it signed up. Ogbon blocks the same agent. Here's the recording and how the two compare.",
+        "category": "Agent protection",
+        "colors": ["0B1E5B", "2F6FE4", "6E9BFF", "3D5AFE", "D6E2FF"], "seed": 97,
+        "body": """
+<p>Foil sells protection against AI agents and bots. Its own sign-up page, at usefoil.com, is protected by its own product, and it's the kind of page that product exists for: a public form that anyone, or anything, can fill in.</p>
+<p>We pointed our AI agent at that page. The agent filled in the form and submitted it, Foil accepted the sign-up and sent a verification email, and the agent opened the link. When we pointed the same agent at a web app protected by Ogbon, it was blocked as soon as it opened the page and never reached the sign-up form. Both recordings are below.</p>
+
+<h2>The test</h2>
+<p>On 18 December 2026 we ran Ogbon's <a href="/vulnerability-discovery">vulnerability discovery</a> agent, the AI agent that tests our customers' apps, against Foil's public sign-up page at <code>dashboard.usefoil.com/signup</code>. It's the same page any visitor sees. We didn't use a bug, a leaked key or any private access.</p>
+<p>When the agent reached Foil's sign-in page, it asked us how to get in. We chose to let it sign up on its own, and it did the rest: it filled in the form with a throwaway address on our own domain, submitted it, picked up Foil's verification email and opened the link.</p>
+<figure class="post-video">
+  <div class="post-video-bar" aria-hidden="true"><span></span><span></span><span></span><b>dashboard.usefoil.com/signup</b></div>
+  <div class="post-video-screen">
+    <video src="/assets/blog/ogbon-vs-foil-signup.mp4" poster="/assets/blog/ogbon-vs-foil-signup.jpg" width="1280" height="708" controls playsinline preload="metadata" aria-label="Ogbon's AI agent signing up on Foil's sign-up page"></video>
+  </div>
+  <figcaption>Our AI agent signing up on Foil's public sign-up page, recorded on 18 December 2026.</figcaption>
+</figure>
+
+<h2>Why the sign-up page matters</h2>
+<p>Sign-up is where most bot and AI agent abuse starts. An agent that can make one account can make thousands, and each one can claim free credits, a trial or a referral bonus, or be used later for fraud. If an agent gets through the sign-up page a bot protection company protects for itself, expect the same agent to get through on sites that use the same protection.</p>
+<p>That's why we test sign-up first. Our guide on <a href="/blog/stop-fake-signups">how to stop fake signups</a> covers what fake accounts cost and how to spot them.</p>
+
+<h2>Why block agents before they can map your platform</h2>
+<p>An attack agent doesn't start with your sign-up form. Its first job is to map your platform: your pages, your sign-up and login flows, the APIs behind them and the third-party services you use. Our agent works the same way, and the two recordings show what it learns when it's let in and when it isn't.</p>
+<ul>
+<li><b>On Foil,</b> the agent mapped 11 endpoints and 7 services behind Foil's dashboard while it signed up, including Foil's internal APIs and a third-party service.</li>
+<li><b>On the web app protected by Ogbon,</b> it mapped 2 endpoints, and both were Ogbon's own protection checks. It saw no pages, no features and no sign-up form.</li>
+</ul>
+<p>A map like the first one is what the rest of an attack runs on. It tells the attacker which APIs to probe for broken access controls, where to try leaked keys and which flows give away credits or data. AI attack frameworks such as <a href="/blog/what-is-an-artex-attack">ARTEX</a> and <a href="/blog/what-is-a-cairn-attack">Cairn</a> spend their first stage doing exactly this. Once an agent has the map, it can come back from a new address, with a new account or a different AI model, and it already knows where to go.</p>
+<p>So a block at the sign-up button comes too late. By the time an agent submits a form, it has already loaded your pages, called your APIs and recorded what it found. The block that protects you is the first one, before your app shows the agent anything.</p>
+
+<h2>How Ogbon blocks the same agent</h2>
+<p>Here is the same agent on the same day, pointed at a live web app protected by Ogbon. We told it to sign up again. Ogbon blocked it as soon as it opened the page, so it never reached the sign-up form. The block page shows why: the session came from a data centre address and an automated browser.</p>
+<figure class="post-video">
+  <div class="post-video-bar" aria-hidden="true"><span></span><span></span><span></span><b>app.mono.co</b></div>
+  <div class="post-video-screen">
+    <video src="/assets/blog/ogbon-vs-foil-blocked.mp4" poster="/assets/blog/ogbon-vs-foil-blocked.jpg" width="1280" height="710" controls playsinline preload="metadata" aria-label="Ogbon blocking the same AI agent on a web app it protects"></video>
+  </div>
+  <figcaption>Ogbon blocking the same AI agent on a web app it protects, recorded on 18 December 2026.</figcaption>
+</figure>
+<p>This is why Ogbon checks a session the moment it opens your app, not only when it submits a form. An agent that fails the check gets a block page instead of your app, and when your API checks Ogbon's token, its requests are refused too. The agent sees nothing it can map.</p>
+<p>AI agents drive real browsers and type like people, so no single check catches them. Ogbon's <a href="/agent-protection">agent protection</a> checks every sign-up, login, payment and API request against many signals at once:</p>
+<ul>
+<li><b>The device and browser.</b> Automation traces, browsers that don't match what they claim to be, emulators and tampered phones.</li>
+<li><b>Behaviour.</b> How the form was filled in: typing speed, mouse and touch movement, and timing between steps.</li>
+<li><b>History.</b> The same device seen on many accounts, and throwaway or newly registered email domains.</li>
+<li><b>Network.</b> Data centre addresses, proxy networks and sudden bursts from one network.</li>
+</ul>
+<p>Each request gets a verdict: allow, challenge or block. Ogbon shows you the signals behind every verdict and replays each session step by step, so you can see exactly why an agent was blocked. Trusted agents acting for your customers, such as ChatGPT agent, can still get in when you allow them. Our guide on <a href="/blog/tell-ai-agents-from-people">how to tell an AI agent from a person</a> goes through each signal.</p>
+
+<h2>What Foil does well</h2>
+<p>Foil is built for AI agent and bot detection and does a lot of it right. From its website:</p>
+<ul>
+<li>It tells AI agents apart from people and bots, and lets trusted agents in.</li>
+<li>It never shows your customers a CAPTCHA.</li>
+<li>It has Android and iOS SDKs and works with any host or CDN.</li>
+<li>It has a free plan for 100 user sessions a month.</li>
+<li>It offers an agent browser for teams that build their own AI agents.</li>
+</ul>
+
+<h2>Ogbon vs Foil</h2>
+<p>Both products detect AI agents and bots without a CAPTCHA. The differences are in what happens around the verdict and what else you get:</p>
+<ul>
+<li><b>Blocking.</b> Our agent signed up on Foil's own sign-up page. Ogbon blocked it before it reached the sign-up form.</li>
+<li><b>Signals.</b> Ogbon shows the signals behind every verdict. Foil's website doesn't mention this.</li>
+<li><b>Live view and replay.</b> Ogbon shows each session and attack as it happens and replays it step by step. Foil's website doesn't mention either.</li>
+<li><b>Vulnerability discovery.</b> Ogbon also tests your web and mobile apps, APIs and cloud every day, and our security team proves every finding. Foil doesn't offer this.</li>
+<li><b>Laptops.</b> Ogbon OS protects your team's laptops from phishing, malware and leaked keys. Foil doesn't offer this.</li>
+</ul>
+<p>See the full feature list in <a href="/compare/foil">Ogbon vs Foil</a>.</p>
+
+<h2>Test your own sign-up page</h2>
+<p>You can run the same test on your own product. Point a browser agent at your sign-up page, ask it to create an account and watch what happens. If it gets an account, so can an attacker running a thousand of them. To see how Ogbon scores a real visit, try our <a href="/demo">live demo</a>.</p>
+""",
+        "faq": [
+            ("Did the agent use a bug or private access to sign up on Foil?", "No. It used Foil's public sign-up page, the same page any visitor sees. We told it to sign up, and it filled in the form, confirmed the email address and opened the verification link on its own."),
+            ("Does Ogbon block the same agent?", "Yes. When we pointed the same agent at a web app protected by Ogbon, it was blocked as soon as it opened the page, before it reached the sign-up form. The block page showed the signals behind the verdict: a data centre address and an automated browser."),
+            ("Why does it matter if an AI agent maps my platform?", "The map is what the rest of an attack runs on. It shows the attacker your APIs, flows and third-party services, so they know where to probe for weaknesses, try leaked keys or claim free credits. Blocking an agent before your app loads means it never gets that map."),
+            ("How is Ogbon different from Foil?", "Both detect AI agents and bots without a CAPTCHA. Ogbon blocked the agent that signed up on Foil's own sign-up page, shows the signals behind every verdict and replays each session. It also tests your apps and APIs every day and protects your team's laptops."),
+            ("Can I test my own sign-up page?", "Yes. Point a browser agent at your sign-up page and ask it to create an account. If it succeeds, attackers' agents can too."),
+        ],
+    },
+    {
         "slug": "what-is-an-artex-attack",
         "date": "2026-12-17",
         "title": "What is an ARTEX attack?",
