@@ -812,7 +812,7 @@ home_ld = f"""
         "legalName": "Ogbon Inc",
         "url": "{SITE}/",
         "areaServed": ["US", "GB", "Africa"],
-        "sameAs": ["https://x.com/ogbonhq", "https://www.linkedin.com/company/ogbonhq", "https://github.com/ogbonhq", "https://www.instagram.com/ogbonhq"],
+        "sameAs": ["https://x.com/ogbonhq", "https://www.linkedin.com/company/ogbonhq", "https://github.com/ogbonhq", "https://www.instagram.com/ogbonhq", "https://www.facebook.com/ogbonHQ"],
         "contactPoint": {{ "@type": "ContactPoint", "contactType": "incident response", "email": "secure@ogbon.com", "areaServed": ["US", "GB", "Africa"], "availableLanguage": "en" }},
         "logo": "{SITE}/assets/icons/icon-512.png",
         "slogan": "{TAGLINE}",
