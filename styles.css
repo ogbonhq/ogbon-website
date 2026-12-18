@@ -313,6 +313,7 @@ html[data-region="africa"] .r-global { display: none !important; }
 .prose p { font-size: clamp(17px, 1.4vw, 19px); line-height: 1.65; color: var(--muted); }
 .prose p + p { margin-top: 20px; }
 .prose .strong { color: var(--purple); font-weight: 500; }
+.inline-logo { display: inline-block; height: 1.4em; width: auto; vertical-align: -0.38em; }
 .facts { margin-top: clamp(48px, 6vw, 72px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .facts .card h2 { font-size: 18px; }
 .facts .card p { margin-top: 10px; }

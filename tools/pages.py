@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
 import pixel  # noqa: E402
-CSS_V = "20261218-1"
+CSS_V = "20261218-2"
 JS_V = "20261216-1"
 OG_V = "21"
 SITE = "https://ogbon.com"
@@ -625,7 +625,7 @@ about = f"""    <div class="frame">
             <div class="prose">
               <p class="eyebrow">Where we started</p>
               <h2 class="h2">We built Mono by getting inside Africa's top financial&nbsp;<span>institutions</span></h2>
-              <p>Before Ogbon, we built Mono, the Y Combinator-backed open banking API that lets apps connect to people's accounts. The financial institutions had no APIs for this, so we reverse-engineered how Africa's largest ones really work: their internet banking, mobile apps, logins, one-time passwords, statements and&nbsp;payments.</p>
+              <p>Before Ogbon, we built Mono, the open banking API that lets apps connect to people's accounts, backed by&nbsp;<img class="inline-logo" src="/assets/logos/yc-wordmark.webp?v={CSS_V}" alt="Y Combinator" width="570" height="120">. The financial institutions had no APIs for this, so we reverse-engineered how Africa's largest ones really work: their internet banking, mobile apps, logins, one-time passwords, statements and&nbsp;payments.</p>
               <p>Over five years we connected more than 100 financial institutions and linked over 10 million accounts. Moniepoint, OPay, PalmPay, Flutterwave, PiggyVest and Credit Direct built on Mono, and Mono was later acquired by&nbsp;Flutterwave.</p>
               <figure class="story-photo">
                 <img src="/assets/team/founders.webp" alt="Prakhar Singh and Abdulhamid Hassan at a table, painted portrait" width="1100" height="922" loading="lazy">
