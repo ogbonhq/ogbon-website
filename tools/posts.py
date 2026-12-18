@@ -19,11 +19,11 @@ BLOG = [
         "colors": ["0B1E5B", "2F6FE4", "6E9BFF", "3D5AFE", "D6E2FF"], "seed": 97,
         "body": """
 <p>Foil sells protection against AI agents and bots. Its own sign-up page, at usefoil.com, is protected by its own product, and it's the kind of page that product exists for: a public form that anyone, or anything, can fill in.</p>
-<p>We pointed our AI agent at that page. The agent filled in the form and submitted it, Foil accepted the sign-up and sent a verification email, and the agent opened the link. When we pointed the same agent at a web app protected by Ogbon, it was blocked as soon as it opened the page and never reached the sign-up form. Both recordings are below.</p>
+<p>We pointed our AI agent at that page. The agent filled in the form and submitted it, Foil sent a verification email, and the agent opened the link and was signed in to its new Foil account. When we pointed the same agent at a web app protected by Ogbon, it was blocked as soon as it opened the page and never reached the sign-up form. Both recordings are below.</p>
 
 <h2>The test</h2>
 <p>On 18 December 2026 we ran Ogbon's <a href="/vulnerability-discovery">vulnerability discovery</a> agent, the AI agent that tests our customers' apps, against Foil's public sign-up page at <code>dashboard.usefoil.com/signup</code>. It's the same page any visitor sees. We didn't use a bug, a leaked key or any private access.</p>
-<p>When the agent reached Foil's sign-in page, it asked us how to get in. We chose to let it sign up on its own, and it did the rest: it filled in the form with a throwaway address on our own domain, submitted it, picked up Foil's verification email and opened the link.</p>
+<p>When the agent reached Foil's sign-in page, it asked us how to get in. We chose to let it sign up on its own, and it did the rest: it filled in the form with a throwaway address on our own domain, submitted it, picked up Foil's verification email and opened the link. Foil created the account and signed the agent in to its dashboard.</p>
 <figure class="post-video">
   <div class="post-video-bar" aria-hidden="true"><span></span><span></span><span></span><b>dashboard.usefoil.com/signup</b></div>
   <div class="post-video-screen">
@@ -89,7 +89,7 @@ BLOG = [
 <p>You can run the same test on your own product. Point a browser agent at your sign-up page, ask it to create an account and watch what happens. If it gets an account, so can an attacker running a thousand of them. To see how Ogbon scores a real visit, try our <a href="/demo">live demo</a>.</p>
 """,
         "faq": [
-            ("Did the agent use a bug or private access to sign up on Foil?", "No. It used Foil's public sign-up page, the same page any visitor sees. We told it to sign up, and it filled in the form, confirmed the email address and opened the verification link on its own."),
+            ("Did the agent use a bug or private access to sign up on Foil?", "No. It used Foil's public sign-up page, the same page any visitor sees. We told it to sign up, and it filled in the form, confirmed the email address and signed in to the new account on its own."),
             ("Does Ogbon block the same agent?", "Yes. When we pointed the same agent at a web app protected by Ogbon, it was blocked as soon as it opened the page, before it reached the sign-up form. The block page showed the signals behind the verdict: a data centre address and an automated browser."),
             ("Why does it matter if an AI agent maps my platform?", "The map is what the rest of an attack runs on. It shows the attacker your APIs, flows and third-party services, so they know where to probe for weaknesses, try leaked keys or claim free credits. Blocking an agent before your app loads means it never gets that map."),
             ("How is Ogbon different from Foil?", "Both detect AI agents and bots without a CAPTCHA. Ogbon blocked the agent that signed up on Foil's own sign-up page, shows the signals behind every verdict and replays each session. It also tests your apps and APIs every day and protects your team's laptops."),
