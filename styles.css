@@ -1972,6 +1972,7 @@ main:has(> .frame:last-child) + .footer, main:has(> .band:last-child) + .footer 
 .ob-footer .ask-ai { margin-top: 48px; }
 .ob-wordmark { display: block; margin-top: 56px; color: rgba(var(--fg-rgb), 0.06); }
 .ob-wordmark svg { display: block; width: 100%; height: auto; }
+.ob-legal { max-width: 72ch; margin: 24px 0 0; color: var(--faint); font-size: 12px; line-height: 1.6; text-wrap: pretty; }
 @media (max-width: 960px) {
   .ob-hero-foot { grid-template-columns: minmax(0, 1fr); }
   .ob-actions { justify-content: flex-start; }

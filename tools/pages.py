@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
 import pixel  # noqa: E402
-CSS_V = "20261219-5"
+CSS_V = "20261219-6"
 JS_V = "20261219-1"
 # Change when the favicon or app icons change: Cloudflare caches them for 7 days by URL.
 ICON_V = "20261215"
@@ -204,6 +204,7 @@ def footer():
       </div>
       {ask_ai()}
       <a class="ob-wordmark" href="/" aria-label="Ogbon home">{LOGO}</a>
+      <p class="ob-legal">All company names, product names, logos and brands on this site belong to their respective owners. We use them only to identify those companies and products, and their use does not imply endorsement or&nbsp;partnership.</p>
     </div>
   </footer>"""
 
