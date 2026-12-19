@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
 import pixel  # noqa: E402
-CSS_V = "20261219-1"
+CSS_V = "20261219-5"
 JS_V = "20261216-1"
 OG_V = "21"
 SITE = "https://ogbon.com"
@@ -92,7 +92,7 @@ MENU_SIDE = [
 ]
 FOOTER = [
     ("Products", [("/vulnerability-discovery", "Vulnerability discovery"), ("/agent-protection", "Agent protection"), ("/ogbon-os", "Ogbon OS"),
-                  ("/pricing", "Pricing"), ("/docs", "Developer docs"), ("https://my.ogbon.com/signup", "Free security report"), ("/incident", "Under attack?")]),
+                  ("/pricing", "Pricing"), ("/docs", "Developer docs"), ("https://my.ogbon.com/signup", "Free attack surface map"), ("/incident", "Under attack?")]),
     ("Company", [("/about", "About"), ("/blog", "Blog"), ("mailto:secure@ogbon.com", "Contact")]),
     ("Legal", [("/privacy", "Privacy"), ("/terms", "Terms"), ("#cookies", "Cookie settings")]),
 ]
@@ -100,11 +100,6 @@ import compare as CMP
 import posts as P  # noqa: E402
 import faqs as FAQS  # noqa: E402
 FOOTER.insert(2, ("Compare", [(f"/compare/{c['slug']}", f"Ogbon vs {c.get('short', c['name'])}") for c in CMP.COMPANIES] + [("/compare", "All comparisons")]))
-LEGAL_SERVICES = (
-    "Ogbon's testing and detection help you find weaknesses and block abuse, but no security service can find every "
-    "weakness or stop every attack. Findings and verdicts reflect what we could see at the time of each check, and are "
-    "not a guarantee. We only run active tests on systems whose owner has verified them with us."
-)
 def nav(current):
     here = "/" + current.removesuffix(".html")
 
@@ -132,7 +127,7 @@ def nav(current):
             </div>
             <div class="dd-side" data-desktop-only>
               <p class="dd-head">Get started</p>
-              <a class="dd-feature" href="https://my.ogbon.com/signup" target="_blank" rel="noopener"><b>Free security report</b><span>See what attackers can find on your domain, with no card needed.</span><em>Get your report {icon("arrow")}</em></a>
+              <a class="dd-feature" href="https://my.ogbon.com/signup" target="_blank" rel="noopener"><b>Free attack surface map</b><span>Sign up and Ogbon maps the domains, apps and APIs attackers can reach, with no card needed.</span><em>Sign up free {icon("arrow")}</em></a>
 {side}
             </div>
             </div>
@@ -188,35 +183,32 @@ def ask_ai():
 
 def footer():
     navs = "\n".join(
-        f"""        <nav class="fx-foot-col" aria-label="{t}">
+        f"""        <nav class="ob-col{' is-wide' if t == 'Compare' else ''}" aria-label="{t}">
           <h2>{t}</h2>
           <ul>{"".join(f'<li><a href="{h}"{' target="_blank" rel="noopener"' if h.startswith("https://") else ""}>{l}</a></li>' for h, l in items)}</ul>
         </nav>""" for t, items in FOOTER)
-    return f"""  <footer class="fx-footer">
-    <div class="wrap fx-foot">
-      <div class="fx-foot-brand">
-        <a class="nav-logo" href="/" aria-label="Ogbon home">{LOGO}</a>
-        <p>Vulnerability discovery and AI agent&nbsp;protection.</p>
-        {SOCIAL}
-        <div class="foot-prefs">
-        {THEME_SWITCH}
-        {SOUND_SWITCH}
-        </div>
-      </div>
-{navs}
-    </div>
+    return f"""  <footer class="ob-footer">
     <div class="wrap">
-      {ask_ai()}
-      <div class="fx-legal">
-        <p>{LEGAL_SERVICES}</p>
+      <div class="ob-foot">
+        <div class="ob-foot-brand">
+          <p>Vulnerability discovery and <br>AI agent&nbsp;protection.</p>
+          {SOCIAL}
+          <div class="foot-prefs">
+          {THEME_SWITCH}
+          {SOUND_SWITCH}
+          </div>
+        </div>
+{navs}
       </div>
+      {ask_ai()}
+      <a class="ob-wordmark" href="/" aria-label="Ogbon home">{LOGO}</a>
     </div>
   </footer>"""
 
 
 # The small mono label above each page's headline.
 KICKERS = {
-    "report.html": "Free security report", "report-results.html": "Your security report", "incident.html": "Incident response",
+    "incident.html": "Incident response",
     "privacy.html": "Legal", "terms.html": "Legal", "about.html": "About us", "pricing.html": "Pricing", "404.html": "Error 404", "blog.html": "Resources", "compare.html": "Compare",
 }
 
@@ -325,37 +317,14 @@ def page(slug, title, desc, body, robots="index, follow", ld=""):
 """
 
 
-def cta_demo(dim, text, email, head="Book a [[30-minute demo]]", label="Get a demo", report=True):
-    second = '<a class="btn btn-ghost-light" href="https://my.ogbon.com/signup" target="_blank" rel="noopener">Get free security report</a>' if report else ""
-    return f"""
-    <div class="frame">
-      <section class="cta" data-scan aria-labelledby="cta-title">
-        <div class="wrap">
-          <h2 class="dv-h2" id="cta-title"><span>{dim}</span> {head}</h2>
-          <p>{text}</p>
-          <div class="hero-actions" style="margin-top:32px"><a class="btn btn-light" data-email="{email}" href="#contact">{label}</a>{second}</div>
-        </div>
-      </section>
-    </div>"""
-
-
-# The closing block on every page: a demo tile and the free report tile.
-NEW_CTA = f"""
-    <section class="fx-tiles fx-tiles-sm" aria-label="Get started">
-      <article class="fx-tile" aria-labelledby="demo-title">
-        <h2 id="demo-title">See Ogbon on your own&nbsp;systems</h2>
-        <p class="fx-text">Book 30 minutes with our security team to walk through Ogbon on your own apps, APIs and&nbsp;laptops.</p>
-        <a class="btn btn-outline btn-sm" data-email="Sales: demo" href="#contact">Book a demo {icon("arrow")}</a>
-      </article>
-      <article class="fx-tile" aria-labelledby="report-title">
-        <h2 id="report-title">Start with a free security&nbsp;report</h2>
-        <p class="fx-text">Enter your domain and we'll show what an attacker can see from the&nbsp;outside.</p>
-        <form class="fx-form" action="https://my.ogbon.com/signup" method="get" target="_blank">
-          <label class="sr-only" for="fx-domain">Company domain</label>
-          <input id="fx-domain" type="text" inputmode="url" autocomplete="url" placeholder="yourcompany.com" required>
-          <button class="btn btn-primary" type="submit">Get my report</button>
-        </form>
-      </article>
+# The closing block on every page: sign up free to get your attack surface mapped, or book a demo.
+NEW_CTA = """
+    <section class="ob-close" aria-labelledby="close-title">
+      <div class="wrap">
+        <h2 class="dv-h2" id="close-title"><span>Sign up and map your</span> attack surface for&nbsp;free</h2>
+        <p class="dv-sub">Ogbon maps the domains, apps and APIs attackers <br class="br-wide">can reach from the outside, with no card&nbsp;needed.</p>
+        <div class="ob-close-actions"><a class="btn btn-primary" href="https://my.ogbon.com/signup" target="_blank" rel="noopener">Sign up free</a><a class="btn btn-outline" data-email="Sales: demo" href="#contact">Book a demo</a></div>
+      </div>
     </section>
 """
 
@@ -435,108 +404,6 @@ COUNTRY_OPTS = "".join(
 )
 CHOOSE = '<option value="" disabled selected>Choose</option>'
 STAFF_OPTS, INDUSTRY_OPTS, COUNTRY_OPTS = (CHOOSE + o for o in (STAFF_OPTS, INDUSTRY_OPTS, COUNTRY_OPTS))
-
-# ---------------------------------------------------------------- Free security report
-report = f"""    <div class="frame">
-      <section class="page-hero" aria-labelledby="page-title">
-        <div class="wrap">
-          <h1 id="page-title">See what attackers can see about <span>your&nbsp;company</span></h1>
-          <p>Your biggest risks and what they could cost. <br class="br-wide">Under 10 minutes, nothing to&nbsp;install.</p>
-        </div>
-      </section>
-    </div>
-
-    <section class="section">
-      <div class="wrap report-grid">
-        <form class="form form-card" id="report-form" action="https://formspree.io/f/mqpqjwzn" method="post">
-          <input type="hidden" name="_subject" value="Free security report request">
-          <div class="hp" aria-hidden="true"><label for="f-gotcha">Leave this empty</label><input id="f-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
-          <div class="field">
-            <label for="f-domain">Company domain</label>
-            <input id="f-domain" name="domain" type="text" inputmode="url" placeholder="yourcompany.com" required>
-          </div>
-          <div class="field">
-            <label for="f-email">Work email</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@yourcompany.com" required>
-          </div>
-          <div class="form-row">
-            <div class="field">
-              <label for="f-staff">Number of staff</label>
-              <select id="f-staff" name="staff" required>
-{STAFF_OPTS}
-              </select>
-            </div>
-            <div class="field">
-              <label for="f-industry">Industry</label>
-              <select id="f-industry" name="industry" required>
-{INDUSTRY_OPTS}
-              </select>
-            </div>
-          </div>
-          <div class="field">
-            <label for="f-country">Country</label>
-            <select id="f-country" name="country" required>
-{COUNTRY_OPTS}
-            </select>
-          </div>
-          <button class="btn btn-primary" type="submit">Get my report</button>
-          <p class="form-error" role="alert" hidden>Something went wrong. Please try again, or email us at secure@ogbon.com.</p>
-          <p class="form-note">{icon("lock")}<span>We only check information that is already public. We don't access your systems. See our <a href="/terms">terms</a> and <a href="/privacy">privacy&nbsp;policy</a>.</span></p>
-        </form>
-        <div>
-          <h2>What's in your report</h2>
-          <ol class="numbered" style="margin-top:24px">
-            <li>Expected loss for the year, in your currency, broken down by account takeover, ransomware, data breach and&nbsp;downtime.</li>
-            <li>Your five biggest risks, such as exposed admin panels, leaked staff credentials, secrets in public repositories, or email spoofing from a missing DMARC&nbsp;policy.</li>
-            <li>What to remediate first, and how much each remediation reduces your expected&nbsp;loss.</li>
-          </ol>
-        </div>
-      </div>
-    </section>
-"""
-
-# Results layout, for the app that runs the scan. Not deployed (see Dockerfile) and not indexed.
-results = f"""    <div class="frame">
-      <section class="page-hero" aria-labelledby="page-title">
-        <div class="wrap">
-          <p style="margin-top:0">Security report for {tbd("[domain]")}</p>
-          <h1 id="page-title">Your expected loss this year is <span>{tbd("[amount]")}</span></h1>
-        </div>
-      </section>
-    </div>
-
-    <section class="section">
-      <div class="wrap">
-        <div class="cards cards-4">
-          <article class="card"><span class="badge">{icon("key")}</span><h3>Account takeover</h3><p>{tbd("[amount]")}</p></article>
-          <article class="card"><span class="badge badge-pink">{icon("lock")}</span><h3>Ransomware</h3><p>{tbd("[amount]")}</p></article>
-          <article class="card"><span class="badge badge-lilac">{icon("file")}</span><h3>Data breach</h3><p>{tbd("[amount]")}</p></article>
-          <article class="card"><span class="badge badge-grey">{icon("clock")}</span><h3>Downtime</h3><p>{tbd("[amount]")}</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-tight">
-      <div class="wrap split">
-        <div>
-          <h2 class="h2">Your five biggest risks</h2>
-          <ol class="numbered" style="margin-top:24px">
-            <li>{tbd("[risk]")}</li><li>{tbd("[risk]")}</li><li>{tbd("[risk]")}</li><li>{tbd("[risk]")}</li><li>{tbd("[risk]")}</li>
-          </ol>
-        </div>
-        <div>
-          <h2 class="h2">What to fix first</h2>
-          <ol class="numbered" style="margin-top:24px">
-            <li>{tbd("[fix]")} · reduces expected loss by {tbd("[amount]")}</li>
-            <li>{tbd("[fix]")} · reduces expected loss by {tbd("[amount]")}</li>
-            <li>{tbd("[fix]")} · reduces expected loss by {tbd("[amount]")}</li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-{cta_demo("Ogbon can help you [[fix these&nbsp;first]]", "Our team will go through your report with you and show what to remediate&nbsp;first.", "Book a call", head="Book a [[20-minute call]]", label="Book a call", report=False)}
-"""
 
 # ---------------------------------------------------------------- Report an incident
 timeline = [
@@ -739,54 +606,55 @@ def fx_rows(rows):
 
 
 
-home = f"""    <section class="fx-hero" data-scan="centre" aria-labelledby="hero-title">
+HOME_PRODUCTS = [
+    ("vuln", "key", "Vulnerability discovery", "/vulnerability-discovery",
+     "Find what attackers can exploit in your apps and APIs, every&nbsp;day", "yourcompany.com", "212 of 212 endpoints tested", VULN_ROWS),
+    ("agents", "shield", "Agent protection", "/agent-protection",
+     "Block fake accounts, bots and AI agents at sign-up, login and&nbsp;payment", "Live sessions", "Last 5 minutes", AGENT_ROWS),
+    ("os", "monitor", "Ogbon OS", "/ogbon-os",
+     "Stop malware, phishing and rogue AI agents on every team&nbsp;laptop", "Team laptops", "Last hour", OS_ROWS),
+]
+home_tabs = "\n".join(f"""          <button class="ob-tab" type="button" role="tab" id="tab-{k}" aria-controls="panel-{k}" aria-selected="{str(i == 0).lower()}">
+            <span class="fx-label">{icon(ic)}{name}</span>
+            <span class="ob-tab-h">{h}</span>
+            <span class="ob-bar" aria-hidden="true"><i></i></span>
+          </button>""" for i, (k, ic, name, href, h, top, meta, rows) in enumerate(HOME_PRODUCTS))
+home_panels = "\n".join(f"""          <div class="ob-panel{' is-on' if i == 0 else ''}" role="tabpanel" id="panel-{k}" aria-labelledby="tab-{k}">
+            <div class="ob-panel-top">
+              <h3>{h}</h3>
+              <a class="btn btn-outline btn-sm" href="{href}">Explore {name if name == "Ogbon OS" else name[0].lower() + name[1:]} {icon("arrow")}</a>
+            </div>
+            <div class="fx-visual" aria-hidden="true">
+              <div class="fx-card">
+                <div class="fx-card-top"><b>{top}</b><span>{meta}</span></div>
+                <ul class="fx-rows">
+{fx_rows(rows)}
+                </ul>
+              </div>
+            </div>
+          </div>""" for i, (k, ic, name, href, h, top, meta, rows) in enumerate(HOME_PRODUCTS))
+
+home = f"""    <section class="ob-hero" data-scan aria-labelledby="hero-title">
       <div class="wrap">
         <a class="fx-news" href="/blog/{P.BLOG[0]['slug']}"><span class="fx-news-glow" aria-hidden="true"></span><span class="fx-news-in"><span class="fx-news-tag">New</span>{P.BLOG[0]['short']}{pixel.NAV_ICONS["chevron"]}</span></a>
-        <h1 id="hero-title">Safety infrastructure in the agentic&nbsp;era</h1>
-        <p>Ogbon gives businesses continuous security intelligence to defend against <br class="br-wide">autonomous AI attacks, coordinated threats and malicious&nbsp;devices.</p>
+        <h1 id="hero-title">Safety infrastructure <span>in the agentic&nbsp;era</span></h1>
+        <div class="ob-hero-foot">
+          <div>
+            <p>Ogbon gives businesses continuous security intelligence to defend against autonomous AI attacks, coordinated threats and malicious&nbsp;devices.</p>
+            <div data-film-slot></div>
+          </div>
+          <div class="ob-actions"><a class="btn btn-primary" href="https://my.ogbon.com/signup" target="_blank" rel="noopener">Start free</a><a class="btn btn-outline" data-email="Sales: demo" href="#contact">Book a demo</a></div>
+        </div>
       </div>
     </section>
 
-    <section class="fx-tiles fx-tiles-3" aria-label="Ogbon products">
-      <article class="fx-tile fx-tile-blue is-open" id="vulnerabilities" aria-labelledby="vuln-title">
-        <p class="fx-label">{icon("key")}Vulnerability discovery</p>
-        <h2 id="vuln-title">Find what attackers can exploit in your apps and APIs, every&nbsp;day</h2>
-        <a class="btn btn-outline btn-sm" href="/vulnerability-discovery">Explore vulnerability discovery {icon("arrow")}</a>
-        <div class="fx-visual" aria-hidden="true">
-          <div class="fx-card">
-            <div class="fx-card-top"><b>yourcompany.com</b><span>212 of 212 endpoints tested</span></div>
-            <ul class="fx-rows">
-{fx_rows(VULN_ROWS)}
-            </ul>
-          </div>
-        </div>
-      </article>
-      <article class="fx-tile" id="agents" aria-labelledby="agents-title">
-        <p class="fx-label">{icon("shield")}Agent protection</p>
-        <h2 id="agents-title">Detect and block malicious AI agents and devices abusing your&nbsp;business</h2>
-        <a class="btn btn-outline btn-sm" href="/agent-protection">Explore agent protection {icon("arrow")}</a>
-        <div class="fx-visual" aria-hidden="true">
-          <div class="fx-card">
-            <div class="fx-card-top"><b>Live sessions</b><span>Last 5 minutes</span></div>
-            <ul class="fx-rows">
-{fx_rows(AGENT_ROWS)}
-            </ul>
-          </div>
-        </div>
-      </article>
-      <article class="fx-tile" id="os" aria-labelledby="os-title">
-        <p class="fx-label">{icon("monitor")}Ogbon OS</p>
-        <h2 id="os-title">Stop malware, phishing and rogue AI agents on every team&nbsp;laptop</h2>
-        <a class="btn btn-outline btn-sm" href="/ogbon-os">Explore Ogbon OS {icon("arrow")}</a>
-        <div class="fx-visual" aria-hidden="true">
-          <div class="fx-card">
-            <div class="fx-card-top"><b>Team laptops</b><span>Last hour</span></div>
-            <ul class="fx-rows">
-{fx_rows(OS_ROWS)}
-            </ul>
-          </div>
-        </div>
-      </article>
+    <section class="wrap ob-switch" data-switch aria-label="Ogbon products">
+      <div class="ob-tabs" role="tablist" aria-label="Ogbon products">
+{home_tabs}
+      </div>
+      <div class="ob-stage">
+{home_panels}
+      </div>
     </section>
 
 {NEW_CTA}"""
@@ -906,35 +774,77 @@ def px_stat(n, label):
     return f'<div class="px-stat"><b>{n}</b><small>{label}</small></div>'
 
 
+def pc_console(c):
+    """The dark hero's product window: sidebar, three counts, a bar chart and the latest events."""
+    side = "".join(f'<small>{x[1:]}</small>' if x.startswith("#") else f'<p{" class=on" if i == 1 else ""}>{x}</p>' for i, x in enumerate(c["side"]))
+    kpis = "".join(f"<div><small>{k}</small><b>{v}</b></div>" for k, v in c["kpis"])
+    bars = "".join(f'<i style="height:{h}%"><b style="flex:{a}"></b><b style="flex:{w}"></b><b style="flex:{r}"></b></i>' for h, a, w, r in c["bars"])
+    rows = "".join(f'<li><span class="fx-tag {k}">{t}</span><b>{a}</b><small>{d}</small></li>' for k, t, a, d in c["rows"])
+    return f"""<div class="pc-app" aria-hidden="true">
+          <div class="pc-side">{side}</div>
+          <div class="pc-main">
+            <div class="pc-top"><b>{c["title"]}</b><span>{c["meta"]}</span></div>
+            <div class="pc-kpis">{kpis}</div>
+            <div class="pc-bars">{bars}</div>
+            <ul class="pc-rows">{rows}</ul>
+          </div>
+        </div>"""
+
+
+def pc_what(p):
+    """'What is X?': the definition on the left; the problem, what Ogbon does and where it runs on the right."""
+    w = p["what"]
+    steps = "\n".join(f"            <li><span>0{i}</span><p>{x}</p></li>" for i, x in enumerate(w["does"], 1))
+    where = "".join(f"<span>{icon(ic)}{x}</span>" for ic, x in w["where"])
+    return f"""    <section class="pw" aria-labelledby="what-title">
+      <div class="wrap pw-grid">
+        <div class="pw-intro">
+          <p class="pw-q" id="what-title">{p["what_title"]}</p>
+          <h2 class="pw-lead">{w["lead"]}</h2>
+          <p class="pw-link">{w["link"]}</p>
+        </div>
+        <div class="pw-panel">
+          <div class="pw-part">
+            <h3>The problem</h3>
+            <p>{w["problem"]}</p>
+          </div>
+          <div class="pw-part">
+            <h3>{w["does_head"]}</h3>
+            <ol class="pw-steps">
+{steps}
+            </ol>
+          </div>
+          <div class="pw-part pw-where">
+            <h3>Works on</h3>
+            <div>{where}</div>
+          </div>
+        </div>
+      </div>
+    </section>"""
+
+
 def product_page(p):
-    paras = "\n".join(f"        <p>{x}</p>" for x in p["what"])
     cards = "\n".join(f"""          <article class="px-card{' px-wide' if wide else ''}">
             <div class="px-vis" aria-hidden="true">{vis}</div>
             <h3>{h}</h3>
             <p>{t}</p>
           </article>""" for wide, vis, h, t in p["features"])
     uses = "\n".join(f"          <li>{icon(ic)}<div><b>{h}</b><p>{t}</p></div></li>" for ic, h, t in p["uses"])
-    return f"""    <div class="px-hero-wrap">
-      <section class="px-hero" data-scan="even" aria-labelledby="page-title">
-        <div class="px-hero-text">
+    return f"""    <div class="pc-hero-wrap">
+      <section class="pc-hero" data-scan aria-labelledby="page-title">
+        <div class="wrap">
+        <div class="pc-hero-text">
           <p class="fx-label">{icon(p["icon"])}{p["name"]}</p>
           <h1 id="page-title">{p["h1"]}</h1>
-          <p class="px-sub">{p["sub"]}</p>
-          <div class="px-actions">{p["actions"]}</div>
+          <p class="pc-sub">{p["sub"]}</p>
+          <div class="pc-actions">{p["actions"]}</div>
         </div>
-        <div class="px-hero-visual" aria-hidden="true">
-          <p class="px-bubble"><small>{p["bubble"][0]}</small>{p["bubble"][1]}</p>
-          {p["visual"]}
+        {pc_console(p["console"])}
         </div>
       </section>
     </div>
 
-    <section class="px-what" aria-labelledby="what-title">
-      <div class="wrap px-narrow">
-        <h2 id="what-title">{p["what_title"]}</h2>
-{paras}
-      </div>
-    </section>
+{pc_what(p)}
 
     <section class="px-section" aria-labelledby="feat-title">
       <div class="wrap">
@@ -973,17 +883,27 @@ new_vulns = product_page({
     "icon": "key", "name": "Vulnerability discovery",
     "h1": "Find what attackers can exploit in your apps and APIs, [[every&nbsp;day]]",
     "sub": "A swarm of AI agents tests your web and mobile apps, APIs and cloud the way an attacker would. Our security team proves every finding, and ogbon-1 writes the fix.",
-    "actions": '<a class="btn btn-primary" href="https://my.ogbon.com/signup" target="_blank" rel="noopener">Get a free security report</a><a class="btn btn-outline" data-email="Sales: vulnerability discovery" href="#contact">Talk to sales</a>',
-    "bubble": ("ogbon-1", "Opened pull request #519 for the transfer limit. Retest passed."),
-    "visual": fx_card("yourcompany.com", "Testing every day", VULN_ROWS + [
-        ("warn", "High", "Password reset link never expires", "auth.yourcompany.com · proved by our team"),
-        ("ok", "Fixed", "Public storage bucket holds statements", "Pull request #526 by ogbon-1 · retest passed")]),
+    "actions": '<a class="btn btn-primary" href="https://my.ogbon.com/signup" target="_blank" rel="noopener">Sign up free</a><a class="btn btn-outline" data-email="Sales: vulnerability discovery" href="#contact">Talk to sales</a>',
+    "console": {
+        "side": ["#Vulnerabilities", "Findings", "Attack paths", "Assets", "Pull requests", "#Reports", "Security report", "Retests"],
+        "title": "Findings", "meta": "yourcompany.com · last 30 days",
+        "kpis": [("Assets tested", "148"), ("Open findings", "12"), ("Fixed by ogbon-1", "37")],
+        "bars": [(60, 8, 2, 1), (64, 8, 2, 1), (58, 8, 1, 1), (72, 7, 2, 2), (100, 5, 3, 3), (90, 6, 2, 3), (70, 7, 2, 2), (62, 8, 1, 1), (66, 8, 2, 1), (80, 7, 2, 2), (74, 7, 2, 2), (60, 8, 1, 1), (58, 8, 1, 1), (68, 8, 2, 1), (76, 7, 2, 2), (64, 8, 1, 1), (60, 8, 1, 1), (70, 7, 2, 1), (66, 8, 1, 1), (62, 8, 1, 1)],
+        "rows": VULN_ROWS,
+    },
     "what_title": "What is vulnerability discovery?",
-    "what": [
-        "Most companies test their security once or twice a year. A week later, a new release has changed what attackers can reach, and attackers test your apps and APIs every day.",
-        "Ogbon tests them every day too. It <b>maps every domain, app, API and cloud service you approve</b>, and a swarm of AI agents attacks each one the way a real attacker would. Our security team <b>proves every finding</b>, and ogbon-1 <b>writes the remediation as a pull request</b>. We retest once it ships.",
-        '<a class="link" href="https://my.ogbon.com/signup" target="_blank" rel="noopener">Start with a free security report</a> to see what an attacker can see from the outside.',
-    ],
+    "what": {
+        "lead": "Security testing that runs every day, the way an attacker would test your apps, APIs and&nbsp;cloud.",
+        "problem": "Most companies test their security once or twice a year. A week later, a new release has changed what attackers can reach, and attackers test your apps and APIs every&nbsp;day.",
+        "does_head": "What Ogbon does",
+        "does": [
+            "Maps every domain, app, API and cloud service you&nbsp;approve.",
+            "Attacks each one with a swarm of AI agents, the way a real attacker&nbsp;would.",
+            "Our security team proves every finding, and <span class=\"nowrap\">ogbon-1</span> writes the remediation as a pull request. We retest once it&nbsp;ships.",
+        ],
+        "where": [("globe", "Web apps"), ("phone", "Mobile apps"), ("code", "APIs"), ("lock", "Cloud")],
+        "link": '<a class="link" href="https://my.ogbon.com/signup" target="_blank" rel="noopener">Sign up free</a> and Ogbon maps your attack surface at no&nbsp;cost.',
+    },
     "feat_head": "<span>Security testing that keeps up with</span> [[every&nbsp;release]]",
     "features": [
         (True, px_rows([("bad", "Critical", "Transfers trust the limit sent by the app", "Reproduced twice · proved by our team"),
@@ -1028,19 +948,29 @@ signals_html = '        <div class="px-signals" id="signals">\n' + "\n".join(
 
 new_agents = product_page({
     "icon": "shield", "name": "Agent protection",
-    "h1": "Detect and block AI agents and malicious devices [[abusing your&nbsp;business]]",
+    "h1": "Block fake accounts, bots and AI agents <br class=\"br-wide\">[[at sign-up, login and&nbsp;payment]]",
     "sub": "Ogbon checks every signup, login, payment and API request for AI agents, automated browsers and tampered devices, and blocks the abuse before it costs you money.",
     "actions": '<a class="btn btn-primary" data-email="Sales: agent protection demo" href="#contact">Book a demo</a><a class="btn btn-outline" href="#how">See what we check</a>',
-    "bubble": ("Blocked today", "2,400 signups from one throwaway email domain, before any free credits went out."),
-    "visual": fx_card("Live requests", "Last 5 minutes", AGENT_ROWS + [
-        ("bad", "Blocked", "New account", "Device farm · 41 accounts on one phone"),
-        ("ok", "Allowed", "Bill payment by an AI agent", "Verified agent · acting for a known customer")]),
+    "console": {
+        "side": ["#Agent protection", "Live requests", "Sessions", "Rules", "AI agents", "#Settings", "API keys", "Webhooks"],
+        "title": "Live requests", "meta": "Last 24 hours",
+        "kpis": [("Requests checked", "184,220"), ("Blocked", "12,904"), ("Challenged", "1,388")],
+        "bars": [(55, 7, 1, 2), (62, 7, 1, 2), (48, 7, 1, 1), (70, 6, 1, 3), (90, 4, 1, 5), (100, 3, 1, 6), (84, 4, 1, 5), (66, 6, 1, 3), (58, 7, 1, 2), (52, 7, 1, 2), (60, 7, 1, 2), (74, 6, 1, 3), (68, 6, 1, 3), (57, 7, 1, 2), (50, 7, 1, 2), (63, 7, 1, 2), (71, 6, 1, 3), (59, 7, 1, 2), (54, 7, 1, 2), (61, 7, 1, 2)],
+        "rows": AGENT_ROWS,
+    },
     "what_title": "What is agent protection?",
-    "what": [
-        "AI agents can now sign up, log in and use your product the way a person does. Fraudsters run thousands of them at once. They open fake accounts to claim free credits and trials, flood your API, guess promo codes and one-time passwords, and take over customer accounts.",
-        "Ogbon checks three things on every request: <b>whether the device or browser is what it claims to be</b>, <b>whether it has been seen on other accounts</b>, and <b>whether it behaves like a person or like software</b>. Abuse is <b>blocked before the account is created, the code is accepted or the request reaches your API</b>, and real customers never see a CAPTCHA. It works on your website, your Android and iOS apps and your API.",
-        '<a class="link" data-email="Sales: agent protection" href="#contact">Talk to our team</a> to see it on your own signup flow.',
-    ],
+    "what": {
+        "lead": "A check on every sign-up, login, payment and API request that tells your customers apart from bots and AI&nbsp;agents.",
+        "problem": "AI agents can now sign up, log in and use your product the way a person does, and fraudsters run thousands of them at once. They open fake accounts to claim free credits, flood your API, guess promo codes and one-time passwords, and take over customer&nbsp;accounts.",
+        "does_head": "What Ogbon checks",
+        "does": [
+            "Whether the device or browser is what it claims to&nbsp;be.",
+            "Whether it has been seen on other&nbsp;accounts.",
+            "Whether it behaves like a person or like software. Abuse is blocked before the account is created, and real customers never see a&nbsp;CAPTCHA.",
+        ],
+        "where": [("globe", "Website"), ("phone", "Android"), ("phone", "iOS"), ("code", "API")],
+        "link": '<a class="link" data-email="Sales: agent protection" href="#contact">Talk to our team</a> to see it on your own sign-up&nbsp;flow.',
+    },
     "feat_head": "<span>Stop the abuse before it</span> [[costs you&nbsp;money]]",
     "features": [
         (True, px_forms([("Person", "ok", "Allowed", "No CAPTCHA shown"), ("Headless browser", "bad", "Blocked", "Form never sent")]),
@@ -1092,16 +1022,27 @@ new_os = product_page({
     "h1": "Stop malware, phishing and rogue AI agents on [[every team&nbsp;laptop]]",
     "sub": "Ogbon OS runs on every Mac, Windows and Linux laptop. It blocks phishing and malware, stops keys leaving the device, and runs untrusted code and AI agents away from your keys.",
     "actions": '<a class="btn btn-primary" data-email="Sales: Ogbon OS demo" href="#contact">Book a demo</a><a class="btn btn-outline" href="#how">See how it works</a>',
-    "bubble": ("Blocked just now", "An npm package tried to send ~/.aws/credentials to a server in another country."),
-    "visual": fx_card("Team laptops", "Last hour", OS_ROWS + [
-        ("ok", "Isolated", "MCP server from GitHub", "Ran in Safe run · no access to keys"),
-        ("ok", "Allowed", "Payments staging", "Patched Mac · Ogbon OS running")]),
+    "console": {
+        "side": ["#Ogbon OS", "Events", "Laptops", "Safe run", "Rules", "#Settings", "Profiles", "Rollout"],
+        "title": "Events", "meta": "All laptops · last 24 hours",
+        "kpis": [("Laptops protected", "86"), ("Blocked", "214"), ("Safe runs", "1,032")],
+        "bars": [(40, 9, 1, 1), (46, 9, 1, 1), (70, 8, 1, 2), (88, 7, 1, 3), (92, 7, 1, 3), (84, 7, 1, 2), (78, 8, 1, 2), (44, 9, 1, 1), (38, 9, 1, 1), (66, 8, 1, 2), (90, 7, 1, 3), (100, 7, 1, 3), (86, 7, 1, 2), (74, 8, 1, 2), (42, 9, 1, 1), (36, 9, 1, 1), (72, 8, 1, 2), (94, 7, 1, 3), (88, 7, 1, 2), (80, 8, 1, 2)],
+        "rows": OS_ROWS,
+    },
     "what_title": "What is Ogbon OS?",
-    "what": [
-        "Your team's laptops hold the keys to your business: cloud credentials, source code, customer data and admin logins. Engineers install packages, run AI agents and test pull requests on the same machine. Staff open links and attachments all day. One bad package or one phishing link is enough to leak them.",
-        "Ogbon OS is one app for every Mac, Windows and Linux laptop. It <b>blocks phishing, malware and malware callbacks on the device</b>, <b>stops keys and tokens from leaving it</b>, and <b>runs untrusted code, packages and AI agents in Safe run</b>, a throwaway virtual machine that can't see your keys or your office network. Internal apps <b>open only on healthy, patched laptops</b>.",
-        '<a class="link" data-email="Sales: Ogbon OS" href="#contact">Talk to our team</a> about rolling it out to your company.',
-    ],
+    "what": {
+        "lead": "One app that protects every Mac, Windows and Linux laptop in your company, and the keys&nbsp;on&nbsp;it.",
+        "problem": "Your team's laptops hold cloud credentials, source code, customer data and admin logins. Engineers install packages, run AI agents and test pull requests on the same machine, and staff open links all day. One bad package or one phishing link is enough to leak&nbsp;them.",
+        "does_head": "What Ogbon OS does",
+        "does": [
+            "Blocks phishing, malware and malware callbacks on the&nbsp;device.",
+            "Stops keys and tokens from leaving&nbsp;it.",
+            "Runs untrusted code, packages and AI agents in Safe run, a throwaway virtual machine that can't see your&nbsp;keys.",
+            "Opens internal apps only on healthy, patched&nbsp;laptops.",
+        ],
+        "where": [("apple", "macOS"), ("windows", "Windows"), ("code", "Linux")],
+        "link": '<a class="link" data-email="Sales: Ogbon OS" href="#contact">Talk to our team</a> about rolling it out to your&nbsp;company.',
+    },
     "feat_head": "<span>Every laptop protected,</span> [[even&nbsp;offline]]",
     "features": [
         (True, px_rows([("bad", "Blocked", "login-microsoft-verify.com", "Phishing page · opened from an email"),
@@ -1361,9 +1302,6 @@ PRICING_FAQ = [
      "your plan until the end of the month you've paid for."),
     ("Which currency do you bill in?",
      "US dollars, in every country. Prices on this page are before tax."),
-    ("How is the Free plan different from the free security report?",
-     'The <a class="link" href="https://my.ogbon.com/signup" target="_blank" rel="noopener">free security report</a> is a one-off look at what an attacker can see about your company from the outside, with no account. '
-     "The Free plan runs vulnerability discovery on one asset every week and adds agent protection for your app."),
     ("Can I get help if I'm under attack?",
      'Yes, on every plan, including Free. <a class="link" href="/incident">Contact us</a> even if you\'re not sure it\'s an attack, and a responder '
      "calls you back within an hour, 24 hours a day."),
@@ -1448,9 +1386,6 @@ PAGES = [
     ("pricing.html", f"Pricing: start free, paid plans from ${PRICE['startup']:,} a month · Ogbon",
      f"Start free with 1 asset and {PRICE['free_sessions']:,} user sessions a month. Startup is ${PRICE['startup']:,} and Pro ${PRICE['pro']:,} a month for daily vulnerability discovery and agent protection.",
      pricing, "index, follow", pricing_ld),
-    ("report.html", "Free cybersecurity report for your company · Ogbon",
-     "Find out what attackers can see about your company from the outside, and what it could cost you. It takes under 10 minutes and nothing gets installed.",
-     report, "index, follow", ""),
     ("incident.html", "Under attack? 24/7 emergency help · Ogbon",
      "Under attack? Contact Ogbon now, even if you're not sure it's an attack. A responder calls you back within an hour, 24 hours a day, 7 days a week.",
      incident, "index, follow", ""),
@@ -1463,8 +1398,6 @@ PAGES = [
     ("terms.html", "Terms of service · Ogbon",
      "The terms for using ogbon.com, the free security report and Ogbon's services.",
      terms, "index, follow", ""),
-    ("report-results.html", "Your security report · Ogbon",
-     "Your Ogbon security report.", results, "noindex, nofollow", ""),
     ("404.html", "Page not found · Ogbon", "There is nothing at this address.", notfound, "noindex", ""),
 ]
 

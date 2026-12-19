@@ -19,7 +19,7 @@ const panel = document.createElement("div");
 panel.className = "nav-panel";
 panel.id = "nav-panel";
 panel.hidden = true;
-// Each menu's links go under the menu's name; the highlighted free report and Log in come last.
+// Each menu's links go under the menu's name; the highlighted free sign-up and Log in come last.
 const plain = (a) => `<li>${a.outerHTML.replace(/ aria-current="page"/, "")}</li>`;
 const rows = [...nav.querySelector(".nav-links").children].map((el) => {
   if (!el.classList.contains("nav-dd")) return plain(el);
@@ -86,57 +86,6 @@ if (protectClient) {
   };
   if (document.readyState === "complete") setTimeout(runPassiveCheck, 1200);
   else window.addEventListener("load", () => setTimeout(runPassiveCheck, 1200), { once: true });
-}
-
-// The domain typed into a "Start with a free security report" box carries over to the report form.
-const domainField = document.querySelector("#report-form [name=domain]");
-const domain = new URLSearchParams(location.search).get("domain");
-if (domainField && domain) domainField.value = domain.trim().replace(/^https?:\/\//, "").replace(/\/.*$/, "");
-
-// The report form sends to Formspree in the background and shows a thank-you in place of the form.
-const reportForm = document.getElementById("report-form");
-if (reportForm) {
-  const error = reportForm.querySelector(".form-error");
-  const button = reportForm.querySelector("button[type=submit]");
-  reportForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    error.hidden = true;
-    button.disabled = true;
-    button.textContent = "Sending...";
-    try {
-      const formData = new FormData(reportForm);
-      if (protectClient) {
-        try {
-          const domVal = (reportForm.querySelector("[name=domain]")?.value || "").trim();
-          const check = await protectClient.check("report_request", { detail: domVal || location.pathname });
-          if (check && check.verdict === "block") {
-            throw new Error("blocked");
-          }
-          if (check && check.token) {
-            formData.set("ogbon_token", check.token);
-          }
-        } catch (err) {
-          if (err && err.message === "blocked") throw err;
-          // Fail open on transient network errors so genuine prospects are never blocked.
-        }
-      }
-      const res = await fetch(reportForm.action, { method: "POST", body: formData, headers: { Accept: "application/json" } });
-      if (!res.ok) throw new Error(String(res.status));
-      const email = reportForm.querySelector("[name=email]").value;
-      const done = document.createElement("div");
-      done.className = "form-card form-done";
-      done.setAttribute("role", "status");
-      done.tabIndex = -1;
-      done.innerHTML = "<h2>Thanks, we've got your request</h2><p></p>";
-      done.querySelector("p").textContent = `We'll email your report to ${email}. If you have questions, write to ${CONTACT_EMAIL}.`;
-      reportForm.replaceWith(done);
-      done.focus();
-    } catch {
-      error.hidden = false;
-      button.disabled = false;
-      button.textContent = "Get my report";
-    }
-  });
 }
 
 // Top-bar menus: open on hover or focus, and on click for touch screens and keyboards. One open at a time.
@@ -769,17 +718,20 @@ document.querySelectorAll(".fx-tiles-3").forEach((row) => {
   if (!saved()) open();
 })();
 
-// The Ogbon film: a card bottom right (left of the chat button) with the film's cover and Play film. It opens the
+// The Ogbon film: a link with the film's cover under the home hero text ([data-film-slot]). It opens the
 // film with sound in a dialog; closing it, by the button, Escape or a click outside, stops the film.
 (() => {
+  const slot = document.querySelector("[data-film-slot]");
+  if (!slot) return;
   const SRC = "/assets/film/ogbon-film.mp4";
   const card = document.createElement("button");
   card.type = "button";
   card.className = "film-card";
   card.setAttribute("aria-label", "Play the Ogbon film, 38 seconds");
   card.innerHTML =
-    '<img src="/assets/film/ogbon-film-card.jpg" alt="" width="560" height="315" loading="lazy" decoding="async">' +
-    '<span class="film-play" aria-hidden="true"><svg viewBox="0 0 10 12" width="10" height="12" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h2v12H0zM2 1h2v10H2zM4 2h2v8H4zM6 3h2v6H6zM8 4h2v4H8z"/></svg>Play film</span>';
+    '<span class="film-thumb"><img src="/assets/film/ogbon-film-card.jpg" alt="" width="560" height="315" decoding="async">' +
+    '<span class="film-play" aria-hidden="true"><svg viewBox="0 0 10 12" width="10" height="12" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h2v12H0zM2 1h2v10H2zM4 2h2v8H4zM6 3h2v6H6zM8 4h2v4H8z"/></svg></span></span>' +
+    '<span class="film-text"><b>Watch the Ogbon film</b><small>38 seconds</small></span>';
   const dialog = document.createElement("dialog");
   dialog.className = "film-dialog";
   dialog.setAttribute("aria-label", "Ogbon film");
@@ -797,8 +749,29 @@ document.querySelectorAll(".fx-tiles-3").forEach((row) => {
   dialog.querySelector(".film-close").addEventListener("click", shut);
   dialog.addEventListener("click", (e) => { if (e.target === dialog) shut(); });
   dialog.addEventListener("close", () => { video.pause(); card.focus(); });
-  document.body.append(card, dialog);
+  slot.append(card);
+  document.body.append(dialog);
 })();
+
+// Home products: the tabs move on every 7 seconds; hovering pauses them, and a click picks one.
+document.querySelectorAll("[data-switch]").forEach((root) => {
+  const tabs = [...root.querySelectorAll(".ob-tab")], panels = [...root.querySelectorAll(".ob-panel")];
+  let i = 0, timer;
+  const show = (n) => {
+    i = (n + tabs.length) % tabs.length;
+    tabs.forEach((t, k) => {
+      t.setAttribute("aria-selected", String(k === i));
+      const bar = t.querySelector(".ob-bar i");
+      bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = "";
+    });
+    panels.forEach((p, k) => p.classList.toggle("is-on", k === i));
+  };
+  const loop = () => { clearInterval(timer); timer = setInterval(() => { if (!root.classList.contains("is-paused")) show(i + 1); }, 7000); };
+  tabs.forEach((t, k) => t.addEventListener("click", () => { show(k); loop(); }));
+  root.addEventListener("mouseenter", () => root.classList.add("is-paused"));
+  root.addEventListener("mouseleave", () => root.classList.remove("is-paused"));
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) loop();
+});
 
 // Theme switcher in the footer: System, Light or Dark, saved as ogbon-theme. The head script applies the
 // saved choice before first paint; with no choice the site is light. System follows the OS live.

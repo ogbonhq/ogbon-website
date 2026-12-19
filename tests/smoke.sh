@@ -72,8 +72,8 @@ expect /docs/nope 404 '^content-type: text/html'
 for p in vulnerability-discovery agent-protection ogbon-os pricing blog blog/forgotten-subdomains compare compare/foil incident about privacy terms; do
   expect "/$p.html" 301 "^location: (https://[^/]+)?/$p\$"
 done
-# The free report moved into sign up on the dashboard.
-for p in /report /report.html; do
+# The free report and its results page moved into sign up on the dashboard.
+for p in /report /report.html /report-results /report-results.html; do
   expect "$p" 302 '^location: https://my.ogbon.com/signup$'
 done
 for p in /team.html /team /careers.html /research.html /research /cover /cover-terms.html /cbn /cctv \

@@ -8,7 +8,7 @@ COPY nginx.conf /etc/nginx/nginx.conf
 
 WORKDIR /usr/share/nginx/html
 RUN rm -f index.html 50x.html
-COPY index.html vulnerability-discovery.html agent-protection.html ogbon-os.html pricing.html report.html incident.html about.html blog.html compare.html \
+COPY index.html vulnerability-discovery.html agent-protection.html ogbon-os.html pricing.html incident.html about.html blog.html compare.html \
      privacy.html terms.html 404.html \
      styles.css script.js sound.js \
      favicon.ico favicon.svg apple-touch-icon.png site.webmanifest robots.txt llms.txt llms-full.txt 3627f39df03973e833f8d6dbe655a696.txt sitemap.xml ./

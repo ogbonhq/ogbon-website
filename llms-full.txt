@@ -159,9 +159,6 @@ Yes. Upgrades start straight away and are prorated. You can change your plan or 
 **Which currency do you bill in?**
 US dollars, in every country. Prices on this page are before tax.
 
-**How is the Free plan different from the free security report?**
-The [free security report](https://my.ogbon.com/signup) is a one-off look at what an attacker can see about your company from the outside, with no account. The Free plan runs vulnerability discovery on one asset every week and adds agent protection for your app.
-
 **Can I get help if I'm under attack?**
 Yes, on every plan, including Free. [Contact us](https://ogbon.com/incident) even if you're not sure it's an attack, and a responder calls you back within an hour, 24 hours a day.
 

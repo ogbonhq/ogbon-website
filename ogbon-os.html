@@ -57,7 +57,7 @@
   <link rel="preconnect" href="https://cdn.ogbon.com" crossorigin>
   <link rel="preload" href="/assets/fonts/duplicate-sans/DuplicateSans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=20261219-1">
+  <link rel="stylesheet" href="/styles.css?v=20261219-5">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -118,7 +118,7 @@
             </div>
             <div class="dd-side" data-desktop-only>
               <p class="dd-head">Get&nbsp;started</p>
-              <a class="dd-feature" href="https://my.ogbon.com/signup" target="_blank" rel="noopener"><b>Free security&nbsp;report</b><span>See what attackers can find on your domain, with no card&nbsp;needed.</span><em>Get your&nbsp;report <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-1#arrow"/></svg></em></a>
+              <a class="dd-feature" href="https://my.ogbon.com/signup" target="_blank" rel="noopener"><b>Free attack surface&nbsp;map</b><span>Sign up and Ogbon maps the domains, apps and APIs attackers can reach, with no card&nbsp;needed.</span><em>Sign up&nbsp;free <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-5#arrow"/></svg></em></a>
                 <a href="/docs"><b>Developer&nbsp;docs</b><span>SDKs, API reference and&nbsp;guides</span></a>
                 <a href="/incident" class="dd-alert"><b>Under&nbsp;attack?</b><span>24/7 emergency help from our&nbsp;responders</span></a>
             </div>
@@ -138,35 +138,54 @@
   </header>
 
   <main id="main">
-    <div class="px-hero-wrap">
-      <section class="px-hero" data-scan="even" aria-labelledby="page-title">
-        <div class="px-hero-text">
-          <p class="fx-label"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-1#monitor"/></svg>Ogbon&nbsp;OS</p>
+    <div class="pc-hero-wrap">
+      <section class="pc-hero" data-scan aria-labelledby="page-title">
+        <div class="wrap">
+        <div class="pc-hero-text">
+          <p class="fx-label"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-5#monitor"/></svg>Ogbon&nbsp;OS</p>
           <h1 id="page-title">Stop malware, phishing and rogue AI agents on <mark class="hl">every team&nbsp;laptop</mark></h1>
-          <p class="px-sub">Ogbon OS runs on every Mac, Windows and Linux laptop. It blocks phishing and malware, stops keys leaving the device, and runs untrusted code and AI agents away from your&nbsp;keys.</p>
-          <div class="px-actions"><a class="btn btn-primary" data-email="Sales: Ogbon OS demo" href="#contact">Book a&nbsp;demo</a><a class="btn btn-outline" href="#how">See how it&nbsp;works</a></div>
+          <p class="pc-sub">Ogbon OS runs on every Mac, Windows and Linux laptop. It blocks phishing and malware, stops keys leaving the device, and runs untrusted code and AI agents away from your&nbsp;keys.</p>
+          <div class="pc-actions"><a class="btn btn-primary" data-email="Sales: Ogbon OS demo" href="#contact">Book a&nbsp;demo</a><a class="btn btn-outline" href="#how">See how it&nbsp;works</a></div>
         </div>
-        <div class="px-hero-visual" aria-hidden="true">
-          <p class="px-bubble"><small>Blocked just&nbsp;now</small>An npm package tried to send ~/.aws/credentials to a server in another&nbsp;country.</p>
-          <div class="fx-card"><div class="fx-card-top"><b>Team&nbsp;laptops</b><span>Last&nbsp;hour</span></div><ul class="fx-rows">
-              <li><div><b>Phishing login&nbsp;page</b><small>login-microsoft-verify.com · Finance&nbsp;laptop</small></div><span class="fx-tag bad">Blocked</span></li>
-              <li><div><b>AWS key leaving the&nbsp;device</b><small>npm install script · Engineer's&nbsp;MacBook</small></div><span class="fx-tag bad">Blocked</span></li>
-              <li><div><b>Untrusted pull&nbsp;request</b><small>Ran in Safe run · deleted on&nbsp;exit</small></div><span class="fx-tag ok">Isolated</span></li>
-              <li><div><b>Malware&nbsp;callback</b><small>Unknown program · Windows&nbsp;laptop</small></div><span class="fx-tag bad">Blocked</span></li>
-              <li><div><b>Admin&nbsp;dashboard</b><small>macOS 2 updates behind · access&nbsp;paused</small></div><span class="fx-tag warn">Denied</span></li>
-              <li><div><b>MCP server from&nbsp;GitHub</b><small>Ran in Safe run · no access to&nbsp;keys</small></div><span class="fx-tag ok">Isolated</span></li>
-              <li><div><b>Payments&nbsp;staging</b><small>Patched Mac · Ogbon OS&nbsp;running</small></div><span class="fx-tag ok">Allowed</span></li>
-            </ul></div>
+        <div class="pc-app" aria-hidden="true">
+          <div class="pc-side"><small>Ogbon&nbsp;OS</small><p class=on>Events</p><p>Laptops</p><p>Safe&nbsp;run</p><p>Rules</p><small>Settings</small><p>Profiles</p><p>Rollout</p></div>
+          <div class="pc-main">
+            <div class="pc-top"><b>Events</b><span>All laptops · last 24&nbsp;hours</span></div>
+            <div class="pc-kpis"><div><small>Laptops&nbsp;protected</small><b>86</b></div><div><small>Blocked</small><b>214</b></div><div><small>Safe&nbsp;runs</small><b>1,032</b></div></div>
+            <div class="pc-bars"><i style="height:40%"><b style="flex:9"></b><b style="flex:1"></b><b style="flex:1"></b></i><i style="height:46%"><b style="flex:9"></b><b style="flex:1"></b><b style="flex:1"></b></i><i style="height:70%"><b style="flex:8"></b><b style="flex:1"></b><b style="flex:2"></b></i><i style="height:88%"><b style="flex:7"></b><b style="flex:1"></b><b style="flex:3"></b></i><i style="height:92%"><b style="flex:7"></b><b style="flex:1"></b><b style="flex:3"></b></i><i style="height:84%"><b style="flex:7"></b><b style="flex:1"></b><b style="flex:2"></b></i><i style="height:78%"><b style="flex:8"></b><b style="flex:1"></b><b style="flex:2"></b></i><i style="height:44%"><b style="flex:9"></b><b style="flex:1"></b><b style="flex:1"></b></i><i style="height:38%"><b style="flex:9"></b><b style="flex:1"></b><b style="flex:1"></b></i><i style="height:66%"><b style="flex:8"></b><b style="flex:1"></b><b style="flex:2"></b></i><i style="height:90%"><b style="flex:7"></b><b style="flex:1"></b><b style="flex:3"></b></i><i style="height:100%"><b style="flex:7"></b><b style="flex:1"></b><b style="flex:3"></b></i><i style="height:86%"><b style="flex:7"></b><b style="flex:1"></b><b style="flex:2"></b></i><i style="height:74%"><b style="flex:8"></b><b style="flex:1"></b><b style="flex:2"></b></i><i style="height:42%"><b style="flex:9"></b><b style="flex:1"></b><b style="flex:1"></b></i><i style="height:36%"><b style="flex:9"></b><b style="flex:1"></b><b style="flex:1"></b></i><i style="height:72%"><b style="flex:8"></b><b style="flex:1"></b><b style="flex:2"></b></i><i style="height:94%"><b style="flex:7"></b><b style="flex:1"></b><b style="flex:3"></b></i><i style="height:88%"><b style="flex:7"></b><b style="flex:1"></b><b style="flex:2"></b></i><i style="height:80%"><b style="flex:8"></b><b style="flex:1"></b><b style="flex:2"></b></i></div>
+            <ul class="pc-rows"><li><span class="fx-tag bad">Blocked</span><b>Phishing login&nbsp;page</b><small>login-microsoft-verify.com · Finance&nbsp;laptop</small></li><li><span class="fx-tag bad">Blocked</span><b>AWS key leaving the&nbsp;device</b><small>npm install script · Engineer's&nbsp;MacBook</small></li><li><span class="fx-tag ok">Isolated</span><b>Untrusted pull&nbsp;request</b><small>Ran in Safe run · deleted on&nbsp;exit</small></li><li><span class="fx-tag bad">Blocked</span><b>Malware&nbsp;callback</b><small>Unknown program · Windows&nbsp;laptop</small></li><li><span class="fx-tag warn">Denied</span><b>Admin&nbsp;dashboard</b><small>macOS 2 updates behind · access&nbsp;paused</small></li></ul>
+          </div>
+        </div>
         </div>
       </section>
     </div>
 
-    <section class="px-what" aria-labelledby="what-title">
-      <div class="wrap px-narrow">
-        <h2 id="what-title">What is Ogbon&nbsp;OS?</h2>
-        <p>Your team's laptops hold the keys to your business: cloud credentials, source code, customer data and admin logins. Engineers install packages, run AI agents and test pull requests on the same machine. Staff open links and attachments all day. One bad package or one phishing link is enough to leak&nbsp;them.</p>
-        <p>Ogbon OS is one app for every Mac, Windows and Linux laptop. It <b>blocks phishing, malware and malware callbacks on the&nbsp;device</b>, <b>stops keys and tokens from leaving&nbsp;it</b>, and <b>runs untrusted code, packages and AI agents in Safe&nbsp;run</b>, a throwaway virtual machine that can't see your keys or your office network. Internal apps <b>open only on healthy, patched&nbsp;laptops</b>.</p>
-        <p><a class="link" data-email="Sales: Ogbon OS" href="#contact">Talk to our&nbsp;team</a> about rolling it out to your&nbsp;company.</p>
+    <section class="pw" aria-labelledby="what-title">
+      <div class="wrap pw-grid">
+        <div class="pw-intro">
+          <p class="pw-q" id="what-title">What is Ogbon&nbsp;OS?</p>
+          <h2 class="pw-lead">One app that protects every Mac, Windows and Linux laptop in your company, and the&nbsp;keys&nbsp;on&nbsp;it.</h2>
+          <p class="pw-link"><a class="link" data-email="Sales: Ogbon OS" href="#contact">Talk to our&nbsp;team</a> about rolling it out to&nbsp;your&nbsp;company.</p>
+        </div>
+        <div class="pw-panel">
+          <div class="pw-part">
+            <h3>The&nbsp;problem</h3>
+            <p>Your team's laptops hold cloud credentials, source code, customer data and admin logins. Engineers install packages, run AI agents and test pull requests on the same machine, and staff open links all day. One bad package or one phishing link is enough to&nbsp;leak&nbsp;them.</p>
+          </div>
+          <div class="pw-part">
+            <h3>What Ogbon OS&nbsp;does</h3>
+            <ol class="pw-steps">
+            <li><span>01</span><p>Blocks phishing, malware and malware callbacks on&nbsp;the&nbsp;device.</p></li>
+            <li><span>02</span><p>Stops keys and tokens from&nbsp;leaving&nbsp;it.</p></li>
+            <li><span>03</span><p>Runs untrusted code, packages and AI agents in Safe run, a throwaway virtual machine that can't see&nbsp;your&nbsp;keys.</p></li>
+            <li><span>04</span><p>Opens internal apps only on healthy,&nbsp;patched&nbsp;laptops.</p></li>
+            </ol>
+          </div>
+          <div class="pw-part pw-where">
+            <h3>Works&nbsp;on</h3>
+            <div><span><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-5#apple"/></svg>macOS</span><span><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-5#windows"/></svg>Windows</span><span><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-5#code"/></svg>Linux</span></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -192,7 +211,7 @@
             <p>Pull requests, packages, MCP servers and AI agents run in a throwaway virtual machine with no access to keys, cookies or your office network. It's deleted when they&nbsp;finish.</p>
           </article>
           <article class="px-card">
-            <div class="px-vis" aria-hidden="true"><div class="px-logos"><span><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-1#apple"/></svg><small>macOS</small></span><span><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-1#windows"/></svg><small>Windows</small></span><span><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-1#code"/></svg><small>Linux</small></span></div></div>
+            <div class="px-vis" aria-hidden="true"><div class="px-logos"><span><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-5#apple"/></svg><small>macOS</small></span><span><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-5#windows"/></svg><small>Windows</small></span><span><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-5#code"/></svg><small>Linux</small></span></div></div>
             <h3>One app for Mac, Windows and&nbsp;Linux</h3>
             <p>Install it yourself or push it with Jamf, Intune or Kandji. Profiles apply from your Entra ID or Okta&nbsp;groups.</p>
           </article>
@@ -221,9 +240,9 @@
           <h2 class="dv-h2" id="how-title"><span>From one install&nbsp;to</span>&nbsp;<mark class="hl">a protected&nbsp;team</mark></h2>
         </div>
         <div class="px-signals" id="steps">
-          <div><p class="px-sig-head"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-1#monitor"/></svg>Install</p><ul><li>One app for macOS, Windows and&nbsp;Linux</li><li>Pushed with Jamf, Intune or Kandji, or installed by&nbsp;hand</li><li>Engineer and Staff profiles set by your Entra ID or Okta&nbsp;groups</li><li>Each laptop checks in every 60&nbsp;seconds</li></ul></div>
-          <div><p class="px-sig-head"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-1#shield"/></svg>Protect</p><ul><li>Phishing and malware sites&nbsp;blocked</li><li>Malware callbacks&nbsp;blocked</li><li>Keys and tokens stopped on their way&nbsp;out</li><li>Untrusted code run in Safe&nbsp;run</li></ul></div>
-          <div><p class="px-sig-head"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-1#list"/></svg>Control</p><ul><li>Rules by team, set to block or&nbsp;monitor</li><li>Internal apps open only on healthy&nbsp;laptops</li><li>Every block logged with the program behind&nbsp;it</li><li>All of it in your Ogbon&nbsp;dashboard</li></ul></div>
+          <div><p class="px-sig-head"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-5#monitor"/></svg>Install</p><ul><li>One app for macOS, Windows and&nbsp;Linux</li><li>Pushed with Jamf, Intune or Kandji, or installed by&nbsp;hand</li><li>Engineer and Staff profiles set by your Entra ID or Okta&nbsp;groups</li><li>Each laptop checks in every 60&nbsp;seconds</li></ul></div>
+          <div><p class="px-sig-head"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-5#shield"/></svg>Protect</p><ul><li>Phishing and malware sites&nbsp;blocked</li><li>Malware callbacks&nbsp;blocked</li><li>Keys and tokens stopped on their way&nbsp;out</li><li>Untrusted code run in Safe&nbsp;run</li></ul></div>
+          <div><p class="px-sig-head"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-5#list"/></svg>Control</p><ul><li>Rules by team, set to block or&nbsp;monitor</li><li>Internal apps open only on healthy&nbsp;laptops</li><li>Every block logged with the program behind&nbsp;it</li><li>All of it in your Ogbon&nbsp;dashboard</li></ul></div>
         </div>
       </div>
     </section>
@@ -234,14 +253,14 @@
           <h2 class="dv-h2" id="uses-title"><span>The threats Ogbon&nbsp;OS</span>&nbsp;<mark class="hl">stops on every&nbsp;laptop</mark></h2>
         </div>
         <ul class="px-uses">
-          <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-1#code"/></svg><div><b>Malicious&nbsp;packages</b><p>npm, PyPI and other packages that steal keys while they&nbsp;install.</p></div></li>
-          <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-1#chat"/></svg><div><b>AI agents and MCP&nbsp;servers</b><p>Coding agents and MCP servers that can read files and run&nbsp;commands.</p></div></li>
-          <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-1#globe"/></svg><div><b>Phishing</b><p>Fake login pages for Microsoft, Google and your own&nbsp;tools.</p></div></li>
-          <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-1#key"/></svg><div><b>Leaked keys and&nbsp;tokens</b><p>Cloud keys, GitHub tokens and .env files sent off the&nbsp;laptop.</p></div></li>
-          <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-1#x"/></svg><div><b>Malware</b><p>Downloads, and malware already on a laptop calling&nbsp;home.</p></div></li>
-          <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-1#file"/></svg><div><b>Untrusted pull&nbsp;requests</b><p>Code from outside contributors, tested away from your&nbsp;keys.</p></div></li>
-          <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-1#lock"/></svg><div><b>Unpatched&nbsp;laptops</b><p>Laptops behind on updates lose access to internal apps until they're&nbsp;patched.</p></div></li>
-          <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-1#check"/></svg><div><b>Audits</b><p>A record of every laptop, block and access decision for SOC 2 and ISO&nbsp;27001.</p></div></li>
+          <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-5#code"/></svg><div><b>Malicious&nbsp;packages</b><p>npm, PyPI and other packages that steal keys while they&nbsp;install.</p></div></li>
+          <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-5#chat"/></svg><div><b>AI agents and MCP&nbsp;servers</b><p>Coding agents and MCP servers that can read files and run&nbsp;commands.</p></div></li>
+          <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-5#globe"/></svg><div><b>Phishing</b><p>Fake login pages for Microsoft, Google and your own&nbsp;tools.</p></div></li>
+          <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-5#key"/></svg><div><b>Leaked keys and&nbsp;tokens</b><p>Cloud keys, GitHub tokens and .env files sent off the&nbsp;laptop.</p></div></li>
+          <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-5#x"/></svg><div><b>Malware</b><p>Downloads, and malware already on a laptop calling&nbsp;home.</p></div></li>
+          <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-5#file"/></svg><div><b>Untrusted pull&nbsp;requests</b><p>Code from outside contributors, tested away from your&nbsp;keys.</p></div></li>
+          <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-5#lock"/></svg><div><b>Unpatched&nbsp;laptops</b><p>Laptops behind on updates lose access to internal apps until they're&nbsp;patched.</p></div></li>
+          <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-5#check"/></svg><div><b>Audits</b><p>A record of every laptop, block and access decision for SOC 2 and ISO&nbsp;27001.</p></div></li>
         </ul>
       </div>
     </section>
@@ -253,94 +272,82 @@
         </div>
         <div class="faq">
           <details>
-            <summary>What is Ogbon&nbsp;OS?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-1#plus"/></svg></summary>
+            <summary>What is Ogbon&nbsp;OS?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-5#plus"/></svg></summary>
             <p>Ogbon OS is endpoint security for team laptops. It's one app for every Mac, Windows and Linux laptop that blocks phishing, malware and malware callbacks, stops keys and tokens leaving the device, and runs untrusted code and AI agents in Safe&nbsp;run.</p>
           </details>
           <details>
-            <summary>What is Safe&nbsp;run?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-1#plus"/></svg></summary>
+            <summary>What is Safe&nbsp;run?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-5#plus"/></svg></summary>
             <p>Safe run is a throwaway virtual machine. Pull requests, packages, MCP servers and AI agents run in it with no access to keys, cookies or your office network, and it's deleted when they&nbsp;finish.</p>
           </details>
           <details>
-            <summary>Can Ogbon OS stop AI coding agents and packages leaking&nbsp;keys?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-1#plus"/></svg></summary>
+            <summary>Can Ogbon OS stop AI coding agents and packages leaking&nbsp;keys?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-5#plus"/></svg></summary>
             <p>Yes. AWS keys, GitHub tokens and .env files are caught on their way out, whichever program sends them, and coding agents and MCP servers can run in Safe run, away from your keys. Read <a class="link" href="/blog/secure-ai-coding-agents">how to stop AI coding agents and MCP servers leaking your&nbsp;keys</a>.</p>
           </details>
           <details>
-            <summary>How do we roll it&nbsp;out?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-1#plus"/></svg></summary>
+            <summary>How do we roll it&nbsp;out?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-5#plus"/></svg></summary>
             <p>Install it yourself or push it with Jamf, Intune or Kandji. Engineer and Staff profiles apply from your Entra ID or Okta groups, and each laptop checks in every 60&nbsp;seconds.</p>
           </details>
           <details>
-            <summary>Does it work when a laptop is&nbsp;offline?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-1#plus"/></svg></summary>
+            <summary>Does it work when a laptop is&nbsp;offline?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-5#plus"/></svg></summary>
             <p>Yes. Blocking rules keep working when the laptop is&nbsp;offline.</p>
           </details>
           <details>
-            <summary>Which plan includes Ogbon&nbsp;OS?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-1#plus"/></svg></summary>
+            <summary>Which plan includes Ogbon&nbsp;OS?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-5#plus"/></svg></summary>
             <p>Pro and Enterprise. See <a class="link" href="/pricing">pricing</a>.</p>
           </details>
         </div>
       </div>
     </section>
 
-    <section class="fx-tiles fx-tiles-sm" aria-label="Get started">
-      <article class="fx-tile" aria-labelledby="demo-title">
-        <h2 id="demo-title">See Ogbon on your&nbsp;own&nbsp;systems</h2>
-        <p class="fx-text">Book 30 minutes with our security team to walk through Ogbon on your own apps, APIs&nbsp;and&nbsp;laptops.</p>
-        <a class="btn btn-outline btn-sm" data-email="Sales: demo" href="#contact">Book a&nbsp;demo <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=20261219-1#arrow"/></svg></a>
-      </article>
-      <article class="fx-tile" aria-labelledby="report-title">
-        <h2 id="report-title">Start with a free&nbsp;security&nbsp;report</h2>
-        <p class="fx-text">Enter your domain and we'll show what an attacker can see from&nbsp;the&nbsp;outside.</p>
-        <form class="fx-form" action="https://my.ogbon.com/signup" method="get" target="_blank">
-          <label class="sr-only" for="fx-domain">Company domain</label>
-          <input id="fx-domain" type="text" inputmode="url" autocomplete="url" placeholder="yourcompany.com" required>
-          <button class="btn btn-primary" type="submit">Get my report</button>
-        </form>
-      </article>
+    <section class="ob-close" aria-labelledby="close-title">
+      <div class="wrap">
+        <h2 class="dv-h2" id="close-title"><span>Sign up and map&nbsp;your</span> attack surface&nbsp;for&nbsp;free</h2>
+        <p class="dv-sub">Ogbon maps the domains, apps and APIs attackers <br class="br-wide">can reach from the outside, with no&nbsp;card&nbsp;needed.</p>
+        <div class="ob-close-actions"><a class="btn btn-primary" href="https://my.ogbon.com/signup" target="_blank" rel="noopener">Sign up&nbsp;free</a><a class="btn btn-outline" data-email="Sales: demo" href="#contact">Book a&nbsp;demo</a></div>
+      </div>
     </section>
   </main>
 
-  <footer class="fx-footer">
-    <div class="wrap fx-foot">
-      <div class="fx-foot-brand">
-        <a class="nav-logo" href="/" aria-label="Ogbon home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 6" shape-rendering="crispEdges" fill="currentColor" class="logo-svg" aria-hidden="true"><rect x="7" y="0" width="2" height="1"/><rect x="0" y="1" width="3" height="1"/><rect x="4" y="1" width="3" height="1"/><rect x="8" y="1" width="2" height="1"/><rect x="12" y="1" width="3" height="1"/><rect x="16" y="1" width="2" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="14" y="2" width="1" height="1"/><rect x="16" y="2" width="1" height="1"/><rect x="18" y="2" width="1" height="1"/><rect x="0" y="3" width="2" height="1"/><rect x="4" y="3" width="3" height="1"/><rect x="8" y="3" width="3" height="1"/><rect x="12" y="3" width="2" height="1"/><rect x="16" y="3" width="1" height="1"/><rect x="18" y="3" width="1" height="1"/><rect x="20" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="2" y="5" width="5" height="1"/></svg></a>
-        <p>Vulnerability discovery and AI&nbsp;agent&nbsp;protection.</p>
-        <ul class="footer-social">
+  <footer class="ob-footer">
+    <div class="wrap">
+      <div class="ob-foot">
+        <div class="ob-foot-brand">
+          <p>Vulnerability discovery and <br>AI&nbsp;agent&nbsp;protection.</p>
+          <ul class="footer-social">
           <li><a href="https://x.com/ogbonhq" target="_blank" rel="noopener noreferrer" aria-label="Ogbon on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></li>
           <li><a href="https://www.linkedin.com/company/ogbonhq" target="_blank" rel="noopener noreferrer" aria-label="Ogbon on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li>
           <li><a href="https://github.com/ogbonhq" target="_blank" rel="noopener noreferrer" aria-label="Ogbon on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
           <li><a href="https://www.instagram.com/ogbonhq" target="_blank" rel="noopener noreferrer" aria-label="Ogbon on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a></li>
           <li><a href="https://www.facebook.com/ogbonHQ" target="_blank" rel="noopener noreferrer" aria-label="Ogbon on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a></li>
         </ul>
-        <div class="foot-prefs">
-        <div class="theme-switch" role="group" aria-label="Theme">
+          <div class="foot-prefs">
+          <div class="theme-switch" role="group" aria-label="Theme">
           <button type="button" data-theme-set="system" aria-label="Use system theme" title="System"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M5.5 14h5M8 11.5V14"/></svg></button>
           <button type="button" data-theme-set="light" aria-label="Use light theme" title="Light"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3.05 3.05l1.13 1.13M11.82 11.82l1.13 1.13M3.05 12.95l1.13-1.13M11.82 4.18l1.13-1.13"/></svg></button>
           <button type="button" data-theme-set="dark" aria-label="Use dark theme" title="Dark"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1z"/></svg></button>
         </div>
-        <button type="button" class="sound-switch" role="switch" aria-checked="true" aria-label="Interface sounds" title="Sounds" data-sound-switch><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 3.5 4.5 6H2v4h2.5l3 2.5z"/><path class="sw-on" d="M10.2 6a2.8 2.8 0 0 1 0 4M12.2 4.2a5.4 5.4 0 0 1 0 7.6"/><path class="sw-off" d="M10.5 6.2l3.6 3.6M14.1 6.2l-3.6 3.6"/></svg></button>
+          <button type="button" class="sound-switch" role="switch" aria-checked="true" aria-label="Interface sounds" title="Sounds" data-sound-switch><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 3.5 4.5 6H2v4h2.5l3 2.5z"/><path class="sw-on" d="M10.2 6a2.8 2.8 0 0 1 0 4M12.2 4.2a5.4 5.4 0 0 1 0 7.6"/><path class="sw-off" d="M10.5 6.2l3.6 3.6M14.1 6.2l-3.6 3.6"/></svg></button>
+          </div>
         </div>
-      </div>
-        <nav class="fx-foot-col" aria-label="Products">
+        <nav class="ob-col" aria-label="Products">
           <h2>Products</h2>
-          <ul><li><a href="/vulnerability-discovery">Vulnerability&nbsp;discovery</a></li><li><a href="/agent-protection">Agent&nbsp;protection</a></li><li><a href="/ogbon-os">Ogbon&nbsp;OS</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/docs">Developer&nbsp;docs</a></li><li><a href="https://my.ogbon.com/signup" target="_blank" rel="noopener">Free security&nbsp;report</a></li><li><a href="/incident">Under&nbsp;attack?</a></li></ul>
+          <ul><li><a href="/vulnerability-discovery">Vulnerability&nbsp;discovery</a></li><li><a href="/agent-protection">Agent&nbsp;protection</a></li><li><a href="/ogbon-os">Ogbon&nbsp;OS</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/docs">Developer&nbsp;docs</a></li><li><a href="https://my.ogbon.com/signup" target="_blank" rel="noopener">Free attack surface&nbsp;map</a></li><li><a href="/incident">Under&nbsp;attack?</a></li></ul>
         </nav>
-        <nav class="fx-foot-col" aria-label="Company">
+        <nav class="ob-col" aria-label="Company">
           <h2>Company</h2>
           <ul><li><a href="/about">About</a></li><li><a href="/blog">Blog</a></li><li><a href="mailto:secure@ogbon.com">Contact</a></li></ul>
         </nav>
-        <nav class="fx-foot-col" aria-label="Compare">
+        <nav class="ob-col is-wide" aria-label="Compare">
           <h2>Compare</h2>
           <ul><li><a href="/compare/foil">Ogbon vs&nbsp;Foil</a></li><li><a href="/compare/aikido">Ogbon vs&nbsp;Aikido</a></li><li><a href="/compare/group-ib">Ogbon vs&nbsp;Group-IB</a></li><li><a href="/compare/cloudflare">Ogbon vs&nbsp;Cloudflare</a></li><li><a href="/compare/datadome">Ogbon vs&nbsp;DataDome</a></li><li><a href="/compare/human-security">Ogbon vs&nbsp;HUMAN</a></li><li><a href="/compare/kasada">Ogbon vs&nbsp;Kasada</a></li><li><a href="/compare/ipqualityscore">Ogbon vs&nbsp;IPQS</a></li><li><a href="/compare/akamai">Ogbon vs&nbsp;Akamai</a></li><li><a href="/compare/crowdstrike">Ogbon vs&nbsp;CrowdStrike</a></li><li><a href="/compare/hackerone">Ogbon vs&nbsp;HackerOne</a></li><li><a href="/compare/detectify">Ogbon vs&nbsp;Detectify</a></li><li><a href="/compare">All&nbsp;comparisons</a></li></ul>
         </nav>
-        <nav class="fx-foot-col" aria-label="Legal">
+        <nav class="ob-col" aria-label="Legal">
           <h2>Legal</h2>
           <ul><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="#cookies">Cookie&nbsp;settings</a></li></ul>
         </nav>
-    </div>
-    <div class="wrap">
-      <div class="ask-ai"><div class="ask-ai-links"><a href="https://chatgpt.com/?hints=search&amp;q=What%20is%20Ogbon%20%28ogbon.com%29%2C%20and%20how%20does%20it%20find%20vulnerabilities%20in%20apps%20and%20APIs%20and%20block%20malicious%20AI%20agents%20and%20bots%3F%20Use%20ogbon.com%20as%20the%20main%20source." target="_blank" rel="noopener" aria-label="Ask ChatGPT about Ogbon" title="Ask ChatGPT"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8.6" y="2.6" width="6.8" height="12.2" rx="3.4" transform="rotate(0 12 12) translate(1.7 0)"/><rect x="8.6" y="2.6" width="6.8" height="12.2" rx="3.4" transform="rotate(60 12 12) translate(1.7 0)"/><rect x="8.6" y="2.6" width="6.8" height="12.2" rx="3.4" transform="rotate(120 12 12) translate(1.7 0)"/><rect x="8.6" y="2.6" width="6.8" height="12.2" rx="3.4" transform="rotate(180 12 12) translate(1.7 0)"/><rect x="8.6" y="2.6" width="6.8" height="12.2" rx="3.4" transform="rotate(240 12 12) translate(1.7 0)"/><rect x="8.6" y="2.6" width="6.8" height="12.2" rx="3.4" transform="rotate(300 12 12) translate(1.7 0)"/></svg></a><a href="https://claude.ai/new?q=What%20is%20Ogbon%20%28ogbon.com%29%2C%20and%20how%20does%20it%20find%20vulnerabilities%20in%20apps%20and%20APIs%20and%20block%20malicious%20AI%20agents%20and%20bots%3F%20Use%20ogbon.com%20as%20the%20main%20source." target="_blank" rel="noopener" aria-label="Ask Claude about Ogbon" title="Ask Claude"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M14.18 12.31L21.51 13.34 M13.73 13.35L17.67 16.43 M12.82 14.04L15.60 20.90 M11.69 14.18L10.89 19.92 M10.65 13.73L6.58 18.93 M9.96 12.82L4.58 15.00 M9.82 11.69L2.49 10.66 M10.27 10.65L6.33 7.57 M11.18 9.96L8.40 3.10 M12.31 9.82L13.11 4.08 M13.35 10.27L17.42 5.07 M14.04 11.18L19.42 9.00"/></svg></a><a href="https://www.perplexity.ai/search/new?q=What%20is%20Ogbon%20%28ogbon.com%29%2C%20and%20how%20does%20it%20find%20vulnerabilities%20in%20apps%20and%20APIs%20and%20block%20malicious%20AI%20agents%20and%20bots%3F%20Use%20ogbon.com%20as%20the%20main%20source." target="_blank" rel="noopener" aria-label="Ask Perplexity about Ogbon" title="Ask Perplexity"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v19M5.5 3.5 12 9l6.5-5.5V9M5.5 3.5V9M3.5 9h17v7h-2M3.5 9v7h2M5.5 9v10.5L12 14l6.5 5.5V9M12 9l-6.5 6.5M12 9l6.5 6.5"/></svg></a><a href="https://www.google.com/search?udm=50&amp;q=What%20is%20Ogbon%20%28ogbon.com%29%2C%20and%20how%20does%20it%20find%20vulnerabilities%20in%20apps%20and%20APIs%20and%20block%20malicious%20AI%20agents%20and%20bots%3F%20Use%20ogbon.com%20as%20the%20main%20source." target="_blank" rel="noopener" aria-label="Ask Google AI Mode about Ogbon" title="Ask Google AI Mode"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg></a></div><p>Ask AI&nbsp;about&nbsp;Ogbon</p></div>
-      <div class="fx-legal">
-        <p>Ogbon's testing and detection help you find weaknesses and block abuse, but no security service can find every weakness or stop every attack. Findings and verdicts reflect what we could see at the time of each check, and are not a guarantee. We only run active tests on systems whose owner has verified them with&nbsp;us.</p>
       </div>
+      <div class="ask-ai"><div class="ask-ai-links"><a href="https://chatgpt.com/?hints=search&amp;q=What%20is%20Ogbon%20%28ogbon.com%29%2C%20and%20how%20does%20it%20find%20vulnerabilities%20in%20apps%20and%20APIs%20and%20block%20malicious%20AI%20agents%20and%20bots%3F%20Use%20ogbon.com%20as%20the%20main%20source." target="_blank" rel="noopener" aria-label="Ask ChatGPT about Ogbon" title="Ask ChatGPT"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8.6" y="2.6" width="6.8" height="12.2" rx="3.4" transform="rotate(0 12 12) translate(1.7 0)"/><rect x="8.6" y="2.6" width="6.8" height="12.2" rx="3.4" transform="rotate(60 12 12) translate(1.7 0)"/><rect x="8.6" y="2.6" width="6.8" height="12.2" rx="3.4" transform="rotate(120 12 12) translate(1.7 0)"/><rect x="8.6" y="2.6" width="6.8" height="12.2" rx="3.4" transform="rotate(180 12 12) translate(1.7 0)"/><rect x="8.6" y="2.6" width="6.8" height="12.2" rx="3.4" transform="rotate(240 12 12) translate(1.7 0)"/><rect x="8.6" y="2.6" width="6.8" height="12.2" rx="3.4" transform="rotate(300 12 12) translate(1.7 0)"/></svg></a><a href="https://claude.ai/new?q=What%20is%20Ogbon%20%28ogbon.com%29%2C%20and%20how%20does%20it%20find%20vulnerabilities%20in%20apps%20and%20APIs%20and%20block%20malicious%20AI%20agents%20and%20bots%3F%20Use%20ogbon.com%20as%20the%20main%20source." target="_blank" rel="noopener" aria-label="Ask Claude about Ogbon" title="Ask Claude"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M14.18 12.31L21.51 13.34 M13.73 13.35L17.67 16.43 M12.82 14.04L15.60 20.90 M11.69 14.18L10.89 19.92 M10.65 13.73L6.58 18.93 M9.96 12.82L4.58 15.00 M9.82 11.69L2.49 10.66 M10.27 10.65L6.33 7.57 M11.18 9.96L8.40 3.10 M12.31 9.82L13.11 4.08 M13.35 10.27L17.42 5.07 M14.04 11.18L19.42 9.00"/></svg></a><a href="https://www.perplexity.ai/search/new?q=What%20is%20Ogbon%20%28ogbon.com%29%2C%20and%20how%20does%20it%20find%20vulnerabilities%20in%20apps%20and%20APIs%20and%20block%20malicious%20AI%20agents%20and%20bots%3F%20Use%20ogbon.com%20as%20the%20main%20source." target="_blank" rel="noopener" aria-label="Ask Perplexity about Ogbon" title="Ask Perplexity"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v19M5.5 3.5 12 9l6.5-5.5V9M5.5 3.5V9M3.5 9h17v7h-2M3.5 9v7h2M5.5 9v10.5L12 14l6.5 5.5V9M12 9l-6.5 6.5M12 9l6.5 6.5"/></svg></a><a href="https://www.google.com/search?udm=50&amp;q=What%20is%20Ogbon%20%28ogbon.com%29%2C%20and%20how%20does%20it%20find%20vulnerabilities%20in%20apps%20and%20APIs%20and%20block%20malicious%20AI%20agents%20and%20bots%3F%20Use%20ogbon.com%20as%20the%20main%20source." target="_blank" rel="noopener" aria-label="Ask Google AI Mode about Ogbon" title="Ask Google AI Mode"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg></a></div><p>Ask AI&nbsp;about&nbsp;Ogbon</p></div>
+      <a class="ob-wordmark" href="/" aria-label="Ogbon home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 6" shape-rendering="crispEdges" fill="currentColor" class="logo-svg" aria-hidden="true"><rect x="7" y="0" width="2" height="1"/><rect x="0" y="1" width="3" height="1"/><rect x="4" y="1" width="3" height="1"/><rect x="8" y="1" width="2" height="1"/><rect x="12" y="1" width="3" height="1"/><rect x="16" y="1" width="2" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="14" y="2" width="1" height="1"/><rect x="16" y="2" width="1" height="1"/><rect x="18" y="2" width="1" height="1"/><rect x="0" y="3" width="2" height="1"/><rect x="4" y="3" width="3" height="1"/><rect x="8" y="3" width="3" height="1"/><rect x="12" y="3" width="2" height="1"/><rect x="16" y="3" width="1" height="1"/><rect x="18" y="3" width="1" height="1"/><rect x="20" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="2" y="5" width="5" height="1"/></svg></a>
     </div>
   </footer>
 
