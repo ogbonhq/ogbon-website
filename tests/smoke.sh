@@ -69,7 +69,7 @@ asset=$(find docs/_mintlify/assets -name '*.js' | head -1)
 expect "/$asset" 200 '^content-type: application/javascript' '^cache-control: public, max-age=31536000, immutable$'
 expect /docs/nope 404 '^content-type: text/html'
 
-for p in vulnerability-discovery agent-protection ogbon-os demo pricing blog blog/forgotten-subdomains compare compare/foil incident about privacy terms; do
+for p in vulnerability-discovery agent-protection ogbon-os pricing blog blog/forgotten-subdomains compare compare/foil incident about privacy terms; do
   expect "/$p.html" 301 "^location: (https://[^/]+)?/$p\$"
 done
 # The free report moved into sign up on the dashboard.
@@ -79,6 +79,10 @@ done
 for p in /team.html /team /careers.html /research.html /research /cover /cover-terms.html /cbn /cctv \
          /newsroom /newsroom/cctv-for-cyberattacks /blog/six-basics-for-cover; do
   expect "$p" 301 '^location: (https://[^/]+)?/$'
+done
+# The live demo page was removed; its links go to agent protection.
+for p in /demo /demo.html; do
+  expect "$p" 301 '^location: (https://[^/]+)?/agent-protection$'
 done
 for p in /pentesting /pentesting.html /attack-surface /active-offense /how-it-works /ogbon-1; do
   expect "$p" 301 '^location: (https://[^/]+)?/vulnerability-discovery$'
