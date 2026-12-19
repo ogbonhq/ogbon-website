@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
 import pixel  # noqa: E402
-CSS_V = "20261218-2"
+CSS_V = "20261219-1"
 JS_V = "20261216-1"
 OG_V = "21"
 SITE = "https://ogbon.com"
@@ -611,8 +611,8 @@ incident = f"""    <div class="frame">
 about = f"""    <div class="frame">
       <section class="page-hero theme-deep" aria-labelledby="page-title">
         <div class="wrap">
-          <h1 id="page-title">We protect companies that hold money <span>and&nbsp;data</span></h1>
-          <p>Five years inside 100+ financial institutions <br class="br-wide">showed us where attackers get&nbsp;in.</p>
+          <h1 id="page-title">We protect the companies that <br class="br-wide">hold money and customer&nbsp;data</h1>
+          <p>Ogbon protects every business in a world <br class="br-wide">where attackers are no longer just&nbsp;human.</p>
         </div>
       </section>
     </div>
