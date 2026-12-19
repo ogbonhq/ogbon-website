@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
 import pixel  # noqa: E402
 CSS_V = "20261219-5"
-JS_V = "20261216-1"
+JS_V = "20261219-1"
 OG_V = "21"
 SITE = "https://ogbon.com"
 PROTECT_CDN = "https://cdn.ogbon.com/protect.js"
