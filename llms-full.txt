@@ -376,7 +376,7 @@ See the full feature list in [Ogbon vs Foil](https://ogbon.com/compare/foil).
 
 ### Test your own sign-up page
 
-You can run the same test on your own product. Point a browser agent at your sign-up page, ask it to create an account and watch what happens. If it gets an account, so can an attacker running a thousand of them. To see how Ogbon scores a real visit, try our [live demo](https://ogbon.com/demo).
+You can run the same test on your own product. Point a browser agent at your sign-up page, ask it to create an account and watch what happens. If it gets an account, so can an attacker running a thousand of them.
 
 **Did the agent use a bug or private access to sign up on Foil?**
 No. It used Foil's public sign-up page, the same page any visitor sees. We told it to sign up, and it filled in the form, confirmed the email address and signed in to the new account on its own.
@@ -1074,7 +1074,7 @@ Agents from OpenAI, Google and Perplexity identify themselves with published use
 ### Combine them into a verdict
 
 Score each request on all of these together, and give it a verdict: allow, challenge or block. Keep the signals behind every verdict, so your team can see why a session was blocked and fix it when a real customer gets caught.
-That's what Ogbon's [agent protection](https://ogbon.com/agent-protection) does on every request. You can see it work on your own visit on our [live demo](https://ogbon.com/demo).
+That's what Ogbon's [agent protection](https://ogbon.com/agent-protection) does on every request.
 
 **Can AI agents be detected?**
 Yes, though rarely from one signal. Combining device and browser checks, behaviour, account history and network information identifies most automated agents, including ones built to look human.
@@ -1145,7 +1145,7 @@ CAPTCHAs were built on one idea: some puzzles are easy for people and hard for c
 
 Some tools make the browser solve a small computing puzzle instead of the person. It's invisible and accessible, which is better than a CAPTCHA. But it only adds cost, and an attacker with servers can afford it. Use it as one signal, not your only defence.
 
-Ogbon replaces CAPTCHAs with background checks on every request. Customers never solve a puzzle, and bots are blocked before the form is sent. [See agent protection](https://ogbon.com/agent-protection) or try it on your own visit with our [live demo](https://ogbon.com/demo).
+Ogbon replaces CAPTCHAs with background checks on every request. Customers never solve a puzzle, and bots are blocked before the form is sent. [See agent protection](https://ogbon.com/agent-protection).
 
 **Can AI solve CAPTCHAs?**
 Yes. Current AI models solve most text, image and slider CAPTCHAs, and paid solving services handle the rest cheaply.
