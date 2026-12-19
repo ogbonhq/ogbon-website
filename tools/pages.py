@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import legal  # noqa: E402
 import pixel  # noqa: E402
-CSS_V = "20261219-6"
+CSS_V = "20261219-7"
 JS_V = "20261219-1"
 # Change when the favicon or app icons change: Cloudflare caches them for 7 days by URL.
 ICON_V = "20261215"
