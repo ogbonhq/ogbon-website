@@ -14,6 +14,8 @@ import legal  # noqa: E402
 import pixel  # noqa: E402
 CSS_V = "20261219-5"
 JS_V = "20261219-1"
+# Change when the favicon or app icons change: Cloudflare caches them for 7 days by URL.
+ICON_V = "20261215"
 OG_V = "21"
 SITE = "https://ogbon.com"
 PROTECT_CDN = "https://cdn.ogbon.com/protect.js"
@@ -267,9 +269,9 @@ def page(slug, title, desc, body, robots="index, follow", ld=""):
   <link rel="canonical" href="{url}">
   <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-  <link rel="icon" href="/favicon.ico" sizes="32x32">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v={ICON_V}" sizes="32x32">
+  <link rel="icon" href="/favicon.svg?v={ICON_V}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v={ICON_V}">
   <link rel="manifest" href="/site.webmanifest">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ogbon">

@@ -25,13 +25,17 @@ rm -f "$TMP/out/serve.js" "$TMP/out/Start Docs.command" "$TMP/out/Start Docs.bat
 # The export has no domain: point canonical and og:url at ogbon.com, write the sitemap the pages link
 # to, and the Markdown copy of each page that AI agents and the Copy page button ask for.
 python3 - "$TMP/out" "$SRC" <<'PY'
-import datetime, os, pathlib, sys
+import datetime, os, pathlib, re, sys
+ICON_V = "20261215"  # change when the favicons change
 out, src = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
 site = "https://ogbon.com"
 pages = []
 for html in sorted(out.rglob("index.html")):
     text = html.read_text()
-    html.write_text(text.replace("https://local./docs", f"{site}/docs"))
+    text = text.replace("https://local./docs", f"{site}/docs")
+    # Version the favicon URLs: Cloudflare caches them for 7 days, so a new icon needs a new URL.
+    text = re.sub(r'href="(/docs/favicons/[^"?]+)"', rf'href="\1?v={ICON_V}"', text)
+    html.write_text(text)
     rel = html.parent.relative_to(out).as_posix()
     if rel == "index":  # the same page as /docs
         continue
