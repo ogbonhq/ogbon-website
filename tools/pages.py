@@ -576,6 +576,9 @@ notfound = """    <div class="frame">
     </div>
 """
 
+# The "New" pill in the home hero links to this post (by slug), not always the newest one.
+NEWS = next(x for x in P.BLOG if x["slug"] == "what-is-an-artex-attack")
+
 # ---------------------------------------------------------------- Home
 # Ogbon as two products, laid out after usefoil.com: a centred hero, one large tile per product with a mock-up of
 # it at work, and two small tiles to get started.
@@ -637,7 +640,7 @@ home_panels = "\n".join(f"""          <div class="ob-panel{' is-on' if i == 0 el
 
 home = f"""    <section class="ob-hero" data-scan aria-labelledby="hero-title">
       <div class="wrap">
-        <a class="fx-news" href="/blog/{P.BLOG[0]['slug']}"><span class="fx-news-glow" aria-hidden="true"></span><span class="fx-news-in"><span class="fx-news-tag">New</span>{P.BLOG[0]['short']}{pixel.NAV_ICONS["chevron"]}</span></a>
+        <a class="fx-news" href="/blog/{NEWS['slug']}"><span class="fx-news-glow" aria-hidden="true"></span><span class="fx-news-in"><span class="fx-news-tag">New</span>{NEWS['short']}{pixel.NAV_ICONS["chevron"]}</span></a>
         <h1 id="hero-title">Safety infrastructure <span>in the agentic&nbsp;era</span></h1>
         <div class="ob-hero-foot">
           <div>
