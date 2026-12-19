@@ -246,8 +246,6 @@ def page(slug, title, desc, body, robots="index, follow", ld=""):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Crisp live chat -->
-  <script type="text/javascript">window.$crisp=[];window.CRISP_WEBSITE_ID="758ce512-6f88-41a9-97cd-cb298a0e6ee4";(function(){{d=document;s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);}})();</script>
   <!-- Google Tag Manager, with Google consent mode: analytics and ads storage stay off until the visitor accepts
        in the cookie banner (script.js), which saves the choice as ogbon-consent and updates consent. -->
   <script>
